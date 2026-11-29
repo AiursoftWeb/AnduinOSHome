@@ -9,7 +9,7 @@
                     <p class="pro-status">@Localizer["In development"]</p>
                     <h1 id="pro-heading">@Localizer["More possibilities."]<br><span>@Localizer["Same freedom."]</span></h1>
                     <p class="pro-lead">@Localizer["Extra features and official support for your everyday desktop."]</p>
-                    <p class="pro-hero-price"><strong>$29</strong><span>USD · @Localizer["Planned one-time price"]<sup class="pro-inline-reference"><a id="pro-note-ref-1" href="#pro-note-1" class="pro-note-link" aria-label="@Localizer["Notes"] 1">1</a></sup></span></p>
+                    <p class="pro-hero-price"><strong>$29</strong><span>@Localizer["USD + applicable taxes · One-time purchase"]<sup class="pro-inline-reference"><a id="pro-note-ref-1" href="#pro-note-1" class="pro-note-link" aria-label="@Localizer["Notes"] 1">1</a></sup></span></p>
                     <div class="pro-actions">
                         <a class="pro-button" href="#pro-benefits">@Localizer["Explore Pro"]</a>
                         <a class="pro-text-link" href="#pro-compare">@Localizer["Compare editions"] <span aria-hidden="true">↗</span></a>
@@ -149,7 +149,7 @@
                         <tr>
                             <th scope="col"><span class="pro-visually-hidden">@Localizer["Features"]</span></th>
                             <th scope="col"><span class="pro-edition">@Localizer["Community"]</span><span class="pro-edition-price">@Localizer["Free"]</span><a class="pro-text-link" href="/#download-links">@Localizer["Download"] <span aria-hidden="true">↗</span></a></th>
-                            <th scope="col"><span class="pro-edition">AnduinOS Pro</span><span class="pro-edition-price">$29 <small>USD</small></span><span class="pro-table-status">@Localizer["Planned one-time price"]<sup class="pro-inline-reference"><a id="pro-note-ref-1-compare" href="#pro-note-1" class="pro-note-link" aria-label="@Localizer["Notes"] 1">1</a></sup></span></th>
+                            <th scope="col"><span class="pro-edition">AnduinOS Pro</span><span class="pro-edition-price">$29 <small>USD</small></span><span class="pro-table-status">@Localizer["+ applicable taxes · One-time purchase"]<sup class="pro-inline-reference"><a id="pro-note-ref-1-compare" href="#pro-note-1" class="pro-note-link" aria-label="@Localizer["Notes"] 1">1</a></sup></span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -174,9 +174,28 @@
                     <p>@Localizer["AnduinOS Community will continue to receive free security updates. Pro adds built-in disk encryption to protect your files if your computer is lost or stolen while it’s powered off."]</p>
                     <p>@Localizer["Getting encrypted installation, boot, and recovery to work reliably takes a lot of development and testing."]</p>
                 </details>
-                <details><summary>@Localizer["Is Pro a subscription?"]</summary><p>@Localizer["No. The planned price is USD 29 once. Keep the local Pro features of the version you buy, with one year of official support. Future major versions may be sold separately."]</p></details>
-                <details><summary>@Localizer["Do I need a different download?"]</summary><p>@Localizer["No. Community and Pro use the same free ISO. Download without paying or signing in, then choose your edition during installation. Firefox and ordinary updates work without Pro activation."]</p></details>
-                <details><summary>@Localizer["What does official support cover?"]</summary><p>@Localizer["Get help with installing and using AnduinOS, from the team behind it."]<sup class="pro-inline-reference"><a id="pro-note-ref-3-faq" href="#pro-note-3" class="pro-note-link" aria-label="@Localizer["Notes"] 3">3</a></sup></p></details>
+                <details>
+                    <summary>@Localizer["Is Pro a subscription?"]</summary>
+                    <p>@Localizer["No. AnduinOS 2.0 Pro is a one-time payment of US$29 plus applicable taxes calculated at checkout by Paddle. Keep the local Pro features of the version you buy, with one year of official support. Purchasing again under the same AIURSOFT account automatically extends your official support period by one additional year. Future major versions may be sold separately."]</p>
+                </details>
+                <details>
+                    <summary>@Localizer["Do I need a different download?"]</summary>
+                    <p>@Localizer["No. Community and Pro use the same free ISO. Download without paying or signing in, then choose your edition during installation. Firefox and ordinary updates work without Pro activation."]</p>
+                </details>
+                <details>
+                    <summary>@Localizer["What does official support cover?"]</summary>
+                    <p>@Localizer["Official support covers installing, activating, updating, and using official, unmodified AnduinOS on up to seven eligible devices under one AIURSOFT account for one year."]<sup class="pro-inline-reference"><a id="pro-note-ref-3-faq" href="#pro-note-3" class="pro-note-link" aria-label="@Localizer["Notes"] 3">3</a></sup></p>
+                    <p>@Localizer["Submit tickets through our official website (follow-up may also take place by email or Discord). Each active support year includes up to 4 Urgent tickets (24/7 coverage, 25-minute initial response target) and 25 Standard tickets (24-hour initial response target). Support does not guarantee issue resolution, new features, or third-party software or security outside official AnduinOS packaging."]</p>
+                </details>
+                <details>
+                    <summary>@Localizer["How do refunds work?"]</summary>
+                    <p>@Localizer["For website purchases completed through Paddle, refunds and cancellations are handled under Paddle's Refund Policy, Paddle's Buyer Terms, and applicable consumer law. Revoking Pro entitlements after a refund will never lock you out of your locally encrypted files."]</p>
+                    <p>
+                        <a asp-controller="Home" asp-action="Refund">@Localizer["Read the Refund Policy"] <span aria-hidden="true">↗</span></a>
+                        ·
+                        <a asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">@Localizer["Read Terms of Service"] <span aria-hidden="true">↗</span></a>
+                    </p>
+                </details>
             </div>
         </section>
 
@@ -197,9 +216,9 @@
         <section class="pro-notes pro-container" aria-labelledby="pro-notes-heading">
             <h2 id="pro-notes-heading">@Localizer["Notes"]</h2>
             <ol>
-                <li id="pro-note-1" tabindex="-1">@Localizer["Pro is in development. Final features, taxes and support terms will be confirmed before purchase."] @Localizer["The full Pro feature list will be announced before launch."] <a href="#pro-note-ref-1" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 1">↩</a></li>
+                <li id="pro-note-1" tabindex="-1">@Localizer["AnduinOS 2.0 Pro is in development. The listed price is US$29 excluding applicable taxes; applicable VAT, GST, or sales tax is calculated and added at checkout by Paddle. Final launch features will match what is available at release."] <a asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">@Localizer["Terms of Service"]</a> · <a asp-controller="Home" asp-action="Refund">@Localizer["Refund Policy"]</a> <a href="#pro-note-ref-1" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 1">↩</a></li>
                 <li id="pro-note-2" tabindex="-1">@Localizer["Real development build. Interface may change."] @Localizer["The supported encrypted installation covers system files, personal files and disk swap. Store your recovery key separately and keep independent backups."] @Localizer["Protects data when powered off. Encryption is not a backup."] <a href="#pro-note-ref-2" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 2">↩</a></li>
-                <li id="pro-note-3" tabindex="-1">@Localizer["Installation and use of AnduinOS on up to seven eligible devices under one account. Support hours, response targets and detailed terms will be published before sales open."] <a href="#pro-note-ref-3" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 3">↩</a></li>
+                <li id="pro-note-3" tabindex="-1">@Localizer["One year of official support for official, unmodified AnduinOS on up to seven (7) eligible devices under one AIURSOFT account. Annual ticket quotas: up to 4 Urgent tickets (24/7 coverage, 25-minute initial response target) and 25 Standard tickets (24-hour initial response target) per support year; purchasing again under the same account automatically extends support by one year without stacking same-year ticket quotas. Tickets are submitted via www.anduinos.com (follow-up may use email or Discord) and may use AI-assisted triage alongside human engineers. Official support does not guarantee resolving every issue, adding new features, or covering third-party software or security outside official AnduinOS packaging."] <a asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">@Localizer["Terms of Service"]</a> · <a asp-controller="Home" asp-action="Refund">@Localizer["Refund Policy"]</a> <a href="#pro-note-ref-3" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 3">↩</a></li>
                 <li id="pro-note-4" tabindex="-1">@Localizer["A real look at AnduinOS Recovery."] @Localizer["Recovery needs a supported installation, readable storage and a usable snapshot. The encrypted Pro recovery path is still being validated. Keep independent backups."] <a href="#pro-note-ref-4" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 4">↩</a></li>
                 <li id="pro-note-5" tabindex="-1">@Localizer["Current desktop. Extra wallpapers are in development."] <a href="#pro-note-ref-5" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 5">↩</a></li>
                 <li id="pro-note-6" tabindex="-1">Secure Boot: @Localizer["On supported installations"]. @Localizer["Secure Boot may require key enrollment; modified boot components may need signing."] <a href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html">@Localizer["Read the documentation"] <span aria-hidden="true">↗</span></a> <a href="#pro-note-ref-6" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 6">↩</a></li>
@@ -212,7 +231,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <meta name="description" content="@Localizer["Meet AnduinOS Pro: extra features and one year of official support. Planned at USD 29, one-time. Explore the preview and try AnduinOS free today."]">
+    <meta name="description" content="@Localizer["Meet AnduinOS Pro: extra features and one year of official support for US$29 plus applicable taxes, one-time. Explore the preview and try AnduinOS free today."]">
     <meta property="og:title" content="AnduinOS Pro">
     <meta property="og:description" content="@Localizer["More possibilities. Same freedom. Extra features and official support for your everyday desktop."]">
     <meta property="og:image" content="https://www.anduinos.com/sc.webp">

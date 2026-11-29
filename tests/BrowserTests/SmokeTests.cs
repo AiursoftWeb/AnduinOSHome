@@ -24,6 +24,47 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task LegalAndProPagesRenderWithoutErrorsOrOverflow()
+    {
+        var pageErrors = new List<string>();
+        Page.PageError += (_, error) => pageErrors.Add(error);
+
+        var viewports = new[]
+        {
+            new ViewportSize { Width = 1440, Height = 900 },
+            new ViewportSize { Width = 390, Height = 844 }
+        };
+
+        foreach (var viewport in viewports)
+        {
+            await Page.SetViewportSizeAsync(viewport.Width, viewport.Height);
+
+            foreach (var path in new[] { "/refund.html", "/terms.html#11-anduinos-pro-purchases-and-official-support", "/privacy.html", "/pro" })
+            {
+                await NavigateAsync(path);
+                var overflow = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");
+                Assert.IsLessThanOrEqualTo(0, overflow, $"Horizontal overflow ({overflow}px) on {path} at {viewport.Width}x{viewport.Height}.");
+            }
+
+            await Expect(Page.Locator(".pro-hero-price")).ToContainTextAsync("USD + applicable taxes");
+            var refundFaqSummary = Page.Locator("#pro-questions summary", new() { HasText = "How do refunds work?" });
+            await refundFaqSummary.ClickAsync();
+            await Expect(Page.Locator("#pro-questions a[href='/refund.html']")).ToBeVisibleAsync();
+            await Expect(Page.Locator("#pro-questions a[href='/terms.html#11-anduinos-pro-purchases-and-official-support']")).ToBeVisibleAsync();
+        }
+
+        await Page.SetViewportSizeAsync(1440, 900);
+        await NavigateAsync("/");
+        var footerRefundLink = Page.Locator("footer a[href='/refund.html']");
+        await Expect(footerRefundLink).ToBeVisibleAsync();
+        await footerRefundLink.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/refund\\.html$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator("h1")).ToContainTextAsync("Refund Policy");
+
+        Assert.AreEqual(0, pageErrors.Count, $"Page errors: {string.Join("; ", pageErrors)}");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();
