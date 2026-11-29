@@ -233,6 +233,89 @@ public class HomeControllerTests : TestBase
         Assert.AreEqual(System.Net.HttpStatusCode.NotFound, response.StatusCode);
     }
 
+    [TestMethod]
+    public async Task GetRefundPolicyAndSiteFooterLink()
+    {
+        var indexHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
+        Assert.Contains("href=\"/refund.html\"", indexHtml, StringComparison.Ordinal);
+        Assert.Contains("Refund Policy", indexHtml, StringComparison.Ordinal);
+
+        var response = await Http.GetAsync("/refund.html");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("Refund Policy", html, StringComparison.Ordinal);
+        Assert.Contains("Last updated: November 29, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("https://www.paddle.com/legal/refund-policy", html, StringComparison.Ordinal);
+        Assert.Contains("https://www.paddle.com/legal/buyer-terms", html, StringComparison.Ordinal);
+        Assert.Contains("AIURSOFT LIMITED", html, StringComparison.Ordinal);
+        Assert.Contains("never lock you out of your locally encrypted files", html, StringComparison.Ordinal);
+        Assert.Contains("GPLv3", html, StringComparison.Ordinal);
+        Assert.Contains("leadership@aiursoft.com", html, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task GetTermsIncludesAnduinOSProSection()
+    {
+        var response = await Http.GetAsync("/terms.html");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("Last updated: November 29, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("paid add-ons, customer support, and community discussions", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"11-anduinos-pro-purchases-and-official-support\"", html, StringComparison.Ordinal);
+        Assert.Contains("US$29 as a one-time payment, excluding applicable taxes", html, StringComparison.Ordinal);
+        Assert.Contains("https://www.paddle.com/legal/buyer-terms", html, StringComparison.Ordinal);
+        Assert.Contains("seven (7) eligible devices", html, StringComparison.Ordinal);
+        Assert.Contains("30 distinct hardware registrations", html, StringComparison.Ordinal);
+        Assert.Contains("one (1) additional year (12 months)", html, StringComparison.Ordinal);
+        Assert.Contains("4 Urgent tickets and 25 Standard tickets", html, StringComparison.Ordinal);
+        Assert.Contains("25 minutes", html, StringComparison.Ordinal);
+        Assert.Contains("24 hours", html, StringComparison.Ordinal);
+        Assert.Contains("Right to close out-of-scope tickets:", html, StringComparison.Ordinal);
+        Assert.Contains("No third-party software or third-party security guarantees:", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/refund.html\"", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"12-contact-information\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"11-contact-information\"", html, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task GetPrivacyIncludesAnduinOSProDisclosures()
+    {
+        var response = await Http.GetAsync("/privacy.html");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("Last updated: November 29, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS Pro Online Activation and Device Registration", html, StringComparison.Ordinal);
+        Assert.Contains("Your motherboard model", html, StringComparison.Ordinal);
+        Assert.Contains("Your motherboard serial number", html, StringComparison.Ordinal);
+        Assert.Contains("Purchases and Payment Processing (Paddle)", html, StringComparison.Ordinal);
+        Assert.Contains("https://www.paddle.com/legal/privacy", html, StringComparison.Ordinal);
+        Assert.Contains("Official Support Tickets", html, StringComparison.Ordinal);
+        Assert.Contains("AI-assisted tools alongside human engineering review", html, StringComparison.Ordinal);
+        Assert.Contains("governed by Discord's own privacy policy", System.Net.WebUtility.HtmlDecode(html), StringComparison.Ordinal);
+        Assert.Contains("Additional Retention and Legal Basis for Pro Purchases, Activation, and Support", html, StringComparison.Ordinal);
+        Assert.Contains("Contract performance (Article 6(1)(b)):", html, StringComparison.Ordinal);
+        Assert.Contains("at least 7 years", html, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task GetProIncludesApprovedPricingSupportAndLegalLinks()
+    {
+        var response = await Http.GetAsync("/pro");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("USD + applicable taxes", html, StringComparison.Ordinal);
+        Assert.Contains("One-time purchase", html, StringComparison.Ordinal);
+        Assert.Contains("In development", html, StringComparison.Ordinal);
+        Assert.Contains("4 Urgent tickets", html, StringComparison.Ordinal);
+        Assert.Contains("25 Standard tickets", html, StringComparison.Ordinal);
+        Assert.Contains("25-minute initial response target", html, StringComparison.Ordinal);
+        Assert.Contains("24-hour initial response target", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/refund.html\"", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/terms.html#11-anduinos-pro-purchases-and-official-support\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Support hours, response targets and detailed terms will be published before sales open.", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Planned one-time price", html, StringComparison.Ordinal);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

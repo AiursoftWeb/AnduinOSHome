@@ -52,6 +52,12 @@ public class HomeController : Controller
         return this.SimpleView(new TermsViewModel());
     }
 
+    [Route("/refund.html")]
+    public IActionResult Refund()
+    {
+        return this.SimpleView(new RefundViewModel());
+    }
+
     [Route("/thankyou.html")]
     public IActionResult ThankYou([FromQuery] string? download, [FromQuery] string? version, [FromQuery] string? channel)
     {
