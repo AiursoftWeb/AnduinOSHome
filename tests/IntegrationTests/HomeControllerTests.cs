@@ -272,7 +272,14 @@ public class HomeControllerTests : TestBase
         Assert.Contains("no desktop watermark", html, StringComparison.Ordinal);
         Assert.DoesNotContain("8-day grace period", html, StringComparison.Ordinal);
         Assert.DoesNotContain("30 distinct hardware registrations", html, StringComparison.Ordinal);
-        Assert.Contains("personal, non-commercial use on up to seven (7) active devices", html, StringComparison.Ordinal);
+        Assert.Contains("Sections 6–8", html, StringComparison.Ordinal);
+        Assert.Contains("one individual user on up to seven (7) active devices", html, StringComparison.Ordinal);
+        Assert.Contains("Reinstalling on the same hardware does not use an additional device slot.", html, StringComparison.Ordinal);
+        Assert.Contains("at no extra cost", html, StringComparison.Ordinal);
+        Assert.Contains("including commercial use", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("non-commercial", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("cumulative distinct hardware registrations", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("aosver", html, StringComparison.Ordinal);
         Assert.Contains("https://licenses.anduinos.com/MyLicenses", html, StringComparison.Ordinal);
         Assert.Contains("seven (7) eligible devices", html, StringComparison.Ordinal);
         Assert.Contains("one (1) additional year (12 months)", html, StringComparison.Ordinal);
@@ -299,7 +306,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Your motherboard model name", html, StringComparison.Ordinal);
         Assert.Contains("hostname", html, StringComparison.Ordinal);
         Assert.Contains("hw_fingerprint_hash", html, StringComparison.Ordinal);
+        Assert.Contains("one-way cryptographic hash", html, StringComparison.Ordinal);
         Assert.Contains("Raw motherboard serial numbers and firmware UUIDs are never transmitted to our servers in plaintext.", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("one-way salted", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("aosver", html, StringComparison.Ordinal);
         Assert.Contains("licenses.anduinos.com/MyLicenses", html, StringComparison.Ordinal);
         Assert.Contains("Purchases and Payment Processing (Paddle)", html, StringComparison.Ordinal);
         Assert.Contains("https://www.paddle.com/legal/privacy", html, StringComparison.Ordinal);
@@ -323,6 +333,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("USD + applicable taxes", html, StringComparison.Ordinal);
         Assert.Contains("One-time purchase", html, StringComparison.Ordinal);
         Assert.Contains("In development", html, StringComparison.Ordinal);
+        Assert.Contains("one individual user on up to seven", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("non-commercial", html, StringComparison.Ordinal);
         Assert.Contains("licenses.anduinos.com/MyLicenses", html, StringComparison.Ordinal);
         Assert.Contains("4 Urgent tickets", html, StringComparison.Ordinal);
         Assert.Contains("25 Standard tickets", html, StringComparison.Ordinal);
