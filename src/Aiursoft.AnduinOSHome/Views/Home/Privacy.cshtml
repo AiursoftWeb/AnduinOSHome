@@ -5,7 +5,7 @@
             <div class="col-md-12">
                 <h1 class="text-center">@Localizer["Privacy Statement"]</h1>
                 <p class="text-center">
-                    <em>@Localizer["Last updated: November 29, 2026"]</em>
+                    <em>@Localizer["Last updated: December 2, 2026"]</em>
                 </p>
             </div>
             <div class="col-md-12">
@@ -15,7 +15,7 @@
                 <hr>
                 <h2 id="1-scope-and-data-controller">@Localizer["1. Scope and Data Controller"]</h2>
                 <p>@Localizer["AnduinOS is a Linux distribution based on Ubuntu, maintained by AIURSOFT LIMITED, a company based in Hong Kong. In this statement, 'we', 'us', and 'our' refer to AIURSOFT LIMITED, the controller responsible for the personal data we process through the services described below."]</p>
-                <p>@Localizer["This statement covers AnduinOS, our official website and its redirects, our documentation and news websites, and our package and image download services. Section 4 distinguishes website visits from software downloads. Third-party applications, repositories, mirrors, and community platforms have their own privacy practices."]</p>
+                <p>@Localizer["This statement covers AnduinOS, our official website and its redirects, our licensing portal (licenses.anduinos.com), our documentation and news websites, and our package and image download services. Section 4 distinguishes website visits from software downloads. Third-party applications, repositories, mirrors, and community platforms have their own privacy practices."]</p>
                 <p>@Localizer["For privacy questions or requests concerning your personal data, contact us at:"] <a href="mailto:leadership@aiursoft.com">leadership@aiursoft.com</a>.</p>
 
                 <hr>
@@ -53,10 +53,11 @@
                 <hr>
                 <h2 id="4-website-and-download-services">@Localizer["4. Website and Download Services"]</h2>
                 <h3>@Localizer["Website Access Logs"]</h3>
-                <p>@Localizer["When you browse our website, we keep access logs to maintain its security and reliability. This includes our main website, its redirect, documentation, and news:"]</p>
+                <p>@Localizer["When you browse our website, we keep access logs to maintain its security and reliability. This includes our main website, its redirect, licensing portal, documentation, and news:"]</p>
                 <ul>
                     <li><code>www.anduinos.com</code></li>
                     <li><code>anduinos.com</code></li>
+                    <li><code>licenses.anduinos.com</code></li>
                     <li><code>docs.anduinos.com</code></li>
                     <li><code>news.anduinos.com</code></li>
                 </ul>
@@ -65,7 +66,7 @@
                 <p>@Localizer["These records describe requests to our websites. They do not give us access to your files or report your activity elsewhere on your computer. Ordinary use of AnduinOS does not send us operating-system telemetry."]</p>
 
                 <h3>@Localizer["Cookies and Account Information"]</h3>
-                <p>@Localizer["Our websites and online services, including our main website, documentation, and news services, use cookies to support authentication, security, and user preferences. Language and theme preferences may be stored in cookies for up to one year. Authentication cookies are used to maintain login sessions and protect user accounts."]</p>
+                <p>@Localizer["Our websites and online services, including our main website, licensing portal, documentation, and news services, use cookies to support authentication, security, and user preferences. Language and theme preferences may be stored in cookies for up to one year. Authentication cookies are used to maintain login sessions and protect user accounts."]</p>
 
                 <p>@Localizer["Where account features are available, we process information such as usernames, email addresses, display names, and account identifiers to provide authentication and account management. If you choose to sign in through an identity provider, we may receive additional account information from that provider as part of the authentication process."]</p>
 
@@ -75,20 +76,21 @@
 
                 <p>@Localizer["You can manage or delete cookies through your browser settings, although doing so may sign you out or reset your preferences. For questions about your account information or requests to access or delete personal data, contact us using the details in Section 8."]</p>
 
-                <h3>@Localizer["AnduinOS Pro Online Activation and Device Registration"]</h3>
-                <p>@Localizer["This subsection applies only if you choose to purchase, bind, or activate AnduinOS Pro. Using AnduinOS Community Edition does not require online activation and does not transmit activation or hardware registration data to us."]</p>
-                <p>@Localizer["When an AnduinOS Pro device performs online activation, our activation service processes:"]</p>
+                <h3>@Localizer["AnduinOS 2 Pro Online Activation and Device Management"]</h3>
+                <p>@Localizer["This subsection applies only if you choose to purchase, redeem, or activate AnduinOS 2 Pro. Using AnduinOS Community Edition does not require online activation and does not collect or transmit any activation or hardware data to us. AnduinOS 2 Pro contains no background telemetry or periodic phone-home activation daemon; online activation occurs only when you explicitly consent and initiate activation in the installer or aosver."]</p>
+                <p>@Localizer["When an AnduinOS 2 Pro device performs online activation against licenses.anduinos.com, our licensing service processes:"]</p>
                 <ul>
-                    <li>@Localizer["Your activation credential / code identifier (and, once bound, your AIURSOFT account identifier);"]</li>
+                    <li>@Localizer["Your activation code / license identifier (and, once redeemed or bound, your AIURSOFT account identifier);"]</li>
                     <li>@Localizer["The IP address of the connection (received by our servers as part of the network request);"]</li>
-                    <li>@Localizer["Your motherboard model; and"]</li>
-                    <li>@Localizer["Your motherboard serial number (or derived hardware identifier used to distinguish devices)."]</li>
+                    <li>@Localizer["Your motherboard model name (e.g., board vendor and model);"]</li>
+                    <li>@Localizer["Your device's hostname (and any optional custom device nickname you set in licenses.anduinos.com/MyLicenses so you can recognize your own machines); and"]</li>
+                    <li>@Localizer["A locally computed, one-way salted cryptographic hash of your hardware identifier (hw_fingerprint_hash, derived locally from firmware/board identifiers). Raw motherboard serial numbers and firmware UUIDs are never transmitted to our servers in plaintext."]</li>
                 </ul>
-                <p>@Localizer["We process this information strictly to verify activation eligibility, enforce technical device-registration limits against bulk unauthorized sharing, display registered devices in your account, and track official support eligibility periods. It is not used for behavioral tracking or general operating-system telemetry."]</p>
+                <p>@Localizer["We process this information strictly to verify activation eligibility, issue your locally signed offline license file, let you view and remove your own active devices in licenses.anduinos.com/MyLicenses, enforce fair-use anti-abuse limits against bulk unauthorized sharing, and track official support eligibility periods. It is never sold, shared for advertising, or used for behavioral tracking or general operating-system telemetry."]</p>
 
                 <h3>@Localizer["Purchases and Payment Processing (Paddle)"]</h3>
                 <p>
-                    @Localizer["When you purchase AnduinOS Pro through our website checkout powered by Paddle, Paddle acts as our Merchant of Record and processes your payment details, billing address, tax information, and fraud checks as an independent data controller under"]
+                    @Localizer["When you purchase AnduinOS 2 Pro through our website checkout powered by Paddle, Paddle acts as our Merchant of Record and processes your payment details, billing address, tax information, and fraud checks as an independent data controller under"]
                     <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">@Localizer["Paddle's Privacy Policy"]</a>.
                     @Localizer["We do not receive or store your full payment card details."]
                 </p>
