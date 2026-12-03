@@ -239,19 +239,30 @@ public class HomeControllerTests : TestBase
         var indexHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
         Assert.Contains("href=\"/refund.html\"", indexHtml, StringComparison.Ordinal);
         Assert.Contains("Refund Policy", indexHtml, StringComparison.Ordinal);
+        Assert.Contains("Use of our website and download services is governed by our", indexHtml, StringComparison.Ordinal);
+        Assert.Contains("the AnduinOS software itself is governed by its applicable open-source licenses.", indexHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("By downloading, you agree to our", indexHtml, StringComparison.Ordinal);
 
         var response = await Http.GetAsync("/refund.html");
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
+        var decoded = System.Net.WebUtility.HtmlDecode(html);
         Assert.Contains("Refund Policy", html, StringComparison.Ordinal);
-        Assert.Contains("Last updated: December 2, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("Last updated: December 3, 2026", html, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2 Pro", html, StringComparison.Ordinal);
         Assert.Contains("https://www.paddle.com/legal/refund-policy", html, StringComparison.Ordinal);
         Assert.Contains("https://www.paddle.com/legal/buyer-terms", html, StringComparison.Ordinal);
+        Assert.Contains("https://paddle.net/", html, StringComparison.Ordinal);
+        Assert.Contains("14-day withdrawal right", decoded, StringComparison.Ordinal);
+        Assert.Contains("7-day unconditional right of withdrawal", decoded, StringComparison.Ordinal);
+        Assert.Contains("online withdrawal button for eligible EU consumer transactions", decoded, StringComparison.Ordinal);
         Assert.Contains("AIURSOFT LIMITED", html, StringComparison.Ordinal);
+        Assert.Contains("79541265", html, StringComparison.Ordinal);
+        Assert.Contains("Unit 2A, 17/F, Glenealy Tower, No.1 Glenealy, Hong Kong SAR", html, StringComparison.Ordinal);
         Assert.Contains("never lock you out of your locally encrypted files", html, StringComparison.Ordinal);
         Assert.Contains("GPLv3", html, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", html, StringComparison.Ordinal);
+        Assert.Contains("the English version prevails", decoded, StringComparison.Ordinal);
     }
 
     [TestMethod]
@@ -260,12 +271,26 @@ public class HomeControllerTests : TestBase
         var response = await Http.GetAsync("/terms.html");
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
-        Assert.Contains("Last updated: December 2, 2026", html, StringComparison.Ordinal);
+        var decoded = System.Net.WebUtility.HtmlDecode(html);
+        Assert.Contains("Last updated: December 3, 2026", html, StringComparison.Ordinal);
         Assert.Contains("paid add-ons, licensing services at licenses.anduinos.com, customer support, and community discussions", html, StringComparison.Ordinal);
+        Assert.Contains("Section 11 applies only if you purchase, redeem, activate, or use AnduinOS Pro or official customer support; it does not apply to free AnduinOS users.", decoded, StringComparison.Ordinal);
+        Assert.Contains("79541265", html, StringComparison.Ordinal);
+        Assert.Contains("Unit 2A, 17/F, Glenealy Tower, No.1 Glenealy, Hong Kong SAR", html, StringComparison.Ordinal);
+        Assert.Contains("photographs, wallpapers, artwork", decoded, StringComparison.Ordinal);
+        Assert.Contains("total aggregate liability for direct damages", decoded, StringComparison.Ordinal);
+        Assert.Contains("amount you actually paid", decoded, StringComparison.Ordinal);
+        Assert.Contains("never revokes any rights granted under GPLv3", decoded, StringComparison.Ordinal);
+        Assert.Contains("mandatory consumer protection provisions of the law of your country of habitual residence", decoded, StringComparison.Ordinal);
+        Assert.Contains("European Union, United Kingdom, and Brazilian consumer protection laws", decoded, StringComparison.Ordinal);
+        Assert.Contains("competent courts of your country of residence", decoded, StringComparison.Ordinal);
         Assert.Contains("id=\"11-anduinos-pro-purchases-and-official-support\"", html, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2.x major release series", html, StringComparison.Ordinal);
+        Assert.Contains("official offline update packages for the AnduinOS 2.x series throughout the official support lifecycle of the corresponding AnduinOS 2.x LTS release", decoded, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 3 Pro", html, StringComparison.Ordinal);
         Assert.DoesNotContain("AnduinOS 2.1 Pro", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Community Edition", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("AnduinOS Community", html, StringComparison.Ordinal);
         Assert.Contains("US$29 as a one-time payment, excluding applicable taxes", html, StringComparison.Ordinal);
         Assert.Contains("https://www.paddle.com/legal/buyer-terms", html, StringComparison.Ordinal);
         Assert.Contains("no background activation daemon", html, StringComparison.Ordinal);
@@ -286,11 +311,14 @@ public class HomeControllerTests : TestBase
         Assert.Contains("4 Urgent tickets and 25 Standard tickets", html, StringComparison.Ordinal);
         Assert.Contains("25 minutes", html, StringComparison.Ordinal);
         Assert.Contains("24 hours", html, StringComparison.Ordinal);
+        Assert.Contains("self-hosted AI-assisted tools operated by AIURSOFT LIMITED", decoded, StringComparison.Ordinal);
+        Assert.Contains("without sending ticket content to third-party AI API providers", decoded, StringComparison.Ordinal);
         Assert.Contains("Right to close out-of-scope tickets:", html, StringComparison.Ordinal);
         Assert.Contains("No third-party software or third-party security guarantees:", html, StringComparison.Ordinal);
         Assert.Contains("href=\"/refund.html\"", html, StringComparison.Ordinal);
         Assert.Contains("id=\"12-contact-information\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"11-contact-information\"", html, StringComparison.Ordinal);
+        Assert.Contains("the English version prevails", decoded, StringComparison.Ordinal);
     }
 
     [TestMethod]
@@ -299,10 +327,15 @@ public class HomeControllerTests : TestBase
         var response = await Http.GetAsync("/privacy.html");
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
-        Assert.Contains("Last updated: December 2, 2026", html, StringComparison.Ordinal);
+        var decoded = System.Net.WebUtility.HtmlDecode(html);
+        Assert.Contains("Last updated: December 3, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("79541265", html, StringComparison.Ordinal);
+        Assert.Contains("Unit 2A, 17/F, Glenealy Tower, No.1 Glenealy, Hong Kong SAR", html, StringComparison.Ordinal);
         Assert.Contains("<code>licenses.anduinos.com</code>", html, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2 Pro Online Activation and Device Management", html, StringComparison.Ordinal);
-        Assert.Contains("Using AnduinOS Community Edition does not require online activation and does not collect or transmit any activation or hardware data to us.", html, StringComparison.Ordinal);
+        Assert.Contains("Using AnduinOS without Pro does not require online activation and does not collect or transmit any activation or hardware data to us.", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Community Edition", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("AnduinOS Community", html, StringComparison.Ordinal);
         Assert.Contains("Your motherboard model name", html, StringComparison.Ordinal);
         Assert.Contains("hostname", html, StringComparison.Ordinal);
         Assert.Contains("hw_fingerprint_hash", html, StringComparison.Ordinal);
@@ -314,11 +347,19 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Purchases and Payment Processing (Paddle)", html, StringComparison.Ordinal);
         Assert.Contains("https://www.paddle.com/legal/privacy", html, StringComparison.Ordinal);
         Assert.Contains("Official Support Tickets", html, StringComparison.Ordinal);
-        Assert.Contains("AI-assisted tools alongside human engineering review", html, StringComparison.Ordinal);
-        Assert.Contains("governed by Discord's own privacy policy", System.Net.WebUtility.HtmlDecode(html), StringComparison.Ordinal);
+        Assert.Contains("AIURSOFT LIMITED's own self-hosted models", decoded, StringComparison.Ordinal);
+        Assert.Contains("Support ticket content is not sent to third-party AI API providers", decoded, StringComparison.Ordinal);
+        Assert.Contains("solely automated decisions", decoded, StringComparison.Ordinal);
+        Assert.Contains("governed by Discord's own privacy policy", decoded, StringComparison.Ordinal);
+        Assert.Contains("Summary of Data Processing and Retention", html, StringComparison.Ordinal);
+        Assert.Contains("24 months after ticket closure", decoded, StringComparison.Ordinal);
         Assert.Contains("Additional Retention and Legal Basis for Pro Purchases, Activation, and Support", html, StringComparison.Ordinal);
         Assert.Contains("Contract performance (Article 6(1)(b)):", html, StringComparison.Ordinal);
+        Assert.Contains("Brazil's LGPD, Law No. 13.709/2018", decoded, StringComparison.Ordinal);
+        Assert.Contains("Article 7(V)", decoded, StringComparison.Ordinal);
+        Assert.Contains("Autoridade Nacional de Proteção de Dados (ANPD)", decoded, StringComparison.Ordinal);
         Assert.Contains("at least 7 years", html, StringComparison.Ordinal);
+        Assert.Contains("the English version prevails", decoded, StringComparison.Ordinal);
     }
 
     [TestMethod]
@@ -327,9 +368,14 @@ public class HomeControllerTests : TestBase
         var response = await Http.GetAsync("/pro");
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
+        var decoded = System.Net.WebUtility.HtmlDecode(html);
         Assert.Contains("AnduinOS 2 Pro", html, StringComparison.Ordinal);
         Assert.Contains("2.x release series", html, StringComparison.Ordinal);
+        Assert.Contains("official offline update packages throughout the official support lifecycle of the corresponding AnduinOS 2.x LTS release", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("AnduinOS 2.0 Pro", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("AnduinOS Community", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Community Edition", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("free community edition", html, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("USD + applicable taxes", html, StringComparison.Ordinal);
         Assert.Contains("One-time purchase", html, StringComparison.Ordinal);
         Assert.Contains("In development", html, StringComparison.Ordinal);
@@ -340,6 +386,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("25 Standard tickets", html, StringComparison.Ordinal);
         Assert.Contains("25-minute initial response target", html, StringComparison.Ordinal);
         Assert.Contains("24-hour initial response target", html, StringComparison.Ordinal);
+        Assert.Contains("self-hosted AI-assisted triage", decoded, StringComparison.Ordinal);
         Assert.Contains("href=\"/refund.html\"", html, StringComparison.Ordinal);
         Assert.Contains("href=\"/terms.html#11-anduinos-pro-purchases-and-official-support\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Support hours, response targets and detailed terms will be published before sales open.", html, StringComparison.Ordinal);
