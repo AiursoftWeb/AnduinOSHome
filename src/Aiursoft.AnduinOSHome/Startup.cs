@@ -2,7 +2,9 @@ using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.CSTools.Tools;
 using Aiursoft.DbTools.Switchable;
 using Aiursoft.Scanner;
+using Aiursoft.WebTools.Abstractions;
 using Aiursoft.WebTools.Abstractions.Models;
+using Aiursoft.WebTools.OfficialPlugins;
 using Aiursoft.AnduinOSHome.InMemory;
 using Aiursoft.AnduinOSHome.MySql;
 using Aiursoft.AnduinOSHome.Services.Authentication;
@@ -24,6 +26,18 @@ namespace Aiursoft.AnduinOSHome;
 
 public class Startup : IWebStartup
 {
+    public static List<IWebAppPlugin> BuildPlugins() =>
+    [
+        new DockerPlugin(),
+        new MaxBodySizePlugin(),
+        new KevlarPlugin(),
+        new DataProtectionPlugin(),
+        new ResponseCompressionPlugin(),
+        new LocalizationPlugin(),
+        new AlwaysAddMemoryCachePlugin(),
+        new SupportForwardHeadersPlugin(trustAnyProxy: EntryExtends.IsInDocker())
+    ];
+
     public void ConfigureServices(IConfiguration configuration, IWebHostEnvironment environment, IServiceCollection services)
     {
         // AppSettings.

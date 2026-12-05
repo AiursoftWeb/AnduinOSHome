@@ -40,6 +40,12 @@ public class HomeController : Controller
         return this.SimpleView(new ProViewModel());
     }
 
+    [Route("/trust")]
+    public IActionResult Trust()
+    {
+        return this.SimpleView(new TrustViewModel());
+    }
+
     [Route("/privacy.html")]
     public IActionResult Privacy()
     {

@@ -11,7 +11,7 @@ public abstract class Program
 {
     public static async Task Main(string[] args)
     {
-        var app = await AppAsync<Startup>(args);
+        var app = await AppAsync<Startup>(args, plugins: Startup.BuildPlugins());
         await app.Services.InitLoggingTableAsync();
         await app.UpdateDbAsync<AnduinOSHomeDbContext>();
         await app.SeedAsync();
