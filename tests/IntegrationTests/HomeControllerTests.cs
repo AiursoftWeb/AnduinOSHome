@@ -63,7 +63,13 @@ public class HomeControllerTests : TestBase
         Assert.Contains("<meta name=\"twitter:image:alt\" content=\"AnduinOS Main screenshot\">", html, StringComparison.Ordinal);
         Assert.Contains("<span class=\"badge bg-success\">Recommended</span>", html, StringComparison.Ordinal);
         Assert.Contains("Short-term preview with newer components.", html, StringComparison.Ordinal);
-        Assert.Contains("data-share-download-url=\"https://www.anduinos.com/#release-2-0\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-share-download-url", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Browsing on your phone?", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Verify checksums", html, StringComparison.Ordinal);
+        var navEnd = html.IndexOf("</nav>", StringComparison.Ordinal);
+        Assert.IsTrue(navEnd > 0);
+        Assert.DoesNotContain("href=\"/trust\"", html[..navEnd], StringComparison.Ordinal);
+        Assert.Contains("href=\"/trust\"", html[navEnd..], StringComparison.Ordinal);
         Assert.Contains("Rich software ecosystem", html, StringComparison.Ordinal);
         Assert.Contains("guided one-time MOK enrollment", html, StringComparison.Ordinal);
         Assert.Contains("(Community-run)", html, StringComparison.Ordinal);

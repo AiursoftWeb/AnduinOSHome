@@ -6,6 +6,6 @@ public class TrustViewModel : UiStackLayoutViewModel
 {
     public TrustViewModel()
     {
-        PageTitle = "Trust, Security & Transparency";
+        PageTitle = "Security & Transparency";
     }
 }
