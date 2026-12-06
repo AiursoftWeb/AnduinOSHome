@@ -1,0 +1,207 @@
+<vc:marketing-navbar></vc:marketing-navbar>
+
+<section class="py-6 bg-light border-bottom">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 col-xl-9 mx-auto text-center">
+                <span class="text-uppercase text-primary text-sm fw-medium mb-2 d-block">@Localizer["Trust & Transparency"]</span>
+                <h1 class="display-5 fw-bold mb-3">@Localizer["Verify everything we build, ship, and operate"]</h1>
+                <p class="lead text-muted mb-0">
+                    @Localizer["Choosing an operating system requires trust. Instead of asking you to take our word for it, this page documents our source repositories, cryptographic verification chain, exact differences from upstream Ubuntu, global infrastructure, and governance."]
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 border shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">
+                            <i class="fa-brands fa-github text-primary me-2" aria-hidden="true"></i>
+                            @Localizer["1. 100% Open Source & Auditable (GPLv3)"]
+                        </h2>
+                        <p class="text-muted">
+                            @Localizer["Every ISO build script, declarative Debian package definition, documentation page, and website component is publicly inspectable and licensed under open-source licenses (primarily GPLv3)."]
+                        </p>
+                        <ul class="mb-0">
+                            <li class="mb-2">
+                                <a href="https://github.com/AiursoftWeb/AnduinOS-2" target="_blank" rel="noopener noreferrer">AiursoftWeb/AnduinOS-2</a>
+                                — @Localizer["Declarative 2.x ISO build system (AMD64 & ARM64)"]
+                            </li>
+                            <li class="mb-2">
+                                <a href="https://github.com/AiursoftWeb/AnduinOS-Packages" target="_blank" rel="noopener noreferrer">AiursoftWeb/AnduinOS-Packages</a>
+                                — @Localizer["Source code for native AnduinOS .deb packages and desktop tools"]
+                            </li>
+                            <li class="mb-2">
+                                <a href="https://github.com/AiursoftWeb/AnduinOS-Docs" target="_blank" rel="noopener noreferrer">AiursoftWeb/AnduinOS-Docs</a>
+                                — @Localizer["Official documentation source"]
+                            </li>
+                            <li class="mb-2">
+                                <a href="https://github.com/AiursoftWeb/AnduinOSHome" target="_blank" rel="noopener noreferrer">AiursoftWeb/AnduinOSHome</a>
+                                — @Localizer["Source code for www.anduinos.com"]
+                            </li>
+                            <li>
+                                <a href="https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md" target="_blank" rel="noopener noreferrer">@Localizer["Open Source Disclosures (OSS.md)"]</a>
+                                ·
+                                <a href="https://github.com/AiursoftWeb/AnduinOS-2/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">@Localizer["GPLv3 License"]</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 border shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">
+                            <i class="fa-solid fa-user-shield text-primary me-2" aria-hidden="true"></i>
+                            @Localizer["2. Zero OS Telemetry"]
+                        </h2>
+                        <p class="text-muted">
+                            @Localizer["AnduinOS does not ship built-in operating-system telemetry, advertising IDs, behavioral tracking, or background activation daemons."]
+                        </p>
+                        <ul class="mb-3">
+                            <li class="mb-2">@Localizer["Using AnduinOS without Pro requires no account, no online activation, and transmits no hardware fingerprint or license telemetry."]</li>
+                            <li class="mb-2">@Localizer["Standard system updates query Ubuntu's official archives and the signed AnduinOS APT repository over HTTPS."]</li>
+                            <li>@Localizer["Optional services (such as purchasing or activating AnduinOS 2 Pro) are explicitly documented with clear legal disclosures."]</li>
+                        </ul>
+                        <a asp-controller="Home" asp-action="Privacy" class="btn btn-sm btn-outline-primary btn-pill">
+                            @Localizer["Read full Privacy Policy"]
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 border shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">
+                            <i class="fa-solid fa-key text-primary me-2" aria-hidden="true"></i>
+                            @Localizer["3. Cryptographic Verification & Boot Chain"]
+                        </h2>
+                        <p class="text-muted">
+                            @Localizer["Every downloadable artifact and package update can be verified cryptographically before installation."]
+                        </p>
+                        <ul class="mb-3">
+                            <li class="mb-2">
+                                <strong>@Localizer["ISO SHA-256 Checksums:"]</strong>
+                                @Localizer["Published alongside every release on cf.anduinos.com and verified with sha256sum before flashing."]
+                            </li>
+                            <li class="mb-2">
+                                <strong>@Localizer["Signed APT Repository:"]</strong>
+                                @Localizer["All AnduinOS packages from packages.anduinos.com are cryptographically signed and verified by APT."]
+                            </li>
+                            <li>
+                                <strong>@Localizer["Secure Boot Signing Architecture:"]</strong>
+                                @Localizer["Fully documented boot chain, kernel signing, and MOK enrollment process."]
+                            </li>
+                        </ul>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="https://docs.anduinos.com/Install/Download-AnduinOS.html" class="btn btn-sm btn-outline-primary btn-pill">
+                                @Localizer["Verify ISO Guide"]
+                            </a>
+                            <a href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html" class="btn btn-sm btn-outline-secondary btn-pill">
+                                @Localizer["Secure Boot Architecture"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 border shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">
+                            <i class="fa-solid fa-code-branch text-primary me-2" aria-hidden="true"></i>
+                            @Localizer["4. Exact Differences from Upstream Ubuntu"]
+                        </h2>
+                        <p class="text-muted">
+                            @Localizer["AnduinOS stays close to upstream Ubuntu so you receive timely security patches and full ecosystem compatibility without opaque forks."]
+                        </p>
+                        <ul class="mb-3">
+                            <li class="mb-2">@Localizer["Core system libraries, kernels, and security updates come directly from Ubuntu's official archives and security repositories."]</li>
+                            <li class="mb-2">@Localizer["Snap is removed and blocked by default (anduinos-no-snapd), with Flatpak and Flathub configured out of the box."]</li>
+                            <li>@Localizer["Desktop experience, installer, control panel, driver center, and system utilities are delivered as clean, auditable .deb packages from AnduinOS-Packages."]</li>
+                        </ul>
+                        <a asp-controller="Home" asp-action="Compare" class="btn btn-sm btn-outline-primary btn-pill">
+                            @Localizer["Compare with Zorin, Mint & Ubuntu"]
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 border shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">
+                            <i class="fa-solid fa-globe text-primary me-2" aria-hidden="true"></i>
+                            @Localizer["5. Neutral Global Infrastructure & Mirrors"]
+                        </h2>
+                        <p class="text-muted">
+                            @Localizer["Default ISO downloads and package updates are served through global infrastructure with transparent mirror controls."]
+                        </p>
+                        <ul class="mb-3">
+                            <li class="mb-2">@Localizer["Primary ISO and package delivery runs on global Cloudflare CDN endpoints (cf.anduinos.com and packages.anduinos.com) backed by Vultr infrastructure."]</li>
+                            <li class="mb-2">@Localizer["Ubuntu security updates always resolve directly from Ubuntu's official security archives (security.ubuntu.com / ports.ubuntu.com)."]</li>
+                            <li>@Localizer["Regional mirrors (including mainland China mirrors for local users) are optional and user-selectable in Control Panel — global installations are never silently forced through regional mirrors."]</li>
+                        </ul>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="https://uptime.aiursoft.com/status/anduinos" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary btn-pill">
+                                @Localizer["Public Service Status"]
+                            </a>
+                            <a href="https://docs.anduinos.com/Install/Select-Best-Apt-Source.html" class="btn btn-sm btn-outline-secondary btn-pill">
+                                @Localizer["Mirror Policy & Guide"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 border shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">
+                            <i class="fa-solid fa-building-shield text-primary me-2" aria-hidden="true"></i>
+                            @Localizer["6. Governance, Legal Entity & Sustainability"]
+                        </h2>
+                        <p class="text-muted">
+                            @Localizer["AnduinOS is operated by AIURSOFT LIMITED, a company registered in Hong Kong (Business Registration No. 79541265; registered office: Unit 2A, 17/F, Glenealy Tower, No. 1 Glenealy, Central, Hong Kong SAR)."]
+                        </p>
+                        <ul class="mb-3">
+                            <li class="mb-2">@Localizer["Long-term sustainability is funded through optional commercial offerings (such as AnduinOS 2 Pro and enterprise services) while keeping AnduinOS itself free and open source under GPLv3."]</li>
+                            <li class="mb-2">@Localizer["Our LTS release track (AnduinOS 2.0) tracks Ubuntu 26.04 LTS with support planned through April 2031."]</li>
+                            <li>
+                                @Localizer["Security disclosures, compliance questions, and governance inquiries:"]
+                                <a href="mailto:leadership@aiursoft.com">leadership@aiursoft.com</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Home" asp-action="Terms" class="btn btn-sm btn-outline-secondary btn-pill">@Localizer["Terms of Service"]</a>
+                            <a asp-controller="Home" asp-action="Refund" class="btn btn-sm btn-outline-secondary btn-pill">@Localizer["Refund Policy"]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<vc:marketing-footer></vc:marketing-footer>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    <meta name="description" content="@Localizer["Verify AnduinOS: 100% open-source GPLv3 repositories, zero OS telemetry, SHA-256 and APT signing verification, exact differences from upstream Ubuntu, global infrastructure, and AIURSOFT LIMITED governance."]">
+    <link rel="canonical" href="https://www.anduinos.com/trust">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AnduinOS">
+    <meta property="og:title" content="Trust, Security &amp; Transparency | AnduinOS">
+    <meta property="og:description" content="@Localizer["Verify AnduinOS: 100% open-source GPLv3 repositories, zero OS telemetry, cryptographic verification, upstream Ubuntu base, and transparent governance."]">
+    <meta property="og:url" content="https://www.anduinos.com/trust">
+    <meta property="og:image" content="https://www.anduinos.com/sc.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+}

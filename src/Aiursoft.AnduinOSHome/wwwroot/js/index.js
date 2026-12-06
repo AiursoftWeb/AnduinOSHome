@@ -34,4 +34,41 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
+
+    document.querySelectorAll('[data-share-download-url]').forEach(button => {
+        button.addEventListener('click', async () => {
+            const url = button.dataset.shareDownloadUrl || window.location.href;
+            const title = button.dataset.shareTitle || document.title;
+            const copiedLabel = button.dataset.copiedLabel || 'Copied!';
+            const labelEl = button.querySelector('[data-share-label]');
+            const originalLabel = labelEl ? labelEl.textContent : button.textContent;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, url });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        return;
+                    }
+                }
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(url);
+                    if (labelEl) {
+                        labelEl.textContent = copiedLabel;
+                    }
+                    setTimeout(() => {
+                        if (labelEl && originalLabel) {
+                            labelEl.textContent = originalLabel;
+                        }
+                    }, 2500);
+                } catch {
+                    // Clipboard unavailable; ignore silently.
+                }
+            }
+        });
+    });
 });
