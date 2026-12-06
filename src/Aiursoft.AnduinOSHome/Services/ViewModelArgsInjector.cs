@@ -104,6 +104,7 @@ public class ViewModelArgsInjector(
         _ = localizer["Recommended hardware"];
         _ = localizer["Free Windows 11-Like Ubuntu Linux (No Snap)"];
         _ = localizer["Trust, Security & Transparency"];
+        _ = localizer["Familiar & Easy-to-Use Linux Desktop"];
     }
 
     public void InjectSimple(
