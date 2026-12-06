@@ -60,8 +60,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains($"<meta name=\"twitter:title\" content=\"{SocialPreviewTitle}\">", html, StringComparison.Ordinal);
         Assert.Contains($"<meta name=\"twitter:image\" content=\"{SocialPreviewImageUrl}\">", html, StringComparison.Ordinal);
         Assert.Contains("<meta name=\"twitter:image:alt\" content=\"AnduinOS Main screenshot\">", html, StringComparison.Ordinal);
-        Assert.Contains("Recommended for 95% of users", html, StringComparison.Ordinal);
-        Assert.Contains("Fresh install only", html, StringComparison.Ordinal);
+        Assert.Contains("<span class=\"badge bg-success\">Recommended</span>", html, StringComparison.Ordinal);
+        Assert.Contains("Short-term preview with newer components.", html, StringComparison.Ordinal);
         Assert.Contains("data-share-download-url=\"https://www.anduinos.com/#release-2-0\"", html, StringComparison.Ordinal);
     }
 
