@@ -91,15 +91,17 @@ public class SeoControllerTests : TestBase
         var decoded = WebUtility.HtmlDecode(html);
 
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/trust\">", html, StringComparison.Ordinal);
-        Assert.Contains("100% Open Source & Auditable (GPLv3)", decoded, StringComparison.Ordinal);
-        Assert.Contains("Zero OS Telemetry", decoded, StringComparison.Ordinal);
-        Assert.Contains("Cryptographic Verification & Boot Chain", decoded, StringComparison.Ordinal);
-        Assert.Contains("Exact Differences from Upstream Ubuntu", decoded, StringComparison.Ordinal);
-        Assert.Contains("Neutral Global Infrastructure & Mirrors", decoded, StringComparison.Ordinal);
+        Assert.Contains("Open Source Code", decoded, StringComparison.Ordinal);
+        Assert.Contains("Privacy & Telemetry", decoded, StringComparison.Ordinal);
+        Assert.Contains("Verification & Secure Boot", decoded, StringComparison.Ordinal);
+        Assert.Contains("What Changes from Ubuntu", decoded, StringComparison.Ordinal);
+        Assert.Contains("Downloads & Mirrors", decoded, StringComparison.Ordinal);
+        Assert.Contains("Governance & Contact", decoded, StringComparison.Ordinal);
         Assert.Contains("AIURSOFT LIMITED", decoded, StringComparison.Ordinal);
-        Assert.Contains("79541265", decoded, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Instead of asking you to take our word for it", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("never silently forced", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Community Edition", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("AnduinOS Community", decoded, StringComparison.Ordinal);
     }

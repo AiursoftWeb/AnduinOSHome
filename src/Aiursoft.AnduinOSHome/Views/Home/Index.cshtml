@@ -378,7 +378,7 @@
                     <span
                         class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Versions"]</span>
                     <h2 class="h1">@Localizer["Choose your AnduinOS version"]</h2>
-                    <p class="text-muted fs-lg">@Localizer["Choose AnduinOS 2.0 LTS for your daily PC (supported until April 2031). Only pick 2.1 if you want to test short-term components with a fresh install."]</p>
+                    <p class="text-muted fs-lg">@Localizer["Choose LTS for your main computer, or try 2.1 for newer features."]</p>
                 </div>
                 <div class="row py-4">
                         @* ── Left: Upgrade from 1.x ── *@
@@ -421,7 +421,6 @@
                                         </span>
                                     </div>
 
-                                    <p class="text-muted">@Localizer["Stable 5-year support track for everyday desktops, laptops, and workstations."]</p>
                                     <h6 class="mt-3">@Localizer["Includes:"]</h6>
                                     <ul class="list-unstyled">
                                         <li class="mb-2">@Localizer["Support till"] @(resolute.EndsSupport?.ToString("MMM yyyy", CultureInfo.InvariantCulture))</li>
@@ -436,19 +435,14 @@
 
                                     <div class="mt-auto">
                                         <button type="button"
-                                                class="btn btn-lg btn-pill btn-primary px-4"
+                                                class="btn btn-lg btn-pill btn-primary"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#download-modal"
                                                 data-version="@resolute.Version"
                                                 data-latest="@resolute.LatestPatch"
                                                 data-size="2.42 GB">
-                                            @Localizer["Download 2.0 LTS"]
+                                            @Localizer["Download"]
                                         </button>
-                                        <div class="mt-3 small text-muted">
-                                            <a asp-controller="Home" asp-action="Trust" class="text-decoration-none text-muted">
-                                                <i class="fa-solid fa-shield-halved text-success me-1" aria-hidden="true"></i>@Localizer["Open source · Zero telemetry · Verify checksums"]
-                                            </a>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -461,7 +455,7 @@
                                         <h5>@stonking.Codename</h5>
                                         <span class="display-2">@stonking.Version</span><br/>
                                         <span class="d-inline-flex flex-wrap justify-content-center gap-2 mt-2">
-                                            <span class="badge bg-secondary">@Localizer["9-Month Support"]</span>
+                                            <span class="badge bg-secondary">@Localizer["Short-Term"]</span>
                                             <span class="badge bg-warning text-dark">@Localizer["For technical users"]</span>
                                         </span>
                                     </div>
@@ -492,24 +486,6 @@
                                 </div>
                             </div>
                         </div>
-                </div>
-                <div class="d-lg-none mt-4">
-                    <div class="card border bg-light">
-                        <div class="card-body d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 py-3">
-                            <div>
-                                <div class="fw-semibold">@Localizer["Browsing on your phone?"]</div>
-                                <small class="text-muted">@Localizer["Save or send the 2.0 LTS download link to open later on your PC."]</small>
-                            </div>
-                            <button type="button"
-                                    class="btn btn-outline-primary btn-sm btn-pill flex-shrink-0"
-                                    data-share-download-url="https://www.anduinos.com/#release-2-0"
-                                    data-share-title="AnduinOS 2.0 LTS Download"
-                                    data-copied-label="@Localizer["Link copied!"]">
-                                <i class="fa-solid fa-share-nodes me-1" aria-hidden="true"></i>
-                                <span data-share-label>@Localizer["Send link to my PC"]</span>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
