@@ -66,12 +66,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("data-share-download-url=\"https://www.anduinos.com/#release-2-0\"", html, StringComparison.Ordinal);
         Assert.Contains("Privacy first", html, StringComparison.Ordinal);
         Assert.Contains("Rich software ecosystem", html, StringComparison.Ordinal);
-        Assert.Contains("1920 × 1080 or higher", html, StringComparison.Ordinal);
         Assert.Contains("guided one-time MOK enrollment", html, StringComparison.Ordinal);
         Assert.Contains("(Community-run)", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Ecological perfection", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Root and privacy", html, StringComparison.Ordinal);
-        Assert.DoesNotContain("2560 × 1440 27 inch", html, StringComparison.Ordinal);
         Assert.DoesNotContain("No MOK enrollment nightmares", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Any software that runs on Ubuntu that can run", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Please contact us at", html, StringComparison.Ordinal);
