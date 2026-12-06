@@ -48,6 +48,7 @@ public class SeoController(AnduinOSHomeDbContext db) : Controller
         sb.AppendLine("Disallow: /ManageHardware/");
         sb.AppendLine("Disallow: /OobeFeedback/");
         sb.AppendLine("Disallow: /api/");
+        sb.AppendLine("Disallow: /Culture/");
         sb.AppendLine();
         sb.AppendLine($"Sitemap: {baseUrl}/sitemap.xml");
         return Content(sb.ToString(), "text/plain", Encoding.UTF8);
