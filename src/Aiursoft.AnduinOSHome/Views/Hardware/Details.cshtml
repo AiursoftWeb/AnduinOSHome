@@ -163,6 +163,16 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
+    @if (!string.IsNullOrWhiteSpace(Model.Text.Description))
+    {
+        <meta name="description" content="@Model.Text.Description" />
+        <meta property="og:description" content="@Model.Text.Description" />
+    }
+    <link rel="canonical" href="https://www.anduinos.com/hardware/@Uri.EscapeDataString(Model.Device.Slug)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AnduinOS" />
+    <meta property="og:title" content="@Model.Device.Brand @Model.Device.Model - AnduinOS" />
+    <meta property="og:url" content="https://www.anduinos.com/hardware/@Uri.EscapeDataString(Model.Device.Slug)" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/hardware.css" asp-append-version="true" />
 }

@@ -21,6 +21,7 @@ public class SeoControllerTests : TestBase
         Assert.Contains("Allow: /", body, StringComparison.Ordinal);
         Assert.Contains("Disallow: /Account/", body, StringComparison.Ordinal);
         Assert.Contains("Disallow: /Manage/", body, StringComparison.Ordinal);
+        Assert.Contains("Disallow: /Culture/", body, StringComparison.Ordinal);
         Assert.Contains("Sitemap: ", body, StringComparison.Ordinal);
         Assert.Contains("/sitemap.xml", body, StringComparison.Ordinal);
     }
@@ -101,5 +102,52 @@ public class SeoControllerTests : TestBase
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Community Edition", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("AnduinOS Community", decoded, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task PublicPagesRenderCanonicalDescriptionHeadingAndThankYouNoIndex()
+    {
+        var compareHtml = await Http.GetStringAsync("/Compare.html");
+        Assert.Contains("<h1>", compareHtml, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/Compare.html\">", compareHtml, StringComparison.Ordinal);
+        Assert.Contains("<meta name=\"description\"", compareHtml, StringComparison.Ordinal);
+
+        var thankYouHtml = await Http.GetStringAsync("/thankyou.html?download=amd64&version=2.0.6");
+        Assert.Contains("<meta name=\"robots\" content=\"noindex, follow\">", thankYouHtml, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/thankyou.html\">", thankYouHtml, StringComparison.Ordinal);
+        Assert.Contains("<meta name=\"description\"", thankYouHtml, StringComparison.Ordinal);
+
+        foreach (var path in new[] { "/privacy.html", "/terms.html", "/refund.html" })
+        {
+            var html = await Http.GetStringAsync(path);
+            Assert.Contains($"<link rel=\"canonical\" href=\"https://www.anduinos.com{path}\">", html, StringComparison.Ordinal);
+            Assert.Contains("<meta name=\"description\"", html, StringComparison.Ordinal);
+        }
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AnduinOSHomeDbContext>();
+            db.Set<Hardware>().Add(new Hardware
+            {
+                Slug = "seo-meta-thinkpad",
+                Brand = "Lenovo",
+                Model = "ThinkPad X1",
+                Architecture = "amd64",
+                Publication = HardwarePublication.Published,
+                Translations =
+                [
+                    new HardwareTranslation
+                    {
+                        Culture = "en",
+                        Description = "Tested Linux laptop running AnduinOS smoothly."
+                    }
+                ]
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var hardwareHtml = await Http.GetStringAsync("/hardware/seo-meta-thinkpad");
+        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/hardware/seo-meta-thinkpad\" />", hardwareHtml, StringComparison.Ordinal);
+        Assert.Contains("<meta name=\"description\" content=\"Tested Linux laptop running AnduinOS smoothly.\" />", hardwareHtml, StringComparison.Ordinal);
     }
 }
