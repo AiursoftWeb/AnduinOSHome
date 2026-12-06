@@ -9,8 +9,8 @@ public class HomeControllerTests : TestBase
     private const string Amd64ChecksumUrl = "https://cf.anduinos.com/AnduinOS-2.0.6-amd64.sha256";
     private const string Arm64ChecksumUrl = "https://cf.anduinos.com/AnduinOS-2.0.6-arm64.sha256";
     private const string SocialPreviewImageUrl = "https://www.anduinos.com/sc.webp";
-    private const string SocialPreviewTitle = "Free Windows 11-Like Ubuntu Linux (No Snap)";
-    private const string SocialPreviewDescription = "AnduinOS is a free, open-source Ubuntu-based Linux distribution with a familiar Windows 11-like desktop, Flatpak out of the box, zero Snap, and zero OS telemetry.";
+    private const string SocialPreviewTitle = "Familiar &amp; Easy-to-Use Linux Desktop";
+    private const string SocialPreviewDescription = "AnduinOS is a custom Ubuntu-based Linux distribution that offers a familiar and easy-to-use experience for anyone moving to Linux — open-source, clean, and ready out of the box.";
     private const string ReadyToUseText = "The ISO is just 2.42 GB in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations.";
     private const string FriendlyInterfaceText = "The GNOME-based desktop environment has a beautiful interface and intuitive human-computer interactions that fit user habits, allowing you to quickly get started with AnduinOS without a steep learning curve.";
     private const string OldReadyToUseText = "The ISO is just 2.38 GB in size. Similar to Ubuntu, it is simple to install and can meet your daily needs without additional configuration or complicated operations.";
@@ -51,6 +51,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Cancel", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Voxihost", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("voxihost.pl", html, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains($"<title>{SocialPreviewTitle} | AnduinOS</title>", html, StringComparison.Ordinal);
         Assert.Contains($"<meta property=\"og:title\" content=\"{SocialPreviewTitle}\">", html, StringComparison.Ordinal);
         Assert.Contains("<meta property=\"og:description\"", html, StringComparison.Ordinal);
         Assert.Contains($"content=\"{SocialPreviewDescription}\">", html, StringComparison.Ordinal);
