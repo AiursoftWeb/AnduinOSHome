@@ -7,7 +7,7 @@ public class IndexViewModel : UiStackLayoutViewModel
 {
     public IndexViewModel()
     {
-        PageTitle = "Free Windows 11-Like Ubuntu Linux (No Snap)";
+        PageTitle = "Familiar & Easy-to-Use Linux Desktop";
     }
 
     public required IReadOnlyDictionary<string, ReleaseArtifact> ResoluteArtifacts { get; init; }
