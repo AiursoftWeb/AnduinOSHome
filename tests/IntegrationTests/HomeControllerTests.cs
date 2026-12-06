@@ -418,6 +418,8 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("Support hours, response targets and detailed terms will be published before sales open.", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Planned one-time price", html, StringComparison.Ordinal);
         Assert.Contains("Built-in apps and standard updates work without Pro activation.", decoded, StringComparison.Ordinal);
+        Assert.Contains("much like BitLocker is a Windows Pro feature rather than part of Windows Home.", decoded, StringComparison.Ordinal);
+        Assert.Contains("not a requirement for day-to-day safety", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Firefox and ordinary updates work without Pro activation.", decoded, StringComparison.Ordinal);
     }
 
