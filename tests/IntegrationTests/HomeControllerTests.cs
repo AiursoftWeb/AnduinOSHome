@@ -64,6 +64,15 @@ public class HomeControllerTests : TestBase
         Assert.Contains("<span class=\"badge bg-success\">Recommended</span>", html, StringComparison.Ordinal);
         Assert.Contains("Short-term preview with newer components.", html, StringComparison.Ordinal);
         Assert.Contains("data-share-download-url=\"https://www.anduinos.com/#release-2-0\"", html, StringComparison.Ordinal);
+        Assert.Contains("Rich software ecosystem", html, StringComparison.Ordinal);
+        Assert.Contains("guided one-time MOK enrollment", html, StringComparison.Ordinal);
+        Assert.Contains("(Community-run)", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Ecological perfection", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("No MOK enrollment nightmares", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Any software that runs on Ubuntu that can run", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Please contact us at", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Please contact us with email at", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("(Running by community)", html, StringComparison.Ordinal);
     }
 
     [TestMethod]
@@ -402,6 +411,31 @@ public class HomeControllerTests : TestBase
         Assert.Contains("href=\"/terms.html#11-anduinos-pro-purchases-and-official-support\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Support hours, response targets and detailed terms will be published before sales open.", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Planned one-time price", html, StringComparison.Ordinal);
+        Assert.Contains("Built-in apps and standard updates work without Pro activation.", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Firefox and ordinary updates work without Pro activation.", decoded, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task GetPublicGuidePagesUseAccurateVersionAndSafetyCopy()
+    {
+        var migrateResponse = await Http.GetAsync("/MigrateFrom1x.html");
+        migrateResponse.EnsureSuccessStatusCode();
+        var migrateHtml = System.Net.WebUtility.HtmlDecode(await migrateResponse.Content.ReadAsStringAsync());
+        Assert.Contains("Ubuntu 25.04 (plucky) or 25.10 (questing) to Ubuntu 26.04 (resolute)", migrateHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("Ubuntu 25.10 (plucky)", migrateHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("Apkg Package Manager", migrateHtml, StringComparison.Ordinal);
+
+        var historyResponse = await Http.GetAsync("/HistoryBuilds.html");
+        historyResponse.EnsureSuccessStatusCode();
+        var historyHtml = System.Net.WebUtility.HtmlDecode(await historyResponse.Content.ReadAsStringAsync());
+        Assert.Contains("declarative packaging, signed APT repositories", historyHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("Apkg package manager", historyHtml, StringComparison.Ordinal);
+
+        var thankYouResponse = await Http.GetAsync("/thankyou.html?download=amd64&version=2.0.6");
+        thankYouResponse.EnsureSuccessStatusCode();
+        var thankYouHtml = System.Net.WebUtility.HtmlDecode(await thankYouResponse.Content.ReadAsStringAsync());
+        Assert.Contains("erases the entire drive", thankYouHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("Change LBA size to 4K for optimal performance", thankYouHtml, StringComparison.Ordinal);
     }
 
     private static string GetAnchorHrefById(string html, string id)
