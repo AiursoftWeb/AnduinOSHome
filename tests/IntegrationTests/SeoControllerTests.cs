@@ -1,6 +1,8 @@
+using System.Globalization;
 using System.Net;
 using System.Xml.Linq;
 using Aiursoft.AnduinOSHome.Entities;
+using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.AnduinOSHome.Tests.IntegrationTests;
 
@@ -91,6 +93,7 @@ public class SeoControllerTests : TestBase
         var decoded = WebUtility.HtmlDecode(html);
 
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/trust\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:title\" content=\"Security &amp; Transparency | AnduinOS\">", html, StringComparison.Ordinal);
         Assert.Contains("Open Source Code", decoded, StringComparison.Ordinal);
         Assert.Contains("Privacy & Telemetry", decoded, StringComparison.Ordinal);
         Assert.Contains("Verification & Secure Boot", decoded, StringComparison.Ordinal);
@@ -119,7 +122,7 @@ public class SeoControllerTests : TestBase
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/thankyou.html\">", thankYouHtml, StringComparison.Ordinal);
         Assert.Contains("<meta name=\"description\"", thankYouHtml, StringComparison.Ordinal);
 
-        foreach (var path in new[] { "/privacy.html", "/terms.html", "/refund.html" })
+        foreach (var path in new[] { "/privacy.html", "/terms.html", "/refund.html", "/pro/offline-update-package" })
         {
             var html = await Http.GetStringAsync(path);
             Assert.Contains($"<link rel=\"canonical\" href=\"https://www.anduinos.com{path}\">", html, StringComparison.Ordinal);
@@ -151,5 +154,34 @@ public class SeoControllerTests : TestBase
         var hardwareHtml = await Http.GetStringAsync("/hardware/seo-meta-thinkpad");
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/hardware/seo-meta-thinkpad\" />", hardwareHtml, StringComparison.Ordinal);
         Assert.Contains("<meta name=\"description\" content=\"Tested Linux laptop running AnduinOS smoothly.\" />", hardwareHtml, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task PublicPagesResolveLocalizedTitleAndViewResourcesUnderNonEnglishCulture()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/trust");
+        request.Headers.AcceptLanguage.ParseAdd("zh-CN,zh;q=0.9");
+        var response = await Http.SendAsync(request);
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+
+        Assert.Contains("lang=\"zh-CN\"", html, StringComparison.Ordinal);
+        Assert.Contains("<title>安全与透明 | AnduinOS</title>", html, StringComparison.Ordinal);
+
+        var factory = GetService<IStringLocalizerFactory>();
+        var assemblyName = typeof(Startup).Assembly.GetName().Name!;
+        var trustLocalizer = factory.Create("Views.Home.Trust", assemblyName);
+        var originalUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = new CultureInfo("zh-CN");
+            var localizedTitle = trustLocalizer["Security & Transparency"];
+            Assert.IsFalse(localizedTitle.ResourceNotFound, "Expected zh-CN resource for Views.Home.Trust.");
+            Assert.AreNotEqual("Security & Transparency", localizedTitle.Value);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = originalUiCulture;
+        }
     }
 }

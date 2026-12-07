@@ -5,6 +5,14 @@ namespace Aiursoft.AnduinOSHome.Tests.UnitTests;
 [TestClass]
 public class LocalizationArchitectureTests
 {
+    private static readonly Regex MetaDescriptionTagRegex = new(
+        @"<meta\b[^>]*(?:name=""(?:description|twitter:description)""|property=""og:description"")[^>]*>",
+        RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.Compiled);
+
+    private static readonly Regex ContentAttrRegex = new(
+        @"\bcontent=""([^""]*)""",
+        RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.Compiled);
+
     [TestMethod]
     public void RazorViewsDoNotEmbedJavaScript()
     {
@@ -15,6 +23,29 @@ public class LocalizationArchitectureTests
             Assert.IsFalse(Regex.IsMatch(source, @"<script\b(?![^>]*\bsrc\s*=)[^>]*>", RegexOptions.IgnoreCase), path);
             Assert.IsFalse(Regex.IsMatch(source, @"\son(?:click|change|input|submit)\s*=", RegexOptions.IgnoreCase), path);
         }
+    }
+
+    [TestMethod]
+    public void PublicViewsLocalizeMetaDescriptions()
+    {
+        var views = Path.Combine(GetProjectRoot(), "src", "Aiursoft.AnduinOSHome", "Views");
+        var matchedTags = 0;
+        foreach (var path in Directory.EnumerateFiles(views, "*.cshtml", SearchOption.AllDirectories))
+        {
+            var source = File.ReadAllText(path);
+            foreach (Match tag in MetaDescriptionTagRegex.Matches(source))
+            {
+                matchedTags++;
+                var contentMatch = ContentAttrRegex.Match(tag.Value);
+                Assert.IsTrue(contentMatch.Success, $"Missing content attribute in {path}: {tag.Value}");
+                var content = contentMatch.Groups[1].Value;
+                var isLocalized = content.Contains("@Localizer[", StringComparison.Ordinal) ||
+                                  content.Contains("@Model.Text.Description", StringComparison.Ordinal);
+                Assert.IsTrue(isLocalized, $"Hardcoded non-localized meta description in {path}: {tag.Value}");
+            }
+        }
+
+        Assert.IsTrue(matchedTags >= 15, $"Expected at least 15 localized meta description tags, found {matchedTags}.");
     }
 
     [TestMethod]
