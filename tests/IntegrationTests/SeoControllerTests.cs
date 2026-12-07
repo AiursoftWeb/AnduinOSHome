@@ -76,6 +76,7 @@ public class SeoControllerTests : TestBase
         Assert.IsTrue(locs.Any(u => u.EndsWith("/Compare.html", StringComparison.Ordinal)), "/Compare.html missing from sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/Hardware", StringComparison.Ordinal)), "/Hardware missing from sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/pro", StringComparison.Ordinal)), "/pro missing from sitemap.");
+        Assert.IsTrue(locs.Any(u => u.EndsWith("/pro/offline-update-package", StringComparison.Ordinal)), "/pro/offline-update-package missing from sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/hardware/seo-published-laptop", StringComparison.Ordinal)), "Published hardware missing from sitemap.");
         Assert.IsFalse(locs.Any(u => u.Contains("seo-draft-laptop", StringComparison.Ordinal)), "Draft hardware must not appear in sitemap.");
         Assert.IsFalse(locs.Any(u => u.Contains("seo-archived-laptop", StringComparison.Ordinal)), "Archived hardware must not appear in sitemap.");
@@ -86,6 +87,8 @@ public class SeoControllerTests : TestBase
     {
         var indexHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
         Assert.Contains("href=\"/trust\"", indexHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/Compare.html\"", indexHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/Hardware\"", indexHtml, StringComparison.Ordinal);
 
         var response = await Http.GetAsync("/trust");
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -115,7 +118,26 @@ public class SeoControllerTests : TestBase
         var compareHtml = await Http.GetStringAsync("/Compare.html");
         Assert.Contains("<h1>", compareHtml, StringComparison.Ordinal);
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/Compare.html\">", compareHtml, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:title\" content=\"Compare AnduinOS vs Zorin OS, Linux Mint &amp; Ubuntu\">", compareHtml, StringComparison.Ordinal);
         Assert.Contains("<meta name=\"description\"", compareHtml, StringComparison.Ordinal);
+
+        var hardwareIndexHtml = await Http.GetStringAsync("/Hardware");
+        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/Hardware\">", hardwareIndexHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("<meta name=\"robots\" content=\"noindex, follow\">", hardwareIndexHtml, StringComparison.Ordinal);
+
+        foreach (var filteredPath in new[]
+                 {
+                     "/Hardware?search=thinkpad",
+                     "/Hardware?deviceType=Laptop",
+                     "/Hardware?architecture=amd64",
+                     "/Hardware?teamOnly=true",
+                     "/Hardware?page=2"
+                 })
+        {
+            var filteredHtml = await Http.GetStringAsync(filteredPath);
+            Assert.Contains("<meta name=\"robots\" content=\"noindex, follow\">", filteredHtml, StringComparison.Ordinal);
+            Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/Hardware\">", filteredHtml, StringComparison.Ordinal);
+        }
 
         var thankYouHtml = await Http.GetStringAsync("/thankyou.html?download=amd64&version=2.0.6");
         Assert.Contains("<meta name=\"robots\" content=\"noindex, follow\">", thankYouHtml, StringComparison.Ordinal);
