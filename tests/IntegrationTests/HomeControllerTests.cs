@@ -253,6 +253,17 @@ public class HomeControllerTests : TestBase
     }
 
     [TestMethod]
+    [DataRow("/privacy", "/privacy.html")]
+    [DataRow("/terms", "/terms.html")]
+    [DataRow("/refund", "/refund.html")]
+    public async Task ExtensionlessLegalRoutesPermanentlyRedirectToHtml(string legacyPath, string expectedLocation)
+    {
+        var response = await Http.GetAsync(legacyPath);
+        Assert.AreEqual(System.Net.HttpStatusCode.MovedPermanently, response.StatusCode);
+        Assert.AreEqual(expectedLocation, response.Headers.Location?.OriginalString);
+    }
+
+    [TestMethod]
     public async Task GetRefundPolicyAndSiteFooterLink()
     {
         var indexHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
@@ -291,7 +302,9 @@ public class HomeControllerTests : TestBase
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
         var decoded = System.Net.WebUtility.HtmlDecode(html);
-        Assert.Contains("Last updated: December 4, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("Last updated: December 7, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("licenses.anduinos.com/Buy", decoded, StringComparison.Ordinal);
+        Assert.Contains("guest checkout", decoded, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("paid add-ons, licensing services at licenses.anduinos.com, customer support, and community discussions", html, StringComparison.Ordinal);
         Assert.Contains("Section 11 applies only if you purchase, redeem, activate, or use AnduinOS Pro or official customer support; it does not apply to free AnduinOS users.", decoded, StringComparison.Ordinal);
         Assert.Contains("79541265", html, StringComparison.Ordinal);
@@ -348,7 +361,11 @@ public class HomeControllerTests : TestBase
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
         var decoded = System.Net.WebUtility.HtmlDecode(html);
-        Assert.Contains("Last updated: December 4, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("Last updated: December 7, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("licenses.anduinos.com/Buy", decoded, StringComparison.Ordinal);
+        Assert.Contains("cdn.paddle.com", decoded, StringComparison.Ordinal);
+        Assert.Contains("claim_token", decoded, StringComparison.Ordinal);
+        Assert.Contains("guest checkout", decoded, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("79541265", html, StringComparison.Ordinal);
         Assert.Contains("Unit 2A, 17/F, Glenealy Tower, No. 1 Glenealy, Central, Hong Kong SAR", html, StringComparison.Ordinal);
         Assert.Contains("<code>licenses.anduinos.com</code>", html, StringComparison.Ordinal);
