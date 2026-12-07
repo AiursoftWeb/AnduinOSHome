@@ -1,6 +1,7 @@
 using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.AnduinOSHome.Models.HomeViewModels;
 using Aiursoft.AnduinOSHome.Services;
+using Aiursoft.UiStack.Layout;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -21,29 +22,52 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
+        var resoluteArtifacts = _releaseArtifacts.Versions[VersionData.Resolute.LatestPatch];
         return this.SimpleView(new IndexViewModel
         {
-            ResoluteArtifacts = _releaseArtifacts.Versions[VersionData.Resolute.LatestPatch],
-            StonkingArtifacts = _releaseArtifacts.Versions[VersionData.Stonking.LatestPatch]
+            ResoluteArtifacts = resoluteArtifacts,
+            StonkingArtifacts = _releaseArtifacts.Versions[VersionData.Stonking.LatestPatch],
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildHomeScripts(resoluteArtifacts)
+            }
         });
     }
 
     [Route("/Compare.html")]
     public IActionResult Compare()
     {
-        return this.SimpleView(new CompareViewModel());
+        return this.SimpleView(new CompareViewModel
+        {
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildCompareScripts()
+            }
+        });
     }
 
     [Route("/pro")]
     public IActionResult Pro()
     {
-        return this.SimpleView(new ProViewModel());
+        return this.SimpleView(new ProViewModel
+        {
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildProScripts()
+            }
+        });
     }
 
     [Route("/trust")]
     public IActionResult Trust()
     {
-        return this.SimpleView(new TrustViewModel());
+        return this.SimpleView(new TrustViewModel
+        {
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildTrustScripts()
+            }
+        });
     }
 
     [Route("/privacy.html")]
@@ -102,19 +126,37 @@ public class HomeController : Controller
     [Route("/HistoryBuilds.html")]
     public IActionResult HistoryBuilds()
     {
-        return this.SimpleView(new HistoryBuildsViewModel());
+        return this.SimpleView(new HistoryBuildsViewModel
+        {
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildHistoryBuildsScripts()
+            }
+        });
     }
 
     [Route("/MigrateFrom1x.html")]
     public IActionResult MigrateFrom1x()
     {
-        return this.SimpleView(new MigrateFrom1xViewModel());
+        return this.SimpleView(new MigrateFrom1xViewModel
+        {
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildMigrateFrom1xScripts()
+            }
+        });
     }
 
     [Route("/Container.html")]
     public IActionResult Container()
     {
-        return this.SimpleView(new ContainerViewModel());
+        return this.SimpleView(new ContainerViewModel
+        {
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildContainerScripts()
+            }
+        });
     }
 
 }
