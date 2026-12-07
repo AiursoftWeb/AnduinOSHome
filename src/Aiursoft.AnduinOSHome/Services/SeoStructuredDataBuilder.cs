@@ -146,7 +146,7 @@ public static class SeoStructuredDataBuilder
             ),
             (
                 "Do I need a different download?",
-                "No. AnduinOS and AnduinOS Pro use the same free ISO. Download without paying or signing in, then choose your edition during installation. Built-in apps and standard updates work without Pro activation."
+                "No. AnduinOS 2 and AnduinOS 2 Pro use the same free ISO. Download without paying or signing in, then choose your edition during installation. Built-in apps and standard updates work without Pro activation."
             ),
             (
                 "What does official support cover?",

@@ -393,6 +393,10 @@ public class HomeControllerTests : TestBase
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
         var decoded = System.Net.WebUtility.HtmlDecode(html);
+        Assert.Contains("<title>AnduinOS 2 Pro", html, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2 <span class=\"pro-wordmark\">Pro</span>", html, StringComparison.Ordinal);
+        Assert.Contains("<span class=\"pro-edition\">AnduinOS 2</span>", html, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2 and AnduinOS 2 Pro", decoded, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2 Pro", html, StringComparison.Ordinal);
         Assert.Contains("2.x release series", html, StringComparison.Ordinal);
         Assert.Contains("official offline update packages throughout the official support lifecycle of the corresponding AnduinOS 2.x LTS release", decoded, StringComparison.Ordinal);

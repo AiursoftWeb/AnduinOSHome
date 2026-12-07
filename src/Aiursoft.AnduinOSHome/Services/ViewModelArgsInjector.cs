@@ -97,7 +97,7 @@ public class ViewModelArgsInjector(
         _ = localizer["Delete Account"];
     
         _ = localizer["Compare AnduinOS"];
-        _ = localizer["AnduinOS Pro"];
+        _ = localizer["AnduinOS 2 Pro"];
         _ = localizer["Offline updates"];
 
         _ = localizer["Hardware"];
