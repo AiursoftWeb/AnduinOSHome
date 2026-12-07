@@ -6,6 +6,6 @@ public class ProViewModel : UiStackLayoutViewModel
 {
     public ProViewModel()
     {
-        PageTitle = "AnduinOS Pro";
+        PageTitle = "AnduinOS 2 Pro";
     }
 }
