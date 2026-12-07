@@ -20,6 +20,7 @@ public class SeoController(AnduinOSHomeDbContext db) : Controller
         ("/Compare.html", "monthly", "0.9"),
         ("/Hardware", "weekly", "0.9"),
         ("/pro", "monthly", "0.8"),
+        ("/pro/offline-update-package", "monthly", "0.7"),
         ("/Container.html", "monthly", "0.8"),
         ("/MigrateFrom1x.html", "monthly", "0.8"),
         ("/HistoryBuilds.html", "monthly", "0.7"),
