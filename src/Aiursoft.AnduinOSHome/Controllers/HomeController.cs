@@ -76,17 +76,26 @@ public class HomeController : Controller
         return this.SimpleView(new PrivacyViewModel());
     }
 
+    [Route("/privacy")]
+    public IActionResult PrivacyRedirect() => RedirectPermanent("/privacy.html");
+
     [Route("/terms.html")]
     public IActionResult Terms()
     {
         return this.SimpleView(new TermsViewModel());
     }
 
+    [Route("/terms")]
+    public IActionResult TermsRedirect() => RedirectPermanent("/terms.html");
+
     [Route("/refund.html")]
     public IActionResult Refund()
     {
         return this.SimpleView(new RefundViewModel());
     }
+
+    [Route("/refund")]
+    public IActionResult RefundRedirect() => RedirectPermanent("/refund.html");
 
     [Route("/thankyou.html")]
     public IActionResult ThankYou([FromQuery] string? download, [FromQuery] string? version, [FromQuery] string? channel)
