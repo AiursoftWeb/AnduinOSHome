@@ -1,6 +1,8 @@
 using Aiursoft.AnduinOSHome.Entities;
 using Aiursoft.AnduinOSHome.Models.HardwareViewModels;
 using Aiursoft.AnduinOSHome.Services;
+using Aiursoft.AnduinOSHome.Services.FileStorage;
+using Aiursoft.UiStack.Layout;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -8,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Aiursoft.AnduinOSHome.Controllers;
 
 [LimitPerMin]
-public class HardwareController(AnduinOSHomeDbContext db, HardwareCatalog catalog) : Controller
+public class HardwareController(AnduinOSHomeDbContext db, HardwareCatalog catalog, StorageService storage) : Controller
 {
     public async Task<IActionResult> Index(int page = 1, string? search = null, HardwareDeviceType? deviceType = null,
         string? architecture = null, bool teamOnly = false)
@@ -24,7 +26,11 @@ public class HardwareController(AnduinOSHomeDbContext db, HardwareCatalog catalo
         {
             Items = items.Take(24).ToList(), Page = page, HasNextPage = items.Count > 24,
             Search = search, DeviceType = deviceType, Architecture = architecture, TeamOnly = teamOnly,
-            Architectures = await catalog.PublishedArchitecturesAsync()
+            Architectures = await catalog.PublishedArchitecturesAsync(),
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildHardwareIndexScripts()
+            }
         });
     }
 
@@ -33,9 +39,24 @@ public class HardwareController(AnduinOSHomeDbContext db, HardwareCatalog catalo
     {
         var device = await db.Set<Hardware>().AsNoTracking().Include(x => x.Translations)
             .SingleOrDefaultAsync(x => x.Slug == slug && x.Publication == HardwarePublication.Published);
-        return device == null ? NotFound() : this.SimpleView(new HardwareDetailsModel
+        if (device == null)
         {
-            Device = device, Text = HardwareCatalog.TextFor(device)
+            return NotFound();
+        }
+
+        var text = HardwareCatalog.TextFor(device);
+        var productImageUrl = string.IsNullOrWhiteSpace(device.ProductImagePath)
+            ? null
+            : storage.RelativePathToInternetUrl(device.ProductImagePath);
+
+        return this.SimpleView(new HardwareDetailsModel
+        {
+            Device = device,
+            Text = text,
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildHardwareDetailsScripts(device, text, productImageUrl)
+            }
         });
     }
 }
