@@ -414,3 +414,19 @@ nav.navbar{
 .landing-intro .bg-black.rounded-4 {
     animation: containerFloat 4s ease-in-out infinite;
 }
+
+/* ThankYou collapsible disclosures */
+.thankyou-disclosure > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+.thankyou-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+.thankyou-disclosure .thankyou-chevron {
+    transition: transform 0.2s ease;
+}
+.thankyou-disclosure[open] > summary .thankyou-chevron {
+    transform: rotate(180deg);
+}

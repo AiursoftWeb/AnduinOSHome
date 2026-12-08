@@ -218,7 +218,26 @@ public class HomeControllerTests : TestBase
         Assert.IsTrue(html.Contains(expectedDownloadUrl, StringComparison.Ordinal));
         Assert.AreEqual(expectedChecksumUrl, GetAnchorHrefById(html, "official-checksum-link"));
         Assert.IsTrue(html.Contains($"sha256sum ./{expectedIsoFileName}", StringComparison.Ordinal));
+        Assert.IsTrue(html.Contains($"Get-FileHash .\\{expectedIsoFileName} -Algorithm SHA256", StringComparison.Ordinal));
         Assert.IsFalse(html.Contains("https://cf.anduinos.com/\"", StringComparison.Ordinal));
+
+        var usbCardPos = html.IndexOf("id=\"usb-flasher-card\"", StringComparison.Ordinal);
+        var otherToolsPos = html.IndexOf("<details id=\"other-usb-tools\"", StringComparison.Ordinal);
+        var checksumDisclosurePos = html.IndexOf("<details id=\"optional-checksum-verification\"", StringComparison.Ordinal);
+        var bootFromUsbPos = html.IndexOf("<h4 class=\"fw-bold mb-2\">Boot from USB</h4>", StringComparison.Ordinal);
+        var preinstallDisclosurePos = html.IndexOf("<details id=\"optional-preinstall-steps\"", StringComparison.Ordinal);
+        var lbaLinkPos = html.IndexOf("Change-NVME-LBA-Size.html", StringComparison.Ordinal);
+        Assert.IsTrue(usbCardPos > 0);
+        Assert.IsTrue(otherToolsPos > usbCardPos);
+        Assert.IsTrue(checksumDisclosurePos > otherToolsPos);
+        Assert.IsTrue(bootFromUsbPos > checksumDisclosurePos);
+        Assert.IsTrue(preinstallDisclosurePos > bootFromUsbPos);
+        Assert.IsTrue(lbaLinkPos > preinstallDisclosurePos);
+        Assert.Contains("id=\"detected-platform-badge\"", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"collapse show platform-panel\" id=\"panel-windows\"", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"collapse platform-panel\" id=\"panel-linux\"", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"collapse platform-panel\" id=\"panel-macos\"", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"collapse platform-panel\" id=\"panel-ventoy\"", html, StringComparison.Ordinal);
         Assert.AreEqual(expectedTorrentGuide, html.Contains("id=\"torrent-guide\"", StringComparison.Ordinal));
         Assert.AreEqual(expectedTorrentGuide, html.Contains("id=\"direct-iso-download-link\"", StringComparison.Ordinal));
         if (expectedTorrentGuide)
