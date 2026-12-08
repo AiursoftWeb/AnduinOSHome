@@ -237,19 +237,38 @@ public class HomeControllerTests : TestBase
     }
 
     [TestMethod]
-    public async Task GetThankYouRejectsMissingOrUnknownDownloadParam()
+    public async Task GetThankYouWithoutParamsRendersGuideWithoutAutoDownload()
     {
         var response = await Http.GetAsync("/thankyou.html");
-        Assert.AreEqual(System.Net.HttpStatusCode.NotFound, response.StatusCode);
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
 
-        response = await Http.GetAsync("/thankyou.html?download=unknown");
-        Assert.AreEqual(System.Net.HttpStatusCode.NotFound, response.StatusCode);
+        Assert.AreEqual(Amd64ChecksumUrl, GetAnchorHrefById(html, "official-checksum-link"));
+        Assert.AreEqual("/#download-links", GetAnchorHrefById(html, "thankyou-download-cta"));
+        Assert.Contains("sha256sum ./AnduinOS-2.0.6-amd64.iso", html, StringComparison.Ordinal);
+        Assert.Contains("Installation Guide", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"thankyou-download-data\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"torrent-guide\"", html, StringComparison.Ordinal);
+    }
 
-        response = await Http.GetAsync("/thankyou.html?download=amd64&channel=unknown");
-        Assert.AreEqual(System.Net.HttpStatusCode.NotFound, response.StatusCode);
+    [TestMethod]
+    [DataRow("/thankyou.html?download=unknown")]
+    [DataRow("/thankyou.html?download=amd64&channel=unknown")]
+    [DataRow("/thankyou.html?download=amd64&version=2.0.2")]
+    [DataRow("/thankyou.html?version=2.0.6")]
+    public async Task GetThankYouWithInvalidOrStaleParamsRedirectsToCleanGuide(string url)
+    {
+        var response = await Http.GetAsync(url);
+        Assert.AreEqual(System.Net.HttpStatusCode.Redirect, response.StatusCode);
+        Assert.AreEqual("/thankyou.html", response.Headers.Location?.OriginalString);
+    }
 
-        response = await Http.GetAsync("/thankyou.html?download=amd64&version=2.0.2");
-        Assert.AreEqual(System.Net.HttpStatusCode.NotFound, response.StatusCode);
+    [TestMethod]
+    public async Task ExtensionlessThankYouRoutePermanentlyRedirectsToHtml()
+    {
+        var response = await Http.GetAsync("/thankyou");
+        Assert.AreEqual(System.Net.HttpStatusCode.MovedPermanently, response.StatusCode);
+        Assert.AreEqual("/thankyou.html", response.Headers.Location?.OriginalString);
     }
 
     [TestMethod]
