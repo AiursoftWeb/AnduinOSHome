@@ -6,15 +6,24 @@
         <div class="row align-items-center h-100">
             <div class="col-lg-7">
                 <div class="mb-3">
-                    <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 px-3 py-2 me-2">
-                        <i data-lucide="check-circle" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Download Started"]
-                    </span>
+                    @if (!string.IsNullOrEmpty(Model.DownloadUrl))
+                    {
+                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 px-3 py-2 me-2">
+                            <i data-lucide="check-circle" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Download Started"]
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 px-3 py-2 me-2">
+                            <i data-lucide="book-open" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Installation Guide"]
+                        </span>
+                    }
                     <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-50 px-3 py-2 me-2">@(string.IsNullOrWhiteSpace(Model.IsoSize) ? Localizer["~2.4 GB ISO"].Value : $"{Model.IsoSize} ISO")</span>
                     <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-50 px-3 py-2">@Localizer["Open Source"]</span>
                 </div>
                 <h1 class="my-4 text-white" style="font-size: 3rem; font-weight: 800; line-height: 1.15;">
                     @Localizer["Thank you for downloading"]
-                    <span class="text-primary">@Localizer["AnduinOS"] @Model.ReleaseVersion</span>
+                    <span class="text-primary">@Localizer["AnduinOS"]@(string.IsNullOrWhiteSpace(Model.ReleaseVersion) ? string.Empty : $" {Model.ReleaseVersion}")</span>
                 </h1>
                 <p class="text-lg text-white-50 mb-4" style="font-size: 1.25rem; max-width: 540px;">
                     @Localizer["Your AnduinOS journey starts here. Follow the steps below to get up and running in under 30 minutes."]
@@ -24,6 +33,17 @@
                     <p class="text-white-50 small mb-0">
                         @Localizer["If your download doesn't start automatically,"] <a href="@Model.DownloadUrl" class="text-primary text-decoration-none">@Localizer["click here"]</a>.
                     </p>
+                }
+                else
+                {
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a id="thankyou-download-cta" href="/#download-links" class="btn btn-primary btn-pill">
+                            <i data-lucide="download" style="width: 16px; height: 16px;" class="me-1"></i>@Localizer["Download AnduinOS"]
+                        </a>
+                        <a href="/HistoryBuilds.html" class="btn btn-outline-light btn-pill">
+                            @Localizer["Historical versions"]
+                        </a>
+                    </div>
                 }
             </div>
             <div class="col-lg-5 d-none d-lg-flex mx-auto text-center">

@@ -97,9 +97,26 @@ public class HomeController : Controller
     [Route("/refund")]
     public IActionResult RefundRedirect() => RedirectPermanent("/refund.html");
 
+    [Route("/thankyou")]
+    public IActionResult ThankYouRedirect() => RedirectPermanent("/thankyou.html");
+
     [Route("/thankyou.html")]
     public IActionResult ThankYou([FromQuery] string? download, [FromQuery] string? version, [FromQuery] string? channel)
     {
+        if (string.IsNullOrWhiteSpace(download) &&
+            string.IsNullOrWhiteSpace(version) &&
+            string.IsNullOrWhiteSpace(channel))
+        {
+            var fallbackArtifact = _releaseArtifacts.Versions[VersionData.Resolute.LatestPatch]["amd64"];
+            return this.SimpleView(new ThankYouViewModel
+            {
+                IsoUrl = fallbackArtifact.IsoUrl,
+                ChecksumUrl = fallbackArtifact.ChecksumUrl,
+                IsoFileName = fallbackArtifact.IsoFileName,
+                IsoSize = fallbackArtifact.IsoSize
+            });
+        }
+
         version ??= channel switch
         {
             null or "lts" => VersionData.Resolute.LatestPatch,
@@ -109,14 +126,14 @@ public class HomeController : Controller
         if (version is null || !_releaseArtifacts.Versions.TryGetValue(version, out var artifacts) ||
             string.IsNullOrWhiteSpace(download))
         {
-            return NotFound();
+            return Redirect("/thankyou.html");
         }
 
         var isTorrent = download.EndsWith(TorrentSuffix, StringComparison.OrdinalIgnoreCase);
         var architecture = isTorrent ? download[..^TorrentSuffix.Length] : download;
         if (!artifacts.TryGetValue(architecture, out var artifact))
         {
-            return NotFound();
+            return Redirect("/thankyou.html");
         }
 
         var model = new ThankYouViewModel
