@@ -1,12 +1,44 @@
 document.addEventListener('DOMContentLoaded', () => {
+    function detectPlatform() {
+        const detected = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
+        if (detected.includes('mac')) return 'macos';
+        if ((detected.includes('linux') || detected.includes('x11')) && !detected.includes('android')) return 'linux';
+        return 'windows';
+    }
+
     const platformTabs = document.querySelectorAll('#platform-tabs [data-install-platform]');
-    platformTabs.forEach(button => button.addEventListener('click', () => {
-        const name = button.dataset.installPlatform;
-        document.querySelectorAll('.platform-panel').forEach(panel => {
+    const platformBadge = document.getElementById('detected-platform-badge');
+    const platformLabelMap = {
+        windows: 'labelWindows',
+        linux: 'labelLinux',
+        macos: 'labelMacos',
+        ventoy: 'labelVentoy'
+    };
+
+    function selectInstallPlatform(name) {
+        const panels = document.querySelectorAll('.platform-panel');
+        if (!panels.length) return;
+        panels.forEach(panel => {
             panel.classList.toggle('show', panel.id === `panel-${name}`);
         });
-        platformTabs.forEach(tab => tab.classList.toggle('active', tab === button));
+        platformTabs.forEach(tab => {
+            const active = tab.dataset.installPlatform === name;
+            tab.classList.toggle('active', active);
+            tab.setAttribute('aria-pressed', String(active));
+        });
+        if (platformBadge) {
+            const labelKey = platformLabelMap[name];
+            const label = labelKey ? platformBadge.dataset[labelKey] : '';
+            if (label) platformBadge.textContent = label;
+        }
+    }
+
+    platformTabs.forEach(button => button.addEventListener('click', () => {
+        selectInstallPlatform(button.dataset.installPlatform);
     }));
+    if (platformTabs.length) {
+        selectInstallPlatform(detectPlatform());
+    }
 
     const torrentTabs = document.querySelectorAll('#torrent-platform-tabs [data-torrent-platform]');
     function selectTorrentPlatform(button) {
@@ -22,12 +54,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     torrentTabs.forEach(button => button.addEventListener('click', () => selectTorrentPlatform(button)));
     if (torrentTabs.length) {
-        const detected = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent).toLowerCase();
-        const platform = detected.includes('mac') ? 'macos' :
-            detected.includes('linux') || detected.includes('x11') ? 'linux' : 'windows';
-        const button = document.querySelector(`#torrent-platform-tabs [data-torrent-platform="${platform}"]`);
+        const button = document.querySelector(`#torrent-platform-tabs [data-torrent-platform="${detectPlatform()}"]`);
         if (button) selectTorrentPlatform(button);
     }
+
+    function openDisclosureForHash(hash) {
+        if (!hash || hash.length < 2) return;
+        const target = document.getElementById(hash.slice(1));
+        if (target && target.tagName === 'DETAILS') {
+            target.open = true;
+        }
+    }
+    openDisclosureForHash(window.location.hash);
+    window.addEventListener('hashchange', () => openDisclosureForHash(window.location.hash));
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => openDisclosureForHash(link.getAttribute('href')));
+    });
 
     const modal = document.getElementById('torrent-screenshot-modal');
     const preview = document.getElementById('torrent-screenshot-preview');

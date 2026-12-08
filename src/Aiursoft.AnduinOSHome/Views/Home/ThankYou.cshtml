@@ -191,7 +191,7 @@
                         <div class="card-body p-4">
                             <span class="badge bg-primary bg-opacity-10 text-primary mb-2">@Localizer["Step 3"]</span>
                             <h4>@Localizer["Verify the ISO"]</h4>
-                            <p class="text-muted mb-0">@Localizer["When the download finishes, continue below to compare the ISO's SHA256 checksum."]</p>
+                            <p class="text-muted mb-0">@Localizer["When the download finishes, you can"] <a href="#optional-checksum-verification">@Localizer["verify the ISO's SHA256 checksum"]</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -222,76 +222,22 @@
         <div class="text-center mb-5">
             <span class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Phase 1"]</span>
             <h2 class="h1">@Localizer["Create Installation Media"]</h2>
-            <p class="text-muted fs-lg">@Localizer["Verify your download and create a bootable USB drive."]</p>
+            <p class="text-muted fs-lg">@Localizer["Create a bootable USB drive to install AnduinOS."]</p>
         </div>
 
-        @* Checksum Verification *@
-        <div class="row mb-5">
-            <div class="col-12">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-start">
-                            <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 me-3" style="width: 48px; height: 48px; min-width: 48px;">
-                                <i data-lucide="fingerprint" class="text-primary" style="width: 22px; height: 22px;"></i>
-                            </div>
-                            <div class="flex-grow-1">
-                                <h4 class="mt-0">@Localizer["1. Verify the checksum"]</h4>
-                                <p class="fs-lg">@Localizer["After downloading the ISO file, verify its integrity to ensure it has not been tampered with."]</p>
-                                <div class="row align-items-center g-4">
-                                    <div class="col-lg-4">
-                                        <div class="bg-dark rounded-3 p-3 mb-3">
-                                            <code class="text-white" style="font-size: 0.9rem;">sha256sum ./@Model.IsoFileName</code>
-                                        </div>
-                                        <p class="fs-lg mb-0">
-                                            @Localizer["Compare the output with the"]
-                                            <a id="official-checksum-link" href="@Model.ChecksumUrl" target="_blank">@Localizer["official SHA256 checksum"]</a>@Localizer[". If they match, your ISO is valid."]
-                                        </p>
-                                    </div>
-                                    <div class="col-lg-8">
-                                        <div class="bg-dark rounded-3 overflow-hidden shadow-sm" role="img" aria-label="@Localizer["Verify ISO checksum"]">
-                                            <div class="d-flex align-items-center gap-2 px-3 py-2 border-bottom border-secondary">
-                                                <span class="rounded-circle bg-danger" style="width: 10px; height: 10px;"></span>
-                                                <span class="rounded-circle bg-warning" style="width: 10px; height: 10px;"></span>
-                                                <span class="rounded-circle bg-success" style="width: 10px; height: 10px;"></span>
-                                                <span class="text-white-50 small ms-2">~/Downloads</span>
-                                            </div>
-                                            <div class="p-4 font-monospace text-start">
-                                                <div><span class="text-success">$</span> <code class="text-white">sha256sum ./@Model.IsoFileName</code></div>
-                                                <div class="text-white-50 mt-2">&lt;SHA256 hash&gt;&nbsp; ./@Model.IsoFileName</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        @* Platform Tabs *@
-        <div class="card border-0 shadow-sm">
+        @* Primary Recommended USB Tool (auto-selected by visitor OS) *@
+        <div class="card border-0 shadow-sm" id="usb-flasher-card">
             <div class="card-header bg-transparent border-bottom pt-4 pb-3">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <h4 class="mb-0">@Localizer["2. Create a bootable USB drive"]</h4>
-                    <div class="d-flex gap-2 flex-wrap" role="group" id="platform-tabs">
-                        <button class="btn btn-outline-primary rounded-pill active" type="button"
-                                data-install-platform="windows">
-                            <i class="fab fa-windows me-1"></i>@Localizer["Windows"]
-                        </button>
-                        <button class="btn btn-outline-primary rounded-pill" type="button"
-                                data-install-platform="linux">
-                            <i class="fab fa-linux me-1"></i>@Localizer["Linux"]
-                        </button>
-                        <button class="btn btn-outline-primary rounded-pill" type="button"
-                                data-install-platform="macos">
-                            <i class="fab fa-apple me-1"></i>@Localizer["macOS"]
-                        </button>
-                        <button class="btn btn-outline-primary rounded-pill" type="button"
-                                data-install-platform="ventoy">
-                            <i data-lucide="usb" style="width:14px;height:14px;" class="me-1"></i>Ventoy
-                        </button>
-                    </div>
+                    <h3 class="h4 mb-0">@Localizer["Create a bootable USB drive"]</h3>
+                    <span id="detected-platform-badge"
+                          class="badge bg-primary bg-opacity-10 text-primary px-3 py-2"
+                          data-label-windows="@Localizer["Recommended for Windows"]"
+                          data-label-linux="@Localizer["Recommended for Linux"]"
+                          data-label-macos="@Localizer["Recommended for macOS"]"
+                          data-label-ventoy="@Localizer["Multi-ISO USB tool"]">
+                        @Localizer["Recommended for Windows"]
+                    </span>
                 </div>
             </div>
             <div class="card-body p-4">
@@ -309,7 +255,7 @@
                                 <p class="mb-0 small text-muted">@Localizer["ISO mode may cause AnduinOS to fail to boot."]</p>
                             </div>
                             <div class="d-flex gap-2 flex-wrap">
-                                <a href="https://rufus.ie/" class="btn btn-primary btn-sm btn-pill" target="_blank">
+                                <a href="https://rufus.ie/" class="btn btn-primary btn-sm btn-pill" target="_blank" rel="noopener noreferrer">
                                     <i data-lucide="download" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Download Rufus"]
                                 </a>
                                 <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" class="btn btn-outline-primary btn-sm btn-pill">
@@ -333,17 +279,22 @@
                             </div>
                             <p class="text-muted mb-3">@Localizer["Impression is the most user-friendly way to flash the ISO on Linux. Install it via Flatpak:"]</p>
                             <div class="d-flex gap-2 flex-wrap mb-3">
-                                <a href="https://flathub.org/en/apps/io.gitlab.adhami3310.Impression" class="btn btn-primary btn-sm btn-pill" target="_blank">
+                                <a href="https://flathub.org/en/apps/io.gitlab.adhami3310.Impression" class="btn btn-primary btn-sm btn-pill" target="_blank" rel="noopener noreferrer">
                                     <i data-lucide="download" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Get Impression on Flathub"]
                                 </a>
                                 <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" class="btn btn-outline-primary btn-sm btn-pill">
                                     @Localizer["Full Guide"] <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
                                 </a>
                             </div>
-                            <p class="text-muted small mb-2">@Localizer["Or use the command line:"]</p>
-                            <div class="bg-dark rounded-3 p-2 mb-0">
-                                <code class="text-white" style="font-size: 0.8rem;">sudo dd if=./AnduinOS.iso of=&lt;device&gt; status=progress oflag=sync bs=4M</code>
-                            </div>
+                            <details class="thankyou-disclosure small">
+                                <summary class="text-muted fw-medium d-inline-flex align-items-center gap-1">
+                                    <span>@Localizer["Or use the command line"]</span>
+                                    <i data-lucide="chevron-down" class="thankyou-chevron" style="width: 14px; height: 14px;"></i>
+                                </summary>
+                                <div class="bg-dark rounded-3 p-2 mt-2 mb-0">
+                                    <code class="text-white" style="font-size: 0.8rem;">sudo dd if=./AnduinOS.iso of=&lt;device&gt; status=progress oflag=sync bs=4M</code>
+                                </div>
+                            </details>
                         </div>
                         <div class="col-lg-6 text-center">
                             <img src="~/images/impression.webp" alt="Impression" class="img-fluid rounded-3" style="max-height: 280px;" loading="lazy" />
@@ -366,7 +317,7 @@
                                 <li>@Localizer["Select your target USB drive and click \"Flash!\"."]</li>
                             </ol>
                             <div class="d-flex gap-2 flex-wrap">
-                                <a href="https://etcher.balena.io/" class="btn btn-primary btn-sm btn-pill" target="_blank">
+                                <a href="https://etcher.balena.io/" class="btn btn-primary btn-sm btn-pill" target="_blank" rel="noopener noreferrer">
                                     <i data-lucide="download" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Download Etcher"]
                                 </a>
                                 <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" class="btn btn-outline-primary btn-sm btn-pill">
@@ -398,7 +349,7 @@
                             </ol>
                             <p class="small text-success mb-3 fw-semibold">@Localizer["No repeated flashing or erasing needed!"]</p>
                             <div class="d-flex gap-2 flex-wrap">
-                                <a href="https://www.ventoy.net/" class="btn btn-primary btn-sm btn-pill" target="_blank">
+                                <a href="https://www.ventoy.net/" class="btn btn-primary btn-sm btn-pill" target="_blank" rel="noopener noreferrer">
                                     <i data-lucide="download" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Download Ventoy"]
                                 </a>
                                 <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" class="btn btn-outline-primary btn-sm btn-pill">
@@ -414,7 +365,89 @@
                     </div>
                 </div>
             </div>
+            <div class="card-footer bg-light border-top p-3 p-lg-4">
+                <details id="other-usb-tools" class="thankyou-disclosure">
+                    <summary class="d-flex align-items-center justify-content-between gap-2 fw-medium text-secondary">
+                        <span>
+                            <i data-lucide="sliders-horizontal" style="width: 16px; height: 16px;" class="me-2 text-primary"></i>@Localizer["Other tools / Linux, macOS & Ventoy"]
+                        </span>
+                        <i data-lucide="chevron-down" class="thankyou-chevron text-muted flex-shrink-0" style="width: 18px; height: 18px;"></i>
+                    </summary>
+                    <div class="pt-3">
+                        <div class="d-flex gap-2 flex-wrap" role="group" id="platform-tabs" aria-label="@Localizer["USB creation tools by operating system"]">
+                            <button class="btn btn-outline-primary btn-sm rounded-pill active" type="button"
+                                    data-install-platform="windows" aria-pressed="true">
+                                <i class="fab fa-windows me-1"></i>@Localizer["Windows (Rufus)"]
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm rounded-pill" type="button"
+                                    data-install-platform="linux" aria-pressed="false">
+                                <i class="fab fa-linux me-1"></i>@Localizer["Linux (Impression)"]
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm rounded-pill" type="button"
+                                    data-install-platform="macos" aria-pressed="false">
+                                <i class="fab fa-apple me-1"></i>@Localizer["macOS (BalenaEtcher)"]
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm rounded-pill" type="button"
+                                    data-install-platform="ventoy" aria-pressed="false">
+                                <i data-lucide="usb" style="width:14px;height:14px;" class="me-1"></i>@Localizer["Ventoy (Multi-ISO)"]
+                            </button>
+                        </div>
+                    </div>
+                </details>
+            </div>
         </div>
+
+        @* Optional / Advanced: Checksum Verification *@
+        <details id="optional-checksum-verification" class="card border-0 shadow-sm mt-4 thankyou-disclosure">
+            <summary class="card-body p-4 d-flex align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 flex-shrink-0" style="width: 40px; height: 40px;">
+                        <i data-lucide="fingerprint" class="text-primary" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div>
+                        <span class="badge bg-secondary bg-opacity-10 text-secondary me-2">@Localizer["Optional / Advanced"]</span>
+                        <span class="fw-semibold text-dark">@Localizer["Verify SHA256 checksum"]</span>
+                        <div class="text-muted small mt-1">@Localizer["For users who want to verify ISO integrity before flashing."]</div>
+                    </div>
+                </div>
+                <i data-lucide="chevron-down" class="thankyou-chevron text-muted flex-shrink-0" style="width: 20px; height: 20px;"></i>
+            </summary>
+            <div class="card-body pt-0 px-4 pb-4 border-top">
+                <div class="pt-4">
+                    <p class="text-muted mb-3">@Localizer["After downloading the ISO file, verify its integrity to ensure it has not been tampered with."]</p>
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-5">
+                            <p class="small fw-semibold text-muted mb-1">@Localizer["Linux / macOS"]</p>
+                            <div class="bg-dark rounded-3 p-3 mb-3">
+                                <code class="text-white" style="font-size: 0.85rem;">sha256sum ./@Model.IsoFileName</code>
+                            </div>
+                            <p class="small fw-semibold text-muted mb-1">@Localizer["Windows (PowerShell)"]</p>
+                            <div class="bg-dark rounded-3 p-3 mb-3">
+                                <code class="text-white" style="font-size: 0.85rem;">Get-FileHash .\@Model.IsoFileName -Algorithm SHA256</code>
+                            </div>
+                            <p class="mb-0">
+                                @Localizer["Compare the output with the"]
+                                <a id="official-checksum-link" href="@Model.ChecksumUrl" target="_blank" rel="noopener noreferrer">@Localizer["official SHA256 checksum"]</a>@Localizer[". If they match, your ISO is valid."]
+                            </p>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="bg-dark rounded-3 overflow-hidden shadow-sm" role="img" aria-label="@Localizer["Verify ISO checksum"]">
+                                <div class="d-flex align-items-center gap-2 px-3 py-2 border-bottom border-secondary">
+                                    <span class="rounded-circle bg-danger" style="width: 10px; height: 10px;"></span>
+                                    <span class="rounded-circle bg-warning" style="width: 10px; height: 10px;"></span>
+                                    <span class="rounded-circle bg-success" style="width: 10px; height: 10px;"></span>
+                                    <span class="text-white-50 small ms-2">~/Downloads</span>
+                                </div>
+                                <div class="p-4 font-monospace text-start">
+                                    <div><span class="text-success">$</span> <code class="text-white">sha256sum ./@Model.IsoFileName</code></div>
+                                    <div class="text-white-50 mt-2">&lt;SHA256 hash&gt;&nbsp; ./@Model.IsoFileName</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </details>
     </div>
 </section>
 
@@ -430,16 +463,6 @@
         <div class="row align-items-center g-5">
             @* Left: Installation steps *@
             <div class="col-lg-6">
-                @* Pre-installation tips *@
-                <div class="bg-white border-start border-4 border-primary rounded-2 p-3 mb-4 shadow-sm">
-                    <p class="fw-semibold mb-2">💡 @Localizer["Optional Pre-installation Steps"]</p>
-                    <ul class="mb-0 small">
-                        <li><strong>@Localizer["Secure Boot"]</strong> — <a href="https://docs.anduinos.com/Install/First-Boot-For-Secure-Boot.html">@Localizer["Enable it in BIOS before booting"]</a></li>
-                        <li><strong>@Localizer["Advanced (clean NVMe drive only)"]</strong> — <a href="https://docs.anduinos.com/Install/Change-NVME-LBA-Size.html">@Localizer["Optional 4K LBA formatting guide (erases the entire drive)"]</a></li>
-                        <li><strong>@Localizer["Dual Boot?"]</strong> — <a href="https://docs.anduinos.com/Install/Dual-Boot-With-Windows.html">@Localizer["Read the dual-boot guide first"]</a></li>
-                    </ul>
-                </div>
-
                 @* Boot from USB *@
                 <h4 class="fw-bold mb-2">@Localizer["Boot from USB"]</h4>
                 <p class="text-muted">@Localizer["Common boot menu keys:"] <strong>F12, F11, Esc, F10,</strong> @Localizer["or"] <strong>@Localizer["Vol Down + Power"]</strong></p>
@@ -455,6 +478,24 @@
                     <p class="mb-2">@Localizer["If the blue MOK Manager screen appears on the first restart, press any key when prompted. Choose Enroll MOK → Continue → Yes, enter 123456, then choose Reboot."]</p>
                     <a href="https://docs.anduinos.com/Install/First-Boot-For-Secure-Boot.html">@Localizer["Secure Boot Guide"]</a>
                 </div>
+
+                @* Optional / Advanced Pre-installation Steps *@
+                <details id="optional-preinstall-steps" class="bg-white border-start border-4 border-secondary rounded-2 mt-4 shadow-sm thankyou-disclosure">
+                    <summary class="p-3 d-flex align-items-center justify-content-between gap-2">
+                        <div>
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary me-2">@Localizer["Optional / Advanced"]</span>
+                            <span class="fw-semibold text-dark small">@Localizer["Pre-installation options (Dual Boot, BIOS Secure Boot, 4K LBA)"]</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="thankyou-chevron text-muted flex-shrink-0" style="width: 18px; height: 18px;"></i>
+                    </summary>
+                    <div class="px-3 pb-3 pt-1 border-top">
+                        <ul class="mb-0 mt-2 small">
+                            <li class="mb-1"><strong>@Localizer["Dual Boot?"]</strong> — <a href="https://docs.anduinos.com/Install/Dual-Boot-With-Windows.html">@Localizer["Read the dual-boot guide first"]</a></li>
+                            <li class="mb-1"><strong>@Localizer["Secure Boot"]</strong> — <a href="https://docs.anduinos.com/Install/First-Boot-For-Secure-Boot.html">@Localizer["Enable it in BIOS before booting"]</a></li>
+                            <li><strong>@Localizer["Advanced (clean NVMe drive only)"]</strong> — <a href="https://docs.anduinos.com/Install/Change-NVME-LBA-Size.html">@Localizer["Optional 4K LBA formatting guide (erases the entire drive)"]</a></li>
+                        </ul>
+                    </div>
+                </details>
             </div>
 
             @* Right: First-restart Secure Boot tutorial *@
