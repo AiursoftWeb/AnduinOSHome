@@ -133,11 +133,11 @@
                         <span class="pro-ledger-title">@Localizer["OpenPGP Boot Verification"]</span>
                         <span class="pro-ledger-brief">@Localizer["GRUB verifies SHA256SUMS.sig before loading recovery kernel/initramfs."]</span>
                         <span class="pro-ledger-end">
-                            <span class="pro-scope-pill pro-scope-pill--pro">@Localizer["UEFI · Pro"]</span>
+                            <span class="pro-scope-pill pro-scope-pill--pro">@Localizer["UEFI · Pro (In dev)"]</span>
                             <i class="pro-ledger-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
                         </span>
                     </button>
-                    <div class="pro-drawer-payload" data-pro-payload-id="pro-sig" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["UEFI · Pro"]" hidden>
+                    <div class="pro-drawer-payload" data-pro-payload-id="pro-sig" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["UEFI · Pro (In dev)"]" hidden>
                         <h2 class="pro-drawer-title">@Localizer["GRUB → Recovery Environment trust chain"]</h2>
                         <p class="pro-drawer-lead">@Localizer["On UEFI systems, both the installed GRUB recovery entry and the MOK-signed fallback menu call anduinos_verify_recovery—verifying the detached OpenPGP signature (SHA256SUMS.sig) and SHA-256 digests of vmlinuz and initrd.img before booting. Any tampered manifest, signature, kernel, or initramfs is rejected."]</p>
                         <div class="pro-drawer-sources">
@@ -172,7 +172,7 @@
                     </button>
                     <div class="pro-drawer-payload" data-pro-payload-id="btrfs-split" data-category="@Localizer["Free AnduinOS 2"]" data-scope="@Localizer["Included free"]" hidden>
                         <h2 class="pro-drawer-title">@Localizer["Updates you can undo. Personal files stay put."]</h2>
-                        <p class="pro-drawer-lead">@Localizer["Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS without touching documents, photos, or desktop files."]</p>
+                        <p class="pro-drawer-lead">@Localizer["Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files."]</p>
                         <figure class="pro-drawer-figure">
                             <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
                             <figcaption>@Localizer["AnduinOS Snapshot Manager: clear views for System Recovery (@root) and Personal Files (@home)."]</figcaption>
