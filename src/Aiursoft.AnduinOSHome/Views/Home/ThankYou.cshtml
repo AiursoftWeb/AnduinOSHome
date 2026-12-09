@@ -614,6 +614,7 @@
         <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 small">
             <a href="https://docs.anduinos.com/Install/Switch-To-Your-Language.html">@Localizer["Switch Language"]</a>
             <a href="https://docs.anduinos.com/Install/Update-Your-System.html">@Localizer["Update Guide"]</a>
+            <a id="thankyou-ubuntu-diff-link" href="https://docs.anduinos.com/Differences-From-Ubuntu.html">@Localizer["Differences from Ubuntu"]</a>
         </div>
     </div>
 </section>
@@ -624,25 +625,37 @@
         <div class="row g-4">
             <div class="col-md-6">
                 <div class="card h-100 border-0 shadow-sm text-center">
-                    <div class="card-body p-4">
-                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 mb-3" style="width: 56px; height: 56px;">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 mb-3 mx-auto" style="width: 56px; height: 56px;">
                             <i data-lucide="book-text" class="text-primary" style="width: 24px; height: 24px;"></i>
                         </div>
                         <h5>@Localizer["Documentation"]</h5>
                         <p class="text-muted small">@Localizer["Browse the full documentation for detailed guides, tips, and troubleshooting."]</p>
-                        <a href="https://docs.anduinos.com/" class="btn btn-outline-primary btn-pill">@Localizer["Browse Documentation"]</a>
+                        <div class="mt-auto">
+                            <a href="https://docs.anduinos.com/" class="btn btn-outline-primary btn-pill">@Localizer["Browse Documentation"]</a>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="card h-100 border-0 shadow-sm text-center">
-                    <div class="card-body p-4">
-                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 mb-3" style="width: 56px; height: 56px;">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 mb-3 mx-auto" style="width: 56px; height: 56px;">
                             <i data-lucide="life-buoy" class="text-success" style="width: 24px; height: 24px;"></i>
                         </div>
                         <h5>@Localizer["Community Support"]</h5>
-                        <p class="text-muted small">@Localizer["Something not working? Have a suggestion? Join the discussion on GitHub."]</p>
-                        <a href="https://github.com/Anduin2017/AnduinOS/discussions" class="btn btn-outline-primary btn-pill">@Localizer["Join the Discussion"]</a>
+                        <p class="text-muted small">@Localizer["Need help with installation or have a question? Join the AnduinOS community."]</p>
+                        <div class="d-flex flex-wrap justify-content-center gap-2 mt-auto">
+                            <a id="thankyou-discord-link" href="https://discord.gg/YGBzvmyBrR" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-pill">
+                                <i class="fa-brands fa-discord me-1" aria-hidden="true"></i>@Localizer["Discord"]
+                            </a>
+                            <a id="thankyou-reddit-link" href="https://reddit.com/r/AnduinOS/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-pill">
+                                <i class="fa-brands fa-reddit me-1" aria-hidden="true"></i>@Localizer["Reddit"]
+                            </a>
+                            <a id="thankyou-github-discussions-link" href="https://github.com/Anduin2017/AnduinOS/discussions" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-pill">
+                                <i class="fa-brands fa-github me-1" aria-hidden="true"></i>@Localizer["GitHub Discussions"]
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
