@@ -225,63 +225,6 @@ public static class SeoStructuredDataBuilder
         return [Serialize(graph)];
     }
 
-    public static List<string> BuildRecoveryScripts()
-    {
-        var graph = Obj(
-            ("@context", SchemaContext),
-            ("@graph", new object[]
-            {
-                BuildOrganization(),
-                Obj(
-                    ("@type", "WebPage"),
-                    ("name", "Safe Rollback & Recovery in AnduinOS 2"),
-                    ("description", "Safe rollback and system integrity in AnduinOS 2: automatic Btrfs snapshots before updates, separate @root and @home subvolumes, pinned New OS factory reset, online Btrfs scrub self-healing, and AnduinOS 2 Pro's independent signed Recovery Environment."),
-                    ("url", $"{PublicBaseUrl}/recovery"),
-                    ("image", $"{PublicBaseUrl}/images/pro/recovery-preview.png"),
-                    ("about", Obj(
-                        ("@type", "SoftwareApplication"),
-                        ("@id", SoftwareId),
-                        ("name", "AnduinOS"),
-                        ("url", $"{PublicBaseUrl}/"),
-                        ("softwareVersion", VersionData.Resolute.LatestPatch)))),
-                BuildBreadcrumbList(
-                [
-                    ("Home", $"{PublicBaseUrl}/"),
-                    ("Safe Rollback & Recovery", $"{PublicBaseUrl}/recovery")
-                ])
-            }));
-
-        var faq = BuildFaqPage(
-        [
-            (
-                "Will rolling back a system update delete my personal files?",
-                "No. AnduinOS 2 separates your operating system (@root) from your personal files (@home). Rolling back a system snapshot or triggering a New OS factory reset restores OS files while leaving your documents, photos, and desktop untouched."
-            ),
-            (
-                "Do I need AnduinOS 2 Pro to get Btrfs snapshots and factory reset?",
-                "No. Free AnduinOS 2 already includes Btrfs @root/@home separation, Snapshot Manager, automatic pre-update and scheduled snapshots, New OS factory reset, online Btrfs integrity scrub, and S.M.A.R.T. Disk Health. AnduinOS 2 Pro adds the independent boot-time Recovery Environment, LUKS2 full-disk encryption, offline update packages, and one year of official support."
-            ),
-            (
-                "What happens if a bad driver or update stops my computer from booting at all?",
-                "With AnduinOS 2 Pro, you can select the signed independent Recovery Environment straight from GRUB. Because it boots its own minimal kernel and LVGL graphical interface from a dedicated AOS_RECOVERY partition, you can roll back to a working snapshot without needing the main desktop or a USB stick."
-            ),
-            (
-                "Will automatic snapshots fill up my SSD?",
-                "Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets for automatic retention cleanup and enforces a configurable 40 GiB free-space floor that skips new scheduled snapshots when space is low, while keeping your pinned snapshots safe."
-            ),
-            (
-                "Does Btrfs snapshot protection mean I no longer need external backups?",
-                "No. Snapshots protect against failed updates, configuration mistakes, and accidental edits, and Btrfs scrub helps detect media corruption—but snapshots still reside on the same drive. Always keep independent off-device backups for irreplaceable files."
-            )
-        ]);
-
-        return
-        [
-            Serialize(graph),
-            Serialize(faq)
-        ];
-    }
-
     public static List<string> BuildCompareScripts()
     {
         var graph = Obj(

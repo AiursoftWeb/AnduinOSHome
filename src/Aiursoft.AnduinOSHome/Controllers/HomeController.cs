@@ -82,18 +82,6 @@ public class HomeController : Controller
         });
     }
 
-    [Route("/recovery")]
-    public IActionResult Recovery()
-    {
-        return this.SimpleView(new RecoveryViewModel
-        {
-            Seo = new UiStackSeoViewModel
-            {
-                JsonLdScripts = SeoStructuredDataBuilder.BuildRecoveryScripts()
-            }
-        });
-    }
-
     [Route("/privacy.html")]
     public IActionResult Privacy()
     {

@@ -527,7 +527,6 @@ public class HomeControllerTests : TestBase
     {
         var indexHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
         Assert.AreEqual("/under-the-hood", GetAnchorHrefById(indexHtml, "under-the-hood-link"));
-        Assert.AreEqual("/recovery", GetAnchorHrefById(indexHtml, "safe-rollback-link"));
 
         var response = await Http.GetAsync("/under-the-hood");
         response.EnsureSuccessStatusCode();
@@ -569,20 +568,20 @@ public class HomeControllerTests : TestBase
     }
 
     [TestMethod]
-    public async Task GetRecoveryRendersSafeRollbackAndProComparison()
+    public async Task GetProRendersMergedRecoveryArchitectureAndTrustClaims()
     {
-        var response = await Http.GetAsync("/recovery");
+        var recoveryRemovedResponse = await Http.GetAsync("/recovery");
+        Assert.AreEqual(System.Net.HttpStatusCode.NotFound, recoveryRemovedResponse.StatusCode);
+
+        var response = await Http.GetAsync("/pro");
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
         var decoded = System.Net.WebUtility.HtmlDecode(html);
 
-        Assert.Contains("<title>Safe Rollback &amp; Recovery | AnduinOS</title>", html, StringComparison.Ordinal);
-        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/recovery\">", html, StringComparison.Ordinal);
-        Assert.Contains("css/showcase.css", html, StringComparison.Ordinal);
-        Assert.Contains("js/showcase.js", html, StringComparison.Ordinal);
-        Assert.Contains("data-sc-drawer", html, StringComparison.Ordinal);
-        Assert.Contains("data-detail-id=\"pro-env\"", html, StringComparison.Ordinal);
-        Assert.Contains("Updates you can undo.", decoded, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/pro\">", html, StringComparison.Ordinal);
+        Assert.Contains("data-pro-drawer", html, StringComparison.Ordinal);
+        Assert.Contains("data-pro-detail-id=\"pro-env\"", html, StringComparison.Ordinal);
+        Assert.Contains("Updates you can undo. Personal files stay put.", decoded, StringComparison.Ordinal);
         Assert.Contains("@root", decoded, StringComparison.Ordinal);
         Assert.Contains("@home", decoded, StringComparison.Ordinal);
         Assert.Contains("New OS", decoded, StringComparison.Ordinal);

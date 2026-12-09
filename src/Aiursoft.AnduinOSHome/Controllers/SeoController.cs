@@ -17,7 +17,6 @@ public class SeoController(AnduinOSHomeDbContext db) : Controller
     [
         ("/", "weekly", "1.0"),
         ("/under-the-hood", "monthly", "0.9"),
-        ("/recovery", "monthly", "0.9"),
         ("/trust", "monthly", "0.9"),
         ("/Compare.html", "monthly", "0.9"),
         ("/Hardware", "weekly", "0.9"),

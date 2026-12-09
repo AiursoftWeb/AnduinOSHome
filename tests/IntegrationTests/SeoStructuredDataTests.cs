@@ -95,18 +95,6 @@ public class SeoStructuredDataTests : TestBase
             ("/Hardware", "CollectionPage")
         };
 
-        var recoveryHtml = await Http.GetStringAsync("/recovery");
-        var recoveryDocs = ExtractJsonLdDocuments(recoveryHtml);
-        Assert.AreEqual(2, recoveryDocs.Count, "Expected graph + FAQPage JSON-LD blocks on /recovery.");
-        var recoveryNodes = GetGraphNodes(recoveryDocs[0]);
-        var recoveryPage = FindNodeByType(recoveryNodes, "WebPage");
-        Assert.AreEqual("https://www.anduinos.com/recovery", recoveryPage.GetProperty("url").GetString());
-        _ = FindNodeByType(recoveryNodes, "Organization");
-        _ = FindNodeByType(recoveryNodes, "BreadcrumbList");
-        var recoveryFaqRoot = recoveryDocs[1].RootElement;
-        Assert.AreEqual("FAQPage", recoveryFaqRoot.GetProperty("@type").GetString());
-        Assert.AreEqual(5, recoveryFaqRoot.GetProperty("mainEntity").GetArrayLength());
-
         foreach (var (path, expectedType) in pageExpectations)
         {
             var html = await Http.GetStringAsync(path);
