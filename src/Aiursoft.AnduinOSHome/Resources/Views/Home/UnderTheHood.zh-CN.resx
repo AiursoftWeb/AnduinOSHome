@@ -18,6 +18,15 @@
   <data name="100% Open" xml:space="preserve">
     <value>100% 开放</value>
   </data>
+  <data name="14 verifiable engineering choices" xml:space="preserve">
+    <value>14 项可核验的工程决策</value>
+  </data>
+  <data name="8/8 rounds" xml:space="preserve">
+    <value>8/8 轮通过</value>
+  </data>
+  <data name="8/8 stress rounds" xml:space="preserve">
+    <value>8/8 轮压测通过</value>
+  </data>
   <data name="900+ Tests" xml:space="preserve">
     <value>900+ 项测试</value>
   </data>
@@ -30,59 +39,62 @@
   <data name="AnduinOS 2 installer guided storage and Btrfs partitioning view" xml:space="preserve">
     <value>AnduinOS 2 安装器引导式存储与 Btrfs 分区界面</value>
   </data>
-  <data name="AnduinOS 2 is not a theme layered over Ubuntu. Every core system choice—from our GTK4 native installer and Dracut live boot to desktop responsiveness protection, Secure Boot signing, and public third-party license manifests—is explained in plain language, backed by public source code, and paired with its honest boundaries." xml:space="preserve">
-    <value>AnduinOS 2 绝非给 Ubuntu 套一层主题。每一项核心系统决策——从原生 GTK4 安装器、Dracut Live 启动，到桌面流畅度保护、Secure Boot 签名链与公开的第三方许可清单——都用直白的语言讲清原理、附上公开源码链接，并诚实列出工程边界。</value>
-  </data>
   <data name="AnduinOS 2 native GTK4 + libadwaita installer welcome screen." xml:space="preserve">
     <value>AnduinOS 2 原生 GTK4 + libadwaita 安装器欢迎界面。</value>
   </data>
   <data name="AnduinOS 2 native GTK4 installer welcome screen" xml:space="preserve">
     <value>AnduinOS 2 原生 GTK4 安装器欢迎界面</value>
   </data>
+  <data name="AnduinOS 2 packages unmodified upstream uresourced 0.5.5 with a single standard /etc/uresourced.conf conffile and a toggle right in Control Panel—reserving active-session memory and CPU priority without forking the Linux kernel." xml:space="preserve">
+    <value>AnduinOS 2 直接打包未修改的上游 uresourced 0.5.5，仅使用单一标准配置文件 /etc/uresourced.conf 并在控制面板提供开关——在无需分叉 Linux 内核的前提下，为当前活动会话保留内存与 CPU 优先级。</value>
+  </data>
   <data name="AnduinOS 2 replaces legacy casper and initramfs-tools hooks with pure Dracut (anduinos-live-layers for Live ISO and AnduinOS To Go DD-mode USB boot, plus anduinos-dracut-migration for existing installations). Booting relies on maintainable, standard Linux boot modules instead of fragile one-off scripts." xml:space="preserve">
     <value>AnduinOS 2 用纯 Dracut 取代传统的 casper 与 initramfs-tools 钩子（anduinos-live-layers 负责 Live ISO 与 AnduinOS To Go DD 模式 USB 启动，anduinos-dracut-migration 负责既有系统的无痛迁移），依靠标准可维护的 Linux 启动模块而非脆弱的一次性脚本。</value>
   </data>
-  <data name="AnduinOS 2 ships GNOME on Wayland and does not include a legacy Xorg desktop session. Most older X11 apps run seamlessly through XWayland, but niche tools that strictly require a native Xorg session may not be supported." xml:space="preserve">
-    <value>AnduinOS 2 仅提供基于 Wayland 的 GNOME 桌面会话，不再包含传统 Xorg 桌面会话。绝大多数旧版 X11 应用可通过 XWayland 无缝运行，但强依赖原生 Xorg 会话的小众工具可能不受支持。</value>
+  <data name="AnduinOS keeps Ubuntu&apos;s upstream kernel alongside standard LZ4 zram swap defaults (anduinos-swap-config) and unmodified upstream uresourced—so upstream security patches arrive immediately without out-of-tree kernel maintenance drift." xml:space="preserve">
+    <value>AnduinOS 坚持沿用 Ubuntu 上游内核、标准 LZ4 zram 交换默认配置（anduinos-swap-config）与未修改的上游 uresourced——确保上游安全补丁第一时间送达，避免维护树外内核补丁的长期漂移。</value>
+  </data>
+  <data name="Architecture Ledger" xml:space="preserve">
+    <value>架构清单</value>
   </data>
   <data name="Architecture sections" xml:space="preserve">
     <value>架构章节导航</value>
   </data>
-  <data name="Automated unit &amp; planning tests in the native GTK4 installer" xml:space="preserve">
-    <value>原生 GTK4 安装器单元与规划层自动化测试</value>
+  <data name="Auditable" xml:space="preserve">
+    <value>可公开审计</value>
   </data>
   <data name="Backed by over 900 automated tests covering EFI/BIOS layouts, installation plan validation, filesystem presets, and locale/timezone setup." xml:space="preserve">
     <value>依托 900 余项自动化测试，覆盖 EFI/BIOS 布局、安装计划校验、文件系统预设与区域/时区配置。</value>
   </data>
-  <data name="Btrfs @root and @home separation, pre-DPKG snapshots, scheduled snapshots, online checksum scrub, and Pro&apos;s independent Recovery Environment (in development) turn system updates from a gamble into a reversible operation." xml:space="preserve">
-    <value>Btrfs @root 与 @home 分离、更新前（pre-DPKG）自动快照、定时快照、在线校验自愈（Scrub）以及开发中的 Pro 独立恢复环境，让系统更新从赌博变成可逆操作。</value>
+  <data name="Base kernel and library cadences track Ubuntu 26.04 LTS rather than an independent 50,000-package repository." xml:space="preserve">
+    <value>底层内核与核心库更新节奏紧跟 Ubuntu 26.04 LTS，而非另起炉灶维护数万个独立软件包。</value>
   </data>
-  <data name="Btrfs snapshots protect you from failed updates and accidental edits, and LUKS2 protects powered-off drives from physical theft. Neither can recover your files if a single SSD suffers sudden hardware failure—always maintain an independent external or cloud backup." xml:space="preserve">
-    <value>Btrfs 快照可防范更新失败与误操作，LUKS2 可在设备关机失窃时保护隐私；但两者都无法在单块固态硬盘突发物理损坏时救回文件——请务必保留独立的异地或外部备份。</value>
+  <data name="Boundaries" xml:space="preserve">
+    <value>边界说明</value>
   </data>
-  <data name="Built in the open." xml:space="preserve">
-    <value>完全透明地构建。</value>
+  <data name="Boundary" xml:space="preserve">
+    <value>工程边界</value>
   </data>
-  <data name="Built to earn enterprise trust." xml:space="preserve">
-    <value>经得起企业级审计与信任。</value>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs layout; optional ext4, XFS, and F2FS installations do not include Btrfs snapshot rollback." xml:space="preserve">
+    <value>Btrfs 快照与「New OS」出厂重置需要默认的 Btrfs 布局；选择 ext4、XFS 或 F2FS 时不包含 Btrfs 快照回滚。</value>
   </data>
-  <data name="Built to replace legacy scripts." xml:space="preserve">
-    <value>彻底告别老旧脚本拼装。</value>
+  <data name="Btrfs snapshots, online integrity scrub, and Pro&apos;s independent Recovery Environment." xml:space="preserve">
+    <value>Btrfs 快照、在线校验自愈，以及 Pro 独立恢复环境。</value>
   </data>
-  <data name="Clean core." xml:space="preserve">
-    <value>纯净内核与底座。</value>
+  <data name="Click any row to open details →" xml:space="preserve">
+    <value>点击任意条目在右侧展开详述 →</value>
   </data>
-  <data name="Compiling code, opening dozens of browser tabs, or running heavy disk I/O should never freeze your cursor. AnduinOS 2 packages unmodified upstream uresourced 0.5.5 with a single standard /etc/uresourced.conf conffile and a toggle right in Control Panel—reserving active-session memory and CPU priority while applying scoped systemd-oomd rules without forking the Linux kernel." xml:space="preserve">
-    <value>编译代码、开启数十个浏览器标签页或执行重度磁盘读写，都不该让鼠标卡死。AnduinOS 2 直接打包未修改的上游 uresourced 0.5.5，仅用单一标准配置文件 /etc/uresourced.conf 并在控制面板提供开关——在无需分叉 Linux 内核的前提下，为当前活动会话保留内存与 CPU 优先级，并配合精细作用域的 systemd-oomd 规则。</value>
+  <data name="Close details" xml:space="preserve">
+    <value>关闭详情</value>
   </data>
-  <data name="Compliance &amp; OSS" xml:space="preserve">
-    <value>合规与开源</value>
+  <data name="Compliance &amp; Boundaries" xml:space="preserve">
+    <value>合规与边界</value>
   </data>
-  <data name="Compliance &amp; upstream stewardship" xml:space="preserve">
-    <value>合规与上游协作</value>
+  <data name="Compliance &amp; Limits" xml:space="preserve">
+    <value>合规与边界</value>
   </data>
-  <data name="Continue exploring" xml:space="preserve">
-    <value>继续探索</value>
+  <data name="Core &amp; Packaging" xml:space="preserve">
+    <value>核心与打包</value>
   </data>
   <data name="Creates an out-of-the-box Btrfs layout separating system (@root) and personal files (@home) with configurable Zstd compression (Zstd 3 default), and pins clean New OS factory snapshots for both @root and @home on new Btrfs installations." xml:space="preserve">
     <value>开箱即用创建系统（@root）与个人文件（@home）分离的 Btrfs 子卷布局，支持可选 Zstd 压缩（默认 Zstd 3），并在全新 Btrfs 安装完成后为 @root 与 @home 锁定干净的「New OS」出厂快照。</value>
@@ -96,23 +108,17 @@
   <data name="Disk partitioning is the highest-stakes moment in any OS setup. Our installer separates planning from execution: it inspects drives read-only, surfaces clear disk geometry and filesystem choices (Btrfs by default, ext4 optional, plus XFS and F2FS in advanced manual mode), and only commits changes after final confirmation." xml:space="preserve">
     <value>磁盘分区是安装操作系统时风险最高的一步。我们的安装器将规划与执行彻底分离：先只读扫描硬盘、清晰展示磁盘拓扑与文件系统选项（默认 Btrfs、可选 ext4，高级手动模式另提供 XFS 与 F2FS），仅在你最终确认后才真正写入。</value>
   </data>
-  <data name="Dive into Btrfs snapshots, automatic file system self-healing, and AnduinOS 2 Pro&apos;s independent Recovery Environment—or download the free ISO today." xml:space="preserve">
-    <value>深入了解 Btrfs 快照、文件系统自动自愈与 AnduinOS 2 Pro 独立恢复环境，或立即下载免费的 AnduinOS 2 ISO。</value>
-  </data>
   <data name="Documented Secure Boot &amp; signed GRUB trust chain" xml:space="preserve">
     <value>透明的 Secure Boot 与 GRUB 签名信任链</value>
-  </data>
-  <data name="Done by the book." xml:space="preserve">
-    <value>恪守规范，不走捷径。</value>
   </data>
   <data name="Download AnduinOS 2" xml:space="preserve">
     <value>下载 AnduinOS 2</value>
   </data>
+  <data name="Dracut Live &amp; Boot" xml:space="preserve">
+    <value>Dracut Live 与引导</value>
+  </data>
   <data name="Dracut Live &amp; layered boot" xml:space="preserve">
     <value>Dracut Live 与现代分层启动</value>
-  </data>
-  <data name="Engineered without shortcuts." xml:space="preserve">
-    <value>每一层都扎实用心。</value>
   </data>
   <data name="Engineering Transparency" xml:space="preserve">
     <value>工程透明度</value>
@@ -120,68 +126,95 @@
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), and GRUB verifies the Pro Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
     <value>每个 ISO 均公布 SHA-256 校验和，每个 AnduinOS 软件包均经签名并由 APT 校验。Secure Boot 信任链严格遵循：上游微软签名的 Ubuntu shim → 本地 MOK 签名的 AnduinOS GRUB（sbsign）→ 官方签名的 Ubuntu 内核（本地 DKMS 驱动模块由同一 MOK 签名）；Pro 恢复环境在启动前还由 GRUB 通过 OpenPGP（SHA256SUMS.sig）验签。</value>
   </data>
-  <data name="Every engineering decision involves trade-offs. We would rather tell you the exact limits upfront than let you discover them on a production machine." xml:space="preserve">
-    <value>任何工程设计都伴随着取舍。我们宁愿一开始就把边界讲清楚，也不愿让你在生产环境里踩坑后才发现。</value>
+  <data name="Every install" xml:space="preserve">
+    <value>全部安装</value>
   </data>
-  <data name="Every step stays legible." xml:space="preserve">
-    <value>每一步都清晰可见。</value>
+  <data name="Every system choice in AnduinOS 2, distilled to a single line. Click any row for full specs, boundaries, and GitHub source." xml:space="preserve">
+    <value>将 AnduinOS 2 的每一项底层工程决策浓缩为一行。点击任意条目，右侧展开完整原理、边界与 GitHub 源码。</value>
+  </data>
+  <data name="Every system choice in AnduinOS 2, distilled to a single line—with full specs, boundaries, and GitHub source one click away." xml:space="preserve">
+    <value>将 AnduinOS 2 的每一项底层工程决策浓缩为一行——点击即可查看完整原理、工程边界与 GitHub 源码。</value>
   </data>
   <data name="Explore AnduinOS 2 Pro" xml:space="preserve">
     <value>了解 AnduinOS 2 Pro</value>
   </data>
-  <data name="Explore Safe Rollback &amp; Recovery" xml:space="preserve">
-    <value>了解安全回滚与系统恢复</value>
+  <data name="Foreground Protection" xml:space="preserve">
+    <value>前台流畅度保护</value>
   </data>
-  <data name="Explore the architecture" xml:space="preserve">
-    <value>探索底层架构</value>
-  </data>
-  <data name="First 5 minutes, rebuilt from scratch" xml:space="preserve">
-    <value>从安装的前 5 分钟起彻底重构</value>
-  </data>
-  <data name="Foreground window P95 latency" xml:space="preserve">
-    <value>前台窗口 P95 延迟</value>
-  </data>
-  <data name="Foreground window latency in 8-round GNOME VM stress tests" xml:space="preserve">
-    <value>内部 8 轮 GNOME 虚拟机压力测试下的前台窗口延迟</value>
+  <data name="Foreground window P95 (20.2 ms → 15.3 ms, 4/4 VM pairs)" xml:space="preserve">
+    <value>前台窗口 P95（20.2 ms → 15.3 ms，4/4 组 VM 对照下降）</value>
   </data>
   <data name="Free AnduinOS 2 ships with zero first-party OS telemetry, no advertising IDs, no account requirement, and no online activation. Optional AnduinOS 2 Pro uses strictly user-initiated, one-time online activation (licenses.anduinos.com) to issue a locally signed offline license—with no background telemetry, no periodic phone-home daemon, and no desktop watermark." xml:space="preserve">
     <value>免费版 AnduinOS 2 不含任何第一方操作系统遥测、广告 ID，也无需注册账号或联网激活。可选的 AnduinOS 2 Pro 仅在你主动触发时通过 licenses.anduinos.com 完成一次性在线激活并签发本地离线许可文件——无后台遥测、无定期联网校验守护进程、无桌面水印。</value>
   </data>
-  <data name="GTK4 Installer" xml:space="preserve">
+  <data name="Free OS needs zero account/activation; Pro activates once on demand." xml:space="preserve">
+    <value>免费版零账号零激活；Pro 版仅在用户主动操作时一次性激活。</value>
+  </data>
+  <data name="Full-disk encryption decoupled from licensing; never locks out data." xml:space="preserve">
+    <value>全盘加密与商业授权彻底解耦，任何情况下绝不锁死本地数据。</value>
+  </data>
+  <data name="GPLv3 first-party code + full ISO package &amp; SPDX license manifests." xml:space="preserve">
+    <value>第一方代码采用 GPLv3，公开正式 ISO 全量软件包与 SPDX 许可清单。</value>
+  </data>
+  <data name="GTK4 Native Installer" xml:space="preserve">
     <value>GTK4 原生安装器</value>
+  </data>
+  <data name="Ground-up GTK4 + libadwaita setup; planner separated from executor." xml:space="preserve">
+    <value>从零构建 GTK4 + libadwaita 安装器，规划与特权执行彻底解耦。</value>
   </data>
   <data name="Guided disk selection with explicit storage visibility before any disk write occurs." xml:space="preserve">
     <value>在写入任何数据前清晰展示磁盘与分区布局的引导式存储选择界面。</value>
   </data>
-  <data name="Honest Boundaries" xml:space="preserve">
-    <value>诚实边界</value>
+  <data name="Honest Engineering Limits" xml:space="preserve">
+    <value>坦诚的工程边界</value>
   </data>
   <data name="Honest engineering boundaries." xml:space="preserve">
     <value>我们把边界也讲透。</value>
   </data>
-  <data name="How AnduinOS 2 is engineered underneath—every architectural decision explained in plain language with public GitHub source links and honest engineering boundaries." xml:space="preserve">
-    <value>深入 AnduinOS 2 的工程底层——每一项核心架构设计都用大白话讲清原理，附带公开 GitHub 源码链接并诚实列出技术边界。</value>
+  <data name="ISO &amp; installed" xml:space="preserve">
+    <value>ISO 与已装系统</value>
   </data>
-  <data name="ISO builder, native .deb packages &amp; Apkg toolchain on GitHub" xml:space="preserve">
-    <value>ISO 构建系统、原生 .deb 包与 Apkg 工具链全部公开于 GitHub</value>
+  <data name="ISO builder, native .deb definitions, and Apkg toolchain on GitHub." xml:space="preserve">
+    <value>ISO 构建系统、原生 .deb 定义与 Apkg 工具链全部公开于 GitHub。</value>
   </data>
-  <data name="In all 8 internal stress rounds, systemd-oomd terminated the background memory workload while keeping the active desktop and terminal alive with a GNOME notification." xml:space="preserve">
-    <value>全部 8 轮内部压力测试中，systemd-oomd 均精准终止后台内存失控任务，保持当前桌面与原终端继续运行，并由 GNOME 弹出内存不足提示。</value>
+  <data name="ISO, .deb &amp; Apkg" xml:space="preserve">
+    <value>ISO、.deb 与 Apkg</value>
+  </data>
+  <data name="Inspect" xml:space="preserve">
+    <value>查看详情</value>
   </data>
   <data name="Inspects drives read-only before any write—surfacing existing Windows EFI loaders and BitLocker-protected partitions, validating immutable installation plans, and never formatting a reused EFI System Partition." xml:space="preserve">
     <value>在写入磁盘前以只读方式检测硬盘——识别既有 Windows EFI 引导与 BitLocker 加密分区，校验不可变安装计划，且绝不格式化复用的 EFI 系统分区。</value>
   </data>
+  <data name="Installer &amp; Boot" xml:space="preserve">
+    <value>安装与引导</value>
+  </data>
   <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla&apos;s IP &amp; Trademark counsel covering both free distribution and Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla endorsement; enterprise auditors may request verification via leadership@aiursoft.com." xml:space="preserve">
     <value>我们不搞未经许可的私自二次打包，也不强塞 Snap 封装：AnduinOS 在获得 Mozilla 知识产权与商标法务书面邮件许可的前提下，通过 firefox-anduinos 分发未修改的 Mozilla 官方上游 Firefox .deb 二进制包，涵盖免费版在线分发与 Pro 离线更新包（同时保留所有用户的免费在线更新通道）。该许可不构成 Mozilla 官方背书；企业审计方如需核验，请联系 leadership@aiursoft.com。</value>
   </data>
-  <data name="Internal 8-round GNOME VM stress tests: 20.2 ms down to 15.3 ms (lower in 4/4 test pairs under fixed CPU, memory, and disk I/O contention)." xml:space="preserve">
-    <value>内部 8 轮 GNOME 虚拟机固定压力测试：20.2 ms 降至 15.3 ms（在 CPU、内存与磁盘 I/O 混合争抢下 4/4 组对照均下降）。</value>
+  <data name="Internal OOM rounds protected desktop &amp; terminal" xml:space="preserve">
+    <value>内部 OOM 压测全数保护桌面与原终端</value>
   </data>
   <data name="Key engineering metrics" xml:space="preserve">
     <value>核心工程指标</value>
   </data>
+  <data name="LUKS2 Disk Encryption" xml:space="preserve">
+    <value>LUKS2 全盘加密</value>
+  </data>
   <data name="LUKS2 disk encryption (Pro · In development)" xml:space="preserve">
     <value>LUKS2 全盘加密（Pro · 开发中）</value>
+  </data>
+  <data name="LUKS2 protects powered-off drives from physical theft; it is not an off-device backup. Always store your recovery key separately and maintain external backups." xml:space="preserve">
+    <value>LUKS2 仅在设备关机时防范物理失窃，不能替代异地备份。请务必妥善离线保存恢复密钥，并保留独立外部备份。</value>
+  </data>
+  <data name="Machine-local MOK signing is a documented trade-off compared to an offline distribution key, and custom out-of-tree modules you build yourself must also be signed with your enrolled key." xml:space="preserve">
+    <value>相比离线发行版签名密钥，本机 MOK 签名是一项已明确记录的安全权衡；自行编译的树外内核模块也需使用已注册密钥签名。</value>
+  </data>
+  <data name="Machine-local MOK signing: signing native GRUB and DKMS modules with a local MOK is a documented trade-off compared to an offline distro signing key." xml:space="preserve">
+    <value>本机 MOK 签名：使用本机 MOK 为原生 GRUB 与 DKMS 模块签名，是相比离线发行版签名密钥的一项已公开记录的安全权衡。</value>
+  </data>
+  <data name="Methodology note" xml:space="preserve">
+    <value>测试口径说明</value>
   </data>
   <data name="Most distributions still wrap aging installers or patched shell scripts. For AnduinOS 2, we built a dedicated GTK4 and libadwaita installer from the ground up with an unprivileged planner separated from a privileged fixed executor—so disk planning, Btrfs layout, and boot setup stay legible and auditable." xml:space="preserve">
     <value>许多发行版仍在沿用老旧安装器或修补过的 Shell 脚本。为 AnduinOS 2，我们从零构建了专属的 GTK4 + libadwaita 原生安装器，将非特权规划界面与特权固定执行器彻底解耦——让磁盘规划、Btrfs 布局与引导配置全程清晰、可审计。</value>
@@ -189,65 +222,89 @@
   <data name="Mozilla-reviewed native Firefox distribution" xml:space="preserve">
     <value>经 Mozilla 法务审阅许可的 Firefox 原生分发</value>
   </data>
+  <data name="Native Firefox Packaging" xml:space="preserve">
+    <value>原生 Firefox 打包</value>
+  </data>
+  <data name="Native GTK4 installer" xml:space="preserve">
+    <value>GTK4 原生安装器</value>
+  </data>
+  <data name="Next item" xml:space="preserve">
+    <value>下一项</value>
+  </data>
+  <data name="No kernel fork; standard LZ4 zram + rapid upstream CVE patches." xml:space="preserve">
+    <value>不分叉内核，搭配标准 LZ4 zram，第一时间同步上游安全补丁。</value>
+  </data>
   <data name="No surprise partition wipes." xml:space="preserve">
     <value>绝不悄悄清空你的硬盘。</value>
+  </data>
+  <data name="Not an off-device backup: Btrfs snapshots and LUKS2 cannot recover data from sudden SSD hardware failure—always keep independent external or cloud backups." xml:space="preserve">
+    <value>不替代异地备份：Btrfs 快照与 LUKS2 均无法应对硬盘物理损坏，请始终为重要数据维护独立外置或云端备份。</value>
+  </data>
+  <data name="Open Apkg Pipeline" xml:space="preserve">
+    <value>开源 Apkg 构建链</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
     <value>除另有说明外，我们的第一方代码全部采用 GPLv3 协议，第三方组件保留其各自上游许可证。OSS.md 公开了第三方 SPDX 许可声明与完整的正式版 ISO 软件包清单，并与 AnduinOS-Packages 发布标签及 .aosproj 源码锁定配置一一对应。法务、安全与合规团队可直接联系 AIURSOFT LIMITED：leadership@aiursoft.com。</value>
   </data>
-  <data name="Predictable storage &amp; installation" xml:space="preserve">
-    <value>可预期的存储与安装体验</value>
+  <data name="Predictable Storage" xml:space="preserve">
+    <value>可预期磁盘规划</value>
+  </data>
+  <data name="Previous item" xml:space="preserve">
+    <value>上一项</value>
+  </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="Pro · In dev" xml:space="preserve">
+    <value>Pro · 开发中</value>
+  </data>
+  <data name="Pro · In development" xml:space="preserve">
+    <value>Pro · 开发中</value>
+  </data>
+  <data name="Public OSS.md Inventory" xml:space="preserve">
+    <value>公开 OSS.md 清单</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>公开源码与第三方开源许可清单</value>
   </data>
-  <data name="Read OSS.md &amp; source" xml:space="preserve">
-    <value>查阅 OSS.md 与源码</value>
+  <data name="Pure Dracut replaces casper/initramfs-tools; supports To Go USB." xml:space="preserve">
+    <value>纯 Dracut 取代 casper 与 initramfs-tools，支持 To Go 便携 U 盘。</value>
   </data>
-  <data name="Read our Privacy Policy" xml:space="preserve">
-    <value>阅读隐私政策</value>
+  <data name="Read OSS.md ↗" xml:space="preserve">
+    <value>查看 OSS.md ↗</value>
   </data>
-  <data name="Real open-source distributions respect trademarks, licenses, and upstream engineers. We publish complete third-party inventories and work directly with upstream rightsholders." xml:space="preserve">
-    <value>真正的开源发行版尊重商标、许可证与上游工程师。我们公开完整的第三方软件与许可清单，并与上游权利方直接沟通合规事宜。</value>
+  <data name="Read-only disk scan; Btrfs default (Zstd 3), ext4, manual XFS/F2FS." xml:space="preserve">
+    <value>只读扫描硬盘；默认 Btrfs（Zstd 3），可选 ext4 与手动 XFS/F2FS。</value>
   </data>
   <data name="Responsiveness" xml:space="preserve">
     <value>高负载流畅度</value>
   </data>
-  <data name="Reversible updates built into storage" xml:space="preserve">
-    <value>内嵌于存储层的可逆更新</value>
+  <data name="Reviewed" xml:space="preserve">
+    <value>法务已审阅</value>
   </data>
   <data name="Safe Rollback &amp; Recovery" xml:space="preserve">
     <value>安全回滚与系统恢复</value>
   </data>
-  <data name="Scoped OOM stress rounds" xml:space="preserve">
-    <value>定向 OOM 压力验证</value>
+  <data name="Scoped OOM Policy" xml:space="preserve">
+    <value>精细作用域 OOM 策略</value>
   </data>
   <data name="Scoped PSI OOM policy" xml:space="preserve">
     <value>精细作用域 PSI OOM 策略</value>
   </data>
-  <data name="Secure Boot &amp; machine-local MOK signing" xml:space="preserve">
-    <value>Secure Boot 与本机 MOK 签名权衡</value>
+  <data name="Scoped PSI on app.slice &amp; background.slice" xml:space="preserve">
+    <value>仅对 app.slice 与 background.slice 启用 PSI</value>
   </data>
-  <data name="Secure Boot uses guided one-time MOK enrollment so your machine signs AnduinOS&apos;s native GRUB and local DKMS modules while keeping Ubuntu&apos;s officially signed kernels. Machine-local MOK signing is a documented trade-off compared to an offline distribution key, and custom out-of-tree modules you build yourself must also be signed with your enrolled key." xml:space="preserve">
-    <value>Secure Boot 通过一次性 MOK 注册引导，使本机能够为 AnduinOS 原生 GRUB 与本地 DKMS 驱动模块签名，同时继续使用官方签名的 Ubuntu 内核。相比离线发行版签名密钥，本机 MOK 签名是一项已明确记录的安全权衡；如果你自行编译其他树外内核模块，也需要使用已注册的密钥签名。</value>
+  <data name="Secure Boot Trust Chain" xml:space="preserve">
+    <value>Secure Boot 信任链</value>
   </data>
   <data name="Security &amp; Privacy" xml:space="preserve">
     <value>安全与隐私</value>
   </data>
-  <data name="Security should be auditable—not hidden behind marketing slogans. Every layer from download checksums to Secure Boot and disk encryption has clear cryptographic boundaries." xml:space="preserve">
-    <value>安全必须经得起审计，而不是藏在营销口号背后。从下载校验值到 Secure Boot 与全盘加密，每一层都有清晰可验证的密码学边界。</value>
+  <data name="See how updates stay reversible." xml:space="preserve">
+    <value>了解系统更新如何做到可逆。</value>
   </data>
-  <data name="Security, cryptography &amp; privacy" xml:space="preserve">
-    <value>安全、密码学与隐私</value>
-  </data>
-  <data name="See how AnduinOS 2 keeps" xml:space="preserve">
-    <value>看看 AnduinOS 2 如何做到</value>
-  </data>
-  <data name="See how Btrfs @root &amp; @home protect your updates" xml:space="preserve">
-    <value>了解 Btrfs @root 与 @home 如何保护每次更新</value>
-  </data>
-  <data name="Signed APT + Flatpak (Flathub) with snapd blocked by default" xml:space="preserve">
-    <value>签名 APT + Flatpak (Flathub)，默认屏蔽 snapd</value>
+  <data name="Signed APT + Flatpak" xml:space="preserve">
+    <value>签名 APT + Flatpak</value>
   </data>
   <data name="Signing Architecture" xml:space="preserve">
     <value>签名架构文档</value>
@@ -255,17 +312,26 @@
   <data name="Snapd is blocked by default via anduinos-no-snapd (APT Pin-Priority: -10 plus package Conflicts/Replaces, without deleting any existing user Snap data). Core system components and CLI tools come from standard signed APT .deb packages, while desktop apps ship cleanly through Flatpak and Flathub." xml:space="preserve">
     <value>通过 anduinos-no-snapd 默认屏蔽 snapd（APT Pin-Priority: -10 配合软件包 Conflicts/Replaces，且不删除已有用户的 Snap 数据）。核心系统组件与命令行工具全部来自标准签名 APT .deb 包，桌面应用通过 Flatpak 与 Flathub 干净分发。</value>
   </data>
-  <data name="Snapshots &amp; encryption are not off-device backups" xml:space="preserve">
-    <value>快照与加密不能替代异地备份</value>
+  <data name="Standard systemd drop-ins monitor user app.slice and background.slice at 80% memory PSI for 20 seconds, cancelling overly broad root/user@ monitoring. In all 8 internal stress rounds, systemd-oomd terminated the background memory workload while keeping the active desktop and terminal alive with a GNOME notification." xml:space="preserve">
+    <value>标准 systemd drop-in 仅对用户 app.slice 与 background.slice 按 80% 内存 PSI / 20 秒监控，取消过宽的 root/user@ 祖先监控。全部 8 轮内部压测中，systemd-oomd 均精准终止后台内存失控任务，保持桌面与原终端正常运行，并由 GNOME 弹出提示。</value>
   </data>
-  <data name="Standard systemd drop-ins monitor user app.slice and background.slice at 80% memory PSI for 20 seconds, cancelling overly broad root/user@ monitoring." xml:space="preserve">
-    <value>标准 systemd drop-in 仅对用户 app.slice 与 background.slice 按 80% 内存 PSI / 20 秒执行监控，取消过宽的 root/user@ 祖先监控。</value>
+  <data name="Stress measurements above are from internal 8-round GNOME VM stress tests under fixed CPU, memory, and disk I/O contention. Architecture and policy details are documented in ARCHITECTURE.md." xml:space="preserve">
+    <value>上述压测数据来自内部 8 轮 GNOME 虚拟机固定 CPU/内存/磁盘 I/O 混合争抢测试。架构与策略细节详见 ARCHITECTURE.md。</value>
   </data>
-  <data name="System architecture" xml:space="preserve">
-    <value>系统核心架构</value>
+  <data name="Technical details" xml:space="preserve">
+    <value>技术详情</value>
   </data>
-  <data name="Ubuntu 26.04 LTS base—not an independent distro" xml:space="preserve">
-    <value>基于 Ubuntu 26.04 LTS——而非另起炉灶的独立发行版</value>
+  <data name="Terms of Service" xml:space="preserve">
+    <value>服务条款</value>
+  </data>
+  <data name="Trade-off" xml:space="preserve">
+    <value>权衡说明</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu&apos;s kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS 底座：我们主动继承 Ubuntu 的内核、核心库与安全更新，不另行维护 50,000 个独立软件包仓库。</value>
+  </data>
+  <data name="Ubuntu LTS base, Wayland-only, local MOK trade-off, not a backup." xml:space="preserve">
+    <value>Ubuntu LTS 底座、纯 Wayland、本机 MOK 权衡、不替代异地备份。</value>
   </data>
   <data name="Under the Hood" xml:space="preserve">
     <value>底层架构与工程透明</value>
@@ -273,52 +339,52 @@
   <data name="Under the hood of AnduinOS 2: ground-up GTK4 native installer, zero Snap, Dracut live boot, desktop responsiveness protection, Secure Boot &amp; LUKS2 architecture, zero first-party OS telemetry, Mozilla-reviewed Firefox packaging, and public OSS.md package manifests." xml:space="preserve">
     <value>深入 AnduinOS 2 底层架构：从零打造的 GTK4 原生安装器、零 Snap、Dracut Live 启动、桌面流畅度保护、Secure Boot 与 LUKS2 架构、零第一方系统遥测、经 Mozilla 审阅许可的 Firefox 原生打包，以及公开的 OSS.md 软件包与许可清单。</value>
   </data>
+  <data name="Under the hood." xml:space="preserve">
+    <value>底层架构。</value>
+  </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO build pipeline private, AnduinOS opens the entire chain: ISO definitions, native package sources, and our declarative Apkg build toolchain are all inspectable on GitHub." xml:space="preserve">
     <value>许多桌面发行版只公开零散软件源码却把 ISO 构建流程藏在幕后；AnduinOS 则将整条链路全部公开——ISO 构建定义、原生软件包源码以及声明式 Apkg 工具链均可在 GitHub 上逐行审阅。</value>
   </data>
-  <data name="Verifiable trust." xml:space="preserve">
-    <value>经得起验证的信任。</value>
+  <data name="Unmodified Mozilla .deb binaries with written Mozilla legal permission." xml:space="preserve">
+    <value>经 Mozilla 法务书面许可分发未修改的官方原生 Firefox .deb 包。</value>
   </data>
-  <data name="Wayland-only desktop session" xml:space="preserve">
-    <value>纯 Wayland 桌面会话</value>
+  <data name="Unmodified uresourced 0.5.5 keeps active windows responsive under load." xml:space="preserve">
+    <value>未修改的上游 uresourced 0.5.5，重负载下保护活动窗口流畅响应。</value>
   </data>
-  <data name="We deliberately inherit Ubuntu&apos;s kernels, core libraries, and upstream security patches instead of maintaining a separate 50,000-package repository. That gives you rapid CVE turnaround and Ubuntu software compatibility, while tying base package cadences to Ubuntu LTS." xml:space="preserve">
-    <value>我们主动沿用 Ubuntu 的内核、核心基础库与上游安全补丁，而不是自己维护五万个软件包的孤岛仓库。这让你第一时间拿到 CVE 安全修复并保持极佳生态兼容性，同时基础组件节奏也与 Ubuntu LTS 保持同步。</value>
+  <data name="Upstream Ubuntu Kernel" xml:space="preserve">
+    <value>上游 Ubuntu 内核</value>
   </data>
-  <data name="We keep the Ubuntu 26.04 LTS foundation close for fast security patches and hardware support, while modernizing packaging, live boot, and reproducible build tooling." xml:space="preserve">
-    <value>我们紧密依托 Ubuntu 26.04 LTS 获取及时安全补丁与硬件支持，同时在打包体系、Live 启动与可复现构建工具链上全面现代化。</value>
+  <data name="Upstream shim &amp; kernels; local MOK signs AnduinOS GRUB &amp; DKMS." xml:space="preserve">
+    <value>沿用上游 shim 与内核；本机 MOK 签名 AnduinOS GRUB 与 DKMS 模块。</value>
   </data>
-  <data name="Where we draw the line" xml:space="preserve">
-    <value>把话说在前面</value>
+  <data name="Wayland-only desktop session: GNOME runs on Wayland without a legacy Xorg session. Most X11 apps work via XWayland, but niche Xorg-only tools may not be supported." xml:space="preserve">
+    <value>纯 Wayland 桌面会话：默认运行 GNOME Wayland，不包含传统 Xorg 会话。绝大多数 X11 应用可通过 XWayland 运行，但极少数强依赖原生 Xorg 的工具可能不受支持。</value>
   </data>
-  <data name="Why we don&apos;t fork the kernel: AnduinOS keeps Ubuntu&apos;s upstream kernel alongside standard LZ4 zram swap defaults (anduinos-swap-config) and unmodified upstream uresourced—so upstream security patches arrive immediately without out-of-tree kernel maintenance drift. Design details are documented in ARCHITECTURE.md; stress measurements above are from internal QA runs." xml:space="preserve">
-    <value>为什么不分叉内核：AnduinOS 坚持沿用 Ubuntu 上游内核、标准 LZ4 zram 交换默认配置（anduinos-swap-config）与未修改的上游 uresourced——确保上游安全补丁第一时间送达，避免维护树外内核补丁的长期漂移。架构设计详见 ARCHITECTURE.md，上述压测数据来自内部 QA 实测。</value>
+  <data name="Why we don&apos;t fork the kernel" xml:space="preserve">
+    <value>为什么不分叉内核</value>
   </data>
-  <data name="Your desktop stays smooth," xml:space="preserve">
-    <value>哪怕内存与 CPU 满载，</value>
+  <data name="Window latency (VM)" xml:space="preserve">
+    <value>窗口延迟（VM 压测）</value>
+  </data>
+  <data name="Zero OS Telemetry" xml:space="preserve">
+    <value>零系统遥测</value>
   </data>
   <data name="Zero Snap" xml:space="preserve">
     <value>零 Snap</value>
   </data>
-  <data name="Zero Snap &amp; Dracut" xml:space="preserve">
-    <value>零 Snap 与 Dracut</value>
-  </data>
   <data name="Zero Snap by design" xml:space="preserve">
     <value>架构级零 Snap</value>
-  </data>
-  <data name="Zero bloatware surprises." xml:space="preserve">
-    <value>告别冗余与暗箱。</value>
   </data>
   <data name="Zero first-party OS telemetry &amp; transparent activation" xml:space="preserve">
     <value>零第一方系统遥测与透明激活机制</value>
   </data>
-  <data name="Zero surveillance." xml:space="preserve">
-    <value>零后台监控。</value>
+  <data name="Zero shortcuts." xml:space="preserve">
+    <value>不走捷径。</value>
   </data>
-  <data name="even when memory and CPU are maxed out." xml:space="preserve">
-    <value>桌面依然丝滑响应。</value>
+  <data name="snapd blocked via APT Pin-Priority -10; signed APT + Flatpak." xml:space="preserve">
+    <value>通过 APT Pin-Priority -10 默认屏蔽 snapd，采用签名 APT 与 Flatpak。</value>
   </data>
-  <data name="every update reversible." xml:space="preserve">
-    <value>让每一次更新都可逆、不怕更挂。</value>
+  <data name="systemd-oomd targets app.slice &amp; background.slice at 80% PSI / 20s." xml:space="preserve">
+    <value>systemd-oomd 仅对 app.slice 与 background.slice 执行 80% PSI / 20 秒监控。</value>
   </data>
 </root>

@@ -538,6 +538,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/under-the-hood\">", html, StringComparison.Ordinal);
         Assert.Contains("css/showcase.css", html, StringComparison.Ordinal);
         Assert.Contains("js/showcase.js", html, StringComparison.Ordinal);
+        Assert.Contains("data-sc-drawer", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"firefox\"", html, StringComparison.Ordinal);
         Assert.Contains("GTK4", decoded, StringComparison.Ordinal);
         Assert.Contains("Zero Snap", decoded, StringComparison.Ordinal);
         Assert.Contains("Dracut", decoded, StringComparison.Ordinal);
@@ -578,6 +580,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/recovery\">", html, StringComparison.Ordinal);
         Assert.Contains("css/showcase.css", html, StringComparison.Ordinal);
         Assert.Contains("js/showcase.js", html, StringComparison.Ordinal);
+        Assert.Contains("data-sc-drawer", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"pro-env\"", html, StringComparison.Ordinal);
         Assert.Contains("Updates you can undo.", decoded, StringComparison.Ordinal);
         Assert.Contains("@root", decoded, StringComparison.Ordinal);
         Assert.Contains("@home", decoded, StringComparison.Ordinal);

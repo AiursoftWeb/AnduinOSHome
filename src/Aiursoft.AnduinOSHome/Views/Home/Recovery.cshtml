@@ -3,8 +3,8 @@
 <vc:marketing-navbar></vc:marketing-navbar>
 
 <div class="aos-showcase aos-showcase--recovery">
-    <section class="sc-hero" id="rec-overview" aria-labelledby="rec-heading">
-        <div class="sc-container sc-hero-inner">
+    <header class="sc-hero" id="rec-overview" aria-labelledby="rec-heading">
+        <div class="sc-container">
             <div class="sc-hero-grid">
                 <div>
                     <p class="sc-eyebrow">
@@ -13,420 +13,437 @@
                     </p>
                     <h1 id="rec-heading">
                         @Localizer["Updates you can undo."]<br>
-                        <span>@Localizer["A desktop that bounces back."]</span>
+                        <span>@Localizer["Personal files stay put."]</span>
                     </h1>
                     <p class="sc-hero-lead">
-                        @Localizer["Updating your computer should never feel like a gamble. AnduinOS 2 automatically snapshots your system before updates, keeps your personal files separate from OS files, checks storage integrity quietly in the background, and—with AnduinOS 2 Pro—adds an independent Recovery Environment that can restore your desktop even when it won't boot."]
+                        @Localizer["Automatic Btrfs snapshots, separated @root and @home, background checksum scrub, and Pro's independent Recovery Environment. Click any item to inspect."]
                     </p>
-                    <div class="sc-hero-actions">
-                        <a class="sc-btn sc-btn--light" href="#rec-how">
-                            @Localizer["See how rollback works"]
-                            <i data-lucide="arrow-right" aria-hidden="true"></i>
-                        </a>
-                        <a class="sc-btn sc-btn--ghost" href="#rec-compare">
-                            @Localizer["Compare Free vs Pro"]
-                        </a>
-                    </div>
+                    <nav class="sc-jump-nav" aria-label="@Localizer["Recovery sections"]">
+                        <a href="#rec-free">@Localizer["Free AnduinOS 2"]</a>
+                        <a href="#rec-pro">@Localizer["Pro Recovery"]</a>
+                        <a href="#rec-compare">@Localizer["Free vs Pro"]</a>
+                        <a href="#rec-faq">@Localizer["Limits & FAQ"]</a>
+                    </nav>
                 </div>
 
                 <div>
-                    <figure class="sc-frame">
+                    <button type="button" class="sc-shot-btn" data-detail-id="pro-env" style="width: 100%;">
                         <img src="~/images/pro/recovery-preview.png" width="1280" height="800" fetchpriority="high"
                              alt="@Localizer["AnduinOS Recovery Environment showing a system snapshot and the Roll Back action"]">
+                        <div class="sc-shot-meta">
+                            <strong>@Localizer["Independent Recovery Environment (Pro · Dev)"]</strong>
+                            <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sc-flow-strip" data-showcase-reveal>
+                <button type="button" class="sc-flow-pill" data-detail-id="pre-dpkg">
+                    <div>
+                        <span class="sc-flow-num">01</span>
+                        <span class="sc-flow-title">@Localizer["Snapshot"]</span>
+                        <span class="sc-flow-sub">@Localizer["Auto before DPKG updates"]</span>
+                    </div>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="sc-flow-pill" data-detail-id="split">
+                    <div>
+                        <span class="sc-flow-num">02</span>
+                        <span class="sc-flow-title">@Localizer["Separate"]</span>
+                        <span class="sc-flow-sub">@Localizer["@root OS · @home files"]</span>
+                    </div>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="sc-flow-pill" data-detail-id="pro-env">
+                    <div>
+                        <span class="sc-flow-num">03</span>
+                        <span class="sc-flow-title">@Localizer["Roll Back"]</span>
+                        <span class="sc-flow-sub">@Localizer["Desktop or boot-time RE"]</span>
+                    </div>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="sc-gallery" data-showcase-reveal>
+                <button type="button" class="sc-shot-btn" data-detail-id="split">
+                    <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy"
+                         alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
+                    <div class="sc-shot-meta">
+                        <strong>@Localizer["Disk Snapshots Manager"]</strong>
+                        <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </button>
+                <button type="button" class="sc-shot-btn" data-detail-id="retention">
+                    <img src="~/images/showcase/snapshots-scheduled.png" width="1280" height="720" loading="lazy"
+                         alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
+                    <div class="sc-shot-meta">
+                        <strong>@Localizer["Retention & 40 GiB Floor"]</strong>
+                        <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="sc-container">
+        <div class="sc-ledger-hint">
+            <span><strong>@Localizer["Protection Ledger"]</strong> · @Localizer["Click any row for technical specs & boundaries"]</span>
+            <span>@Localizer["Details open on the right →"]</span>
+        </div>
+
+        <div class="sc-ledger-stack">
+            <!-- Group 1: Free AnduinOS 2 -->
+            <section class="sc-ledger-group" id="rec-free" aria-labelledby="rec-g-free" data-showcase-reveal>
+                <div class="sc-ledger-head">
+                    <h2 id="rec-g-free">@Localizer["Included in Free AnduinOS 2"]</h2>
+                    <span>7</span>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="pre-dpkg" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Pre-Update Snapshots"]</span>
+                    <span class="sc-row-brief">@Localizer["Instant Btrfs copy-on-write snapshot before real DPKG transactions."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="pre-dpkg" data-category="@Localizer["Free AnduinOS 2"]" data-scope="@Localizer["Default Btrfs"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Automatic pre-DPKG snapshots"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. It only records blocks that change, so capturing a clean restore point takes seconds."]</p>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-btrfs-snapshots-manager</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="split" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["@root & @home Separation"]</span>
+                    <span class="sc-row-brief">@Localizer["Roll back the OS without overwriting documents, photos, or desktop."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="split" data-category="@Localizer["Free AnduinOS 2"]" data-scope="@Localizer["Default Btrfs"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["System recovery & personal files, both first-class"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Your operating system lives in @root while your personal files live in @home. Disk Snapshots Manager treats System Recovery (@root) and Personal Files Recovery (@home) equally, creating a safety snapshot automatically before desktop rollback."]</p>
+                    <figure class="sc-drawer-figure">
+                        <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
+                        <figcaption>@Localizer["AnduinOS Snapshot Manager: clear views for System Recovery (@root) and Personal Files (@home)."]</figcaption>
                     </figure>
-                    <p class="sc-figcaption">@Localizer["AnduinOS 2 Pro Independent Recovery Environment—roll back to a working snapshot even if the main OS fails to boot."]</p>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-btrfs-snapshots-manager</a>
+                    </div>
                 </div>
-            </div>
 
-            <div class="sc-hero-badges" aria-label="@Localizer["Core safety guarantees"]">
-                <div class="sc-hero-badge">
-                    <i data-lucide="history" aria-hidden="true"></i>
-                    <span>@Localizer["Automatic snapshots before system updates"]</span>
+                <button type="button" class="sc-ledger-row" data-detail-id="new-os" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Pinned New OS Baseline"]</span>
+                    <span class="sc-row-brief">@Localizer["Factory @root and @home snapshots captured on first install."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Fresh Btrfs"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="new-os" data-category="@Localizer["Free AnduinOS 2"]" data-scope="@Localizer["Fresh Btrfs"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Pinned New OS factory reset"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["On a new Btrfs installation, the installer pins clean New OS factory snapshots for both @root and @home, excluded from every automatic cleanup policy. Factory reset preserves @home by default, with an explicit opt-in switch if you want to roll back user data too."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal."]
+                    </div>
                 </div>
-                <div class="sc-hero-badge">
-                    <i data-lucide="folder-heart" aria-hidden="true"></i>
-                    <span>@Localizer["Personal files (@home) stay untouched on rollback"]</span>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="rescue" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Read-Only File Rescue"]</span>
+                    <span class="sc-row-brief">@Localizer["Browse past snapshots right from Nautilus or the app—zero reboot."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["No restart"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="rescue" data-category="@Localizer["Free AnduinOS 2"]" data-scope="@Localizer["No restart"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Rescue a single file without restarting"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Browse past @home snapshots read-only straight from Disk Snapshots Manager or via the Nautilus context menu ('View File History…' / 'Browse This Folder's History…') to pull back an accidentally edited or deleted file with zero reboot."]</p>
                 </div>
-                <div class="sc-hero-badge">
-                    <i data-lucide="life-buoy" aria-hidden="true"></i>
-                    <span>@Localizer["Independent signed Recovery Environment in Pro"]</span>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <nav class="sc-subnav" aria-label="@Localizer["Recovery sections"]">
-        <div class="sc-container sc-subnav-list">
-            <a class="sc-subnav-link" href="#rec-how">@Localizer["How Rollback Works"]</a>
-            <a class="sc-subnav-link" href="#rec-snapshots">@Localizer["Snapshot Manager"]</a>
-            <a class="sc-subnav-link" href="#rec-integrity">@Localizer["Disk Self-Healing"]</a>
-            <a class="sc-subnav-link" href="#rec-pro-env">@Localizer["Pro Recovery Environment"]</a>
-            <a class="sc-subnav-link" href="#rec-compare">@Localizer["Free vs Pro"]</a>
-            <a class="sc-subnav-link" href="#rec-faq">@Localizer["Limits & FAQ"]</a>
-        </div>
-    </nav>
-
-    <section class="sc-section" id="rec-how" aria-labelledby="rec-how-heading">
-        <div class="sc-container">
-            <div class="sc-section-head sc-section-head--center" data-showcase-reveal>
-                <p class="sc-eyebrow">
-                    <i data-lucide="shield-check" aria-hidden="true"></i>
-                    @Localizer["Everyday peace of mind"]
-                </p>
-                <h2 id="rec-how-heading">
-                    @Localizer["Reversible by design."] <span>@Localizer["In three simple steps."]</span>
-                </h2>
-                <p>
-                    @Localizer["You don't need terminal commands or Linux administration experience to stay safe. Protection happens automatically from the moment you finish installing."]
-                </p>
-            </div>
-
-            <div class="sc-steps" data-showcase-reveal>
-                <article class="sc-step">
-                    <span class="sc-step-num">01</span>
-                    <h3>@Localizer["Snapshot before change"]</h3>
-                    <p>
-                        @Localizer["Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. It only records differences, so taking a safety point takes seconds."]
-                    </p>
-                </article>
-
-                <article class="sc-step">
-                    <span class="sc-step-num">02</span>
-                    <h3>@Localizer["OS & personal files stay separate"]</h3>
-                    <p>
-                        @Localizer["Your operating system lives in @root while your documents, photos, and desktop live in @home. Undoing a problematic update or triggering a New OS factory reset restores system files without wiping your personal folder."]
-                    </p>
-                </article>
-
-                <article class="sc-step">
-                    <span class="sc-step-num">03</span>
-                    <h3>@Localizer["Undo in clicks—even if it won't boot"]</h3>
-                    <p>
-                        @Localizer["Rescue a single deleted file straight from Snapshot Manager without rebooting, roll back the whole system in seconds, or—with AnduinOS 2 Pro—boot the independent Recovery Environment when a broken driver blocks startup."]
-                    </p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="sc-section sc-section--tinted" id="rec-snapshots" aria-labelledby="rec-snapshots-heading">
-        <div class="sc-container">
-            <div class="sc-split" data-showcase-reveal>
-                <div class="sc-split-copy">
-                    <p class="sc-eyebrow">
-                        <i data-lucide="history" aria-hidden="true"></i>
-                        @Localizer["Built into free AnduinOS 2"]
-                    </p>
-                    <h2 id="rec-snapshots-heading">
-                        @Localizer["System recovery & personal files."]<br>
-                        <span>@Localizer["Both treated as first-class."]</span>
-                    </h2>
-                    <p>
-                        @Localizer["Many snapshot tools only guard system files or bury recovery behind confusing jargon. AnduinOS Snapshot Manager gives System Recovery (@root) and Personal Files Recovery (@home) equal clarity in a native GTK4 desktop app."]
-                    </p>
-                    <ul class="sc-checklist">
-                        <li>
-                            <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                            <span>@Localizer["Pinned New OS factory snapshot: automatically captured right after installation so you can reset to a clean system anytime without hunting for a USB stick."]</span>
-                        </li>
-                        <li>
-                            <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                            <span>@Localizer["Browse past versions read-only right from your desktop to pull back a single accidentally edited or deleted file—zero reboot required."]</span>
-                        </li>
-                        <li>
-                            <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                            <span>@Localizer["Automatic pre-DPKG snapshots capture a clean restore point right before major system package transactions."]</span>
-                        </li>
+                <button type="button" class="sc-ledger-row" data-detail-id="retention" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Retention & 40 GiB Floor"]</span>
+                    <span class="sc-row-brief">@Localizer["Time-bucket cleanup; skips new scheduled snapshots below 40 GiB."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Configurable"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="retention" data-category="@Localizer["Free AnduinOS 2"]" data-scope="@Localizer["Configurable"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Smart time-bucket retention & 40 GiB floor"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)."]</p>
+                    <figure class="sc-drawer-figure">
+                        <img src="~/images/showcase/snapshots-scheduled.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
+                        <figcaption>@Localizer["Scheduled snapshots with smart time-bucket retention and free-space protection."]</figcaption>
+                    </figure>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots."]</li>
+                        <li>@Localizer["Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning."]</li>
                     </ul>
-                    <div class="sc-pills-row">
-                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager" target="_blank" rel="noopener noreferrer">
-                            <i data-lucide="code-2" aria-hidden="true"></i>
-                            anduinos-btrfs-snapshots-manager
-                        </a>
-                    </div>
                 </div>
 
-                <div>
-                    <figure class="sc-frame sc-frame--light">
-                        <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy"
-                             alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
-                    </figure>
-                    <p class="sc-figcaption">@Localizer["AnduinOS Snapshot Manager: clear views for System Recovery (@root) and Personal Files (@home)."]</p>
-                </div>
-            </div>
-
-            <div class="sc-split sc-split--reverse" style="margin-top: 56px;" data-showcase-reveal>
-                <div>
-                    <figure class="sc-frame sc-frame--light">
-                        <img src="~/images/showcase/snapshots-scheduled.png" width="1280" height="720" loading="lazy"
-                             alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
-                    </figure>
-                    <p class="sc-figcaption">@Localizer["Scheduled snapshots with smart time-bucket retention and automatic free-space protection."]</p>
-                </div>
-
-                <div class="sc-split-copy">
-                    <p class="sc-eyebrow">
-                        <i data-lucide="clock" aria-hidden="true"></i>
-                        @Localizer["Smart retention, zero babysitting"]
-                    </p>
-                    <h2>
-                        @Localizer["Deep history."]<br>
-                        <span>@Localizer["Never clogs your SSD."]</span>
-                    </h2>
-                    <p>
-                        @Localizer["Automatic schedules organize snapshots into sensible time buckets (recent, daily, weekly, monthly, yearly) so you keep both fine-grained recent restore points and long-term milestones without manual cleanup."]
-                    </p>
-                    <ul class="sc-checklist">
-                        <li>
-                            <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                            <span>@Localizer["Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots."]</span>
-                        </li>
-                        <li>
-                            <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                            <span>@Localizer["Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning."]</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sc-section" id="rec-integrity" aria-labelledby="rec-integrity-heading">
-        <div class="sc-container">
-            <div class="sc-section-head" data-showcase-reveal>
-                <p class="sc-eyebrow">
-                    <i data-lucide="activity" aria-hidden="true"></i>
-                    @Localizer["Proactive storage protection"]
-                </p>
-                <h2 id="rec-integrity-heading">
-                    @Localizer["Silent protection against"] <span>@Localizer["bit-rot and failing drives."]</span>
-                </h2>
-                <p>
-                    @Localizer["Safe rollback means nothing if the underlying storage silently corrupts. AnduinOS 2 pairs Btrfs checksums with automatic background verification and hardware health diagnostics."]
-                </p>
-            </div>
-
-            <div class="sc-grid-2" data-showcase-reveal>
-                <article class="sc-card">
-                    <div class="sc-card-icon">
-                        <i data-lucide="shield-check" aria-hidden="true"></i>
-                    </div>
-                    <h3>@Localizer["Automatic File System Integrity (Btrfs Scrub)"]</h3>
-                    <p>
-                        @Localizer["AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (DUP/RAID1) profiles. It runs on a 30-day cycle with a 30-day grace window, throttles I/O to 50 MiB/s by default (configurable 10–500 MiB/s), pauses automatically on battery power, and needs zero always-on daemon."]
-                    </p>
-                </article>
-
-                <article class="sc-card">
-                    <div class="sc-card-icon">
-                        <i data-lucide="hard-drive" aria-hidden="true"></i>
-                    </div>
-                    <h3>@Localizer["Built-in S.M.A.R.T. Disk Health"]</h3>
-                    <p>
-                        @Localizer["Powered by smartmontools right inside the system tools, Disk Health surfaces SSD wear levels, drive temperatures, and early hardware media warnings so you can back up and replace an aging drive before it fails unexpectedly."]
-                    </p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="sc-section sc-section--tinted" id="rec-pro-env" aria-labelledby="rec-pro-env-heading">
-        <div class="sc-container">
-            <div class="sc-dark-card" data-showcase-reveal>
-                <div class="sc-split">
-                    <div class="sc-split-copy">
-                        <p class="sc-eyebrow">
-                            <span class="sc-badge-pro">@Localizer["AnduinOS 2 Pro · In Development"]</span>
-                        </p>
-                        <h2 id="rec-pro-env-heading">
-                            @Localizer["When the desktop won't start,"]<br>
-                            <span>@Localizer["your lifeline still does."]</span>
-                        </h2>
-                        <p style="margin-top: 16px;">
-                            @Localizer["Even the best desktop snapshot tool can't help if a bad graphics driver, broken kernel update, or misconfigured system file prevents your OS from reaching the login screen. AnduinOS 2 Pro solves that with a completely independent Recovery Environment."]
-                        </p>
-                        <ul class="sc-checklist" style="color: #e6f6f4;">
-                            <li style="color: #e6f6f4;">
-                                <i data-lucide="check-circle-2" style="color: var(--sc-ice);" aria-hidden="true"></i>
-                                <span>@Localizer["Dedicated AOS_RECOVERY volume (>= 256 MiB ext4) with its own independent kernel and initramfs—untouched when your main OS breaks."]</span>
-                            </li>
-                            <li style="color: #e6f6f4;">
-                                <i data-lucide="check-circle-2" style="color: var(--sc-ice);" aria-hidden="true"></i>
-                                <span>@Localizer["Cryptographically verified by GRUB via OpenPGP (SHA256SUMS.sig) before booting, protecting your recovery path against tampering."]</span>
-                            </li>
-                            <li style="color: #e6f6f4;">
-                                <i data-lucide="check-circle-2" style="color: var(--sc-ice);" aria-hidden="true"></i>
-                                <span>@Localizer["Native LVGL framebuffer/DRM graphical UI (with text fallback)—runs cleanly without GNOME, Wayland, or desktop GPU drivers."]</span>
-                            </li>
-                            <li style="color: #e6f6f4;">
-                                <i data-lucide="check-circle-2" style="color: var(--sc-ice);" aria-hidden="true"></i>
-                                <span>@Localizer["Includes an explicit Snapshot Current State step before rolling back (showing a prominent data-loss warning until saved), and unlocks the installer's single LUKS2 encrypted root with your disk password or emergency recovery key."]</span>
-                            </li>
-                        </ul>
-                        <div class="sc-pills-row">
-                            <a class="sc-btn sc-btn--light" asp-controller="Home" asp-action="Pro">
-                                @Localizer["Explore AnduinOS 2 Pro ($29 · In development)"]
-                                <i data-lucide="arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <a class="sc-source-pill sc-source-pill--dark" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env" target="_blank" rel="noopener noreferrer">
-                                <i data-lucide="code-2" aria-hidden="true"></i>
-                                anduinos-recovery-env
-                            </a>
+                <button type="button" class="sc-ledger-row" data-detail-id="scrub" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Online Btrfs Scrub"]</span>
+                    <span class="sc-row-brief">@Localizer["30-day checksum check, 50 MiB/s cap, pauses on battery, heals DUP/RAID1."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Automatic"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="scrub" data-category="@Localizer["Free AnduinOS 2"]" data-scope="@Localizer["Automatic"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Automatic File System Integrity (Btrfs Scrub)"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles."]</p>
+                    <div class="sc-drawer-metrics">
+                        <div class="sc-drawer-metric">
+                            <strong>30d</strong>
+                            <span>@Localizer["Cycle + 30-day initial grace"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>50 MiB/s</strong>
+                            <span>@Localizer["Default I/O cap (10–500)"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>@Localizer["Battery-safe"]</strong>
+                            <span>@Localizer["Defers & resumes checkpoint"]</span>
                         </div>
                     </div>
+                </div>
 
-                    <div>
-                        <figure class="sc-frame">
-                            <img src="~/images/pro/recovery-preview.png" width="1280" height="800" loading="lazy"
-                                 alt="@Localizer["AnduinOS 2 Pro independent recovery menu with snapshot list and rollback confirmation"]">
-                        </figure>
-                        <p class="sc-figcaption">@Localizer["Real development preview of AnduinOS 2 Pro's LVGL Recovery Environment."]</p>
+                <button type="button" class="sc-ledger-row" data-detail-id="smart" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["S.M.A.R.T. Disk Health"]</span>
+                    <span class="sc-row-brief">@Localizer["smartmontools wear, temperature, and NVMe/SATA reliability counters."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Read-only"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="smart" data-category="@Localizer["Free AnduinOS 2"]" data-scope="@Localizer["Read-only"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Built-in S.M.A.R.T. Disk Health"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Powered by smartmontools right inside Disk Snapshots Manager, Disk Health surfaces overall S.M.A.R.T. health, temperature, SSD endurance, cumulative NVMe reads/writes, and drive reliability counters for physical drives backing your root Btrfs filesystem—keeping unsupported or partial reports visibly distinct instead of faking healthy zeros."]</p>
+                </div>
+            </section>
+
+            <!-- Group 2: Pro Recovery -->
+            <section class="sc-ledger-group" id="rec-pro" aria-labelledby="rec-g-pro" data-showcase-reveal>
+                <div class="sc-ledger-head">
+                    <h2 id="rec-g-pro">@Localizer["AnduinOS 2 Pro · Independent Recovery"]</h2>
+                    <span>@Localizer["In development"]</span>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="pro-env" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Independent Recovery OS"]</span>
+                    <span class="sc-row-brief">@Localizer["Dedicated AOS_RECOVERY kernel + LVGL UI when desktop won't boot."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag sc-scope-tag--pro">@Localizer["Pro · In dev"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="pro-env" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["In development"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["When the desktop won't start, your lifeline still does."]</h2>
+                    <p class="sc-drawer-lead">@Localizer["If a bad driver or broken update prevents your main OS from reaching the login screen, AnduinOS 2 Pro boots an independent minimal kernel and native LVGL framebuffer/DRM interface (with text fallback) from a dedicated AOS_RECOVERY ext4 volume (>= 256 MiB)—no GNOME, Wayland, or USB stick required."]</p>
+                    <figure class="sc-drawer-figure">
+                        <img src="~/images/pro/recovery-preview.png" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS 2 Pro independent recovery menu with snapshot list and rollback confirmation"]">
+                        <figcaption>@Localizer["Real development preview of AnduinOS 2 Pro's LVGL Recovery Environment."]</figcaption>
+                    </figure>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Scope & status"]</strong>
+                        @Localizer["Recovery Environment currently provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer's single LUKS2 partition (LVM and RAID layouts are not supported). AnduinOS 2 Pro is currently in development and not yet available for purchase."]
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sc-section" id="rec-compare" aria-labelledby="rec-compare-heading">
-        <div class="sc-container">
-            <div class="sc-section-head sc-section-head--center" data-showcase-reveal>
-                <p class="sc-eyebrow">
-                    <i data-lucide="scale" aria-hidden="true"></i>
-                    @Localizer["Transparent edition split"]
-                </p>
-                <h2 id="rec-compare-heading">
-                    @Localizer["Strong safety free."] <span>@Localizer["Full lifeline in Pro."]</span>
-                </h2>
-                <p>
-                    @Localizer["Free AnduinOS 2 never holds everyday snapshots or factory reset hostage. AnduinOS 2 Pro adds the independent boot-time Recovery Environment, full-disk encryption, offline updates, and one year of official support for a single one-time payment."]
-                </p>
-            </div>
-
-            <div class="sc-table-card" data-showcase-reveal>
-                <div class="sc-table-scroll">
-                    <table class="sc-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">@Localizer["Protection Capability"]</th>
-                                <th scope="col">AnduinOS 2 (@Localizer["Free"])</th>
-                                <th scope="col" class="sc-col-pro">AnduinOS 2 Pro ($29 USD + @Localizer["applicable taxes · One-time · In development"])</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">@Localizer["Btrfs @root & @home separation"]</th>
-                                <td>@Localizer["Included by default"]</td>
-                                <td class="sc-col-pro">@Localizer["Included by default"]</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">@Localizer["Pre-update & scheduled snapshots (GUI)"]</th>
-                                <td>@Localizer["Included"]</td>
-                                <td class="sc-col-pro">@Localizer["Included"]</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">@Localizer["Pinned New OS factory reset (keeps personal files)"]</th>
-                                <td>@Localizer["Included"]</td>
-                                <td class="sc-col-pro">@Localizer["Included"]</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">@Localizer["Read-only file rescue without rebooting"]</th>
-                                <td>@Localizer["Included"]</td>
-                                <td class="sc-col-pro">@Localizer["Included"]</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">@Localizer["Automatic Btrfs integrity scrub & S.M.A.R.T. Disk Health"]</th>
-                                <td>@Localizer["Included"]</td>
-                                <td class="sc-col-pro">@Localizer["Included"]</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">@Localizer["Independent signed Recovery Environment (AOS_RECOVERY)"]</th>
-                                <td>—</td>
-                                <td class="sc-col-pro">@Localizer["Included (In development)"]</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">@Localizer["LUKS2 full-disk encryption with recovery unlock"]</th>
-                                <td>—</td>
-                                <td class="sc-col-pro">@Localizer["Included (In development)"]</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">@Localizer["Official support"]</th>
-                                <td>@Localizer["Community support"]</td>
-                                <td class="sc-col-pro">@Localizer["1 year included (4 Urgent + 25 Standard tickets)"]</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <p class="sc-figcaption" style="margin-top: 14px; text-align: center;">
-                @Localizer["AnduinOS 2 Pro is currently in development and not yet available for purchase. Final launch features will match what is available at release."]
-            </p>
-        </div>
-    </section>
-
-    <section class="sc-section sc-section--tinted" id="rec-faq" aria-labelledby="rec-faq-heading">
-        <div class="sc-container">
-            <div class="sc-faq-grid" data-showcase-reveal>
-                <div>
-                    <p class="sc-eyebrow">
-                        <i data-lucide="info" aria-hidden="true"></i>
-                        @Localizer["Honest limits & answers"]
-                    </p>
-                    <h2 id="rec-faq-heading" style="margin-top: 12px; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15;">
-                        @Localizer["What rollback can—and cannot—do."]
-                    </h2>
-                    <p style="margin-top: 14px; font-size: 14px; color: var(--sc-muted);">
-                        @Localizer["We build safety nets you can rely on, and we are candid about their physical boundaries."]
-                    </p>
-
-                    <div class="sc-boundary-card" style="margin-top: 22px;">
-                        <h3>
-                            <i data-lucide="alert-triangle" aria-hidden="true"></i>
-                            @Localizer["Important engineering notes"]
-                        </h3>
-                        <p>
-                            @Localizer["Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Recovery Environment currently provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer's single LUKS2 partition (LVM and RAID layouts are not supported). AnduinOS 2 Pro—including the encrypted recovery path—is in development and not yet available for purchase. Finally, snapshots live on your internal drive—always keep independent off-device backups against physical hardware failure or theft."]
-                        </p>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-recovery-env</a>
+                        <a class="sc-source-pill" asp-controller="Home" asp-action="Pro"><i data-lucide="sparkles" aria-hidden="true"></i>@Localizer["Explore AnduinOS 2 Pro ($29 · In development)"]</a>
                     </div>
                 </div>
 
-                <div class="sc-faq-list">
-                    <details open>
-                        <summary>@Localizer["Will rolling back a system update delete my personal files?"]</summary>
-                        <p>@Localizer["No. AnduinOS 2 separates your operating system (@root) from your personal files (@home). Rolling back a system snapshot or triggering a New OS factory reset restores OS files while leaving your documents, photos, and desktop untouched."]</p>
-                    </details>
-                    <details>
-                        <summary>@Localizer["Do I need AnduinOS 2 Pro to get Btrfs snapshots and factory reset?"]</summary>
-                        <p>@Localizer["No. Free AnduinOS 2 already includes Btrfs @root/@home separation, Snapshot Manager, automatic pre-update and scheduled snapshots, New OS factory reset, online Btrfs integrity scrub, and S.M.A.R.T. Disk Health. AnduinOS 2 Pro adds the independent boot-time Recovery Environment, LUKS2 full-disk encryption, offline update packages, and one year of official support."]</p>
-                    </details>
-                    <details>
-                        <summary>@Localizer["What happens if a bad driver or update stops my computer from booting at all?"]</summary>
-                        <p>@Localizer["With AnduinOS 2 Pro, you can select the signed independent Recovery Environment straight from GRUB. Because it boots its own minimal kernel and LVGL graphical interface from a dedicated AOS_RECOVERY partition, you can roll back to a working snapshot without needing the main desktop or a USB stick."]</p>
-                    </details>
-                    <details>
-                        <summary>@Localizer["Will automatic snapshots fill up my SSD?"]</summary>
-                        <p>@Localizer["Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets for automatic retention cleanup and enforces a configurable 40 GiB free-space floor that skips new scheduled snapshots when space is low, while keeping your pinned snapshots safe."]</p>
-                    </details>
-                    <details>
-                        <summary>@Localizer["Does Btrfs snapshot protection mean I no longer need external backups?"]</summary>
-                        <p>@Localizer["No. Snapshots protect against failed updates, configuration mistakes, and accidental edits, and Btrfs scrub helps detect media corruption—but snapshots still reside on the same drive. Always keep independent off-device backups for irreplaceable files."]</p>
-                    </details>
+                <button type="button" class="sc-ledger-row" data-detail-id="pro-sig" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["OpenPGP Boot Verification"]</span>
+                    <span class="sc-row-brief">@Localizer["GRUB verifies SHA256SUMS.sig before loading recovery kernel/initramfs."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag sc-scope-tag--pro">@Localizer["UEFI · Pro"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="pro-sig" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["UEFI · Pro"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["GRUB → Recovery Environment trust chain"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["On UEFI systems, both the installed GRUB recovery entry and the MOK-signed fallback menu call anduinos_verify_recovery—verifying the detached OpenPGP signature (SHA256SUMS.sig) and SHA-256 digests of vmlinuz and initrd.img before booting. Any tampered manifest, signature, kernel, or initramfs is rejected."]</p>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-recovery-env</a>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <section class="sc-cta" aria-labelledby="rec-cta-heading">
-        <div class="sc-container sc-cta-inner" data-showcase-reveal>
+                <button type="button" class="sc-ledger-row" data-detail-id="pro-luks" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["LUKS2 Unlock & Safety Step"]</span>
+                    <span class="sc-row-brief">@Localizer["Explicit Snapshot Current State before rollback; password or recovery key."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag sc-scope-tag--pro">@Localizer["Pro · In dev"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="pro-luks" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["In development"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Explicit safety snapshot & LUKS2 unlock"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Includes an explicit Snapshot Current State step before rolling back (showing a prominent data-loss warning until saved), and unlocks the installer's single LUKS2 encrypted root with your disk password or emergency recovery key. The public AOS_RECOVERY partition never stores your machine unlock credential."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Validation status"]</strong>
+                        @Localizer["The encrypted AnduinOS 2 Pro recovery path is still being validated in development."]
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compact Edition Comparison -->
+            <section id="rec-compare" aria-labelledby="rec-compare-heading" data-showcase-reveal>
+                <div class="sc-table-card">
+                    <div class="sc-ledger-head">
+                        <h2 id="rec-compare-heading">@Localizer["Free vs Pro"]</h2>
+                        <span>@Localizer["Same free ISO"]</span>
+                    </div>
+                    <div class="sc-table-scroll">
+                        <table class="sc-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">@Localizer["Capability"]</th>
+                                    <th scope="col">AnduinOS 2 (@Localizer["Free"])</th>
+                                    <th scope="col" class="sc-col-pro">AnduinOS 2 Pro ($29 + @Localizer["tax · One-time · Dev"])</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">@Localizer["Btrfs @root & @home separation"]</th>
+                                    <td>@Localizer["Included"]</td>
+                                    <td class="sc-col-pro">@Localizer["Included"]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">@Localizer["Pre-update & scheduled snapshots (GUI)"]</th>
+                                    <td>@Localizer["Included"]</td>
+                                    <td class="sc-col-pro">@Localizer["Included"]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">@Localizer["Pinned New OS factory reset"]</th>
+                                    <td>@Localizer["Included"]</td>
+                                    <td class="sc-col-pro">@Localizer["Included"]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">@Localizer["Read-only file rescue (no reboot)"]</th>
+                                    <td>@Localizer["Included"]</td>
+                                    <td class="sc-col-pro">@Localizer["Included"]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">@Localizer["Btrfs Scrub & S.M.A.R.T. Disk Health"]</th>
+                                    <td>@Localizer["Included"]</td>
+                                    <td class="sc-col-pro">@Localizer["Included"]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">@Localizer["Independent signed Recovery Environment (AOS_RECOVERY)"]</th>
+                                    <td>—</td>
+                                    <td class="sc-col-pro">@Localizer["In development"]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">@Localizer["LUKS2 full-disk encryption"]</th>
+                                    <td>—</td>
+                                    <td class="sc-col-pro">@Localizer["In development"]</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">@Localizer["Official support"]</th>
+                                    <td>@Localizer["Community"]</td>
+                                    <td class="sc-col-pro">@Localizer["1 year (4 Urgent + 25 Standard)"]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="sc-table-note">
+                        @Localizer["AnduinOS 2 Pro is currently in development and not yet available for purchase. Final launch features will match what is available at release."]
+                    </p>
+                </div>
+            </section>
+
+            <!-- Group 3: Honest Limits & FAQ (all clickable -> right drawer!) -->
+            <section class="sc-ledger-group" id="rec-faq" aria-labelledby="rec-g-faq" data-showcase-reveal>
+                <div class="sc-ledger-head">
+                    <h2 id="rec-g-faq">@Localizer["Honest Limits & FAQ"]</h2>
+                    <span>5</span>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="faq-files" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Personal files safe?"]</span>
+                    <span class="sc-row-brief">@Localizer["Yes—system rollback restores @root and leaves @home untouched."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">FAQ</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="faq-files" data-category="@Localizer["Limits & FAQ"]" data-scope="FAQ" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Will rolling back a system update delete my personal files?"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["No. AnduinOS 2 separates your operating system (@root) from your personal files (@home). Rolling back a system snapshot or triggering a New OS factory reset restores OS files while leaving your documents, photos, and desktop untouched."]</p>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="faq-pro" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Need Pro for snapshots?"]</span>
+                    <span class="sc-row-brief">@Localizer["No—snapshots, factory reset, scrub, and Disk Health are all free."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">FAQ</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="faq-pro" data-category="@Localizer["Limits & FAQ"]" data-scope="FAQ" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Do I need AnduinOS 2 Pro to get Btrfs snapshots and factory reset?"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["No. Free AnduinOS 2 already includes Btrfs @root/@home separation, Snapshot Manager, automatic pre-update and scheduled snapshots, New OS factory reset, online Btrfs integrity scrub, and S.M.A.R.T. Disk Health. AnduinOS 2 Pro adds the independent boot-time Recovery Environment, LUKS2 full-disk encryption, offline update packages, and one year of official support."]</p>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="faq-noboot" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Won't boot at all?"]</span>
+                    <span class="sc-row-brief">@Localizer["Pro boots its signed independent Recovery Environment from GRUB."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">FAQ</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="faq-noboot" data-category="@Localizer["Limits & FAQ"]" data-scope="FAQ" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["What happens if a bad driver or update stops my computer from booting at all?"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["With AnduinOS 2 Pro, you can select the signed independent Recovery Environment straight from GRUB. Because it boots its own minimal kernel and LVGL graphical interface from a dedicated AOS_RECOVERY partition, you can roll back to a working snapshot without needing the main desktop or a USB stick."]</p>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="faq-ssd" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Will it fill my SSD?"]</span>
+                    <span class="sc-row-brief">@Localizer["Copy-on-write deltas + time buckets + 40 GiB free-space floor."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">FAQ</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="faq-ssd" data-category="@Localizer["Limits & FAQ"]" data-scope="FAQ" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Will automatic snapshots fill up my SSD?"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets for automatic retention cleanup and enforces a configurable 40 GiB free-space floor that skips new scheduled snapshots when space is low, while keeping your pinned snapshots safe."]</p>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="faq-backup" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Physical limits & backups"]</span>
+                    <span class="sc-row-brief">@Localizer["Btrfs only; no LVM/RAID; snapshots never replace off-device backups."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Boundaries"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="faq-backup" data-category="@Localizer["Limits & FAQ"]" data-scope="@Localizer["Boundaries"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Does Btrfs snapshot protection mean I no longer need external backups?"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["No. Snapshots protect against failed updates, configuration mistakes, and accidental edits, and Btrfs scrub helps detect media corruption—but snapshots still reside on the same drive. Always keep independent off-device backups for irreplaceable files."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Important engineering notes"]</strong>
+                        @Localizer["Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Recovery Environment currently provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer's single LUKS2 partition (LVM and RAID layouts are not supported)."]
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="sc-bottom-bar" aria-labelledby="rec-cta-heading" data-showcase-reveal>
             <div>
-                <p class="sc-eyebrow">@Localizer["Try AnduinOS 2 today"]</p>
-                <h2 id="rec-cta-heading">
-                    @Localizer["Ready for a desktop that"] <span>@Localizer["refuses to stay broken?"]</span>
-                </h2>
-                <p>
-                    @Localizer["Download the same free ISO for AnduinOS 2 or AnduinOS 2 Pro, or read our full engineering transparency report under the hood."]
-                </p>
+                <h2 id="rec-cta-heading">@Localizer["Same free ISO. Ready today."]</h2>
+                <p>@Localizer["Download AnduinOS 2 for free or inspect every architectural detail under the hood."]</p>
             </div>
-            <div class="sc-cta-actions">
+            <div class="sc-bottom-actions">
                 <a class="sc-btn sc-btn--light" href="/#download-links">
                     @Localizer["Download AnduinOS 2"]
                     <i data-lucide="arrow-up-right" aria-hidden="true"></i>
@@ -436,8 +453,32 @@
                     @Localizer["Under the Hood"]
                 </a>
             </div>
+        </section>
+    </main>
+
+    <!-- Right-side flyout detail drawer -->
+    <div class="sc-drawer-backdrop" data-sc-backdrop></div>
+    <aside class="sc-drawer" data-sc-drawer role="dialog" aria-modal="true" aria-hidden="true" aria-label="@Localizer["Recovery details"]">
+        <div class="sc-drawer-header">
+            <div class="sc-drawer-meta">
+                <span class="sc-drawer-cat" data-sc-drawer-cat></span>
+                <span class="sc-drawer-scope" data-sc-drawer-scope></span>
+            </div>
+            <div class="sc-drawer-controls">
+                <span class="sc-drawer-counter" data-sc-drawer-counter></span>
+                <button type="button" class="sc-icon-btn" data-sc-drawer-prev aria-label="@Localizer["Previous item"]">
+                    <i data-lucide="chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="sc-icon-btn" data-sc-drawer-next aria-label="@Localizer["Next item"]">
+                    <i data-lucide="chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="sc-icon-btn" data-sc-drawer-close aria-label="@Localizer["Close details"]">
+                    <i data-lucide="x" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
-    </section>
+        <div class="sc-drawer-body" data-sc-drawer-body></div>
+    </aside>
 </div>
 
 <vc:marketing-footer></vc:marketing-footer>
@@ -449,12 +490,12 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AnduinOS">
     <meta property="og:title" content="@Localizer["Safe Rollback & Recovery"].Value | AnduinOS">
-    <meta property="og:description" content="@Localizer["Updates you can undo. Explore automatic Btrfs snapshots, separate personal files, background disk self-healing, and AnduinOS 2 Pro's independent Recovery Environment."]">
+    <meta property="og:description" content="@Localizer["Updates you can undo. Automatic Btrfs snapshots, separated personal files, background scrub, and Pro's independent Recovery Environment."]">
     <meta property="og:url" content="https://www.anduinos.com/recovery">
     <meta property="og:image" content="https://www.anduinos.com/images/pro/recovery-preview.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@Localizer["Safe Rollback & Recovery"].Value | AnduinOS">
-    <meta name="twitter:description" content="@Localizer["Updates you can undo. Explore automatic Btrfs snapshots, separate personal files, background disk self-healing, and AnduinOS 2 Pro's independent Recovery Environment."]">
+    <meta name="twitter:description" content="@Localizer["Updates you can undo. Automatic Btrfs snapshots, separated personal files, background scrub, and Pro's independent Recovery Environment."]">
     <meta name="twitter:image" content="https://www.anduinos.com/images/pro/recovery-preview.png">
     <link rel="stylesheet" href="~/css/showcase.css" asp-append-version="true">
 }
