@@ -47,6 +47,9 @@ Dracut का dmsquash-live इमेज लोड करता है। Anduin
   <data name="APKG builds AnduinOS packages from .aosproj project files. Each project records supported releases and processors, dependencies, conflicts, files, services, AppStream app information and build checks. Metapackages group these packages into the system you install. This is mainly useful to contributors maintaining or rebuilding AnduinOS." xml:space="preserve">
     <value>APKG, .aosproj प्रोजेक्ट फ़ाइलों से AnduinOS पैकेज बनाता है। हर प्रोजेक्ट में समर्थित रिलीज़ और प्रोसेसर, निर्भरताएँ, टकराव, फ़ाइलें, सेवाएँ, AppStream ऐप की जानकारी और बिल्ड जाँचें दर्ज होती हैं। मेटापैकेज इन पैकेजों को उस सिस्टम में समूहित करते हैं जिसे आप इंस्टॉल करते हैं। यह मुख्य रूप से AnduinOS का रखरखाव या पुनर्निर्माण करने वाले योगदानकर्ताओं के लिए उपयोगी है।</value>
   </data>
+  <data name="APKG open-source toolchain" xml:space="preserve">
+    <value>APKG ओपन-सोर्स टूलचेन</value>
+  </data>
   <data name="APT + Flatpak + Snap" xml:space="preserve">
     <value>APT + Flatpak + Snap</value>
   </data>
@@ -77,8 +80,17 @@ Dracut का dmsquash-live इमेज लोड करता है। Anduin
   <data name="An initramfs is the small environment that loads drivers and finds the system before normal startup. Zorin uses initramfs-tools from Ubuntu 24.04 to generate it, with Casper for the Live USB environment. This is a different boot-tool choice from Dracut, not the absence of boot support." xml:space="preserve">
     <value>initramfs एक छोटा-सा वातावरण है, जो सामान्य स्टार्टअप से पहले ड्राइवर लोड करता है और सिस्टम को ढूँढ़ता है। Zorin इसे बनाने के लिए Ubuntu 24.04 के initramfs-tools का उपयोग करता है और Live USB वातावरण के लिए Casper का। यह Dracut से अलग बूट टूल का चुनाव है, बूट समर्थन का अभाव नहीं।</value>
   </data>
+  <data name="AnduinOS 2 Pro" xml:space="preserve">
+    <value>AnduinOS 2 Pro</value>
+  </data>
+  <data name="AnduinOS 2 Pro feature" xml:space="preserve">
+    <value>AnduinOS 2 Pro फीचर</value>
+  </data>
   <data name="AnduinOS 2.0 LTS is based on Ubuntu 26.04 LTS and its Linux 7.0 kernel. The kernel connects software to your hardware. AnduinOS keeps this foundation through installation and normal updates, rather than changing it only in the installation image." xml:space="preserve">
     <value>AnduinOS 2.0 LTS, Ubuntu 26.04 LTS और उसके Linux 7.0 कर्नेल पर आधारित है। कर्नेल सॉफ़्टवेयर को आपके हार्डवेयर से जोड़ता है। AnduinOS इंस्टॉलेशन और सामान्य अपडेट के दौरान भी इसी आधार को बनाए रखता है, न कि केवल इंस्टॉलेशन इमेज में इसे बदलता है।</value>
+  </data>
+  <data name="AnduinOS Secure Boot architecture" xml:space="preserve">
+    <value>AnduinOS Secure Boot वास्तुकला</value>
   </data>
   <data name="AnduinOS Snapshot Manager" xml:space="preserve">
     <value>AnduinOS स्नैपशॉट प्रबंधक</value>
@@ -86,14 +98,25 @@ Dracut का dmsquash-live इमेज लोड करता है। Anduin
   <data name="AnduinOS combines Ubuntu 26.04 drivers with GNOME 50&apos;s frame-timing improvements. Driver Center helps manage drivers alongside Secure Boot and DKMS signature checks. The installed driver and GPU still need to support the features you want to use." xml:space="preserve">
     <value>AnduinOS, Ubuntu 26.04 के ड्राइवरों को GNOME 50 के फ़्रेम-टाइमिंग सुधारों के साथ जोड़ता है। Driver Center, Secure Boot और DKMS हस्ताक्षर जाँच के साथ ड्राइवरों को प्रबंधित करने में मदद करता है। आपके द्वारा उपयोग की जाने वाली सुविधाओं के लिए इंस्टॉल किए गए ड्राइवर और GPU का समर्थन होना भी ज़रूरी है।</value>
   </data>
+  <data name="AnduinOS desktop resource policy" xml:space="preserve">
+    <value>AnduinOS डेस्कटॉप संसाधन नीति</value>
+  </data>
   <data name="AnduinOS images and tests" xml:space="preserve">
     <value>AnduinOS इमेज और परीक्षण</value>
   </data>
   <data name="AnduinOS packages and source code" xml:space="preserve">
     <value>AnduinOS पैकेज और स्रोत कोड</value>
   </data>
+  <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
+    <value>AnduinOS, upstream uresourced (0.5.5) को पैकेज करता है और इसे डेस्कटॉप मेटापैकेज में अनुशंसित करता है। Linux cgroups v2 का उपयोग करके, यह सक्रिय डेस्कटॉप सत्र के लिए सुरक्षित मेमोरी (MemoryMin, डिफ़ॉल्ट रूप से 250 MiB) और उच्च CPU और I/O प्राथमिकता आरक्षित करता है, जबकि पृष्ठभूमि वर्कलोड की तुलना में फोकस किए गए एप्लिकेशन को बढ़ावा देता है।\n\nScoped systemd-oomd drop-ins पूरे यूज़र सत्र को समाप्त करने के बजाय यूज़र ऐप और पृष्ठभूमि स्लाइस की निगरानी करते हैं, और Swap Control में Memory Protection टैब जोड़ा गया है, जिससे इन सीमाओं को टॉगल या समायोजित किया जा सकता है। रिसोर्स आरक्षण डेस्कटॉप को लंबे समय तक प्रतिक्रियाशील रखता है; यह भौतिक RAM जोड़ता नहीं है और न ही अत्यधिक वर्कलोड को out-of-memory सीमाओं तक पहुँचने से रोकता है।</value>
+  </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS AMD64 और ARM64 इंस्टॉलेशन इमेज उपलब्ध कराता है। AMD64 में 64-बिट Intel और AMD पीसी शामिल हैं; ARM64 प्रोसेसर का एक अलग परिवार है। इंस्टॉलर, हस्ताक्षरित UEFI बूट फ़ाइलों और स्वचालित परीक्षणों में दोनों शामिल हैं। ARM64 का समर्थन होने का यह अर्थ नहीं है कि हर ARM डिवाइस इस इमेज से बूट कर सकता है।</value>
+  </data>
+  <data name="AnduinOS publishes its operating system packages, ISO builder (AnduinOS-2) and automated test scripts under GPLv3, alongside its APKG packaging and repository toolchain under the MIT license.\n\nAnyone can inspect the exact source code, package definitions and image assembly pipeline used to produce official AMD64 and ARM64 ISOs, or rebuild the distribution from scratch without relying on hidden internal build scripts." xml:space="preserve">
+    <value>AnduinOS अपने ऑपरेटिंग सिस्टम पैकेज, ISO बिल्डर (AnduinOS-2) और स्वचालित टेस्ट स्क्रिप्ट GPLv3 के तहत प्रकाशित करता है, साथ ही अपने APKG पैकेजिंग और रिपॉज़िटरी टूलचेन को MIT लाइसेंस के तहत प्रकाशित करता है।
+
+किसी भी व्यक्ति द्वारा आधिकारिक AMD64 और ARM64 ISOs का उत्पादन करने के लिए उपयोग की गई सटीक स्रोत कोड, पैकेज परिभाषाओं और इमेज असेंबली पाइपलाइन का निरीक्षण किया जा सकता है, या छिपे हुए आंतरिक बिल्ड स्क्रिप्ट्स पर निर्भर किए बिना वितरण को शून्य से पुनर्निर्मित किया जा सकता है।</value>
   </data>
   <data name="AnduinOS removes or blocks Ubuntu reporting components such as whoopsie and disables Canonical&apos;s online terminal news. These choices are applied through system packages. They concern operating-system components; separately installed apps and websites can have their own data-collection settings." xml:space="preserve">
     <value>AnduinOS, whoopsie जैसे Ubuntu रिपोर्टिंग घटकों को हटा देता है या ब्लॉक कर देता है और Canonical की ऑनलाइन टर्मिनल खबरों को बंद कर देता है। ये बदलाव सिस्टम पैकेजों के ज़रिए लागू किए जाते हैं। ये ऑपरेटिंग सिस्टम के घटकों से संबंधित हैं; अलग से इंस्टॉल किए गए ऐप्स और वेबसाइटों की डेटा-संग्रह सेटिंग्स अलग हो सकती हैं।</value>
@@ -195,11 +218,17 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Default filesystem" xml:space="preserve">
     <value>डिफ़ॉल्ट फ़ाइल सिस्टम</value>
   </data>
+  <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
+    <value>डेस्कटॉप प्रतिक्रियाशीलता (uresourced)</value>
+  </data>
   <data name="Diagnostic features with configurable settings" xml:space="preserve">
     <value>कॉन्फ़िगर की जा सकने वाली सेटिंग्स वाली डायग्नोस्टिक सुविधाएँ</value>
   </data>
   <data name="Diagnostic reporting and privacy settings" xml:space="preserve">
     <value>नैदानिक रिपोर्टिंग और गोपनीयता सेटिंग</value>
+  </data>
+  <data name="Disk encryption" xml:space="preserve">
+    <value>डिस्क एन्क्रिप्शन</value>
   </data>
   <data name="Display features" xml:space="preserve">
     <value>डिस्प्ले सुविधाएँ</value>
@@ -246,8 +275,25 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Follows Ubuntu memory management" xml:space="preserve">
     <value>उबंटू की मेमोरी प्रबंधन प्रणाली का अनुसरण करता है</value>
   </data>
+  <data name="Free LUKS and TPM-backed encryption with Secure Boot" xml:space="preserve">
+    <value>मुफ़्त LUKS और TPM-आधारित एन्क्रिप्शन, Secure Boot के साथ</value>
+  </data>
+  <data name="Free LUKS option; Secure Boot caveats" xml:space="preserve">
+    <value>मुफ़्त LUKS विकल्प; Secure Boot की शर्तें</value>
+  </data>
+  <data name="Free LUKS option; driver and EFI caveats" xml:space="preserve">
+    <value>मुफ़्त LUKS विकल्प; ड्राइवर और EFI संबंधी सावधानियाँ</value>
+  </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>रोज़मर्रा के ऐप्स से लेकर सिस्टम रिकवरी तक, उन सुविधाओं की तुलना करें जो आपको अपनापन महसूस कराएँ और नियंत्रण बनाए रखने में मदद करें।</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is a paid AnduinOS 2 Pro feature (one-time purchase, currently in development), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro is designed to encrypt system files, personal files and disk swap with LUKS2 while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, but users who want guided full-disk encryption out of the box should know it requires Pro." xml:space="preserve">
+    <value>Secure Boot के तहत Full-disk encryption एक भुगतान योग्य AnduinOS 2 Pro सुविधा है (एक बार का खरीद, वर्तमान में विकास में), इसे मुफ्त AnduinOS 2 इंस्टॉलेशन में शामिल नहीं किया गया है।
+
+AnduinOS 2 Pro को डिज़ाइन किया गया है ताकि यह LUKS2 के साथ सिस्टम फ़ाइलों, व्यक्तिगत फ़ाइलों और डिस्क स्वैप को एन्क्रिप्ट करे, जबकि साइन किए गए बूट घटकों के माध्यम से Secure Boot को सक्रिय रखे। मुफ्त AnduinOS 2 में Secure Boot और पूर्ण सुरक्षा अपडेट शामिल हैं, लेकिन उन उपयोगकर्ताओं को जानना चाहिए कि जो बॉक्स से निकलते ही गाइडेड full-disk encryption चाहते हैं, इसके लिए Pro आवश्यक है।</value>
+  </data>
+  <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
+    <value>सुरक्षित बूट सक्षम रखते हुए पूर्ण-डिस्क एन्क्रिप्शन</value>
   </data>
   <data name="GNOME 50 brings HDR screen sharing, updated color management, improved variable refresh rate and fractional scaling. HDR supports a wider brightness range; VRR adjusts refresh timing; fractional scaling makes content fit high-resolution screens. Availability depends on the display, graphics driver and application." xml:space="preserve">
     <value>GNOME 50 में HDR स्क्रीन शेयरिंग, अपडेटेड कलर मैनेजमेंट, बेहतर वेरिएबल रिफ्रेश रेट और फ्रैक्शनल स्केलिंग की सुविधा है। HDR चमक की अधिक विस्तृत रेंज सपोर्ट करता है; VRR रिफ्रेश टाइमिंग को समायोजित करता है; फ्रैक्शनल स्केलिंग हाई-रेज़ॉल्यूशन स्क्रीन पर सामग्री को सही आकार में दिखाती है। इसकी उपलब्धता डिस्प्ले, ग्राफ़िक्स ड्राइवर और ऐप्लिकेशन पर निर्भर करती है।</value>
@@ -321,8 +367,19 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Linux Mint 22.3 release notes" xml:space="preserve">
     <value>Linux Mint 22.3 की रिलीज़ नोट्स</value>
   </data>
+  <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
+    <value>Linux Mint 22.3 अपने Ubuntu 24.04 आधार पर मानक Linux शेड्यूलिंग पर निर्भर करता है, जहाँ uresourced डिफ़ॉल्ट रूप से पैकेज्ड या सक्षम नहीं होता है। समीक्षित रिलीज़ दस्तावेज़ीकरण में बिल्ट-इन cgroup v2 सेशन मेमोरी रिज़र्वेशन या फ़ॉरग्राउंड-एप्लिकेशन बूस्टिंग की पुष्टि नहीं होती है।</value>
+  </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Linux Mint 22.3 में डिफ़ॉल्ट रूप से Cinnamon, X11 पर चलता है। इस संस्करण में इसका Wayland सत्र अभी भी प्रायोगिक है। Mint ने अगले Cinnamon रिलीज़ में X11 और Wayland, दोनों के लिए पूर्ण समर्थन की घोषणा की है; इसका अर्थ यह नहीं है कि यह समर्थन 22.3 में पहले से उपलब्ध है।</value>
+  </data>
+  <data name="Linux Mint on GitHub" xml:space="preserve">
+    <value>GitHub पर Linux Mint</value>
+  </data>
+  <data name="Linux Mint publishes its desktop environment, applications, installer and package build tools (mint-dev-tools) openly on GitHub, and builds ISOs using Debian&apos;s open-source live-build toolset.\n\nWhile the upstream live-build software and Mint&apos;s packages are open source, the team&apos;s Docker orchestration and exact release-image assembly configuration are maintained internally rather than published as a public ISO builder repository." xml:space="preserve">
+    <value>Linux Mint अपनी डेस्कटॉप पर्यावरण, एप्लिकेशन, इंस्टॉलर और पैकेज बिल्ड टूल्स (mint-dev-tools) को GitHub पर खुले तौर पर प्रकाशित करता है, और Debian के ओपन-सोर्स live-build टूलसेट का उपयोग करके ISOs बनाता है।
+
+हालाँकि अपस्ट्रीम live-build सॉफ्टवेयर और Mint के पैकेज ओपन-सोर्स हैं, टीम की Docker ऑर्केस्ट्रेशन और सटीक रिलीज़-इमेज असेंबली कॉन्फ़िगरेशन को सार्वजनिक ISO बिल्डर रिपॉज़िटरी के रूप में प्रकाशित करने के बजाय आंतरिक रूप से बनाए रखा गया है।</value>
   </data>
   <data name="Live USB migrated to Dracut" xml:space="preserve">
     <value>लाइव USB को Dracut पर स्थानांतरित किया गया</value>
@@ -369,6 +426,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Mint inherits Ubuntu&apos;s signed bootloader and kernel components. These let supported machines start with Secure Boot enabled. Mint also documents workarounds for Secure Boot violations; driver and firmware compatibility still matter." xml:space="preserve">
     <value>Mint को Ubuntu के हस्ताक्षरित बूटलोडर और कर्नेल घटक विरासत में मिले हैं। इनके कारण समर्थित मशीनें Secure Boot चालू रखते हुए शुरू हो सकती हैं। Mint, Secure Boot उल्लंघनों के लिए वैकल्पिक उपाय भी बताता है; ड्राइवर और फ़र्मवेयर की अनुकूलता फिर भी महत्वपूर्ण है।</value>
   </data>
+  <data name="Mint installation documentation" xml:space="preserve">
+    <value>Mint स्थापना दस्तावेज़ीकरण</value>
+  </data>
   <data name="Mint integrates APT and Flatpak and blocks Snap by default. Users can deliberately change that setting and enable Snap. The default reflects Mint&apos;s software policy rather than an inability to run Snap at all." xml:space="preserve">
     <value>मिंट में APT और Flatpak एकीकृत हैं और डिफ़ॉल्ट रूप से Snap अवरुद्ध रहता है। उपयोगकर्ता चाहें तो इस सेटिंग को बदलकर Snap सक्षम कर सकते हैं। यह डिफ़ॉल्ट मिंट की सॉफ़्टवेयर नीति को दर्शाता है, न कि Snap चलाने में किसी असमर्थता को।</value>
   </data>
@@ -396,6 +456,11 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint डेस्कटॉप बनाने के लिए Debian पैकेज, निर्भरताओं को समूहित करने वाले मेटापैकेज और अपने प्रोजेक्ट टूल इस्तेमाल करता है। वितरण को व्यवस्थित करने का यह एक स्थापित तरीका है; किसी अलग प्रोजेक्ट फ़ॉर्मैट का उपयोग करने का अर्थ यह नहीं कि उपयोगकर्ताओं को सुविधाएँ कम मिलती हैं।</value>
   </data>
+  <data name="Mint&apos;s free installer offers guided LVM and LUKS full-disk encryption as well as home-folder encryption, using Ubuntu&apos;s signed Secure Boot components.\n\nMint&apos;s official installation documentation warns of known issues between full-disk encryption and some NVIDIA drivers, notes the unlock prompt defaults to the en_US keyboard layout, and lists disabling Secure Boot as a fallback for Secure Boot violations." xml:space="preserve">
+    <value>Mint का निःशुल्क इंस्टॉलर LVM और LUKS फुल-डिस्क एन्क्रिप्शन के साथ-साथ होम-फोल्डर एन्क्रिप्शन की मार्गदर्शित सुविधा प्रदान करता है, जिसमें Ubuntu के साइन किए गए Secure Boot घटक का उपयोग होता है।
+
+Mint की आधिकारिक इंस्टॉलेशन दस्तावेज़ीकरण में फुल-डिस्क एन्क्रिप्शन और कुछ NVIDIA ड्राइवर्स के बीच ज्ञात समस्याओं के बारे में चेतावनी दी गई है, यह नोट किया गया है कि अनलॉक प्रॉम्प्ट डिफ़ॉल्ट रूप से en_US कीबोर्ड लेआउट पर सेट होता है, और Secure Boot उल्लंघनों के लिए Secure Boot को अक्षम करना एक फॉलबैक के रूप में सूचीबद्ध है।</value>
+  </data>
   <data name="More than a familiar desktop" xml:space="preserve">
     <value>एक परिचित डेस्कटॉप से बढ़कर</value>
   </data>
@@ -411,6 +476,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Not confirmed" xml:space="preserve">
     <value>पुष्टि नहीं हुई</value>
   </data>
+  <data name="OS packages, ISO builder and packaging toolchain" xml:space="preserve">
+    <value>OS पैकेज, ISO बिल्डर और पैकेजिंग टूलचेन</value>
+  </data>
   <data name="Official x86-64 images" xml:space="preserve">
     <value>आधिकारिक x86-64 इमेज</value>
   </data>
@@ -423,17 +491,35 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="On Btrfs, hooks in APT create snapshots before and after installing, updating or removing system packages. Each snapshot records package state and follows the system&apos;s retention and recovery settings. This protects APT changes; it does not mean every Flatpak or personal-file change creates a system snapshot." xml:space="preserve">
     <value>Btrfs पर, APT के हुक सिस्टम पैकेज इंस्टॉल, अपडेट या हटाने से पहले और बाद में स्नैपशॉट बनाते हैं। हर स्नैपशॉट पैकेज की स्थिति दर्ज करता है और सिस्टम की अवधारण तथा पुनर्प्राप्ति सेटिंग्स का पालन करता है। इससे APT में किए गए बदलाव सुरक्षित रहते हैं; इसका मतलब यह नहीं है कि हर Flatpak या निजी फ़ाइल में बदलाव से सिस्टम स्नैपशॉट बनता है।</value>
   </data>
+  <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
+    <value>ओपन-सोर्स OS, ISO बिल्डर और APKG टूलचेन</value>
+  </data>
+  <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
+    <value>ओपन-सोर्स घटक; आंतरिक ISO ऑर्केस्ट्रेशन</value>
+  </data>
+  <data name="Open-source packages, livecd-rootfs and ubuntu-cdimage" xml:space="preserve">
+    <value>ओपन-सोर्स पैकेज, livecd-rootfs और ubuntu-cdimage</value>
+  </data>
+  <data name="Open-source transparency" xml:space="preserve">
+    <value>ओपन-सोर्स पारदर्शिता</value>
+  </data>
   <data name="Our system" xml:space="preserve">
     <value>हमारा सिस्टम</value>
   </data>
   <data name="Package build and archive testing tools" xml:space="preserve">
     <value>पैकेज निर्माण और संग्रह परीक्षण उपकरण</value>
   </data>
+  <data name="Packages open-source; ISO builder not public" xml:space="preserve">
+    <value>पैकेज ओपन-सोर्स; ISO बिल्डर सार्वजनिक नहीं</value>
+  </data>
   <data name="Personal files need a separate backup" xml:space="preserve">
     <value>व्यक्तिगत फ़ाइलों का अलग से बैकअप लेना आवश्यक है</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>अपने सिस्टम की योजना बनाना और उसे इंस्टॉल करना</value>
+  </data>
+  <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
+    <value>पूर्व-संरचित uresourced GUI नियंत्रणों के साथ</value>
   </data>
   <data name="Preparing the files needed to boot" xml:space="preserve">
     <value>बूट के लिए आवश्यक फ़ाइलें तैयार करना</value>
@@ -455,6 +541,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   </data>
   <data name="Release testing" xml:space="preserve">
     <value>रिलीज़ परीक्षण</value>
+  </data>
+  <data name="Reserving resources for the active desktop session" xml:space="preserve">
+    <value>सक्रिय डेस्कटॉप सत्र के लिए संसाधन आरक्षित करना</value>
   </data>
   <data name="Restore a snapshot or reinstall" xml:space="preserve">
     <value>स्नैपशॉट पुनर्स्थापित करें या फिर से इंस्टॉल करें</value>
@@ -564,8 +653,18 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Ubuntu 24.04 · Linux 6.17" xml:space="preserve">
     <value>Ubuntu 24.04 · Linux 6.17</value>
   </data>
+  <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS अपने मुफ्त डेस्कटॉप इंस्टॉलर में मानक पासफ्रेज़ LUKS एन्क्रिप्शन और सामान्य रूप से उपलब्ध TPM-आधारित हार्डवेयर डिस्क एन्क्रिप्शन दोनों की पेशकश करता है, जिसके लिए Secure Boot आवश्यक है।
+
+TPM-आधारित एन्क्रिप्शन रिकवरी कीज़ और Security Center के साथ एकीकृत होता है, हालाँकि इसके लिए संगत UEFI/TPM 2.0 हार्डवेयर की आवश्यकता होती है और वर्तमान में समर्थित NVIDIA ड्राइवरों के अलावा out-of-tree DKMS कर्नेल मॉड्यूलों को प्रतिबंधित करता है।</value>
+  </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS में Linux 7.0 कर्नेल और मानक LTS रखरखाव के पाँच वर्ष शामिल हैं। LTS का अर्थ है दीर्घकालिक समर्थन। AnduinOS 2.0 LTS इसी Ubuntu रिलीज़ पर आधारित है।</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS डेस्कटॉप पर गंभीर मेमोरी दबाव के जवाब में systemd-oomd शिप करता है, लेकिन डिफ़ॉल्ट रूप से uresourced को पैकेज या सक्षम नहीं करता है।
+
+uresourced के बिना, Ubuntu सक्रिय डेस्कटॉप सत्र के लिए cgroup v2 MemoryMin को सुरक्षित करने और फोकस किए गए विंडो को गतिशील रूप से बूस्ट करने के बजाय मानक systemd slice डिफ़ॉल्ट्स पर निर्भर करता है।</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
@@ -603,6 +702,12 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Ubuntu Secure Boot documentation" xml:space="preserve">
     <value>Ubuntu Secure Boot दस्तावेज़</value>
   </data>
+  <data name="Ubuntu hardware-backed disk encryption" xml:space="preserve">
+    <value>उबंटू हार्डवेयर-समर्थित डिस्क एन्क्रिप्शन</value>
+  </data>
+  <data name="Ubuntu image builder (ubuntu-cdimage)" xml:space="preserve">
+    <value>उबंटू इमेज बिल्डर (ubuntu-cdimage)</value>
+  </data>
   <data name="Ubuntu includes diagnostic and online-service components whose controls depend on the release. Review the privacy options offered during setup and in system settings. These defaults differ from removing or blocking the components in AnduinOS." xml:space="preserve">
     <value>Ubuntu में निदान और ऑनलाइन सेवाओं से जुड़े घटक शामिल हैं, जिनके नियंत्रण विकल्प रिलीज़ के अनुसार बदलते हैं। सेटअप के दौरान और सिस्टम सेटिंग्स में उपलब्ध गोपनीयता विकल्पों की समीक्षा करें। ये डिफ़ॉल्ट विकल्प AnduinOS में इन घटकों को हटाने या अवरुद्ध करने से अलग हैं।</value>
   </data>
@@ -617,6 +722,11 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu Swap के लिए अंतर्निहित कर्नेल और इंस्टॉलेशन टूल उपलब्ध कराता है। समीक्षा किए गए डेस्कटॉप सेटअप से यह पुष्टि नहीं होती कि उसमें Swap का आकार तय करने और हाइबरनेशन की जाँच करने वाला कोई अंतर्निहित ऐप है। हाइबरनेशन पर निर्भर होने से पहले हार्डवेयर समर्थन और रिज़्यूम कॉन्फ़िगरेशन की जाँच करें।</value>
+  </data>
+  <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu&apos;s infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
+    <value>यूबंटू अपने आर्काइव सॉर्स पैकेज, फ्लेवर सीड्स, livecd-rootfs इमेज हुक्स और ubuntu-cdimage बिल्ड ऑर्केस्ट्रेटर को सार्वजनिक रूप से Launchpad पर प्रकाशित करता है, साथ ही सार्वजनिक बिल्ड लॉग भी।
+
+यूबंटू और AnduinOS दोनों अपने इमेज-बिल्डिंग पाइपलाइन्स को खुले तौर पर प्रकाशित करते हैं, हालाँकि यूबंटू की इंफ्रास्ट्रक्चर मल्टी-फ्लेवर आर्काइव स्केल पर काम करती है, जबकि AnduinOS APKG और एक स्व-संपूर्ण ISO बिल्डर रिपॉज़िटरी का उपयोग करता है।</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS&apos;s combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>Ubuntu सामान्य डेस्कटॉप डिफ़ॉल्ट सेटिंग्स के साथ Linux मेमोरी प्रबंधन और Swap सुविधाएँ प्रदान करता है। इसकी डिफ़ॉल्ट व्यवस्था, AnduinOS के पहले से कॉन्फ़िगर किए गए Zram, एक अलग Swap पार्टीशन और ग्राफ़िकल प्रबंधन टूल के संयोजन से भिन्न है।</value>
@@ -647,6 +757,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   </data>
   <data name="Ubuntu-based graphical installer" xml:space="preserve">
     <value>उबंटू-आधारित ग्राफ़िकल इंस्टॉलर</value>
+  </data>
+  <data name="Upstream uresourced project" xml:space="preserve">
+    <value>अपस्ट्रीम uresourced प्रोजेक्ट</value>
   </data>
   <data name="Uses Ubuntu Secure Boot" xml:space="preserve">
     <value>Ubuntu Secure Boot का उपयोग करता है</value>
@@ -699,6 +812,20 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Zorin OS 18.1 uses Ubuntu 24.04 LTS and Linux 6.17. Its desktop and system software follow the Ubuntu 24.04 base; a newer kernel does not by itself bring the desktop features of Ubuntu 26.04 or GNOME 50." xml:space="preserve">
     <value>Zorin OS 18.1, Ubuntu 24.04 LTS और Linux 6.17 का उपयोग करता है। इसका डेस्कटॉप और सिस्टम सॉफ़्टवेयर Ubuntu 24.04 के आधार पर चलता है; केवल नया कर्नेल होने से Ubuntu 26.04 या GNOME 50 की डेस्कटॉप सुविधाएँ नहीं मिल जातीं।</value>
   </data>
+  <data name="Zorin OS 18.1 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
+    <value>Zorin OS 18.1, Ubuntu 24.04 की मानक Linux शेड्यूलिंग और मेमोरी हैंडलिंग का उपयोग करता है। समीक्षा किए गए Zorin विशिष्टताओं में न तो uresourced और न ही किसी बिल्ट-इन डेस्कटॉप मेमोरी-रिज़र्वेशन इंटरफ़ेस की पुष्टि की गई है।</value>
+  </data>
+  <data name="Zorin OS on GitHub" xml:space="preserve">
+    <value>Zorin OS on GitHub</value>
+  </data>
+  <data name="Zorin OS publishes open-source Debian source packages via Launchpad PPAs and hosts desktop themes and utilities on GitHub.\n\nHowever, the official ISO builder and automated image-assembly pipeline used to produce release ISOs are not publicly published, so users cannot inspect or reproduce official release images from a public builder repository." xml:space="preserve">
+    <value>Zorin OS, Launchpad PPAs के माध्यम से open-source Debian source packages प्रकाशित करता है और GitHub पर desktop themes और utilities होस्ट करता है।
+
+हालाँकि, रिलीज़ ISOs को बनाने के लिए उपयोग की जाने वाली आधिकारिक ISO builder और स्वचालित image-assembly pipeline सार्वजनिक रूप से प्रकाशित नहीं की गई है, इसलिए उपयोगकर्ता किसी सार्वजनिक builder repository से आधिकारिक रिलीज़ images का निरीक्षण या पुनरुत्पादन नहीं कर सकते।</value>
+  </data>
+  <data name="Zorin OS source code page" xml:space="preserve">
+    <value>Zorin OS स्रोत कोड पृष्ठ</value>
+  </data>
   <data name="Zorin OS specifications" xml:space="preserve">
     <value>Zorin OS की विशिष्टताएँ</value>
   </data>
@@ -710,6 +837,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   </data>
   <data name="Zorin defaults to Wayland but also offers an Xorg session at login. Switching to Xorg can help with applications or graphics drivers that have trouble under Wayland, while allowing users to keep the newer session as their usual choice." xml:space="preserve">
     <value>Zorin में Wayland डिफ़ॉल्ट रूप से चालू रहता है, लेकिन लॉगिन के समय Xorg सत्र का विकल्प भी मिलता है। Xorg पर स्विच करने से उन ऐप्लिकेशन या ग्राफ़िक्स ड्राइवरों को चलाने में मदद मिल सकती है जिन्हें Wayland के साथ समस्या होती है, और उपयोगकर्ता नए सत्र को अपना सामान्य विकल्प बनाए रख सकते हैं।</value>
+  </data>
+  <data name="Zorin installation guide" xml:space="preserve">
+    <value>Zorin इंस्टॉलेशन गाइड</value>
   </data>
   <data name="Zorin lets you try its desktop from a USB before installing. Its Live environment uses the Ubuntu-derived Casper and initramfs-tools approach. Persistent storage saves changes across boots when configured; it is separate from simply being able to start a Live session." xml:space="preserve">
     <value>ज़ोरिन आपको इंस्टॉल करने से पहले USB से उसका डेस्कटॉप आज़माने देता है। इसका Live परिवेश Ubuntu से प्राप्त Casper और initramfs-tools पद्धति का उपयोग करता है। कॉन्फ़िगर किए जाने पर स्थायी संग्रहण रीबूट के बाद भी बदलावों को सहेजकर रखता है; यह केवल Live सत्र शुरू कर पाने से अलग है।</value>
@@ -750,6 +880,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Zorin&apos;s default installation uses ext4, a widely used Linux filesystem. The reviewed documentation does not establish a built-in Btrfs layout with the same integrated recovery features. This does not rule out configuring other storage tools yourself." xml:space="preserve">
     <value>Zorin का डिफ़ॉल्ट इंस्टॉलेशन ext4 का उपयोग करता है, जो व्यापक रूप से इस्तेमाल होने वाला Linux फ़ाइल सिस्टम है। समीक्षा किए गए दस्तावेज़ों से यह पुष्टि नहीं होती कि इसमें समान एकीकृत रिकवरी सुविधाओं वाला कोई अंतर्निर्मित Btrfs लेआउट है। इसका यह अर्थ नहीं है कि आप स्वयं अन्य स्टोरेज टूल कॉन्फ़िगर नहीं कर सकते।</value>
   </data>
+  <data name="Zorin&apos;s free installer includes guided LVM and LUKS full-disk encryption under Erase disk -&gt; Advanced features, using Ubuntu&apos;s signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning." xml:space="preserve">
+    <value>Zorin का मुफ़्त इंस्टॉलर में &apos;Erase disk -&gt; Advanced features&apos; के तहत LVM और LUKS फुल-डिस्क एन्क्रिप्शन का गाइडेड विकल्प शामिल है, जिसमें Ubuntu के साइन्ड Secure Boot shim का उपयोग होता है।\n\nआधिकारिक Zorin हेल्प गाइड्स में उल्लेख है कि जब प्रोप्रायटरी NVIDIA या थर्ड-पार्टी Wi-Fi ड्राइवर्स लोड करने में असफल हो जाते हैं, तो Secure Boot को अक्षम (disable) करने की आवश्यकता हो सकती है, और डुअल-बूट एन्क्रिप्शन के लिए मैन्युअल पार्टिशनिंग आवश्यक है।</value>
+  </data>
   <data name="Zram compresses data in RAM before lower-priority disk Swap is used. AnduinOS configures LZ4 Zram at 50% of RAM and sizes a disk Swap partition during installation. Swap Control manages Zram and optional Zswap, runs stress tests and checks hibernation settings. Compression does not replace physical RAM." xml:space="preserve">
     <value>Zram, RAM में मौजूद डेटा को संपीड़ित करता है, ताकि कम प्राथमिकता वाले डिस्क Swap का उपयोग बाद में हो। AnduinOS, LZ4 Zram को RAM के 50% पर कॉन्फ़िगर करता है और इंस्टॉलेशन के दौरान डिस्क Swap पार्टीशन का आकार तय करता है। Swap Control, Zram और वैकल्पिक Zswap को प्रबंधित करता है, तनाव परीक्षण चलाता है और हाइबरनेशन सेटिंग जाँचता है। संपीड़न भौतिक RAM की जगह नहीं लेता।</value>
   </data>
@@ -764,6 +897,12 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   </data>
   <data name="initramfs-tools and Casper" xml:space="preserve">
     <value>initramfs-tools और Casper</value>
+  </data>
+  <data name="systemd-oomd by default; no uresourced" xml:space="preserve">
+    <value>systemd-oomd डिफ़ॉल्ट रूप से; uresourced नहीं</value>
+  </data>
+  <data name="uresourced not included by default" xml:space="preserve">
+    <value>uresourced डिफ़ॉल्ट रूप से शामिल नहीं है</value>
   </data>
 
 </root>

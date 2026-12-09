@@ -47,6 +47,9 @@ Dette adskiller sig fra det installerede Ubuntu-system, hvor Dracut er standard.
   <data name="APKG builds AnduinOS packages from .aosproj project files. Each project records supported releases and processors, dependencies, conflicts, files, services, AppStream app information and build checks. Metapackages group these packages into the system you install. This is mainly useful to contributors maintaining or rebuilding AnduinOS." xml:space="preserve">
     <value>APKG bygger AnduinOS-pakker fra .aosproj-projekter. Hvert projekt beskriver versioner og processorer, afhængigheder, konflikter, filer, tjenester, AppStream-oplysninger og byggekontroller. Metapakker samler dem til det installerbare system. Dette hjælper især bidragydere, som vedligeholder eller bygger AnduinOS selv.</value>
   </data>
+  <data name="APKG open-source toolchain" xml:space="preserve">
+    <value>APKG open source-værktøjskæde</value>
+  </data>
   <data name="APT + Flatpak + Snap" xml:space="preserve">
     <value>APT + Flatpak + Snap</value>
   </data>
@@ -77,8 +80,17 @@ Dette adskiller sig fra det installerede Ubuntu-system, hvor Dracut er standard.
   <data name="An initramfs is the small environment that loads drivers and finds the system before normal startup. Zorin uses initramfs-tools from Ubuntu 24.04 to generate it, with Casper for the Live USB environment. This is a different boot-tool choice from Dracut, not the absence of boot support." xml:space="preserve">
     <value>Initramfs er det lille miljø, der indlæser drivere og finder systemet før normal opstart. Zorin bygger det med initramfs-tools fra Ubuntu 24.04 og bruger Casper til Live-USB. Det er et andet valg af værktøjer end Dracut, ikke manglende mulighed for opstart.</value>
   </data>
+  <data name="AnduinOS 2 Pro" xml:space="preserve">
+    <value>AnduinOS 2 Pro</value>
+  </data>
+  <data name="AnduinOS 2 Pro feature" xml:space="preserve">
+    <value>AnduinOS 2 Pro-funktion</value>
+  </data>
   <data name="AnduinOS 2.0 LTS is based on Ubuntu 26.04 LTS and its Linux 7.0 kernel. The kernel connects software to your hardware. AnduinOS keeps this foundation through installation and normal updates, rather than changing it only in the installation image." xml:space="preserve">
     <value>AnduinOS 2.0 LTS bygger på Ubuntu 26.04 LTS og Linux-kernen 7.0. Kernen forbinder programmer med hardware. Grundlaget bevares under installation og almindelige opdateringer i stedet for kun at blive ændret i installationsaftrykket.</value>
+  </data>
+  <data name="AnduinOS Secure Boot architecture" xml:space="preserve">
+    <value>AnduinOS Secure Boot-arkitektur</value>
   </data>
   <data name="AnduinOS Snapshot Manager" xml:space="preserve">
     <value>AnduinOS&apos; håndtering af øjebliksbilleder</value>
@@ -86,14 +98,25 @@ Dette adskiller sig fra det installerede Ubuntu-system, hvor Dracut er standard.
   <data name="AnduinOS combines Ubuntu 26.04 drivers with GNOME 50&apos;s frame-timing improvements. Driver Center helps manage drivers alongside Secure Boot and DKMS signature checks. The installed driver and GPU still need to support the features you want to use." xml:space="preserve">
     <value>AnduinOS kombinerer Ubuntu 26.04-drivere med GNOME 50&apos;s forbedrede timing af billeder. Drivercentret hjælper med administration og kontrol af sikker opstart og DKMS-signaturer. Den installerede driver og GPU skal stadig understøtte de ønskede funktioner.</value>
   </data>
+  <data name="AnduinOS desktop resource policy" xml:space="preserve">
+    <value>AnduinOS desktopressourcepolitik</value>
+  </data>
   <data name="AnduinOS images and tests" xml:space="preserve">
     <value>AnduinOS-aftryk og test</value>
   </data>
   <data name="AnduinOS packages and source code" xml:space="preserve">
     <value>AnduinOS-pakker og kildekode</value>
   </data>
+  <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
+    <value>AnduinOS pakker upstream uresourced (0.5.5) og anbefaler den i desktop-metapakken. Ved brug af Linux cgroups v2 reserverer den beskyttet hukommelse (MemoryMin, 250 MiB som standard) og højere CPU- og I/O-prioritet for den aktive desktopsession, mens den forstærker den fokuserede applikation i forhold til baggrundsarbejdsbelastninger.\n\nOmfavnskærende systemd-oomd drop-ins overvåger brugerapp- og baggrundsslices i stedet for at nedbryde hele bruger-sessionen, og Swap Control tilføjer en fanen Memory Protection til at slå eller justere disse grænser til/fra. Hukommelsesreservering holder desktoppen responsiv i længere tid; den tilføjer ikke fysisk RAM eller forhindrer ekstreme arbejdsbelastninger i at ramme hukommelsesgrænser (out-of-memory).</value>
+  </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS tilbyder AMD64- og ARM64-aftryk. AMD64 omfatter 64-bit Intel- og AMD-pc&apos;er; ARM64 er en anden processorfamilie. Installationsprogrammet, signerede UEFI-startfiler og automatiske test dækker begge. ARM64-understøttelse garanterer ikke, at aftrykket kan starte på enhver ARM-enhed.</value>
+  </data>
+  <data name="AnduinOS publishes its operating system packages, ISO builder (AnduinOS-2) and automated test scripts under GPLv3, alongside its APKG packaging and repository toolchain under the MIT license.\n\nAnyone can inspect the exact source code, package definitions and image assembly pipeline used to produce official AMD64 and ARM64 ISOs, or rebuild the distribution from scratch without relying on hidden internal build scripts." xml:space="preserve">
+    <value>AnduinOS udgiver sine operativsystempakker, ISO-bygger (AnduinOS-2) og automatiserede testscripts under GPLv3, sammen med sin APKG-pakke- og repository-værktøjskæde under MIT-licensen.
+
+Enhver kan undersøge den præcise kildekode, pakkedefinitioner og billedsammensætningspipeline, der bruges til at producere officielle AMD64- og ARM64-ISO&apos;er, eller genbygge distributionen fra bunden uden at være afhængig af skjulte interne bygescripts.</value>
   </data>
   <data name="AnduinOS removes or blocks Ubuntu reporting components such as whoopsie and disables Canonical&apos;s online terminal news. These choices are applied through system packages. They concern operating-system components; separately installed apps and websites can have their own data-collection settings." xml:space="preserve">
     <value>AnduinOS fjerner eller blokerer Ubuntu-rapportkomponenter som whoopsie og slår Canonicals onlinenyheder i terminalen fra. Det sker via systempakker. Valgene gælder operativsystemet; ekstra apps og websteder kan have egne indstillinger for dataindsamling.</value>
@@ -195,11 +218,17 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Default filesystem" xml:space="preserve">
     <value>Standardfilsystem</value>
   </data>
+  <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
+    <value>Skrivebordets reaktionshastighed (uresourced)</value>
+  </data>
   <data name="Diagnostic features with configurable settings" xml:space="preserve">
     <value>Diagnostik med indstillingsmuligheder</value>
   </data>
   <data name="Diagnostic reporting and privacy settings" xml:space="preserve">
     <value>Diagnoserapporter og privatlivsindstillinger</value>
+  </data>
+  <data name="Disk encryption" xml:space="preserve">
+    <value>Diskkryptering</value>
   </data>
   <data name="Display features" xml:space="preserve">
     <value>Skærmfunktioner</value>
@@ -246,8 +275,23 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Follows Ubuntu memory management" xml:space="preserve">
     <value>Følger Ubuntus hukommelsesstyring</value>
   </data>
+  <data name="Free LUKS and TPM-backed encryption with Secure Boot" xml:space="preserve">
+    <value>Gratis LUKS- og TPM-baseret kryptering med Secure Boot</value>
+  </data>
+  <data name="Free LUKS option; Secure Boot caveats" xml:space="preserve">
+    <value>Gratis LUKS-alternativ; Secure Boot-begrænsninger</value>
+  </data>
+  <data name="Free LUKS option; driver and EFI caveats" xml:space="preserve">
+    <value>Gratis LUKS-alternativ; bemærkninger vedrørende drivere og EFI</value>
+  </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>Fra hverdagens apps til systemgendannelse: sammenlign funktionerne, der hjælper dig med at føle dig hjemme og bevare kontrollen.</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is a paid AnduinOS 2 Pro feature (one-time purchase, currently in development), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro is designed to encrypt system files, personal files and disk swap with LUKS2 while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, but users who want guided full-disk encryption out of the box should know it requires Pro." xml:space="preserve">
+    <value>Full-disk encryption under Secure Boot is a paid AnduinOS 2 Pro feature (one-time purchase, currently in development), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro is designed to encrypt system files, personal files and disk swap with LUKS2 while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, but users who want guided full-disk encryption out of the box should know it requires Pro.</value>
+  </data>
+  <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
+    <value>Helddiskkryptering med Secure Boot aktiveret</value>
   </data>
   <data name="GNOME 50 brings HDR screen sharing, updated color management, improved variable refresh rate and fractional scaling. HDR supports a wider brightness range; VRR adjusts refresh timing; fractional scaling makes content fit high-resolution screens. Availability depends on the display, graphics driver and application." xml:space="preserve">
     <value>GNOME 50 giver HDR-skærmdeling, opdateret farvestyring, forbedret variabel opdateringshastighed og brøkskalering. HDR udvider lysstyrkeområdet, VRR tilpasser opdateringen, og skalering giver indhold passende størrelse på skærme med høj opløsning. Tilgængelighed afhænger af skærm, driver og app.</value>
@@ -321,8 +365,19 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Linux Mint 22.3 release notes" xml:space="preserve">
     <value>Udgivelsesnoter til Linux Mint 22.3</value>
   </data>
+  <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
+    <value>Linux Mint 22.3 bruger standard Linux-scheduling på sin Ubuntu 24.04-basis uden, at uresourced er pakket eller aktiveret som standard. Den gennemgåede udgivelsesdokumentation bekræfter ikke indbygget cgroup v2-sessionshukommelsesreservering eller forgrundsanvendelsesboosting.</value>
+  </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Linux Mint 22.3 bruger Cinnamon med X11 som standard. Wayland-sessionen er fortsat eksperimentel. Mint har annonceret fuld understøttelse af X11 og Wayland i næste Cinnamon-version; det betyder ikke, at den allerede er med i 22.3.</value>
+  </data>
+  <data name="Linux Mint on GitHub" xml:space="preserve">
+    <value>Linux Mint på GitHub</value>
+  </data>
+  <data name="Linux Mint publishes its desktop environment, applications, installer and package build tools (mint-dev-tools) openly on GitHub, and builds ISOs using Debian&apos;s open-source live-build toolset.\n\nWhile the upstream live-build software and Mint&apos;s packages are open source, the team&apos;s Docker orchestration and exact release-image assembly configuration are maintained internally rather than published as a public ISO builder repository." xml:space="preserve">
+    <value>Linux Mint udgiver sit desktopmiljø, applikationer, installer og pakkebyggeværktøjer (mint-dev-tools) åbenlyst på GitHub og bygger ISO&apos;er ved hjælp af Debians open source live-build-værktøjskasse.
+
+Selvom den opstrøms live-build-software og Mints pakker er open source, vedligeholdes holdets Docker-orchestration og præcise release-billedsamlingkonfiguration internt i stedet for at blive udgivet som et offentligt ISO-byggeri-repository.</value>
   </data>
   <data name="Live USB migrated to Dracut" xml:space="preserve">
     <value>Live-miljøet er flyttet til Dracut</value>
@@ -369,6 +424,9 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Mint inherits Ubuntu&apos;s signed bootloader and kernel components. These let supported machines start with Secure Boot enabled. Mint also documents workarounds for Secure Boot violations; driver and firmware compatibility still matter." xml:space="preserve">
     <value>Mint arver Ubuntus signerede bootloader- og kernekomponenter. De lader understøttede maskiner starte med sikker opstart aktiveret. Mint dokumenterer også løsninger på verificeringsfejl; kompatible drivere og firmware er stadig vigtige.</value>
   </data>
+  <data name="Mint installation documentation" xml:space="preserve">
+    <value>Mints installationsdokumentation</value>
+  </data>
   <data name="Mint integrates APT and Flatpak and blocks Snap by default. Users can deliberately change that setting and enable Snap. The default reflects Mint&apos;s software policy rather than an inability to run Snap at all." xml:space="preserve">
     <value>Mint integrerer APT og Flatpak og blokerer Snap som standard. Brugere kan bevidst ændre indstillingen og aktivere Snap. Det er Mints softwarevalg, ikke en manglende evne til at køre Snap.</value>
   </data>
@@ -396,6 +454,11 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint bruger Debian-pakker, metapakker til at samle afhængigheder og egne projektværktøjer til at bygge skrivebordet. Det er en veletableret måde at organisere en distribution på; et andet projektformat betyder ikke manglende brugerfunktioner.</value>
   </data>
+  <data name="Mint&apos;s free installer offers guided LVM and LUKS full-disk encryption as well as home-folder encryption, using Ubuntu&apos;s signed Secure Boot components.\n\nMint&apos;s official installation documentation warns of known issues between full-disk encryption and some NVIDIA drivers, notes the unlock prompt defaults to the en_US keyboard layout, and lists disabling Secure Boot as a fallback for Secure Boot violations." xml:space="preserve">
+    <value>Mints gratis installer tilbyder vejledt LVM- og LUKS-hel-disk-kryptering samt kryptering af hjem-mappe, ved brug af Ubuntu&apos;s signerede Secure Boot-komponenter.
+
+Mints officielle installationsdokumentation advarer om kendte problemer mellem hel-disk-kryptering og nogle NVIDIA-drivere, angiver, at låseopfordringen som standard bruger en_US-tastaturlayout, og oplyser, at deaktivering af Secure Boot er en tilbageværende løsning ved Secure Boot-overtrædelser.</value>
+  </data>
   <data name="More than a familiar desktop" xml:space="preserve">
     <value>Mere end et velkendt skrivebord</value>
   </data>
@@ -411,6 +474,9 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Not confirmed" xml:space="preserve">
     <value>Ikke bekræftet</value>
   </data>
+  <data name="OS packages, ISO builder and packaging toolchain" xml:space="preserve">
+    <value>OS-pakker, ISO-builder og pakke-toolchain</value>
+  </data>
   <data name="Official x86-64 images" xml:space="preserve">
     <value>Officielle x86-64-aftryk</value>
   </data>
@@ -423,17 +489,35 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="On Btrfs, hooks in APT create snapshots before and after installing, updating or removing system packages. Each snapshot records package state and follows the system&apos;s retention and recovery settings. This protects APT changes; it does not mean every Flatpak or personal-file change creates a system snapshot." xml:space="preserve">
     <value>På Btrfs opretter APT-hooks øjebliksbilleder før og efter installation, opdatering eller fjernelse af systempakker. Hvert billede registrerer pakketilstanden og følger indstillinger for opbevaring og gendannelse. Det beskytter APT-ændringer, ikke enhver Flatpak-ændring eller ændring af personlige filer.</value>
   </data>
+  <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
+    <value>Åben kilde OS, ISO-builder og APKG-værktøjskæde</value>
+  </data>
+  <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
+    <value>Åben kilde-komponenter; intern ISO-orchestrering</value>
+  </data>
+  <data name="Open-source packages, livecd-rootfs and ubuntu-cdimage" xml:space="preserve">
+    <value>Åben kilde-pakker, livecd-rootfs og ubuntu-cdimage</value>
+  </data>
+  <data name="Open-source transparency" xml:space="preserve">
+    <value>Åben kilde gennemsigtighed</value>
+  </data>
   <data name="Our system" xml:space="preserve">
     <value>Vores system</value>
   </data>
   <data name="Package build and archive testing tools" xml:space="preserve">
     <value>Pakkebygning og test af pakkearkiver</value>
   </data>
+  <data name="Packages open-source; ISO builder not public" xml:space="preserve">
+    <value>Pakker open source; ISO-bygger ikke offentlig</value>
+  </data>
   <data name="Personal files need a separate backup" xml:space="preserve">
     <value>Personlige filer skal sikkerhedskopieres separat</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Planlæg og installer systemet</value>
+  </data>
+  <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
+    <value>Forudkonfigureret uresourced med GUI-kontroller</value>
   </data>
   <data name="Preparing the files needed to boot" xml:space="preserve">
     <value>Forberedelse af de nødvendige startfiler</value>
@@ -455,6 +539,9 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   </data>
   <data name="Release testing" xml:space="preserve">
     <value>Test før udgivelse</value>
+  </data>
+  <data name="Reserving resources for the active desktop session" xml:space="preserve">
+    <value>Reservering af ressourcer til den aktive desktopsession</value>
   </data>
   <data name="Restore a snapshot or reinstall" xml:space="preserve">
     <value>Gendan et øjebliksbillede eller installer igen</value>
@@ -564,8 +651,16 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Ubuntu 24.04 · Linux 6.17" xml:space="preserve">
     <value>Ubuntu 24.04 · Linux 6.17</value>
   </data>
+  <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS tilbyder både standard LUKS-kryptering med adgangskode og generelt tilgængelig hardware-diskkryptering baseret på TPM i sin gratis desktop-installationsprogram, hvilket kræver Secure Boot.\n\nTPM-baseret kryptering integreres med genopretningsnøgler og Security Center, men kræver kompatibel UEFI/TPM 2.0-hardware og begrænser i øjeblikket DKMS-kernelmoduler uden for træet ud over understøttede NVIDIA-drivere.</value>
+  </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS tilbyder Linux-kernen 7.0 og fem års almindelig LTS-vedligeholdelse. LTS betyder langtidssupport. Det er denne Ubuntu-version, AnduinOS 2.0 LTS bygger på.</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS leverer systemd-oomd på skrivebordet for at reagere på alvorlig hukommelsespres, men pakker eller aktiverer ikke uresourced som standard.
+
+Uden uresourced er Ubuntu afhængig af standard systemd slice-standarder i stedet for at reservere cgroup v2 MemoryMin til den aktive skrivebordsession og dynamisk booste det fokuserede vindue.</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
@@ -603,6 +698,12 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Ubuntu Secure Boot documentation" xml:space="preserve">
     <value>Ubuntus dokumentation om sikker opstart</value>
   </data>
+  <data name="Ubuntu hardware-backed disk encryption" xml:space="preserve">
+    <value>Ubuntu hardware-understøttet diskkryptering</value>
+  </data>
+  <data name="Ubuntu image builder (ubuntu-cdimage)" xml:space="preserve">
+    <value>Ubuntu-billedingsværktøj (ubuntu-cdimage)</value>
+  </data>
   <data name="Ubuntu includes diagnostic and online-service components whose controls depend on the release. Review the privacy options offered during setup and in system settings. These defaults differ from removing or blocking the components in AnduinOS." xml:space="preserve">
     <value>Ubuntu indeholder diagnostik og onlinetjenester, hvis kontroller afhænger af versionen. Gennemgå privatlivsvalgene under opsætningen og i systemindstillingerne. De adskiller sig fra at fjerne eller blokere komponenter som i AnduinOS.</value>
   </data>
@@ -617,6 +718,11 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu leverer kerne- og installationsværktøjerne til Swap. Skrivebordsopsætningen bekræfter ikke en indbygget app, der samler dimensionering og dvalediagnostik. Kontrollér hardwareunderstøttelse og genoptagelsesindstillinger, før du regner med dvale.</value>
+  </data>
+  <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu&apos;s infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
+    <value>Ubuntu udgiver sine arkivkildepakker, flavor-seeds, livecd-rootfs-billedhooks og ubuntu-cdimage-byggeorkestratoren offentligt på Launchpad, sammen med offentlige byggeprotokoller.
+
+Både Ubuntu og AnduinOS udgiver deres billedbygningspipeline åbent, selvom Ubuntus infrastruktur opererer i målestok for multi-flavor-arkiver, mens AnduinOS bruger APKG og et selvstændigt ISO-byggeri-repository.</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS&apos;s combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>Ubuntu tilbyder Linux-hukommelse og Swap med generelle skrivebordsindstillinger. Standardopsætningen adskiller sig fra AnduinOS&apos; kombination af forudindstillet Zram, særlig Swap-partition og grafisk administrationsværktøj.</value>
@@ -647,6 +753,9 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   </data>
   <data name="Ubuntu-based graphical installer" xml:space="preserve">
     <value>Grafisk installationsprogram baseret på Ubuntu</value>
+  </data>
+  <data name="Upstream uresourced project" xml:space="preserve">
+    <value>Upstream uresourced projekt</value>
   </data>
   <data name="Uses Ubuntu Secure Boot" xml:space="preserve">
     <value>Bruger Ubuntus sikre opstart</value>
@@ -699,6 +808,20 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Zorin OS 18.1 uses Ubuntu 24.04 LTS and Linux 6.17. Its desktop and system software follow the Ubuntu 24.04 base; a newer kernel does not by itself bring the desktop features of Ubuntu 26.04 or GNOME 50." xml:space="preserve">
     <value>Zorin OS 18.1 bruger Ubuntu 24.04 LTS og Linux 6.17. Skrivebord og systemprogrammer følger Ubuntu 24.04-grundlaget. En nyere kerne giver ikke i sig selv skrivebordsfunktionerne fra Ubuntu 26.04 eller GNOME 50.</value>
   </data>
+  <data name="Zorin OS 18.1 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
+    <value>Zorin OS 18.1 bruger Ubuntu 24.04&apos;s standard Linux-scheduling og hukommelseshåndtering. Verken uresourced eller en indbygget desktop-hukommelsesreserveringsgrænseflade er bekræftet i de gennemgåede Zorin-specifikationer.</value>
+  </data>
+  <data name="Zorin OS on GitHub" xml:space="preserve">
+    <value>Zorin OS på GitHub</value>
+  </data>
+  <data name="Zorin OS publishes open-source Debian source packages via Launchpad PPAs and hosts desktop themes and utilities on GitHub.\n\nHowever, the official ISO builder and automated image-assembly pipeline used to produce release ISOs are not publicly published, so users cannot inspect or reproduce official release images from a public builder repository." xml:space="preserve">
+    <value>Zorin OS udgiver open source Debian-kildepakker via Launchpad PPAs og hoster desktop-temaer og værktøjer på GitHub.
+
+Dog er den officielle ISO-bygger og den automatiserede billedmontagepipeline, der bruges til at producere udgivelses-ISO&apos;er, ikke offentliggjort, så brugere kan ikke inspicere eller genskabe officielle udgivelsesbilleder fra et offentligt bygger-repository.</value>
+  </data>
+  <data name="Zorin OS source code page" xml:space="preserve">
+    <value>Zorin OS kildekode-side</value>
+  </data>
   <data name="Zorin OS specifications" xml:space="preserve">
     <value>Specifikationer for Zorin OS</value>
   </data>
@@ -710,6 +833,9 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   </data>
   <data name="Zorin defaults to Wayland but also offers an Xorg session at login. Switching to Xorg can help with applications or graphics drivers that have trouble under Wayland, while allowing users to keep the newer session as their usual choice." xml:space="preserve">
     <value>Zorin bruger Wayland som standard, men tilbyder også Xorg ved login. Et skift kan hjælpe med programmer eller grafikdrivere, der har problemer med Wayland, mens Wayland stadig kan være det daglige valg.</value>
+  </data>
+  <data name="Zorin installation guide" xml:space="preserve">
+    <value>Zorin installationsguide</value>
   </data>
   <data name="Zorin lets you try its desktop from a USB before installing. Its Live environment uses the Ubuntu-derived Casper and initramfs-tools approach. Persistent storage saves changes across boots when configured; it is separate from simply being able to start a Live session." xml:space="preserve">
     <value>Zorin lader dig prøve skrivebordet fra USB før installation. Live-miljøet bruger Casper og initramfs-tools fra Ubuntu. Vedvarende lager gemmer ændringer mellem opstarter, når det er konfigureret; det er en anden funktion end blot at starte en Live-session.</value>
@@ -750,6 +876,11 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   <data name="Zorin&apos;s default installation uses ext4, a widely used Linux filesystem. The reviewed documentation does not establish a built-in Btrfs layout with the same integrated recovery features. This does not rule out configuring other storage tools yourself." xml:space="preserve">
     <value>Zorins standardinstallation bruger ext4, et udbredt Linux-filsystem. Dokumentationen bekræfter ikke en indbygget Btrfs-opdeling med de samme gendannelsesfunktioner. Andre lagringsværktøjer kan stadig konfigureres separat.</value>
   </data>
+  <data name="Zorin&apos;s free installer includes guided LVM and LUKS full-disk encryption under Erase disk -&gt; Advanced features, using Ubuntu&apos;s signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning." xml:space="preserve">
+    <value>Zorins gratis installationsprogram inkluderer vejledt LVM og LUKS fuld-disk-kryptering under Slet disk -&gt; Avancerede funktioner, ved hjælp af Ubuntu&apos;s signerede Secure Boot-shim.
+
+De officielle Zorin-hjælpeguides bemærker, at Secure Boot måske skal deaktiveres, når proprietære NVIDIA- eller tredjeparts Wi-Fi-drivere ikke kan indlæses, og at kryptering ved dobbeltstart kræver manuel partitionering.</value>
+  </data>
   <data name="Zram compresses data in RAM before lower-priority disk Swap is used. AnduinOS configures LZ4 Zram at 50% of RAM and sizes a disk Swap partition during installation. Swap Control manages Zram and optional Zswap, runs stress tests and checks hibernation settings. Compression does not replace physical RAM." xml:space="preserve">
     <value>Zram komprimerer data i RAM, før diskens Swap med lavere prioritet bruges. AnduinOS indstiller LZ4-Zram til 50 % af RAM og tilpasser en Swap-partition ved installationen. Swap Control styrer Zram og valgfri Zswap, kører belastningstest og kontrollerer dvale. Komprimering erstatter ikke fysisk RAM.</value>
   </data>
@@ -764,6 +895,12 @@ AnduinOS bruger Dracut til både det installerede system og Live-USB&apos;en. De
   </data>
   <data name="initramfs-tools and Casper" xml:space="preserve">
     <value>initramfs-tools og Casper</value>
+  </data>
+  <data name="systemd-oomd by default; no uresourced" xml:space="preserve">
+    <value>systemd-oomd som standard; ingen uresourced</value>
+  </data>
+  <data name="uresourced not included by default" xml:space="preserve">
+    <value>uresourced er ikke inkluderet som standard</value>
   </data>
 
 </root>
