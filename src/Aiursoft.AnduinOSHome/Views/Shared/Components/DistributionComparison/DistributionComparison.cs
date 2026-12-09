@@ -6,12 +6,20 @@ public class DistributionComparison : ViewComponent
 {
     private const string AnduinPackages = "https://github.com/AiursoftWeb/AnduinOS-Packages";
     private const string AnduinIso = "https://github.com/AiursoftWeb/AnduinOS-2";
+    private const string AnduinApkg = "https://github.com/AiursoftWeb/Apkg";
     private const string InstallerDesign = AnduinPackages + "/blob/master/anduinos-installer-beta/DESIGN.md";
     private const string BtrfsDesign = AnduinPackages + "/blob/master/anduinos-installer-beta/BTRFS-DESIGN.md";
     private const string SwapDesign = AnduinPackages + "/blob/master/anduinos-swapcontrol-gtk/ARCHITECTURE.md";
     private const string SnapshotDesign = AnduinPackages + "/tree/master/anduinos-btrfs-snapshots-manager";
     private const string SnapshotRecoveryScope = AnduinPackages + "/blob/master/anduinos-btrfs-snapshots-manager/docs/RECOVERY-SCOPE.md";
+    private const string UresourcedDesign = AnduinPackages + "/blob/master/anduinos-uresourced/ARCHITECTURE.md";
+    private const string AnduinPro = "https://www.anduinos.com/pro";
+    private const string AnduinSecureBootDocs = "https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html";
+    private const string UresourcedUpstream = "https://gitlab.freedesktop.org/benzea/uresourced";
     private const string ZorinDetails = "https://zorin.com/os/details/";
+    private const string ZorinInstall = "https://help.zorin.com/docs/getting-started/install-zorin-os/";
+    private const string ZorinSourceCode = "https://zorin.com/about/#source-code";
+    private const string ZorinGitHub = "https://github.com/ZorinOS";
     private const string ZorinReinstall = "https://help.zorin.com/docs/getting-started/replace-your-zorin-os-installation/";
     private const string ZorinNvidia = "https://help.zorin.com/docs/hardware/activate-nvidia-drivers/";
     private const string ZorinWindowsApps = "https://help.zorin.com/docs/apps-games/windows-app-support/";
@@ -20,12 +28,16 @@ public class DistributionComparison : ViewComponent
     private const string MintWayland = "https://blog.linuxmint.com/?p=5046";
     private const string MintTimeshift = "https://linuxmint-installation-guide.readthedocs.io/en/latest/timeshift.html";
     private const string MintTimeshiftSource = "https://github.com/linuxmint/timeshift/blob/master/README.md";
+    private const string MintInstall = "https://linuxmint-installation-guide.readthedocs.io/en/latest/install.html";
+    private const string MintGitHub = "https://github.com/linuxmint";
     private const string UbuntuRelease = "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/";
     private const string UbuntuDesktop = "https://ubuntu.com/download/desktop";
     private const string UbuntuDesktopInstall = "https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/";
     private const string UbuntuCoreRecovery = "https://documentation.ubuntu.com/core/explanation/recovery-modes/";
     private const string UbuntuSecureBoot = "https://documentation.ubuntu.com/security/docs/security-features/platform-protections/secure-boot/";
+    private const string UbuntuHardwareEncryption = "https://documentation.ubuntu.com/desktop/en/26.04/explanation/hardware-backed-disk-encryption/";
     private const string UbuntuLiveBuild = "https://launchpad.net/ubuntu/+source/livecd-rootfs/26.04.32";
+    private const string UbuntuCdImage = "https://launchpad.net/ubuntu-cdimage";
     private const string GnomeRelease = "https://release.gnome.org/50/";
 
     public IViewComponentResult Invoke()
@@ -236,6 +248,21 @@ public class DistributionComparison : ViewComponent
                     Source("Ubuntu Desktop downloads", UbuntuDesktop))),
 
             new ComparisonItem(
+                "disk-encryption", "lock-keyhole", "Disk encryption", "Full-disk encryption while keeping Secure Boot enabled", false,
+                Cell(ComparisonLevel.Supported, "AnduinOS 2 Pro feature",
+                    "Full-disk encryption under Secure Boot is a paid AnduinOS 2 Pro feature (one-time purchase, currently in development), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro is designed to encrypt system files, personal files and disk swap with LUKS2 while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, but users who want guided full-disk encryption out of the box should know it requires Pro.",
+                    Source("AnduinOS 2 Pro", AnduinPro), Source("AnduinOS Secure Boot architecture", AnduinSecureBootDocs)),
+                Cell(ComparisonLevel.DefaultProvided, "Free LUKS option; Secure Boot caveats",
+                    "Zorin's free installer includes guided LVM and LUKS full-disk encryption under Erase disk -> Advanced features, using Ubuntu's signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning.",
+                    Source("Zorin installation guide", ZorinInstall), Source("Zorin NVIDIA driver help", ZorinNvidia)),
+                Cell(ComparisonLevel.DefaultProvided, "Free LUKS option; driver and EFI caveats",
+                    "Mint's free installer offers guided LVM and LUKS full-disk encryption as well as home-folder encryption, using Ubuntu's signed Secure Boot components.\n\nMint's official installation documentation warns of known issues between full-disk encryption and some NVIDIA drivers, notes the unlock prompt defaults to the en_US keyboard layout, and lists disabling Secure Boot as a fallback for Secure Boot violations.",
+                    Source("Mint installation documentation", MintInstall), Source("Ubuntu Secure Boot documentation", UbuntuSecureBoot)),
+                Cell(ComparisonLevel.FirstClass, "Free LUKS and TPM-backed encryption with Secure Boot",
+                    "Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers.",
+                    Source("Ubuntu hardware-backed disk encryption", UbuntuHardwareEncryption), Source("Ubuntu Secure Boot documentation", UbuntuSecureBoot))),
+
+            new ComparisonItem(
                 "package-engineering", "package-check", "System packaging", "How system packages are built and organized", false,
                 Cell(ComparisonLevel.FirstClass, "System packages built with APKG",
                     "APKG builds AnduinOS packages from .aosproj project files. Each project records supported releases and processors, dependencies, conflicts, files, services, AppStream app information and build checks. Metapackages group these packages into the system you install. This is mainly useful to contributors maintaining or rebuilding AnduinOS.",
@@ -249,6 +276,21 @@ public class DistributionComparison : ViewComponent
                 Cell(ComparisonLevel.FirstClass, "Package build and archive testing tools",
                     "Ubuntu uses seeds to select packages, metapackages to group dependencies, and archive infrastructure with automated tests. These organize and validate software across many images and devices. The tooling operates at a much larger scale than AnduinOS's package projects.",
                     Source("Ubuntu 26.04 release notes", UbuntuRelease))),
+
+            new ComparisonItem(
+                "open-source", "git-branch", "Open-source transparency", "OS packages, ISO builder and packaging toolchain", false,
+                Cell(ComparisonLevel.FirstClass, "Open-source OS, ISO builder and APKG toolchain",
+                    "AnduinOS publishes its operating system packages, ISO builder (AnduinOS-2) and automated test scripts under GPLv3, alongside its APKG packaging and repository toolchain under the MIT license.\n\nAnyone can inspect the exact source code, package definitions and image assembly pipeline used to produce official AMD64 and ARM64 ISOs, or rebuild the distribution from scratch without relying on hidden internal build scripts.",
+                    Source("AnduinOS images and tests", AnduinIso), Source("AnduinOS packages and source code", AnduinPackages), Source("APKG open-source toolchain", AnduinApkg)),
+                Cell(ComparisonLevel.Supported, "Packages open-source; ISO builder not public",
+                    "Zorin OS publishes open-source Debian source packages via Launchpad PPAs and hosts desktop themes and utilities on GitHub.\n\nHowever, the official ISO builder and automated image-assembly pipeline used to produce release ISOs are not publicly published, so users cannot inspect or reproduce official release images from a public builder repository.",
+                    Source("Zorin OS source code page", ZorinSourceCode), Source("Zorin OS on GitHub", ZorinGitHub)),
+                Cell(ComparisonLevel.DefaultProvided, "Open-source components; internal ISO orchestration",
+                    "Linux Mint publishes its desktop environment, applications, installer and package build tools (mint-dev-tools) openly on GitHub, and builds ISOs using Debian's open-source live-build toolset.\n\nWhile the upstream live-build software and Mint's packages are open source, the team's Docker orchestration and exact release-image assembly configuration are maintained internally rather than published as a public ISO builder repository.",
+                    Source("Linux Mint on GitHub", MintGitHub)),
+                Cell(ComparisonLevel.FirstClass, "Open-source packages, livecd-rootfs and ubuntu-cdimage",
+                    "Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu's infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository.",
+                    Source("Ubuntu image builder (ubuntu-cdimage)", UbuntuCdImage), Source("Ubuntu Live image build notes", UbuntuLiveBuild))),
 
             new ComparisonItem(
                 "apt-snapshots", "package-plus", "Protection during software changes", "Snapshots around installations and updates", false,
@@ -309,6 +351,21 @@ public class DistributionComparison : ViewComponent
                 Cell(ComparisonLevel.NotDocumented, "Hibernation check app not confirmed",
                     "Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation.",
                     Source("Ubuntu 26.04 release notes", UbuntuRelease))),
+
+            new ComparisonItem(
+                "uresourced", "activity", "Desktop responsiveness (uresourced)", "Reserving resources for the active desktop session", false,
+                Cell(ComparisonLevel.FirstClass, "Preconfigured uresourced with GUI controls",
+                    "AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits.",
+                    Source("AnduinOS desktop resource policy", UresourcedDesign), Source("How Swap Control works", SwapDesign)),
+                Cell(ComparisonLevel.NotDocumented, "uresourced not included by default",
+                    "Zorin OS 18.1 uses Ubuntu 24.04's standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications.",
+                    Source("Zorin OS specifications", ZorinDetails), Source("Upstream uresourced project", UresourcedUpstream)),
+                Cell(ComparisonLevel.NotDocumented, "uresourced not included by default",
+                    "Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting.",
+                    Source("Linux Mint 22.3 release notes", MintRelease), Source("Upstream uresourced project", UresourcedUpstream)),
+                Cell(ComparisonLevel.DefaultProvided, "systemd-oomd by default; no uresourced",
+                    "Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window.",
+                    Source("Ubuntu 26.04 release notes", UbuntuRelease), Source("Upstream uresourced project", UresourcedUpstream))),
 
             new ComparisonItem(
                 "app-model", "boxes", "Installing applications", "APT, Flatpak and Snap defaults", false,
