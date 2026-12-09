@@ -83,11 +83,11 @@
                     <span class="sc-row-title">@Localizer["GTK4 Native Installer"]</span>
                     <span class="sc-row-brief">@Localizer["Ground-up GTK4 + libadwaita setup; planner separated from executor."]</span>
                     <span class="sc-row-end">
-                        <span class="sc-scope-tag">@Localizer["Every install"]</span>
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
                     </span>
                 </button>
-                <div class="sc-drawer-payload" data-payload-id="installer" data-category="@Localizer["Installer & Boot"]" data-scope="@Localizer["Every install"]" hidden>
+                <div class="sc-drawer-payload" data-payload-id="installer" data-category="@Localizer["Installer & Boot"]" data-scope="@Localizer["On by default"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["A ground-up GTK4 native installer."]</h2>
                     <p class="sc-drawer-lead">@Localizer["Most distributions still wrap aging installers or patched shell scripts. For AnduinOS 2, we built a dedicated GTK4 and libadwaita installer from the ground up with an unprivileged planner separated from a privileged fixed executor—so disk planning, Btrfs layout, and boot setup stay legible and auditable."]</p>
                     <figure class="sc-drawer-figure">
@@ -109,11 +109,11 @@
                     <span class="sc-row-title">@Localizer["Predictable Storage"]</span>
                     <span class="sc-row-brief">@Localizer["Read-only disk scan; Btrfs default (Zstd 3), ext4, manual XFS/F2FS."]</span>
                     <span class="sc-row-end">
-                        <span class="sc-scope-tag">@Localizer["Every install"]</span>
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
                     </span>
                 </button>
-                <div class="sc-drawer-payload" data-payload-id="storage" data-category="@Localizer["Installer & Boot"]" data-scope="@Localizer["Every install"]" hidden>
+                <div class="sc-drawer-payload" data-payload-id="storage" data-category="@Localizer["Installer & Boot"]" data-scope="@Localizer["On by default"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["No surprise partition wipes."]</h2>
                     <p class="sc-drawer-lead">@Localizer["Disk partitioning is the highest-stakes moment in any OS setup. Our installer separates planning from execution: it inspects drives read-only, surfaces clear disk geometry and filesystem choices (Btrfs by default, ext4 optional, plus XFS and F2FS in advanced manual mode), and only commits changes after final confirmation."]</p>
                     <figure class="sc-drawer-figure">
@@ -159,11 +159,11 @@
                     <span class="sc-row-title">@Localizer["Zero Snap"]</span>
                     <span class="sc-row-brief">@Localizer["snapd blocked via APT Pin-Priority -10; signed APT + Flatpak."]</span>
                     <span class="sc-row-end">
-                        <span class="sc-scope-tag">@Localizer["Every install"]</span>
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
                     </span>
                 </button>
-                <div class="sc-drawer-payload" data-payload-id="no-snap" data-category="@Localizer["Core & Packaging"]" data-scope="@Localizer["Every install"]" hidden>
+                <div class="sc-drawer-payload" data-payload-id="no-snap" data-category="@Localizer["Core & Packaging"]" data-scope="@Localizer["On by default"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Zero Snap by design"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Snapd is blocked by default via anduinos-no-snapd (APT Pin-Priority: -10 plus package Conflicts/Replaces, without deleting any existing user Snap data). Core system components and CLI tools come from standard signed APT .deb packages, while desktop apps ship cleanly through Flatpak and Flathub."]</p>
                     <div class="sc-drawer-sources">
@@ -297,11 +297,11 @@
                     <span class="sc-row-title">@Localizer["Zero OS Telemetry"]</span>
                     <span class="sc-row-brief">@Localizer["Free OS needs zero account/activation; Pro activates once on demand."]</span>
                     <span class="sc-row-end">
-                        <span class="sc-scope-tag">@Localizer["Every install"]</span>
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
                     </span>
                 </button>
-                <div class="sc-drawer-payload" data-payload-id="telemetry" data-category="@Localizer["Security & Privacy"]" data-scope="@Localizer["Every install"]" hidden>
+                <div class="sc-drawer-payload" data-payload-id="telemetry" data-category="@Localizer["Security & Privacy"]" data-scope="@Localizer["On by default"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Zero first-party OS telemetry & transparent activation"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Free AnduinOS 2 ships with zero first-party OS telemetry, no advertising IDs, no account requirement, and no online activation. Optional AnduinOS 2 Pro uses strictly user-initiated, one-time online activation (licenses.anduinos.com) to issue a locally signed offline license—with no background telemetry, no periodic phone-home daemon, and no desktop watermark."]</p>
                     <div class="sc-drawer-sources">
