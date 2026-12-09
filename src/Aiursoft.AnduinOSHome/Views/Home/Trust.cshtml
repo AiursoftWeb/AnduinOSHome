@@ -127,9 +127,17 @@
                             <li class="mb-2">@Localizer["Snap is removed by default, with Flatpak and Flathub ready out of the box."]</li>
                             <li>@Localizer["The desktop experience, installer, and utilities ship as standard .deb packages."]</li>
                         </ul>
-                        <a asp-controller="Home" asp-action="Compare" class="btn btn-sm btn-outline-primary btn-pill">
-                            @Localizer["Compare Distributions"]
-                        </a>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Home" asp-action="UnderTheHood" class="btn btn-sm btn-outline-primary btn-pill">
+                                @Localizer["Under the Hood"]
+                            </a>
+                            <a asp-controller="Home" asp-action="Recovery" class="btn btn-sm btn-outline-primary btn-pill">
+                                @Localizer["Safe Rollback & Recovery"]
+                            </a>
+                            <a asp-controller="Home" asp-action="Compare" class="btn btn-sm btn-outline-secondary btn-pill">
+                                @Localizer["Compare Distributions"]
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

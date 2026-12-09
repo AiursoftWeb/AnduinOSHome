@@ -70,6 +70,30 @@ public class HomeController : Controller
         });
     }
 
+    [Route("/under-the-hood")]
+    public IActionResult UnderTheHood()
+    {
+        return this.SimpleView(new UnderTheHoodViewModel
+        {
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildUnderTheHoodScripts()
+            }
+        });
+    }
+
+    [Route("/recovery")]
+    public IActionResult Recovery()
+    {
+        return this.SimpleView(new RecoveryViewModel
+        {
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildRecoveryScripts()
+            }
+        });
+    }
+
     [Route("/privacy.html")]
     public IActionResult Privacy()
     {

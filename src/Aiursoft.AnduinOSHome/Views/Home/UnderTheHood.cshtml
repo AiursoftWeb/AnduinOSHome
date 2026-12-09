@@ -1,0 +1,512 @@
+@model Aiursoft.AnduinOSHome.Models.HomeViewModels.UnderTheHoodViewModel
+
+<vc:marketing-navbar></vc:marketing-navbar>
+
+<div class="aos-showcase aos-showcase--blueprint">
+    <section class="sc-hero" id="uth-overview" aria-labelledby="uth-heading">
+        <div class="sc-container sc-hero-inner">
+            <div class="sc-hero-centered">
+                <p class="sc-eyebrow">
+                    <i data-lucide="cpu" aria-hidden="true"></i>
+                    @Localizer["Engineering Transparency"]
+                </p>
+                <h1 id="uth-heading">
+                    @Localizer["Built in the open."]<br>
+                    <span>@Localizer["Engineered without shortcuts."]</span>
+                </h1>
+                <p class="sc-hero-lead">
+                    @Localizer["AnduinOS 2 is not a theme layered over Ubuntu. Every core system choice—from our GTK4 native installer and Dracut live boot to desktop responsiveness protection, Secure Boot signing, and GPL source disclosure—is explained in plain language, backed by public source code, and paired with its honest boundaries."]
+                </p>
+                <div class="sc-hero-actions">
+                    <a class="sc-btn sc-btn--light" href="#uth-installer">
+                        @Localizer["Explore the architecture"]
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="sc-btn sc-btn--ghost" href="https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="file-code-2" aria-hidden="true"></i>
+                        @Localizer["Read OSS.md & source"]
+                    </a>
+                </div>
+            </div>
+
+            <div class="sc-hero-stats" aria-label="@Localizer["Key engineering metrics"]">
+                <div class="sc-hero-stat">
+                    <strong>@Localizer["Zero Snap"]</strong>
+                    <span>@Localizer["Pure signed APT + Flatpak (Flathub) from first boot"]</span>
+                </div>
+                <div class="sc-hero-stat">
+                    <strong>@Localizer["860+ Tests"]</strong>
+                    <span>@Localizer["Automated installer & system-layer verification"]</span>
+                </div>
+                <div class="sc-hero-stat">
+                    <strong>-24.3% P95</strong>
+                    <span>@Localizer["Foreground window latency under heavy mixed load"]</span>
+                </div>
+                <div class="sc-hero-stat">
+                    <strong>@Localizer["100% Open"]</strong>
+                    <span>@Localizer["ISO builder, native .deb packages & Apkg toolchain"]</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <nav class="sc-subnav" aria-label="@Localizer["Architecture sections"]">
+        <div class="sc-container sc-subnav-list">
+            <a class="sc-subnav-link" href="#uth-installer">@Localizer["GTK4 Installer"]</a>
+            <a class="sc-subnav-link" href="#uth-core">@Localizer["Zero Snap & Dracut"]</a>
+            <a class="sc-subnav-link" href="#uth-performance">@Localizer["Responsiveness"]</a>
+            <a class="sc-subnav-link" href="#uth-security">@Localizer["Security & Privacy"]</a>
+            <a class="sc-subnav-link" href="#uth-licensing">@Localizer["Brand & GPL"]</a>
+            <a class="sc-subnav-link" href="#uth-boundaries">@Localizer["Honest Boundaries"]</a>
+        </div>
+    </nav>
+
+    <section class="sc-section" id="uth-installer" aria-labelledby="uth-installer-heading">
+        <div class="sc-container">
+            <div class="sc-split" data-showcase-reveal>
+                <div class="sc-split-copy">
+                    <p class="sc-eyebrow">
+                        <i data-lucide="layers" aria-hidden="true"></i>
+                        @Localizer["First 5 minutes, rebuilt from scratch"]
+                    </p>
+                    <h2 id="uth-installer-heading">
+                        @Localizer["A ground-up GTK4 native installer."]<br>
+                        <span>@Localizer["Built to replace legacy scripts."]</span>
+                    </h2>
+                    <p>
+                        @Localizer["Most distributions still wrap aging installers or patched shell scripts. For AnduinOS 2, we built a dedicated GTK4 and libadwaita installer from the ground up so disk planning, dual-boot safety, Btrfs layout, and encryption work cleanly on modern HiDPI hardware."]
+                    </p>
+                    <ul class="sc-checklist">
+                        <li>
+                            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                            <span>@Localizer["Detects existing Windows installations and BitLocker volumes before touching partition tables, guiding users safely through dual-boot or clean installs."]</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                            <span>@Localizer["Creates an out-of-the-box Btrfs layout separating system (@root) and personal files (@home), and pins a clean New OS factory snapshot on first install."]</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                            <span>@Localizer["Backed by over 860 automated tests covering EFI/BIOS layouts, partitioning plans, LUKS2 key flows, and locale/timezone setup."]</span>
+                        </li>
+                    </ul>
+                    <div class="sc-pills-row">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-installer-beta" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="code-2" aria-hidden="true"></i>
+                            anduinos-installer-beta
+                        </a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-installer-beta/DESIGN.md" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="file-code-2" aria-hidden="true"></i>
+                            DESIGN.md
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <figure class="sc-frame sc-frame--light">
+                        <img src="~/images/showcase/installer-welcome.png" width="2128" height="1443" fetchpriority="high"
+                             alt="@Localizer["AnduinOS 2 native GTK4 installer welcome screen"]">
+                    </figure>
+                    <p class="sc-figcaption">@Localizer["AnduinOS 2 native GTK4 + libadwaita installer welcome screen."]</p>
+                </div>
+            </div>
+
+            <div class="sc-split sc-split--reverse" style="margin-top: 56px;" data-showcase-reveal>
+                <div>
+                    <figure class="sc-frame sc-frame--light">
+                        <img src="~/images/showcase/installer-storage.png" width="2128" height="1443" loading="lazy"
+                             alt="@Localizer["AnduinOS 2 installer guided storage and Btrfs partitioning view"]">
+                    </figure>
+                    <p class="sc-figcaption">@Localizer["Guided disk selection with explicit storage visibility before any disk write occurs."]</p>
+                </div>
+
+                <div class="sc-split-copy">
+                    <p class="sc-eyebrow">
+                        <i data-lucide="hard-drive" aria-hidden="true"></i>
+                        @Localizer["Predictable storage & installation"]
+                    </p>
+                    <h2>
+                        @Localizer["No surprise partition wipes."]<br>
+                        <span>@Localizer["Every step stays legible."]</span>
+                    </h2>
+                    <p>
+                        @Localizer["Disk partitioning is the highest-stakes moment in any OS setup. Our installer separates planning from execution: it inspects drives, surfaces clear disk geometry and filesystem choices (Btrfs by default, ext4 optional), and only commits changes after final confirmation."]
+                    </p>
+                    <div class="sc-pills-row">
+                        <a class="sc-link" asp-controller="Home" asp-action="Recovery">
+                            @Localizer["See how Btrfs @root & @home protect your updates"]
+                            <i data-lucide="arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sc-section sc-section--tinted" id="uth-core" aria-labelledby="uth-core-heading">
+        <div class="sc-container">
+            <div class="sc-section-head" data-showcase-reveal>
+                <p class="sc-eyebrow">
+                    <i data-lucide="package" aria-hidden="true"></i>
+                    @Localizer["System architecture"]
+                </p>
+                <h2 id="uth-core-heading">
+                    @Localizer["Clean core."] <span>@Localizer["Zero bloatware surprises."]</span>
+                </h2>
+                <p>
+                    @Localizer["We keep the Ubuntu 26.04 LTS foundation close for fast security patches and hardware support, while modernizing packaging, live boot, and reproducible build tooling."]
+                </p>
+            </div>
+
+            <div class="sc-grid-3" data-showcase-reveal>
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="package-x" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Zero Snap by design"]</h3>
+                    <p>
+                        @Localizer["Snapd is stripped from the base image and never silently reinstalled by transitional packages. Core system components and CLI tools come from standard signed APT .deb packages, while desktop apps ship cleanly through Flatpak and Flathub—eliminating loop-mount clutter and slow cold starts."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-2" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="code-2" aria-hidden="true"></i>
+                            AiursoftWeb/AnduinOS-2
+                        </a>
+                    </div>
+                </article>
+
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="zap" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Dracut Live & layered boot"]</h3>
+                    <p>
+                        @Localizer["AnduinOS 2 migrates away from legacy initramfs scripts to modern Dracut with a clean layered Live ISO pipeline. Booting from USB, NVMe, ARM64 UEFI hardware, or AnduinOS To Go portable drives relies on maintainable, standard Linux boot modules instead of fragile one-off hooks."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-dracut-migration" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="code-2" aria-hidden="true"></i>
+                            anduinos-dracut-migration
+                        </a>
+                    </div>
+                </article>
+
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="boxes" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Declarative builds & open Apkg"]</h3>
+                    <p>
+                        @Localizer["Unlike desktop distributions that publish individual packages while keeping their ISO build pipeline private, AnduinOS opens the entire chain: ISO definitions, native package sources, and our declarative Apkg build toolchain are all inspectable on GitHub."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/Apkg" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="code-2" aria-hidden="true"></i>
+                            AiursoftWeb/Apkg
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="sc-section" id="uth-performance" aria-labelledby="uth-perf-heading">
+        <div class="sc-container">
+            <div class="sc-dark-card" data-showcase-reveal>
+                <p class="sc-eyebrow">
+                    <i data-lucide="gauge" aria-hidden="true"></i>
+                    @Localizer["Desktop responsiveness under real pressure"]
+                </p>
+                <h2 id="uth-perf-heading">
+                    @Localizer["Your desktop stays smooth,"]<br>
+                    <span>@Localizer["even when memory and CPU are maxed out."]</span>
+                </h2>
+                <p style="margin-top: 16px; max-width: 760px;">
+                    @Localizer["Compiling code, opening dozens of browser tabs, or running heavy disk I/O should never freeze your cursor. AnduinOS 2 ships unmodified upstream uresourced 0.5.5 with a single transparent /etc/uresourced.conf and a toggle right in Control Panel—reserving active-session responsiveness and applying explainable OOM prioritization without forking the Linux kernel."]
+                </p>
+
+                <div class="sc-metrics-grid">
+                    <div class="sc-metric-box">
+                        <div class="sc-metric-value">-24.3%</div>
+                        <div class="sc-metric-label">@Localizer["Foreground window P95 latency"]</div>
+                        <div class="sc-metric-detail">@Localizer["Measured 20.2 ms down to 15.3 ms across 8 rounds of real-hardware CPU, RAM, and disk I/O contention."]</div>
+                    </div>
+                    <div class="sc-metric-box">
+                        <div class="sc-metric-value">-7.1%</div>
+                        <div class="sc-metric-label">@Localizer["Terminal P95 latency"]</div>
+                        <div class="sc-metric-detail">@Localizer["Measured 21.1 ms down to 19.6 ms while background workloads saturated storage and memory."]</div>
+                    </div>
+                    <div class="sc-metric-box">
+                        <div class="sc-metric-value">8 / 8</div>
+                        <div class="sc-metric-label">@Localizer["Memory-pressure OOM tests"]</div>
+                        <div class="sc-metric-detail">@Localizer["Explainable OOM handling protected the active desktop session across every single stress round."]</div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 24px; font-size: 13px; color: #c8dff8;">
+                    @Localizer["Why we didn't fork the kernel: we evaluated custom ZRAM multi-compression and out-of-tree kernel patches, and deliberately chose to stay on Ubuntu's upstream kernel so security updates arrive immediately without maintenance drift."]
+                </p>
+
+                <div class="sc-pills-row">
+                    <a class="sc-source-pill sc-source-pill--dark" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-uresourced/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="file-code-2" aria-hidden="true"></i>
+                        anduinos-uresourced/ARCHITECTURE.md
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sc-section sc-section--tinted" id="uth-security" aria-labelledby="uth-security-heading">
+        <div class="sc-container">
+            <div class="sc-section-head" data-showcase-reveal>
+                <p class="sc-eyebrow">
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
+                    @Localizer["Security, cryptography & privacy"]
+                </p>
+                <h2 id="uth-security-heading">
+                    @Localizer["Verifiable trust."] <span>@Localizer["Zero surveillance."]</span>
+                </h2>
+                <p>
+                    @Localizer["Security should be auditable—not hidden behind marketing slogans. Every layer from download checksums to Secure Boot and disk encryption has clear cryptographic boundaries."]
+                </p>
+            </div>
+
+            <div class="sc-grid-2" data-showcase-reveal>
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Strict LUKS2 encryption—decoupled from licensing"]</h3>
+                    <p>
+                        @Localizer["AnduinOS 2 Pro's full-disk encryption protects your system files, personal files, and swap with standard Linux LUKS2 cryptography when a laptop is powered off or stolen. Licensing is strictly decoupled from encryption keys: even if a Pro entitlement expires or is refunded, you are never locked out of your own data."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <a class="sc-link" asp-controller="Home" asp-action="Pro">
+                            @Localizer["Explore AnduinOS 2 Pro"]
+                            <i data-lucide="arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="key-round" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Documented Secure Boot & signed GRUB trust chain"]</h3>
+                    <p>
+                        @Localizer["Every ISO publishes SHA-256 checksums, every AnduinOS package is signed and verified by APT, kernel signing uses guided one-time MOK enrollment, and GRUB verifies the Pro Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <div class="sc-pills-row" style="margin-top: 0;">
+                            <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-secureboot-toolkit" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="code-2" aria-hidden="true"></i>
+                                anduinos-secureboot-toolkit
+                            </a>
+                            <a class="sc-source-pill" href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="file-code-2" aria-hidden="true"></i>
+                                @Localizer["Signing Architecture"]
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="eye-off" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Zero first-party OS telemetry"]</h3>
+                    <p>
+                        @Localizer["AnduinOS 2 ships with no OS telemetry, no advertising IDs, no mandatory cloud login, and no background activation daemon. Standard updates communicate strictly over HTTPS with official Ubuntu servers and our signed packages.anduinos.com repository."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <a class="sc-link" asp-controller="Home" asp-action="Privacy">
+                            @Localizer["Read our Privacy Policy"]
+                            <i data-lucide="arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Reversible updates built into storage"]</h3>
+                    <p>
+                        @Localizer["Btrfs @root and @home separation, pre-DPKG snapshots, scheduled snapshots, online checksum scrub, and Pro's independent Recovery Environment turn system updates from a gamble into a reversible operation."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <a class="sc-link" asp-controller="Home" asp-action="Recovery">
+                            @Localizer["Explore Safe Rollback & Recovery"]
+                            <i data-lucide="arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="sc-section" id="uth-licensing" aria-labelledby="uth-licensing-heading">
+        <div class="sc-container">
+            <div class="sc-section-head" data-showcase-reveal>
+                <p class="sc-eyebrow">
+                    <i data-lucide="scale" aria-hidden="true"></i>
+                    @Localizer["Compliance & upstream stewardship"]
+                </p>
+                <h2 id="uth-licensing-heading">
+                    @Localizer["Done by the book."] <span>@Localizer["Built to earn enterprise trust."]</span>
+                </h2>
+                <p>
+                    @Localizer["Real open-source distributions respect trademarks, licenses, and upstream engineers. We publish complete source commitments and work directly with upstream rightsholders."]
+                </p>
+            </div>
+
+            <div class="sc-grid-2" data-showcase-reveal>
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="badge-check" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Official Mozilla Firefox brand authorization"]</h3>
+                    <p>
+                        @Localizer["Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS delivers native Firefox .deb packaging with official Mozilla trademark authorization—keeping startup fast, desktop integration crisp, and trademark compliance clean."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/firefox-anduinos" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="code-2" aria-hidden="true"></i>
+                            firefox-anduinos
+                        </a>
+                    </div>
+                </article>
+
+                <article class="sc-card">
+                    <div class="sc-card-icon">
+                        <i data-lucide="scroll-text" aria-hidden="true"></i>
+                    </div>
+                    <h3>@Localizer["Complete GPL Corresponding Source disclosure"]</h3>
+                    <p>
+                        @Localizer["Our first-party code is licensed under GPLv3 unless otherwise stated, and every third-party notice and GPL Corresponding Source commitment is publicly documented in OSS.md. Legal, security, and compliance teams can reach AIURSOFT LIMITED directly at leadership@aiursoft.com."]
+                    </p>
+                    <div class="sc-card-foot">
+                        <div class="sc-pills-row" style="margin-top: 0;">
+                            <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="file-code-2" aria-hidden="true"></i>
+                                AnduinOS-2/OSS.md
+                            </a>
+                            <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="code-2" aria-hidden="true"></i>
+                                AnduinOS-Packages
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="sc-section sc-section--tinted" id="uth-boundaries" aria-labelledby="uth-boundaries-heading">
+        <div class="sc-container">
+            <div class="sc-section-head" data-showcase-reveal>
+                <p class="sc-eyebrow">
+                    <i data-lucide="info" aria-hidden="true"></i>
+                    @Localizer["Where we draw the line"]
+                </p>
+                <h2 id="uth-boundaries-heading">
+                    @Localizer["Honest engineering boundaries."]
+                </h2>
+                <p>
+                    @Localizer["Every engineering decision involves trade-offs. We would rather tell you the exact limits upfront than let you discover them on a production machine."]
+                </p>
+            </div>
+
+            <div class="sc-grid-2" data-showcase-reveal>
+                <article class="sc-boundary-card">
+                    <h3>
+                        <i data-lucide="git-branch" aria-hidden="true"></i>
+                        @Localizer["Ubuntu 26.04 LTS base—not an independent distro"]
+                    </h3>
+                    <p>
+                        @Localizer["We deliberately inherit Ubuntu's kernels, core libraries, and upstream security patches instead of maintaining a separate 50,000-package repository. That gives you rapid CVE turnaround and Ubuntu software compatibility, while tying base package cadences to Ubuntu LTS."]
+                    </p>
+                </article>
+
+                <article class="sc-boundary-card">
+                    <h3>
+                        <i data-lucide="monitor" aria-hidden="true"></i>
+                        @Localizer["Wayland-only desktop session"]
+                    </h3>
+                    <p>
+                        @Localizer["AnduinOS 2 ships GNOME on Wayland and does not include a legacy Xorg desktop session. Most older X11 apps run seamlessly through XWayland, but niche tools that strictly require a native Xorg session may not be supported."]
+                    </p>
+                </article>
+
+                <article class="sc-boundary-card">
+                    <h3>
+                        <i data-lucide="shield-alert" aria-hidden="true"></i>
+                        @Localizer["Secure Boot & custom kernel modules"]
+                    </h3>
+                    <p>
+                        @Localizer["Secure Boot relies on guided one-time MOK enrollment on supported UEFI systems. If you compile custom out-of-tree kernel modules or modify boot components yourself, you will need to sign them with your own enrolled key."]
+                    </p>
+                </article>
+
+                <article class="sc-boundary-card">
+                    <h3>
+                        <i data-lucide="hard-drive" aria-hidden="true"></i>
+                        @Localizer["Snapshots & encryption are not off-device backups"]
+                    </h3>
+                    <p>
+                        @Localizer["Btrfs snapshots protect you from failed updates and accidental edits, and LUKS2 protects powered-off drives from physical theft. Neither can recover your files if a single SSD suffers sudden hardware failure—always maintain an independent external or cloud backup."]
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="sc-cta" aria-labelledby="uth-cta-heading">
+        <div class="sc-container sc-cta-inner" data-showcase-reveal>
+            <div>
+                <p class="sc-eyebrow">@Localizer["Continue exploring"]</p>
+                <h2 id="uth-cta-heading">
+                    @Localizer["See how AnduinOS 2 keeps"] <span>@Localizer["every update reversible."]</span>
+                </h2>
+                <p>
+                    @Localizer["Dive into Btrfs snapshots, automatic file system self-healing, and AnduinOS 2 Pro's independent Recovery Environment—or download the free ISO today."]
+                </p>
+            </div>
+            <div class="sc-cta-actions">
+                <a class="sc-btn sc-btn--light" asp-controller="Home" asp-action="Recovery">
+                    <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                    @Localizer["Safe Rollback & Recovery"]
+                </a>
+                <a class="sc-btn sc-btn--ghost" href="/#download-links">
+                    @Localizer["Download AnduinOS 2"]
+                    <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<vc:marketing-footer></vc:marketing-footer>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    <meta name="description" content="@Localizer["Under the hood of AnduinOS 2: ground-up GTK4 native installer, zero Snap, Dracut live boot, measured desktop responsiveness, strict LUKS2 & Secure Boot, zero OS telemetry, Mozilla Firefox brand authorization, and full GPL source disclosure."]">
+    <link rel="canonical" href="https://www.anduinos.com/under-the-hood">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AnduinOS">
+    <meta property="og:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
+    <meta property="og:description" content="@Localizer["How AnduinOS 2 is engineered underneath—every architectural decision explained in plain language with public GitHub source links and honest engineering boundaries."]">
+    <meta property="og:url" content="https://www.anduinos.com/under-the-hood">
+    <meta property="og:image" content="https://www.anduinos.com/images/showcase/installer-welcome.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
+    <meta name="twitter:description" content="@Localizer["How AnduinOS 2 is engineered underneath—every architectural decision explained in plain language with public GitHub source links and honest engineering boundaries."]">
+    <meta name="twitter:image" content="https://www.anduinos.com/images/showcase/installer-welcome.png">
+    <link rel="stylesheet" href="~/css/showcase.css" asp-append-version="true">
+}
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/js/showcase.js" asp-append-version="true" defer></script>
+}

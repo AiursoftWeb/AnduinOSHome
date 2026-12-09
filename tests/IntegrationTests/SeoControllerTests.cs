@@ -72,6 +72,8 @@ public class SeoControllerTests : TestBase
         var locs = doc.Descendants(SitemapNs + "loc").Select(e => e.Value).ToList();
 
         Assert.IsTrue(locs.Any(u => u.EndsWith("/", StringComparison.Ordinal)), "Root URL missing from sitemap.");
+        Assert.IsTrue(locs.Any(u => u.EndsWith("/under-the-hood", StringComparison.Ordinal)), "/under-the-hood missing from sitemap.");
+        Assert.IsTrue(locs.Any(u => u.EndsWith("/recovery", StringComparison.Ordinal)), "/recovery missing from sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/trust", StringComparison.Ordinal)), "/trust missing from sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/Compare.html", StringComparison.Ordinal)), "/Compare.html missing from sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/Hardware", StringComparison.Ordinal)), "/Hardware missing from sitemap.");
@@ -190,6 +192,20 @@ public class SeoControllerTests : TestBase
         Assert.Contains("lang=\"zh-CN\"", html, StringComparison.Ordinal);
         Assert.Contains("<title>安全与透明 | AnduinOS</title>", html, StringComparison.Ordinal);
 
+        using var uthRequest = new HttpRequestMessage(HttpMethod.Get, "/under-the-hood");
+        uthRequest.Headers.AcceptLanguage.ParseAdd("zh-CN,zh;q=0.9");
+        var uthResponse = await Http.SendAsync(uthRequest);
+        Assert.AreEqual(HttpStatusCode.OK, uthResponse.StatusCode);
+        var uthHtml = WebUtility.HtmlDecode(await uthResponse.Content.ReadAsStringAsync());
+        Assert.Contains("<title>底层架构与工程透明 | AnduinOS</title>", uthHtml, StringComparison.Ordinal);
+
+        using var recRequest = new HttpRequestMessage(HttpMethod.Get, "/recovery");
+        recRequest.Headers.AcceptLanguage.ParseAdd("zh-CN,zh;q=0.9");
+        var recResponse = await Http.SendAsync(recRequest);
+        Assert.AreEqual(HttpStatusCode.OK, recResponse.StatusCode);
+        var recHtml = WebUtility.HtmlDecode(await recResponse.Content.ReadAsStringAsync());
+        Assert.Contains("<title>安全回滚与系统恢复 | AnduinOS</title>", recHtml, StringComparison.Ordinal);
+
         var factory = GetService<IStringLocalizerFactory>();
         var assemblyName = typeof(Startup).Assembly.GetName().Name!;
         var trustLocalizer = factory.Create("Views.Home.Trust", assemblyName);
@@ -200,6 +216,16 @@ public class SeoControllerTests : TestBase
             var localizedTitle = trustLocalizer["Security & Transparency"];
             Assert.IsFalse(localizedTitle.ResourceNotFound, "Expected zh-CN resource for Views.Home.Trust.");
             Assert.AreNotEqual("Security & Transparency", localizedTitle.Value);
+
+            var uthLocalizer = factory.Create("Views.Home.UnderTheHood", assemblyName);
+            var uthHeadline = uthLocalizer["A ground-up GTK4 native installer."];
+            Assert.IsFalse(uthHeadline.ResourceNotFound, "Expected zh-CN resource for Views.Home.UnderTheHood.");
+            Assert.AreEqual("从零打造的 GTK4 原生安装器。", uthHeadline.Value);
+
+            var recLocalizer = factory.Create("Views.Home.Recovery", assemblyName);
+            var recHeadline = recLocalizer["Updates you can undo."];
+            Assert.IsFalse(recHeadline.ResourceNotFound, "Expected zh-CN resource for Views.Home.Recovery.");
+            Assert.AreEqual("更新可逆，不怕更挂。", recHeadline.Value);
         }
         finally
         {

@@ -651,12 +651,22 @@
                 </div>
             </div>
         <div class="text-center mt-5">
-            <a id="compare-distributions-link" asp-controller="Home" asp-action="Compare" class="btn btn-lg btn-outline-info rounded-pill px-4">
-                <i data-lucide="scale" class="me-2" style="width: 18px; height: 18px;"></i>
-                @Localizer["Compare with Zorin OS, Linux Mint or Ubuntu"]
-                <i data-lucide="arrow-right" class="ms-2" style="width: 18px; height: 18px;"></i>
-            </a>
-            <p class="text-gray-500 small mt-2 mb-0">@Localizer["Compare defaults, integration depth and architecture choices."]</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a id="under-the-hood-link" asp-controller="Home" asp-action="UnderTheHood" class="btn btn-lg btn-outline-light rounded-pill px-4">
+                    <i data-lucide="cpu" class="me-2" style="width: 18px; height: 18px;"></i>
+                    @Localizer["Under the Hood"]
+                </a>
+                <a id="safe-rollback-link" asp-controller="Home" asp-action="Recovery" class="btn btn-lg btn-outline-light rounded-pill px-4">
+                    <i data-lucide="rotate-ccw" class="me-2" style="width: 18px; height: 18px;"></i>
+                    @Localizer["Safe Rollback & Recovery"]
+                </a>
+                <a id="compare-distributions-link" asp-controller="Home" asp-action="Compare" class="btn btn-lg btn-outline-info rounded-pill px-4">
+                    <i data-lucide="scale" class="me-2" style="width: 18px; height: 18px;"></i>
+                    @Localizer["Compare with Zorin OS, Linux Mint or Ubuntu"]
+                    <i data-lucide="arrow-right" class="ms-2" style="width: 18px; height: 18px;"></i>
+                </a>
+            </div>
+            <p class="text-gray-500 small mt-3 mb-0">@Localizer["Explore our engineering architecture, reversible updates, and distribution comparison."]</p>
         </div>
         </div>
     </div>

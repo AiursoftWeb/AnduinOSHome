@@ -522,6 +522,67 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("Change LBA size to 4K for optimal performance", thankYouHtml, StringComparison.Ordinal);
     }
 
+    [TestMethod]
+    public async Task GetUnderTheHoodRendersEngineeringTransparencyAndVerifiedLinks()
+    {
+        var indexHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
+        Assert.AreEqual("/under-the-hood", GetAnchorHrefById(indexHtml, "under-the-hood-link"));
+        Assert.AreEqual("/recovery", GetAnchorHrefById(indexHtml, "safe-rollback-link"));
+
+        var response = await Http.GetAsync("/under-the-hood");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+        var decoded = System.Net.WebUtility.HtmlDecode(html);
+
+        Assert.Contains("<title>Under the Hood | AnduinOS</title>", html, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/under-the-hood\">", html, StringComparison.Ordinal);
+        Assert.Contains("css/showcase.css", html, StringComparison.Ordinal);
+        Assert.Contains("js/showcase.js", html, StringComparison.Ordinal);
+        Assert.Contains("GTK4", decoded, StringComparison.Ordinal);
+        Assert.Contains("Zero Snap", decoded, StringComparison.Ordinal);
+        Assert.Contains("Dracut", decoded, StringComparison.Ordinal);
+        Assert.Contains("-24.3%", decoded, StringComparison.Ordinal);
+        Assert.Contains("LUKS2", decoded, StringComparison.Ordinal);
+        Assert.Contains("Secure Boot", decoded, StringComparison.Ordinal);
+        Assert.Contains("Official Mozilla Firefox brand authorization", decoded, StringComparison.Ordinal);
+        Assert.Contains("leadership@aiursoft.com", decoded, StringComparison.Ordinal);
+        Assert.Contains("Honest engineering boundaries.", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-installer-beta", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-uresourced/ARCHITECTURE.md", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/firefox-anduinos", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/Apkg", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Community Edition", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("AnduinOS Community", decoded, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task GetRecoveryRendersSafeRollbackAndProComparison()
+    {
+        var response = await Http.GetAsync("/recovery");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+        var decoded = System.Net.WebUtility.HtmlDecode(html);
+
+        Assert.Contains("<title>Safe Rollback &amp; Recovery | AnduinOS</title>", html, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/recovery\">", html, StringComparison.Ordinal);
+        Assert.Contains("css/showcase.css", html, StringComparison.Ordinal);
+        Assert.Contains("js/showcase.js", html, StringComparison.Ordinal);
+        Assert.Contains("Updates you can undo.", decoded, StringComparison.Ordinal);
+        Assert.Contains("@root", decoded, StringComparison.Ordinal);
+        Assert.Contains("@home", decoded, StringComparison.Ordinal);
+        Assert.Contains("New OS", decoded, StringComparison.Ordinal);
+        Assert.Contains("40 GiB", decoded, StringComparison.Ordinal);
+        Assert.Contains("50 MiB/s", decoded, StringComparison.Ordinal);
+        Assert.Contains("AOS_RECOVERY", decoded, StringComparison.Ordinal);
+        Assert.Contains("SHA256SUMS.sig", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env", html, StringComparison.Ordinal);
+        Assert.Contains("independent off-device backups", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Community Edition", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("AnduinOS Community", decoded, StringComparison.Ordinal);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

@@ -107,6 +107,8 @@ public class ViewModelArgsInjector(
         _ = localizer["Familiar & Easy-to-Use Linux Desktop"];
         _ = localizer["Security & Transparency"];
         _ = localizer["Hardware compatibility"];
+        _ = localizer["Under the Hood"];
+        _ = localizer["Safe Rollback & Recovery"];
     }
 
     public void InjectSimple(
