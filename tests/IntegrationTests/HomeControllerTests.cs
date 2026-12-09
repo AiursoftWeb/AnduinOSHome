@@ -281,6 +281,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Installation Guide", html, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"thankyou-download-data\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"torrent-guide\"", html, StringComparison.Ordinal);
+        Assert.AreEqual("https://docs.anduinos.com/Differences-From-Ubuntu.html", GetAnchorHrefById(html, "thankyou-ubuntu-diff-link"));
+        Assert.AreEqual("https://discord.gg/YGBzvmyBrR", GetAnchorHrefById(html, "thankyou-discord-link"));
+        Assert.AreEqual("https://reddit.com/r/AnduinOS/", GetAnchorHrefById(html, "thankyou-reddit-link"));
+        Assert.AreEqual("https://github.com/Anduin2017/AnduinOS/discussions", GetAnchorHrefById(html, "thankyou-github-discussions-link"));
     }
 
     [TestMethod]
