@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true" />
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
   <data name="1 year included (4 Urgent + 25 Standard tickets)" xml:space="preserve">
     <value>含 1 年官方支持（4 次紧急工单 + 25 次标准工单）</value>
   </data>
@@ -29,6 +26,9 @@
   </data>
   <data name="AnduinOS 2 Pro independent recovery menu with snapshot list and rollback confirmation" xml:space="preserve">
     <value>AnduinOS 2 Pro 独立恢复环境菜单，展示快照列表与回滚确认界面</value>
+  </data>
+  <data name="AnduinOS 2 Pro is currently in development and not yet available for purchase. Final launch features will match what is available at release." xml:space="preserve">
+    <value>AnduinOS 2 Pro 目前处于开发阶段，尚未开放购买。最终上市功能以正式发布时的实际交付为准。</value>
   </data>
   <data name="AnduinOS 2 Pro · In Development" xml:space="preserve">
     <value>AnduinOS 2 Pro · 开发中</value>
@@ -75,17 +75,17 @@
   <data name="Btrfs @root &amp; @home separation" xml:space="preserve">
     <value>Btrfs @root 与 @home 分离架构</value>
   </data>
-  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (optional ext4 installations do not include Btrfs snapshots). The encrypted AnduinOS 2 Pro recovery path is still being validated in development. Finally, snapshots live on your internal drive—always keep independent off-device backups against physical hardware failure or theft." xml:space="preserve">
-    <value>Btrfs 快照与“全新系统（New OS）”出厂重置需要采用默认的 Btrfs 安装方案（可选的 ext4 安装不含 Btrfs 快照）。AnduinOS 2 Pro 的全盘加密恢复路径目前仍在开发验证阶段。最后，快照与系统同处一块本地硬盘——请始终保留独立的外部或云端备份，以防硬件物理损坏或设备失窃。</value>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Recovery Environment currently provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer&apos;s single LUKS2 partition (LVM and RAID layouts are not supported). AnduinOS 2 Pro—including the encrypted recovery path—is in development and not yet available for purchase. Finally, snapshots live on your internal drive—always keep independent off-device backups against physical hardware failure or theft." xml:space="preserve">
+    <value>Btrfs 快照与「New OS」出厂重置需要采用默认的 Btrfs 安装方式（在 ext4、XFS 或 F2FS 根目录上，恢复环境仅支持只读系统信息查看与重启，不提供快照回滚）。恢复环境当前为英文图形界面（含文本回退菜单），仅支持普通分区或安装器创建的单一 LUKS2 加密分区（不支持 LVM 与 RAID 布局）。AnduinOS 2 Pro（含加密恢复路径）目前仍在开发中，尚未开放购买。最后，快照位于本机硬盘内——请始终为重要数据保留独立的异地/外置备份，以防硬盘物理损坏或设备失窃。</value>
   </data>
-  <data name="Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets and enforces a 40 GiB free-space safety guard that automatically prunes older automatic snapshots while keeping your pinned snapshots safe." xml:space="preserve">
-    <value>Btrfs 快照采用写时复制机制，只占用实际发生变化的数据块。快照管理器按时间桶归档定时快照，并内置 40 GiB 剩余空间保护阈值：空间吃紧时自动清理较早的自动快照，同时牢牢保护你手动锁定与出厂快照。</value>
+  <data name="Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets for automatic retention cleanup and enforces a configurable 40 GiB free-space floor that skips new scheduled snapshots when space is low, while keeping your pinned snapshots safe." xml:space="preserve">
+    <value>Btrfs 快照采用写时复制机制，只占用真正发生变化的数据块。快照管理器会按时间桶自动执行保留策略清理，并设有可配置的 40 GiB 可用空间下限——空间不足时自动跳过新的定时快照，同时始终保护你手动锁定的重要快照。</value>
   </data>
   <data name="Built into free AnduinOS 2" xml:space="preserve">
     <value>免费版 AnduinOS 2 原生内置</value>
   </data>
-  <data name="Built-in 40 GiB free-space guard automatically trims old automatic snapshots when disk space gets tight." xml:space="preserve">
-    <value>内置 40 GiB 剩余空间安全护栏，硬盘空间紧张时自动清理旧的自动快照。</value>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>内置可配置的 40 GiB 可用空间下限：剩余空间紧张时自动跳过新的定时快照，同时继续执行既定保留策略清理，且绝不影响手动快照、更新前快照或锁定的「New OS」出厂快照。</value>
   </data>
   <data name="Built-in S.M.A.R.T. Disk Health" xml:space="preserve">
     <value>内置 S.M.A.R.T. 硬盘健康检测</value>
@@ -98,9 +98,6 @@
   </data>
   <data name="Core safety guarantees" xml:space="preserve">
     <value>核心安全保障</value>
-  </data>
-  <data name="Creates an automatic safety snapshot before rolling back, and supports unlocking LUKS2 encrypted roots with your passphrase or emergency recovery key." xml:space="preserve">
-    <value>执行回滚前会先自动创建安全快照，并支持通过口令或应急恢复密钥解锁 LUKS2 加密系统盘。</value>
   </data>
   <data name="Cryptographically verified by GRUB via OpenPGP (SHA256SUMS.sig) before booting, protecting your recovery path against tampering." xml:space="preserve">
     <value>启动前由 GRUB 通过 OpenPGP（SHA256SUMS.sig）进行密码学验签，防止恢复环境被篡改。</value>
@@ -126,14 +123,14 @@
   <data name="Download the same free ISO for AnduinOS 2 or AnduinOS 2 Pro, or read our full engineering transparency report under the hood." xml:space="preserve">
     <value>AnduinOS 2 与 AnduinOS 2 Pro 使用同一份免费 ISO 镜像；你也可以继续阅读我们的底层工程透明度报告。</value>
   </data>
-  <data name="Even the best desktop snapshot tool can't help if a bad graphics driver, broken kernel update, or misconfigured system file prevents your OS from reaching the login screen. AnduinOS 2 Pro solves that with a completely independent Recovery Environment." xml:space="preserve">
+  <data name="Even the best desktop snapshot tool can&apos;t help if a bad graphics driver, broken kernel update, or misconfigured system file prevents your OS from reaching the login screen. AnduinOS 2 Pro solves that with a completely independent Recovery Environment." xml:space="preserve">
     <value>再好用的桌面快照工具，只要遇到显卡驱动异常、内核更新翻车或系统配置改坏导致进不了桌面，也会无计可施。AnduinOS 2 Pro 用一套彻底独立的恢复环境解决了这最后一公里。</value>
   </data>
   <data name="Everyday peace of mind" xml:space="preserve">
     <value>日常用机的底气</value>
   </data>
-  <data name="Explore AnduinOS 2 Pro ($29 one-time)" xml:space="preserve">
-    <value>了解 AnduinOS 2 Pro（$29 一次性买断）</value>
+  <data name="Explore AnduinOS 2 Pro ($29 · In development)" xml:space="preserve">
+    <value>了解 AnduinOS 2 Pro（$29 · 开发中）</value>
   </data>
   <data name="Free" xml:space="preserve">
     <value>免费</value>
@@ -167,6 +164,9 @@
   </data>
   <data name="Included by default" xml:space="preserve">
     <value>默认内置</value>
+  </data>
+  <data name="Includes an explicit Snapshot Current State step before rolling back (showing a prominent data-loss warning until saved), and unlocks the installer&apos;s single LUKS2 encrypted root with your disk password or emergency recovery key." xml:space="preserve">
+    <value>支持在回滚前手动执行「快照当前状态（Snapshot Current State）」（未保存前确认框会显示醒目的数据丢失警告），并支持通过磁盘密码或紧急恢复密钥解锁安装器创建的单分区 LUKS2 加密根目录。</value>
   </data>
   <data name="Independent signed Recovery Environment (AOS_RECOVERY)" xml:space="preserve">
     <value>独立签名恢复环境（AOS_RECOVERY）</value>
@@ -237,7 +237,7 @@
   <data name="Ready for a desktop that" xml:space="preserve">
     <value>准备好体验一套</value>
   </data>
-  <data name="Real development preview of AnduinOS 2 Pro's LVGL Recovery Environment." xml:space="preserve">
+  <data name="Real development preview of AnduinOS 2 Pro&apos;s LVGL Recovery Environment." xml:space="preserve">
     <value>AnduinOS 2 Pro 原生 LVGL 独立恢复环境的真实开发预览画面。</value>
   </data>
   <data name="Recovery sections" xml:space="preserve">
@@ -255,7 +255,7 @@
   <data name="Safe Rollback &amp; System Integrity" xml:space="preserve">
     <value>安全回滚与系统完整性</value>
   </data>
-  <data name="Safe rollback and system integrity in AnduinOS 2: automatic Btrfs snapshots before updates, separate @root and @home subvolumes, pinned New OS factory reset, online Btrfs scrub self-healing, and AnduinOS 2 Pro's independent signed Recovery Environment." xml:space="preserve">
+  <data name="Safe rollback and system integrity in AnduinOS 2: automatic Btrfs snapshots before updates, separate @root and @home subvolumes, pinned New OS factory reset, online Btrfs scrub self-healing, and AnduinOS 2 Pro&apos;s independent signed Recovery Environment." xml:space="preserve">
     <value>AnduinOS 2 安全回滚与系统完整性：更新前自动 Btrfs 快照、@root 与 @home 分离、锁定出厂重置、在线 Btrfs 校验自愈，以及 AnduinOS 2 Pro 独立签名恢复环境。</value>
   </data>
   <data name="Safe rollback means nothing if the underlying storage silently corrupts. AnduinOS 2 pairs Btrfs checksums with automatic background verification and hardware health diagnostics." xml:space="preserve">
@@ -294,16 +294,16 @@
   <data name="Under the Hood" xml:space="preserve">
     <value>底层架构与工程透明</value>
   </data>
-  <data name="Undo in clicks—even if it won't boot" xml:space="preserve">
+  <data name="Undo in clicks—even if it won&apos;t boot" xml:space="preserve">
     <value>轻点几下秒级回退——开不了机也能救</value>
   </data>
   <data name="Updates you can undo." xml:space="preserve">
     <value>更新可逆，不怕更挂。</value>
   </data>
-  <data name="Updates you can undo. Explore automatic Btrfs snapshots, separate personal files, background disk self-healing, and AnduinOS 2 Pro's independent Recovery Environment." xml:space="preserve">
+  <data name="Updates you can undo. Explore automatic Btrfs snapshots, separate personal files, background disk self-healing, and AnduinOS 2 Pro&apos;s independent Recovery Environment." xml:space="preserve">
     <value>更新可逆，系统永不更挂。深入了解 AnduinOS 2 的自动 Btrfs 快照、个人文件隔离、后台磁盘自愈以及 AnduinOS 2 Pro 独立恢复环境。</value>
   </data>
-  <data name="Updating your computer should never feel like a gamble. AnduinOS 2 automatically snapshots your system before updates, keeps your personal files separate from OS files, checks storage integrity quietly in the background, and—with AnduinOS 2 Pro—adds an independent Recovery Environment that can restore your desktop even when it won't boot." xml:space="preserve">
+  <data name="Updating your computer should never feel like a gamble. AnduinOS 2 automatically snapshots your system before updates, keeps your personal files separate from OS files, checks storage integrity quietly in the background, and—with AnduinOS 2 Pro—adds an independent Recovery Environment that can restore your desktop even when it won&apos;t boot." xml:space="preserve">
     <value>给电脑点一次更新，不该像是在赌运气。AnduinOS 2 在每次更新前自动留存系统快照，将个人文件与系统文件彻底隔离，并在后台静默校验存储健康；搭配 AnduinOS 2 Pro 的独立恢复环境，哪怕主系统开不了机也能从容一键回滚。</value>
   </data>
   <data name="We build safety nets you can rely on, and we are candid about their physical boundaries." xml:space="preserve">
@@ -315,7 +315,7 @@
   <data name="What rollback can—and cannot—do." xml:space="preserve">
     <value>安全回滚能做什么，不能做什么。</value>
   </data>
-  <data name="When the desktop won't start," xml:space="preserve">
+  <data name="When the desktop won&apos;t start," xml:space="preserve">
     <value>就算桌面彻底进不去，</value>
   </data>
   <data name="Will automatic snapshots fill up my SSD?" xml:space="preserve">
@@ -327,14 +327,14 @@
   <data name="With AnduinOS 2 Pro, you can select the signed independent Recovery Environment straight from GRUB. Because it boots its own minimal kernel and LVGL graphical interface from a dedicated AOS_RECOVERY partition, you can roll back to a working snapshot without needing the main desktop or a USB stick." xml:space="preserve">
     <value>在 AnduinOS 2 Pro 上，开机时可直接在 GRUB 菜单选择经过签名验证的独立恢复环境。它从独占的 AOS_RECOVERY 分区加载独立微内核与 LVGL 图形界面，无需主桌面也无需准备启动 U 盘，就能直接回滚到正常快照。</value>
   </data>
-  <data name="You don't need terminal commands or Linux administration experience to stay safe. Protection happens automatically from the moment you finish installing." xml:space="preserve">
+  <data name="You don&apos;t need terminal commands or Linux administration experience to stay safe. Protection happens automatically from the moment you finish installing." xml:space="preserve">
     <value>你不需要背任何终端命令，也不需要 Linux 运维经验。从装好系统的那一刻起，安全防护就已默默就位。</value>
   </data>
   <data name="Your operating system lives in @root while your documents, photos, and desktop live in @home. Undoing a problematic update or triggering a New OS factory reset restores system files without wiping your personal folder." xml:space="preserve">
     <value>操作系统位于 @root，你的文档、照片与桌面位于 @home。撤销异常更新或执行“全新系统”重置时，只会还原系统层，绝不清空你的个人目录。</value>
   </data>
-  <data name="applicable taxes · One-time" xml:space="preserve">
-    <value>适用税费 · 一次性买断</value>
+  <data name="applicable taxes · One-time · In development" xml:space="preserve">
+    <value>适用税费 · 一次性买断 · 开发中</value>
   </data>
   <data name="bit-rot and failing drives." xml:space="preserve">
     <value>数据静默腐坏与硬盘老化。</value>

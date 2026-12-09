@@ -544,14 +544,24 @@ public class HomeControllerTests : TestBase
         Assert.Contains("-24.3%", decoded, StringComparison.Ordinal);
         Assert.Contains("LUKS2", decoded, StringComparison.Ordinal);
         Assert.Contains("Secure Boot", decoded, StringComparison.Ordinal);
-        Assert.Contains("Official Mozilla Firefox brand authorization", decoded, StringComparison.Ordinal);
+        Assert.Contains("Mozilla-reviewed native Firefox distribution", decoded, StringComparison.Ordinal);
+        Assert.Contains("does not imply official Mozilla endorsement", decoded, StringComparison.Ordinal);
+        Assert.Contains("user-initiated, one-time online activation", decoded, StringComparison.Ordinal);
+        Assert.Contains("locally MOK-signed AnduinOS GRUB", decoded, StringComparison.Ordinal);
+        Assert.Contains("GNOME VM stress tests", decoded, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", decoded, StringComparison.Ordinal);
         Assert.Contains("Honest engineering boundaries.", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-no-snapd", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-live-layers", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-installer-beta", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-uresourced/ARCHITECTURE.md", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/firefox-anduinos", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/Apkg", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Official Mozilla Firefox brand authorization", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("kernel signing", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("ZRAM multi-compression", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("real-hardware", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Community Edition", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("AnduinOS Community", decoded, StringComparison.Ordinal);
     }
@@ -578,9 +588,22 @@ public class HomeControllerTests : TestBase
         Assert.Contains("SHA256SUMS.sig", decoded, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env", html, StringComparison.Ordinal);
+        Assert.Contains("Snapshot Current State", decoded, StringComparison.Ordinal);
+        Assert.Contains("free-space floor", decoded, StringComparison.Ordinal);
+        Assert.Contains("not yet available for purchase", decoded, StringComparison.Ordinal);
+        Assert.Contains("English-only graphical UI", decoded, StringComparison.Ordinal);
         Assert.Contains("independent off-device backups", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Creates an automatic safety snapshot before rolling back", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("automatically trims old automatic snapshots", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Community Edition", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("AnduinOS Community", decoded, StringComparison.Ordinal);
+
+        var trustHtml = System.Net.WebUtility.HtmlDecode(await (await Http.GetAsync("/trust")).Content.ReadAsStringAsync());
+        Assert.Contains("background activation daemons", trustHtml, StringComparison.Ordinal);
+        Assert.Contains("user-initiated one-time online activation", trustHtml, StringComparison.Ordinal);
+        Assert.Contains("locally MOK-signed AnduinOS GRUB", trustHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("or background activation.", trustHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("Documented kernel signing", trustHtml, StringComparison.Ordinal);
     }
 
     private static string GetAnchorHrefById(string html, string id)

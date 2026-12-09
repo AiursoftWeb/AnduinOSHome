@@ -179,7 +179,7 @@
                     <ul class="sc-checklist">
                         <li>
                             <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                            <span>@Localizer["Built-in 40 GiB free-space guard automatically trims old automatic snapshots when disk space gets tight."]</span>
+                            <span>@Localizer["Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots."]</span>
                         </li>
                         <li>
                             <i data-lucide="check-circle-2" aria-hidden="true"></i>
@@ -260,12 +260,12 @@
                             </li>
                             <li style="color: #e6f6f4;">
                                 <i data-lucide="check-circle-2" style="color: var(--sc-ice);" aria-hidden="true"></i>
-                                <span>@Localizer["Creates an automatic safety snapshot before rolling back, and supports unlocking LUKS2 encrypted roots with your passphrase or emergency recovery key."]</span>
+                                <span>@Localizer["Includes an explicit Snapshot Current State step before rolling back (showing a prominent data-loss warning until saved), and unlocks the installer's single LUKS2 encrypted root with your disk password or emergency recovery key."]</span>
                             </li>
                         </ul>
                         <div class="sc-pills-row">
                             <a class="sc-btn sc-btn--light" asp-controller="Home" asp-action="Pro">
-                                @Localizer["Explore AnduinOS 2 Pro ($29 one-time)"]
+                                @Localizer["Explore AnduinOS 2 Pro ($29 · In development)"]
                                 <i data-lucide="arrow-right" aria-hidden="true"></i>
                             </a>
                             <a class="sc-source-pill sc-source-pill--dark" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env" target="_blank" rel="noopener noreferrer">
@@ -309,7 +309,7 @@
                             <tr>
                                 <th scope="col">@Localizer["Protection Capability"]</th>
                                 <th scope="col">AnduinOS 2 (@Localizer["Free"])</th>
-                                <th scope="col" class="sc-col-pro">AnduinOS 2 Pro ($29 USD + @Localizer["applicable taxes · One-time"])</th>
+                                <th scope="col" class="sc-col-pro">AnduinOS 2 Pro ($29 USD + @Localizer["applicable taxes · One-time · In development"])</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -357,6 +357,9 @@
                     </table>
                 </div>
             </div>
+            <p class="sc-figcaption" style="margin-top: 14px; text-align: center;">
+                @Localizer["AnduinOS 2 Pro is currently in development and not yet available for purchase. Final launch features will match what is available at release."]
+            </p>
         </div>
     </section>
 
@@ -381,7 +384,7 @@
                             @Localizer["Important engineering notes"]
                         </h3>
                         <p>
-                            @Localizer["Btrfs snapshots and New OS factory reset require the default Btrfs installation (optional ext4 installations do not include Btrfs snapshots). The encrypted AnduinOS 2 Pro recovery path is still being validated in development. Finally, snapshots live on your internal drive—always keep independent off-device backups against physical hardware failure or theft."]
+                            @Localizer["Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Recovery Environment currently provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer's single LUKS2 partition (LVM and RAID layouts are not supported). AnduinOS 2 Pro—including the encrypted recovery path—is in development and not yet available for purchase. Finally, snapshots live on your internal drive—always keep independent off-device backups against physical hardware failure or theft."]
                         </p>
                     </div>
                 </div>
@@ -401,7 +404,7 @@
                     </details>
                     <details>
                         <summary>@Localizer["Will automatic snapshots fill up my SSD?"]</summary>
-                        <p>@Localizer["Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets and enforces a 40 GiB free-space safety guard that automatically prunes older automatic snapshots while keeping your pinned snapshots safe."]</p>
+                        <p>@Localizer["Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets for automatic retention cleanup and enforces a configurable 40 GiB free-space floor that skips new scheduled snapshots when space is low, while keeping your pinned snapshots safe."]</p>
                     </details>
                     <details>
                         <summary>@Localizer["Does Btrfs snapshot protection mean I no longer need external backups?"]</summary>

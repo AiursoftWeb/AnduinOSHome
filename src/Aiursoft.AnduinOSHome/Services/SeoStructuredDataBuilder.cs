@@ -204,7 +204,7 @@ public static class SeoStructuredDataBuilder
                 Obj(
                     ("@type", "TechArticle"),
                     ("headline", "Under the Hood — Engineering Transparency in AnduinOS 2"),
-                    ("description", "How AnduinOS 2 is engineered underneath: ground-up GTK4 native installer, zero Snap, Dracut live boot, measured desktop responsiveness, strict LUKS2 & Secure Boot, zero OS telemetry, Mozilla Firefox brand authorization, and full GPL source disclosure."),
+                    ("description", "How AnduinOS 2 is engineered underneath: ground-up GTK4 native installer, zero Snap, Dracut live boot, desktop responsiveness protection, Secure Boot & LUKS2 architecture, zero first-party OS telemetry, Mozilla-reviewed Firefox packaging, and public OSS.md package manifests."),
                     ("url", $"{PublicBaseUrl}/under-the-hood"),
                     ("image", $"{PublicBaseUrl}/images/showcase/installer-welcome.png"),
                     ("author", IdRef(OrganizationId)),
@@ -267,7 +267,7 @@ public static class SeoStructuredDataBuilder
             ),
             (
                 "Will automatic snapshots fill up my SSD?",
-                "Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets and enforces a 40 GiB free-space safety guard that automatically prunes older automatic snapshots while keeping your pinned snapshots safe."
+                "Btrfs snapshots are copy-on-write—they only store blocks that actually change. Snapshot Manager organizes scheduled snapshots into time buckets for automatic retention cleanup and enforces a configurable 40 GiB free-space floor that skips new scheduled snapshots when space is low, while keeping your pinned snapshots safe."
             ),
             (
                 "Does Btrfs snapshot protection mean I no longer need external backups?",
