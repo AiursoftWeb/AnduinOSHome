@@ -43,7 +43,7 @@ public class SeoStructuredDataTests : TestBase
         var faqRoot = docs[1].RootElement;
         Assert.AreEqual("FAQPage", faqRoot.GetProperty("@type").GetString());
         var questions = faqRoot.GetProperty("mainEntity").EnumerateArray().ToList();
-        Assert.AreEqual(6, questions.Count);
+        Assert.AreEqual(7, questions.Count);
         Assert.IsTrue(questions.All(q =>
             q.GetProperty("@type").GetString() == "Question" &&
             !string.IsNullOrWhiteSpace(q.GetProperty("name").GetString()) &&

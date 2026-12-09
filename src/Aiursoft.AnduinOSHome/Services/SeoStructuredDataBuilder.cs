@@ -75,6 +75,10 @@ public static class SeoStructuredDataBuilder
                 "Yes, AnduinOS is free to use. Our code is licensed under GPLv3 unless otherwise stated. Third-party components retain their respective licenses, which govern their use, modification, and redistribution. It's free and will always be free."
             ),
             (
+                "How does AnduinOS compare to Ubuntu, Zorin OS, or Linux Mint?",
+                "AnduinOS builds on Ubuntu's LTS package base while shipping without Snap by default, using Flatpak (Flathub) alongside standard APT packages, a clean and efficient GNOME desktop layout, and built-in Btrfs snapshot recovery out of the box—all free and open-source. View the full side-by-side comparison at https://www.anduinos.com/Compare.html."
+            ),
+            (
                 "What kind of applications can I run on AnduinOS?",
                 "AnduinOS is based on Ubuntu's package base. Most software that runs on Ubuntu also runs on AnduinOS. You can run a variety of applications, including Linux apps, web apps, and Windows apps via Wine. AnduinOS uses Flatpak (Flathub) for graphical apps alongside standard APT packages, so you can install software through the Software Center or familiar apt commands."
             ),

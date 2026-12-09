@@ -333,6 +333,16 @@
                 </div>
             </div>
         </div>
+        <div class="text-center mt-4 pt-2">
+            <p class="text-muted mb-0">
+                @Localizer["Still deciding?"]
+                <a id="why-choose-compare-link" asp-controller="Home" asp-action="Compare"
+                   class="link-primary fw-medium text-decoration-none ms-1 d-inline-flex align-items-center gap-1">
+                    @Localizer["Compare AnduinOS with Zorin OS, Linux Mint & Ubuntu"]
+                    <i data-lucide="arrow-right" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+                </a>
+            </p>
+        </div>
     </div>
 </section>
 
@@ -1550,6 +1560,23 @@
                              data-bs-parent="#accordionFaq">
                             <div class="card-body py-3">
                                 @Localizer["Yes, AnduinOS is free to use. Our code is licensed under GPLv3 unless otherwise stated. Third-party components retain their respective licenses, which govern their use, modification, and redistribution. It's free and will always be free."]
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card border mb-3 shadow-none">
+                        <div class="card-header cursor-pointer" id="faqCompare" data-bs-toggle="collapse"
+                             data-bs-target="#collapseCompare" aria-expanded="false" aria-controls="collapseCompare">
+                            <h6 class="mb-0">
+                                @Localizer["How does AnduinOS compare to Ubuntu, Zorin OS, or Linux Mint?"]
+                            </h6>
+                        </div>
+                        <div id="collapseCompare" class="collapse" aria-labelledby="faqCompare"
+                             data-bs-parent="#accordionFaq">
+                            <div class="card-body py-3">
+                                @Localizer["AnduinOS builds on Ubuntu's LTS package base while shipping without Snap by default, using Flatpak (Flathub) alongside standard APT packages, a clean and efficient GNOME desktop layout, and built-in Btrfs snapshot recovery out of the box—all free and open-source."]
+                                <a id="faq-compare-link" asp-controller="Home" asp-action="Compare" class="ms-1">
+                                    @Localizer["View the full side-by-side comparison"]
+                                </a>.
                             </div>
                         </div>
                     </div>

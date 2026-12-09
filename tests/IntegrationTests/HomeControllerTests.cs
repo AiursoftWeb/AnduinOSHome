@@ -25,6 +25,8 @@ public class HomeControllerTests : TestBase
         var html = await response.Content.ReadAsStringAsync();
         Assert.AreEqual(Amd64ChecksumUrl, GetAnchorHrefById(html, "download-modal-amd64-checksum-link"));
         Assert.AreEqual(Arm64ChecksumUrl, GetAnchorHrefById(html, "download-modal-arm64-checksum-link"));
+        Assert.AreEqual("/Compare.html", GetAnchorHrefById(html, "why-choose-compare-link"));
+        Assert.AreEqual("/Compare.html", GetAnchorHrefById(html, "faq-compare-link"));
         Assert.AreEqual("/Compare.html", GetAnchorHrefById(html, "compare-distributions-link"));
         Assert.DoesNotContain("class=\"text-center mt-5\" style=\"display: none;\"", html, StringComparison.Ordinal);
         Assert.Contains("Technical Specifications", html, StringComparison.Ordinal);
@@ -64,6 +66,7 @@ public class HomeControllerTests : TestBase
         var navEnd = html.IndexOf("</nav>", StringComparison.Ordinal);
         Assert.IsTrue(navEnd > 0);
         Assert.DoesNotContain("href=\"/trust\"", html[..navEnd], StringComparison.Ordinal);
+        Assert.DoesNotContain("href=\"/Compare.html\"", html[..navEnd], StringComparison.OrdinalIgnoreCase);
         Assert.Contains("href=\"/trust\"", html[navEnd..], StringComparison.Ordinal);
         Assert.Contains("Rich software ecosystem", html, StringComparison.Ordinal);
         Assert.Contains("guided one-time MOK enrollment", html, StringComparison.Ordinal);
@@ -101,11 +104,28 @@ public class HomeControllerTests : TestBase
                 Assert.Contains($"data-key=\"{key}\"", catalog, StringComparison.Ordinal);
             }
         }
-        Assert.AreEqual(21, CountOccurrences(html, "data-comparison-row=\""));
-        Assert.AreEqual(13, CountOccurrences(html, "comparison-row--extra"));
+        Assert.AreEqual(24, CountOccurrences(html, "data-comparison-row=\""));
+        Assert.AreEqual(16, CountOccurrences(html, "comparison-row--extra"));
+        Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""disk-encryption""[^>]*\bhidden\b"));
+        Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""uresourced""[^>]*\bhidden\b"));
+        Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""open-source""[^>]*\bhidden\b"));
         Assert.AreEqual(3, CountOccurrences(html, "data-comparison-select=\""));
-        Assert.AreEqual(84, CountOccurrences(html, "data-comparison-detail=\""));
-        Assert.AreEqual(84, CountOccurrences(html, "<template id=\"comparison-detail-"));
+        Assert.AreEqual(96, CountOccurrences(html, "data-comparison-detail=\""));
+        Assert.AreEqual(96, CountOccurrences(html, "<template id=\"comparison-detail-"));
+        Assert.Contains("data-comparison-row=\"disk-encryption\"", html, StringComparison.Ordinal);
+        Assert.Contains("comparison-detail-disk-encryption-anduinos", html, StringComparison.Ordinal);
+        Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<button\b[^>]*class=""comparison-status comparison-status--supported""[^>]*data-comparison-detail=""comparison-detail-disk-encryption-anduinos"""));
+        Assert.Contains("AnduinOS 2 Pro feature", html, StringComparison.Ordinal);
+        Assert.Contains("https://www.anduinos.com/pro", html, StringComparison.Ordinal);
+        Assert.Contains("data-comparison-row=\"uresourced\"", html, StringComparison.Ordinal);
+        Assert.Contains("comparison-detail-uresourced-anduinos", html, StringComparison.Ordinal);
+        Assert.Contains("Preconfigured uresourced with GUI controls", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-uresourced/ARCHITECTURE.md", html, StringComparison.Ordinal);
+        Assert.Contains("data-comparison-row=\"open-source\"", html, StringComparison.Ordinal);
+        Assert.Contains("comparison-detail-open-source-anduinos", html, StringComparison.Ordinal);
+        Assert.Contains("Open-source OS, ISO builder and APKG toolchain", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/Apkg", html, StringComparison.Ordinal);
+        Assert.Contains("Packages open-source; ISO builder not public", html, StringComparison.Ordinal);
         Assert.Contains("data-comparison-row=\"factory-reset\"", html, StringComparison.Ordinal);
         Assert.Contains("comparison-detail-factory-reset-mint", html, StringComparison.Ordinal);
         Assert.Contains("Built in with Btrfs snapshots", html, StringComparison.Ordinal);
