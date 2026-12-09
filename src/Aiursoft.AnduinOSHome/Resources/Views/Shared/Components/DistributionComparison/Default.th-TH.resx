@@ -47,6 +47,9 @@ dmsquash-live ของ Dracut ใช้โหลดอิมเมจ ส่ว
   <data name="APKG builds AnduinOS packages from .aosproj project files. Each project records supported releases and processors, dependencies, conflicts, files, services, AppStream app information and build checks. Metapackages group these packages into the system you install. This is mainly useful to contributors maintaining or rebuilding AnduinOS." xml:space="preserve">
     <value>APKG สร้างแพ็กเกจ AnduinOS จากไฟล์โปรเจกต์ .aosproj แต่ละโปรเจกต์จะระบุรุ่นและสถาปัตยกรรมโปรเซสเซอร์ที่รองรับ สิ่งที่ต้องพึ่งพาและข้อขัดแย้ง ไฟล์ บริการ ข้อมูลแอป AppStream และการตรวจสอบระหว่างสร้าง เมตาแพ็กเกจจะจัดกลุ่มแพ็กเกจเหล่านี้เป็นระบบที่คุณติดตั้ง ข้อมูลนี้มีประโยชน์หลัก ๆ สำหรับผู้ร่วมพัฒนาที่ดูแลหรือสร้าง AnduinOS ขึ้นใหม่</value>
   </data>
+  <data name="APKG open-source toolchain" xml:space="preserve">
+    <value>APKG open-source toolchain</value>
+  </data>
   <data name="APT + Flatpak + Snap" xml:space="preserve">
     <value>APT + Flatpak + Snap</value>
   </data>
@@ -77,8 +80,17 @@ dmsquash-live ของ Dracut ใช้โหลดอิมเมจ ส่ว
   <data name="An initramfs is the small environment that loads drivers and finds the system before normal startup. Zorin uses initramfs-tools from Ubuntu 24.04 to generate it, with Casper for the Live USB environment. This is a different boot-tool choice from Dracut, not the absence of boot support." xml:space="preserve">
     <value>initramfs คือสภาพแวดล้อมขนาดเล็กที่โหลดไดรเวอร์และค้นหาระบบก่อนเริ่มการทำงานตามปกติ Zorin ใช้ initramfs-tools จาก Ubuntu 24.04 เพื่อสร้างสภาพแวดล้อมนี้ โดยใช้ Casper สำหรับสภาพแวดล้อม Live USB ซึ่งเป็นการเลือกเครื่องมือบูตที่ต่างจาก Dracut ไม่ใช่การไม่มีการรองรับการบูต</value>
   </data>
+  <data name="AnduinOS 2 Pro" xml:space="preserve">
+    <value>AnduinOS 2 Pro</value>
+  </data>
+  <data name="AnduinOS 2 Pro feature" xml:space="preserve">
+    <value>ฟีเจอร์ AnduinOS 2 Pro</value>
+  </data>
   <data name="AnduinOS 2.0 LTS is based on Ubuntu 26.04 LTS and its Linux 7.0 kernel. The kernel connects software to your hardware. AnduinOS keeps this foundation through installation and normal updates, rather than changing it only in the installation image." xml:space="preserve">
     <value>AnduinOS 2.0 LTS ใช้ Ubuntu 26.04 LTS และเคอร์เนล Linux 7.0 เป็นพื้นฐาน เคอร์เนลทำหน้าที่เชื่อมต่อซอฟต์แวร์กับฮาร์ดแวร์ของคุณ AnduinOS ยังคงใช้พื้นฐานนี้ตลอดการติดตั้งและการอัปเดตตามปกติ ไม่ได้เปลี่ยนเฉพาะในอิมเมจสำหรับติดตั้งเท่านั้น</value>
+  </data>
+  <data name="AnduinOS Secure Boot architecture" xml:space="preserve">
+    <value>สถาปัตยกรรม Secure Boot ของ AnduinOS</value>
   </data>
   <data name="AnduinOS Snapshot Manager" xml:space="preserve">
     <value>AnduinOS Snapshot Manager</value>
@@ -86,14 +98,25 @@ dmsquash-live ของ Dracut ใช้โหลดอิมเมจ ส่ว
   <data name="AnduinOS combines Ubuntu 26.04 drivers with GNOME 50&apos;s frame-timing improvements. Driver Center helps manage drivers alongside Secure Boot and DKMS signature checks. The installed driver and GPU still need to support the features you want to use." xml:space="preserve">
     <value>AnduinOS ผสานไดรเวอร์ของ Ubuntu 26.04 เข้ากับการปรับปรุงการกำหนดเวลาของเฟรมใน GNOME 50 ศูนย์จัดการไดรเวอร์ช่วยจัดการไดรเวอร์ พร้อมตรวจสอบ Secure Boot และลายเซ็น DKMS ไดรเวอร์ที่ติดตั้งและ GPU ยังคงต้องรองรับคุณสมบัติที่คุณต้องการใช้งาน</value>
   </data>
+  <data name="AnduinOS desktop resource policy" xml:space="preserve">
+    <value>นโยบายทรัพยากรเดสก์ท็อปของ AnduinOS</value>
+  </data>
   <data name="AnduinOS images and tests" xml:space="preserve">
     <value>อิมเมจและการทดสอบของ AnduinOS</value>
   </data>
   <data name="AnduinOS packages and source code" xml:space="preserve">
     <value>แพ็กเกจและซอร์สโค้ดของ AnduinOS</value>
   </data>
+  <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
+    <value>AnduinOS บรรจุแพ็กเกจ uresourced (0.5.5) จากต้นทางและแนะนำไว้ใน metapackage ของเดสก์ท็อป โดยใช้ Linux cgroups v2 ระบบจะสงวนหน่วยความจำที่ได้รับความคุ้มครอง (MemoryMin, 250 MiB เป็นค่าเริ่มต้น) และลำดับความสำคัญของ CPU และ I/O ที่สูงกว่าไว้สำหรับเซสชันเดสก์ท็อปที่กำลังใช้งานอยู่ พร้อมทั้งเพิ่มประสิทธิภาพให้แอปพลิเคชันที่กำลังมีโฟกัสเหนืองานโหลดพื้นหลัง
+
+drop-ins ของ systemd-oomd แบบกำหนดขอบเขตจะเฝ้าติดตามสไลซ์ของแอปพลิเคชันผู้ใช้และงานโหลดพื้นหลัง แทนที่จะทำลายเซสชันผู้ใช้ทั้งหมด และ Swap Control จะเพิ่มแท็บ Memory Protection สำหรับเปิด/ปิดหรือปรับแต่งขีดจำกัดเหล่านี้ การสงวนทรัพยากรช่วยให้เดสก์ท็อปตอบสนองได้ยาวนานขึ้น แต่ไม่ได้เพิ่ม RAM ทางกายภาพหรือป้องกันไม่ให้งานโหลดที่หนักมากไปถึงขีดจำกัดหน่วยความจำไม่เพียงพอ</value>
+  </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS มีอิมเมจติดตั้งสำหรับ AMD64 และ ARM64 โดย AMD64 ครอบคลุมพีซีที่ใช้โปรเซสเซอร์ Intel และ AMD แบบ 64 บิต ส่วน ARM64 เป็นตระกูลโปรเซสเซอร์อีกแบบหนึ่ง ทั้งสองสถาปัตยกรรมรองรับโดยโปรแกรมติดตั้ง ไฟล์บูต UEFI ที่มีลายเซ็น และการทดสอบอัตโนมัติ อย่างไรก็ตาม การรองรับ ARM64 ไม่ได้หมายความว่าอุปกรณ์ ARM ทุกเครื่องจะบูตจากอิมเมจนี้ได้</value>
+  </data>
+  <data name="AnduinOS publishes its operating system packages, ISO builder (AnduinOS-2) and automated test scripts under GPLv3, alongside its APKG packaging and repository toolchain under the MIT license.\n\nAnyone can inspect the exact source code, package definitions and image assembly pipeline used to produce official AMD64 and ARM64 ISOs, or rebuild the distribution from scratch without relying on hidden internal build scripts." xml:space="preserve">
+    <value>AnduinOS เผยแพร่แพ็กเกจระบบปฏิบัติการ, ISO builder (AnduinOS-2) และสคริปต์ทดสอบอัตโนมัติภายใต้ GPLv3 รวมถึงเครื่องมือแพ็กเกจ APKG และคลังข้อมูลภายใต้ใบอนุญาต MIT\n\nใครก็ได้สามารถตรวจสอบซอร์สโค้ดที่แน่นอน นิยามแพ็กเกจ และขั้นตอนการประกอบอิมเมจที่ใช้ในการสร้าง ISO อย่างเป็นทางการสำหรับ AMD64 และ ARM64 หรือสร้างระบบปฏิบัติการใหม่ตั้งแต่ต้นโดยไม่ต้องพึ่งพาสคริปต์บิลด์ภายในที่ซ่อนอยู่</value>
   </data>
   <data name="AnduinOS removes or blocks Ubuntu reporting components such as whoopsie and disables Canonical&apos;s online terminal news. These choices are applied through system packages. They concern operating-system components; separately installed apps and websites can have their own data-collection settings." xml:space="preserve">
     <value>AnduinOS ลบหรือบล็อกองค์ประกอบการรายงานของ Ubuntu เช่น whoopsie และปิดการแสดงข่าวออนไลน์ในเทอร์มินัลของ Canonical การตั้งค่าเหล่านี้ดำเนินการผ่านแพ็กเกจระบบ โดยเกี่ยวข้องกับองค์ประกอบของระบบปฏิบัติการ ส่วนแอปและเว็บไซต์ที่ติดตั้งแยกต่างหากอาจมีการตั้งค่าการเก็บรวบรวมข้อมูลของตนเอง</value>
@@ -195,11 +218,17 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Default filesystem" xml:space="preserve">
     <value>ระบบไฟล์เริ่มต้น</value>
   </data>
+  <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
+    <value>ความคล่องตัวของเดสก์ท็อป (uresourced)</value>
+  </data>
   <data name="Diagnostic features with configurable settings" xml:space="preserve">
     <value>ฟีเจอร์การวินิจฉัยพร้อมการตั้งค่าที่ปรับได้</value>
   </data>
   <data name="Diagnostic reporting and privacy settings" xml:space="preserve">
     <value>การรายงานเพื่อวินิจฉัยและการตั้งค่าความเป็นส่วนตัว</value>
+  </data>
+  <data name="Disk encryption" xml:space="preserve">
+    <value>การเข้ารหัสดิสก์</value>
   </data>
   <data name="Display features" xml:space="preserve">
     <value>คุณสมบัติการแสดงผล</value>
@@ -246,8 +275,25 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Follows Ubuntu memory management" xml:space="preserve">
     <value>ใช้การจัดการหน่วยความจำตาม Ubuntu</value>
   </data>
+  <data name="Free LUKS and TPM-backed encryption with Secure Boot" xml:space="preserve">
+    <value>การเข้ารหัส LUKS ฟรีและการเข้ารหัสที่รองรับด้วย TPM พร้อม Secure Boot</value>
+  </data>
+  <data name="Free LUKS option; Secure Boot caveats" xml:space="preserve">
+    <value>ตัวเลือก LUKS ฟรี; ข้อควรระวังเกี่ยวกับ Secure Boot</value>
+  </data>
+  <data name="Free LUKS option; driver and EFI caveats" xml:space="preserve">
+    <value>ตัวเลือก LUKS ฟรี; ข้อควรระวังเกี่ยวกับไดรเวอร์และ EFI</value>
+  </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>ตั้งแต่แอปที่ใช้ในชีวิตประจำวันไปจนถึงการกู้คืนระบบ ลองเปรียบเทียบฟีเจอร์ต่าง ๆ ที่ช่วยให้คุณรู้สึกคุ้นเคยและควบคุมทุกอย่างได้</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is a paid AnduinOS 2 Pro feature (one-time purchase, currently in development), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro is designed to encrypt system files, personal files and disk swap with LUKS2 while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, but users who want guided full-disk encryption out of the box should know it requires Pro." xml:space="preserve">
+    <value>การเข้ารหัสเต็มดิสก์ภายใต้ Secure Boot เป็นฟีเจอร์แบบชำระเงินของ AnduinOS 2 Pro (ซื้อครั้งเดียว, กำลังอยู่ในระหว่างพัฒนา) ซึ่งไม่รวมอยู่ใน AnduinOS 2 เวอร์ชันฟรี
+
+AnduinOS 2 Pro ออกแบบมาเพื่อเข้ารหัสไฟล์ระบบ ไฟล์ส่วนตัว และพื้นที่สวอปของดิสก์ด้วย LUKS2 ในขณะที่ยังคงเปิดใช้งาน Secure Boot ผ่านส่วนประกอบบูตที่มีลายเซ็น AnduinOS 2 เวอร์ชันฟรีรวม Secure Boot และการอัปเดตความปลอดภัยทั้งหมด แต่ผู้ใช้ที่ต้องการการเข้ารหัสเต็มดิสก์แบบมีระบบแนะนำตั้งแต่ติดตั้งเสร็จควรทราบว่าเป็นฟีเจอร์ที่ต้องใช้เวอร์ชัน Pro</value>
+  </data>
+  <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
+    <value>การเข้ารหัสทั้งดิสก์โดยยังคงเปิดใช้งาน Secure Boot</value>
   </data>
   <data name="GNOME 50 brings HDR screen sharing, updated color management, improved variable refresh rate and fractional scaling. HDR supports a wider brightness range; VRR adjusts refresh timing; fractional scaling makes content fit high-resolution screens. Availability depends on the display, graphics driver and application." xml:space="preserve">
     <value>GNOME 50 มาพร้อมกับการแชร์หน้าจอแบบ HDR การจัดการสีที่ปรับปรุงใหม่ อัตรารีเฟรชแปรผันที่ดีขึ้น และการปรับสเกลแบบเศษส่วน HDR รองรับช่วงความสว่างที่กว้างขึ้น ส่วน VRR จะปรับจังหวะการรีเฟรช และการปรับสเกลแบบเศษส่วนช่วยให้เนื้อหาแสดงได้พอดีกับหน้าจอความละเอียดสูง ความพร้อมใช้งานขึ้นอยู่กับจอแสดงผล ไดรเวอร์กราฟิก และแอปพลิเคชัน</value>
@@ -321,8 +367,19 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Linux Mint 22.3 release notes" xml:space="preserve">
     <value>บันทึกประจำรุ่น Linux Mint 22.3</value>
   </data>
+  <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
+    <value>Linux Mint 22.3 ใช้ระบบการจัดลำดับงานมาตรฐานของ Linux บนฐาน Ubuntu 24.04 โดยไม่มี uresourced บรรจุเป็นแพ็กเกจหรือเปิดใช้งานเป็นค่าเริ่มต้น เอกสารการเปิดตัวที่ตรวจสอบแล้วไม่ได้ยืนยันถึงการสำรองหน่วยความจำเซสชันแบบ cgroup v2 ในตัว หรือการเพิ่มประสิทธิภาพแอปพลิเคชันเบื้องหน้า</value>
+  </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Linux Mint 22.3 ใช้ Cinnamon บน X11 เป็นค่าเริ่มต้น เซสชัน Wayland ในเวอร์ชันนี้ยังอยู่ในขั้นทดลอง Mint ประกาศว่าจะรองรับทั้ง X11 และ Wayland อย่างเต็มรูปแบบใน Cinnamon รุ่นถัดไป แต่ไม่ได้หมายความว่าการรองรับดังกล่าวมีให้ใช้งานแล้วในเวอร์ชัน 22.3</value>
+  </data>
+  <data name="Linux Mint on GitHub" xml:space="preserve">
+    <value>Linux Mint บน GitHub</value>
+  </data>
+  <data name="Linux Mint publishes its desktop environment, applications, installer and package build tools (mint-dev-tools) openly on GitHub, and builds ISOs using Debian&apos;s open-source live-build toolset.\n\nWhile the upstream live-build software and Mint&apos;s packages are open source, the team&apos;s Docker orchestration and exact release-image assembly configuration are maintained internally rather than published as a public ISO builder repository." xml:space="preserve">
+    <value>Linux Mint เผยแพร่สภาพแวดล้อมเดสก์ท็อป แอปพลิเคชัน โปรแกรมติดตั้ง และเครื่องมือสร้างแพ็กเกจ (mint-dev-tools) อย่างเปิดเผยบน GitHub และสร้างไฟล์ ISO โดยใช้ชุดเครื่องมือ live-build แบบโอเพนซอร์สของ Debian
+
+แม้ว่าซอฟต์แวร์ live-build ต้นทางและแพ็กเกจของ Mint จะเป็นโอเพนซอร์ส แต่การจัดลำดับ Docker และการกำหนดค่าการประกอบภาพ релиซที่แม่นยำของทีมจะถูกดูแลภายในองค์กรแทนที่จะเผยแพร่เป็นคลังเก็บข้อมูล ISO builder สาธารณะ</value>
   </data>
   <data name="Live USB migrated to Dracut" xml:space="preserve">
     <value>Live USB ย้ายมาใช้ Dracut</value>
@@ -369,6 +426,9 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Mint inherits Ubuntu&apos;s signed bootloader and kernel components. These let supported machines start with Secure Boot enabled. Mint also documents workarounds for Secure Boot violations; driver and firmware compatibility still matter." xml:space="preserve">
     <value>Mint สืบทอดองค์ประกอบของบูตโหลดเดอร์และเคอร์เนลที่ลงลายเซ็นดิจิทัลของ Ubuntu ทำให้เครื่องที่รองรับสามารถเริ่มต้นระบบได้โดยเปิดใช้ Secure Boot อยู่ Mint ยังระบุวิธีแก้ไขกรณีที่เกิดปัญหากับ Secure Boot ไว้ด้วย ทั้งนี้ ความเข้ากันได้ของไดรเวอร์และเฟิร์มแวร์ยังคงมีความสำคัญ</value>
   </data>
+  <data name="Mint installation documentation" xml:space="preserve">
+    <value>เอกสารการติดตั้ง Mint</value>
+  </data>
   <data name="Mint integrates APT and Flatpak and blocks Snap by default. Users can deliberately change that setting and enable Snap. The default reflects Mint&apos;s software policy rather than an inability to run Snap at all." xml:space="preserve">
     <value>Mint ผสานรวม APT และ Flatpak และบล็อก Snap ไว้โดยค่าเริ่มต้น ผู้ใช้สามารถเปลี่ยนการตั้งค่านี้และเปิดใช้ Snap ได้ตามต้องการ ค่าเริ่มต้นนี้สะท้อนนโยบายด้านซอฟต์แวร์ของ Mint ไม่ได้หมายความว่าไม่สามารถใช้งาน Snap ได้เลย</value>
   </data>
@@ -396,6 +456,11 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint ใช้แพ็กเกจ Debian, เมตาแพ็กเกจที่จัดกลุ่มการพึ่งพา และเครื่องมือโปรเจกต์ของตนเองในการสร้างเดสก์ท็อป วิธีนี้เป็นแนวทางที่ใช้กันมานานในการจัดระเบียบดิสโทร การใช้รูปแบบโปรเจกต์ที่แตกต่างออกไปไม่ได้หมายความว่าฟีเจอร์สำหรับผู้ใช้จะขาดหายไป</value>
   </data>
+  <data name="Mint&apos;s free installer offers guided LVM and LUKS full-disk encryption as well as home-folder encryption, using Ubuntu&apos;s signed Secure Boot components.\n\nMint&apos;s official installation documentation warns of known issues between full-disk encryption and some NVIDIA drivers, notes the unlock prompt defaults to the en_US keyboard layout, and lists disabling Secure Boot as a fallback for Secure Boot violations." xml:space="preserve">
+    <value>ตัวติดตั้งฟรีของ Mint เสนอการเข้ารหัสเต็มดิสก์แบบ LVM และ LUKS แบบมีคำแนะนำ รวมถึงการเข้ารหัสโฟลเดอร์ผู้ใช้ โดยใช้ส่วนประกอบ Secure Boot ที่ได้รับการลงนามจาก Ubuntu
+
+เอกสารการติดตั้งอย่างเป็นทางการของ Mint เตือนถึงปัญหาที่ทราบกันดีระหว่างการใช้การเข้ารหัสเต็มดิสก์กับไดรเวอร์ NVIDIA บางรุ่น ระบุว่าการป้อนคำปลดล็อกจะใช้เลย์เอาต์คีย์บอร์ด en_US เป็นค่าเริ่มต้น และระบุว่าการปิดใช้งาน Secure Boot เป็นทางเลือกสำรองเมื่อเกิดข้อผิดพลาดด้าน Secure Boot</value>
+  </data>
   <data name="More than a familiar desktop" xml:space="preserve">
     <value>มากกว่าเดสก์ท็อปที่คุ้นเคย</value>
   </data>
@@ -411,6 +476,9 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Not confirmed" xml:space="preserve">
     <value>ยังไม่มีการยืนยัน</value>
   </data>
+  <data name="OS packages, ISO builder and packaging toolchain" xml:space="preserve">
+    <value>แพ็กเกจระบบปฏิบัติการ เครื่องมือสร้าง ISO และเครื่องมือจัดแพ็กเกจ</value>
+  </data>
   <data name="Official x86-64 images" xml:space="preserve">
     <value>อิมเมจ x86-64 อย่างเป็นทางการ</value>
   </data>
@@ -423,17 +491,35 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="On Btrfs, hooks in APT create snapshots before and after installing, updating or removing system packages. Each snapshot records package state and follows the system&apos;s retention and recovery settings. This protects APT changes; it does not mean every Flatpak or personal-file change creates a system snapshot." xml:space="preserve">
     <value>บน Btrfs ฮุกใน APT จะสร้างสแนปช็อตก่อนและหลังติดตั้ง อัปเดต หรือนำแพ็กเกจระบบออก สแนปช็อตแต่ละรายการจะบันทึกสถานะของแพ็กเกจ และเป็นไปตามการตั้งค่าการเก็บรักษาและการกู้คืนของระบบ วิธีนี้ช่วยปกป้องการเปลี่ยนแปลงที่ทำผ่าน APT แต่ไม่ได้หมายความว่าการเปลี่ยนแปลงทุกครั้งใน Flatpak หรือไฟล์ส่วนตัวจะสร้างสแนปช็อตของระบบ</value>
   </data>
+  <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
+    <value>ระบบปฏิบัติการโอเพนซอร์ส, ตัวสร้าง ISO และชุดเครื่องมือ APKG</value>
+  </data>
+  <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
+    <value>คอมโพเนนต์โอเพนซอร์ส; การจัดการ ISO ภายใน</value>
+  </data>
+  <data name="Open-source packages, livecd-rootfs and ubuntu-cdimage" xml:space="preserve">
+    <value>แพ็กเกจโอเพนซอร์ส, livecd-rootfs และ ubuntu-cdimage</value>
+  </data>
+  <data name="Open-source transparency" xml:space="preserve">
+    <value>ความโปร่งใสแบบโอเพนซอร์ส</value>
+  </data>
   <data name="Our system" xml:space="preserve">
     <value>ระบบของเรา</value>
   </data>
   <data name="Package build and archive testing tools" xml:space="preserve">
     <value>เครื่องมือสร้างแพ็กเกจและทดสอบคลังแพ็กเกจ</value>
   </data>
+  <data name="Packages open-source; ISO builder not public" xml:space="preserve">
+    <value>แพ็กเกจโอเพนซอร์ส; ตัวสร้าง ISO ไม่เปิดเผยต่อสาธารณะ</value>
+  </data>
   <data name="Personal files need a separate backup" xml:space="preserve">
     <value>ไฟล์ส่วนตัวจำเป็นต้องมีการสำรองข้อมูลแยกต่างหาก</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>การวางแผนและติดตั้งระบบของคุณ</value>
+  </data>
+  <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
+    <value>uresourced ที่กำหนดค่าไว้ล่วงหน้าพร้อมตัวควบคุม GUI</value>
   </data>
   <data name="Preparing the files needed to boot" xml:space="preserve">
     <value>กำลังเตรียมไฟล์ที่จำเป็นสำหรับการบูต</value>
@@ -455,6 +541,9 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="Release testing" xml:space="preserve">
     <value>การทดสอบรุ่นเผยแพร่</value>
+  </data>
+  <data name="Reserving resources for the active desktop session" xml:space="preserve">
+    <value>การสำรองทรัพยากรสำหรับเซสชันเดสก์ท็อปที่ใช้งานอยู่</value>
   </data>
   <data name="Restore a snapshot or reinstall" xml:space="preserve">
     <value>กู้คืนจากสแนปช็อตหรือติดตั้งใหม่</value>
@@ -564,8 +653,18 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Ubuntu 24.04 · Linux 6.17" xml:space="preserve">
     <value>Ubuntu 24.04 · Linux 6.17</value>
   </data>
+  <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS เสนอทั้งการเข้ารหัส LUKS แบบรหัสผ่านมาตรฐานและการเข้ารหัสดิสก์ฮาร์ดแวร์ที่รองรับโดย TPM ซึ่งพร้อมใช้งานทั่วไปในโปรแกรมติดตั้งเดสก์ท็อปฟรี โดยต้องมีการเปิดใช้งาน Secure Boot
+
+การเข้ารหัสที่รองรับโดย TPM จะทำงานร่วมกับคีย์กู้คืนและศูนย์ความปลอดภัย (Security Center) แต่ต้องมีฮาร์ดแวร์ UEFI/TPM 2.0 ที่เข้ากันได้ และปัจจุบันมีการจำกัดโมดูลเคอร์เนล DKMS ที่อยู่นอกต้นไม้ (out-of-tree) นอกเหนือจากไดรเวอร์ NVIDIA ที่ได้รับการสนับสนุน</value>
+  </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS มาพร้อมเคอร์เนล Linux 7.0 และการบำรุงรักษามาตรฐานแบบ LTS เป็นเวลาห้าปี LTS ย่อมาจากการสนับสนุนระยะยาว นี่คือรุ่นของ Ubuntu ที่ AnduinOS 2.0 LTS ใช้เป็นพื้นฐาน</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS จัดส่ง systemd-oomd บนเดสก์ท็อปเพื่อตอบสนองต่อแรงกดดันด้านหน่วยความจำที่รุนแรง แต่ไม่ได้แพ็กเกจหรือเปิดใช้งาน uresourced เป็นค่าเริ่มต้น
+
+เมื่อไม่มี uresourced Ubuntu จะพึ่งพาค่าเริ่มต้นมาตรฐานของ systemd slice แทนที่จะจอง cgroup v2 MemoryMin สำหรับเซสชันเดสก์ท็อปที่ใช้งานอยู่และเพิ่มประสิทธิภาพให้หน้าต่างที่โฟกัสแบบไดนามิก</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
@@ -603,6 +702,12 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Ubuntu Secure Boot documentation" xml:space="preserve">
     <value>เอกสารเกี่ยวกับ Secure Boot ของ Ubuntu</value>
   </data>
+  <data name="Ubuntu hardware-backed disk encryption" xml:space="preserve">
+    <value>การเข้ารหัสดิสก์ที่รองรับโดยฮาร์ดแวร์ของ Ubuntu</value>
+  </data>
+  <data name="Ubuntu image builder (ubuntu-cdimage)" xml:space="preserve">
+    <value>เครื่องมือสร้างภาพ Ubuntu (ubuntu-cdimage)</value>
+  </data>
   <data name="Ubuntu includes diagnostic and online-service components whose controls depend on the release. Review the privacy options offered during setup and in system settings. These defaults differ from removing or blocking the components in AnduinOS." xml:space="preserve">
     <value>Ubuntu มีองค์ประกอบสำหรับการวินิจฉัยและบริการออนไลน์ ซึ่งการควบคุมจะแตกต่างกันไปตามรุ่น โปรดตรวจสอบตัวเลือกความเป็นส่วนตัวที่มีให้ระหว่างการตั้งค่าและในเมนูการตั้งค่าระบบ ค่าเริ่มต้นเหล่านี้แตกต่างจากการนำองค์ประกอบดังกล่าวออกหรือบล็อกองค์ประกอบเหล่านั้นใน AnduinOS</value>
   </data>
@@ -617,6 +722,11 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu มีเคอร์เนลพื้นฐานและเครื่องมือติดตั้งสำหรับ Swap แต่จากการตรวจสอบการตั้งค่าเดสก์ท็อปไม่พบการยืนยันว่ามีแอปในตัวที่รวมการตรวจสอบขนาด Swap และการวินิจฉัยการไฮเบอร์เนตไว้ด้วยกัน ก่อนใช้งานการไฮเบอร์เนต ควรตรวจสอบการรองรับของฮาร์ดแวร์และการตั้งค่าการกลับมาทำงานจากโหมดไฮเบอร์เนต</value>
+  </data>
+  <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu&apos;s infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
+    <value>Ubuntu เผยแพร่แพ็กเกจซอร์สในอาร์ไคฟ์, flavor seeds, image hooks ของ livecd-rootfs และตัวจัดการการ build ubuntu-cdimage สาธารณะบน Launchpad พร้อมบันทึกการ build ที่เปิดเผยต่อสาธารณะ
+
+ทั้ง Ubuntu และ AnduinOS เผยแพร่ pipeline การสร้าง image ของพวกเขาอย่างเปิดเผย แม้ว่าโครงสร้างพื้นฐานของ Ubuntu จะทำงานในระดับอาร์ไคฟ์หลาย flavor ในขณะที่ AnduinOS ใช้ APKG และ repository ของ ISO builder ที่ครบวงจรในตัวเอง</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS&apos;s combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>Ubuntu มีระบบจัดการหน่วยความจำและ Swap ของ Linux พร้อมการตั้งค่าเริ่มต้นสำหรับเดสก์ท็อปทั่วไป การตั้งค่าเริ่มต้นนี้แตกต่างจากชุดการตั้งค่าของ AnduinOS ซึ่งประกอบด้วย Zram ที่กำหนดค่าไว้ล่วงหน้า พาร์ทิชัน Swap เฉพาะ และเครื่องมือจัดการแบบกราฟิก</value>
@@ -647,6 +757,9 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="Ubuntu-based graphical installer" xml:space="preserve">
     <value>ตัวติดตั้งแบบกราฟิกที่ใช้ Ubuntu เป็นพื้นฐาน</value>
+  </data>
+  <data name="Upstream uresourced project" xml:space="preserve">
+    <value>โครงการ uresourced ต้นทาง</value>
   </data>
   <data name="Uses Ubuntu Secure Boot" xml:space="preserve">
     <value>ใช้ Secure Boot ของ Ubuntu</value>
@@ -699,6 +812,20 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Zorin OS 18.1 uses Ubuntu 24.04 LTS and Linux 6.17. Its desktop and system software follow the Ubuntu 24.04 base; a newer kernel does not by itself bring the desktop features of Ubuntu 26.04 or GNOME 50." xml:space="preserve">
     <value>Zorin OS 18.1 ใช้ Ubuntu 24.04 LTS และ Linux 6.17 ซอฟต์แวร์เดสก์ท็อปและระบบของ Zorin OS อิงตาม Ubuntu 24.04 ส่วนเคอร์เนลที่ใหม่กว่าเพียงอย่างเดียวไม่ได้ทำให้ได้ฟีเจอร์เดสก์ท็อปของ Ubuntu 26.04 หรือ GNOME 50</value>
   </data>
+  <data name="Zorin OS 18.1 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
+    <value>Zorin OS 18.1 ใช้ระบบการกำหนดลำดับงาน (scheduling) และการจัดการหน่วยความจำมาตรฐานของ Linux จาก Ubuntu 24.04 โดยไม่มีการยืนยันในสเปคของ Zorin ที่ได้รับการตรวจสอบว่ามี uresourced หรืออินเทอร์เฟซการจองหน่วยความจำสำหรับเดสก์ท็อปในตัว</value>
+  </data>
+  <data name="Zorin OS on GitHub" xml:space="preserve">
+    <value>Zorin OS บน GitHub</value>
+  </data>
+  <data name="Zorin OS publishes open-source Debian source packages via Launchpad PPAs and hosts desktop themes and utilities on GitHub.\n\nHowever, the official ISO builder and automated image-assembly pipeline used to produce release ISOs are not publicly published, so users cannot inspect or reproduce official release images from a public builder repository." xml:space="preserve">
+    <value>Zorin OS เผยแพร่แพ็กเกจซอร์สโค้ดแบบโอเพนซอร์สของ Debian ผ่าน Launchpad PPAs และโฮสต์ธีมเดสก์ท็อปและเครื่องมือเสริมบน GitHub
+
+อย่างไรก็ตาม ตัวสร้าง ISO อย่างเป็นทางการและระบบประกอบภาพอัตโนมัติที่ใช้ในการสร้าง ISO ปล่อยเวอร์ชันไม่ได้รับการเผยแพร่ต่อสาธารณะ ทำให้ผู้ใช้ไม่สามารถตรวจสอบหรือสร้างภาพปล่อยเวอร์ชันอย่างเป็นทางการซ้ำได้จากคลังผู้สร้างที่เป็นสาธารณะ</value>
+  </data>
+  <data name="Zorin OS source code page" xml:space="preserve">
+    <value>หน้าซอร์สโค้ดของ Zorin OS</value>
+  </data>
   <data name="Zorin OS specifications" xml:space="preserve">
     <value>ข้อมูลจำเพาะของ Zorin OS</value>
   </data>
@@ -710,6 +837,9 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="Zorin defaults to Wayland but also offers an Xorg session at login. Switching to Xorg can help with applications or graphics drivers that have trouble under Wayland, while allowing users to keep the newer session as their usual choice." xml:space="preserve">
     <value>Zorin ใช้ Wayland เป็นค่าเริ่มต้น แต่ก็มีเซสชัน Xorg ให้เลือกเมื่อล็อกอิน การเปลี่ยนไปใช้ Xorg อาจช่วยแก้ปัญหากับแอปพลิเคชันหรือไดรเวอร์กราฟิกที่ทำงานผิดปกติภายใต้ Wayland โดยผู้ใช้ยังสามารถเลือกใช้เซสชันรุ่นใหม่กว่าเป็นเซสชันปกติได้</value>
+  </data>
+  <data name="Zorin installation guide" xml:space="preserve">
+    <value>คู่มือการติดตั้ง Zorin</value>
   </data>
   <data name="Zorin lets you try its desktop from a USB before installing. Its Live environment uses the Ubuntu-derived Casper and initramfs-tools approach. Persistent storage saves changes across boots when configured; it is separate from simply being able to start a Live session." xml:space="preserve">
     <value>Zorin ให้คุณทดลองใช้เดสก์ท็อปจาก USB ได้ก่อนติดตั้ง สภาพแวดล้อม Live ใช้แนวทาง Casper และ initramfs-tools ที่พัฒนามาจาก Ubuntu เมื่อกำหนดค่าพื้นที่จัดเก็บข้อมูลถาวรไว้ ระบบจะบันทึกการเปลี่ยนแปลงข้ามการบูตแต่ละครั้ง ซึ่งเป็นคนละส่วนกับการเริ่มเซสชัน Live ได้</value>
@@ -750,6 +880,11 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Zorin&apos;s default installation uses ext4, a widely used Linux filesystem. The reviewed documentation does not establish a built-in Btrfs layout with the same integrated recovery features. This does not rule out configuring other storage tools yourself." xml:space="preserve">
     <value>การติดตั้ง Zorin ตามค่าเริ่มต้นใช้ ext4 ซึ่งเป็นระบบไฟล์ Linux ที่ใช้กันอย่างแพร่หลาย เอกสารที่ตรวจสอบไม่ได้ระบุว่ามีการจัดวาง Btrfs ในตัวพร้อมคุณสมบัติการกู้คืนแบบบูรณาการเช่นเดียวกัน ทั้งนี้ไม่ได้หมายความว่าคุณจะตั้งค่าเครื่องมือจัดเก็บข้อมูลอื่น ๆ เองไม่ได้</value>
   </data>
+  <data name="Zorin&apos;s free installer includes guided LVM and LUKS full-disk encryption under Erase disk -&gt; Advanced features, using Ubuntu&apos;s signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning." xml:space="preserve">
+    <value>โปรแกรมติดตั้งฟรีของ Zorin มีระบบการเข้ารหัสทั้งดิสก์แบบ LVM และ LUKS พร้อมคำแนะนำในหัวข้อ Erase disk -&gt; Advanced features โดยใช้ Secure Boot shim ที่ได้รับการลงนามจาก Ubuntu
+
+คู่มือช่วยเหลืออย่างเป็นทางการของ Zorin ระบุว่าอาจจำเป็นต้องปิดใช้งาน Secure Boot เมื่อไดรเวอร์ NVIDIA แบบ proprietory หรือไดรเวอร์ Wi-Fi จากบุคคลที่สามไม่สามารถโหลดได้ และการเข้ารหัสสำหรับระบบสองระบบ (dual-boot) จำเป็นต้องมีการแบ่งพาร์ติชันด้วยตนเอง</value>
+  </data>
   <data name="Zram compresses data in RAM before lower-priority disk Swap is used. AnduinOS configures LZ4 Zram at 50% of RAM and sizes a disk Swap partition during installation. Swap Control manages Zram and optional Zswap, runs stress tests and checks hibernation settings. Compression does not replace physical RAM." xml:space="preserve">
     <value>Zram บีบอัดข้อมูลใน RAM ก่อนที่จะใช้ Swap บนดิสก์ซึ่งมีลำดับความสำคัญต่ำกว่า AnduinOS ตั้งค่า LZ4 Zram ไว้ที่ 50% ของ RAM และกำหนดขนาดพาร์ทิชัน Swap บนดิสก์ระหว่างการติดตั้ง Swap Control จัดการ Zram และ Zswap ซึ่งเป็นตัวเลือกเสริม ทดสอบภายใต้ภาระงานหนัก และตรวจสอบการตั้งค่าการจำศีล การบีบอัดไม่สามารถใช้แทน RAM จริงได้</value>
   </data>
@@ -764,6 +899,12 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="initramfs-tools and Casper" xml:space="preserve">
     <value>initramfs-tools และ Casper</value>
+  </data>
+  <data name="systemd-oomd by default; no uresourced" xml:space="preserve">
+    <value>systemd-oomd เป็นค่าเริ่มต้น; ไม่มี uresourced</value>
+  </data>
+  <data name="uresourced not included by default" xml:space="preserve">
+    <value>uresourced ไม่ถูกรวมไว้โดยค่าเริ่มต้น</value>
   </data>
 
 </root>
