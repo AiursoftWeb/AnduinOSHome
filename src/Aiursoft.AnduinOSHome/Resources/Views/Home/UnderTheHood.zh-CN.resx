@@ -249,8 +249,8 @@
   <data name="Guided choice" xml:space="preserve">
     <value>引导自选</value>
   </data>
-  <data name="Guided installation defaults to Btrfs with Zstd level 3 transparent compression and isolated subvolumes (@root for the OS, @home for personal files, plus dedicated subvolumes for logs, containers, and virtual machines). Prefer classic simplicity? Select ext4 right in the guided installer, or configure XFS / F2FS in manual partitioning." xml:space="preserve">
-    <value>引导安装默认采用 Btrfs，开启 Zstd 3 级透明压缩并做好子卷隔离（系统 @root、个人文件 @home，以及日志、容器和虚拟机的独立子卷）。如果你更偏好经典简洁方案，可在引导安装器里直接选择 ext4，或在手动分区中配置 XFS / F2FS。</value>
+  <data name="Guided installation defaults to Btrfs with Zstd level 3 transparent compression and isolated subvolumes (@root for the OS, @home for personal files, plus dedicated subvolumes for logs, containers, and virtual machines). On fresh Btrfs installations, @libvirt (/var/lib/libvirt/images) and /var/tmp are automatically marked NoCOW (+C) to avoid copy-on-write write amplification—with non-creating tmpfiles.d guardrails for common database directories—while @containers keeps Zstd level 3 CoW compression. Prefer classic simplicity? Select ext4 right in the guided installer, or configure XFS / F2FS in manual partitioning." xml:space="preserve">
+    <value>引导安装默认采用 Btrfs，开启 Zstd 3 级透明压缩并做好子卷隔离（系统 @root、个人文件 @home，以及日志、容器和虚拟机的独立子卷）。全新 Btrfs 安装会自动为 @libvirt（/var/lib/libvirt/images）和 /var/tmp 启用 NoCOW（+C）以规避写时复制放大，并通过不主动建目录的 tmpfiles.d 规则为常见数据库目录提供兜底，同时为 @containers 保留 Zstd 3 级 CoW 压缩。如果你更偏好经典简洁方案，可在引导安装器里直接选择 ext4，或在手动分区中配置 XFS / F2FS。</value>
   </data>
   <data name="Guided storage setup with clear Btrfs/ext4 selection and zero surprise writes." xml:space="preserve">
     <value>引导式存储配置界面，清晰选择 Btrfs 或 ext4，绝无静默写入。</value>

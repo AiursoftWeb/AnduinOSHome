@@ -561,6 +561,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Unmodified Firefox .deb with written Mozilla trademark permission", decoded, StringComparison.Ordinal);
         Assert.Contains("does not imply official Mozilla review, certification, or endorsement", decoded, StringComparison.Ordinal);
         Assert.Contains("Roll back updates on reboot & browse file history live", decoded, StringComparison.Ordinal);
+        Assert.Contains("NoCOW (+C)", decoded, StringComparison.Ordinal);
+        Assert.Contains("@libvirt", decoded, StringComparison.Ordinal);
         Assert.Contains("Gemma 4 E2B", decoded, StringComparison.Ordinal);
         Assert.Contains("Apache-2.0", decoded, StringComparison.Ordinal);
         Assert.Contains("ubuntu-report", decoded, StringComparison.Ordinal);
