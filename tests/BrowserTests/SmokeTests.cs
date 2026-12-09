@@ -39,7 +39,7 @@ public class SmokeTests : BrowserTestBase
         {
             await Page.SetViewportSizeAsync(viewport.Width, viewport.Height);
 
-            foreach (var path in new[] { "/refund.html", "/terms.html#11-anduinos-pro-purchases-and-official-support", "/privacy.html", "/pro" })
+            foreach (var path in new[] { "/refund.html", "/terms.html#11-anduinos-pro-purchases-and-official-support", "/privacy.html", "/under-the-hood", "/pro" })
             {
                 await NavigateAsync(path);
                 var overflow = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");

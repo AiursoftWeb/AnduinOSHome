@@ -1,0 +1,633 @@
+@model Aiursoft.AnduinOSHome.Models.HomeViewModels.UnderTheHoodViewModel
+
+<vc:marketing-navbar></vc:marketing-navbar>
+
+<div class="aos-showcase">
+    <header class="sc-hero" id="uth-overview" aria-labelledby="uth-heading">
+        <div class="sc-container">
+            <p class="sc-eyebrow">
+                <i data-lucide="cpu" aria-hidden="true"></i>
+                @Localizer["Engineering Transparency"]
+            </p>
+            <h1 id="uth-heading">
+                @Localizer["Under the hood."]<br>
+                <span>@Localizer["Zero shortcuts."]</span>
+            </h1>
+            <p class="sc-hero-lead">
+                @Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO. Click any item to inspect."]
+            </p>
+
+            <nav class="sc-jump-nav" aria-label="@Localizer["Architecture sections"]">
+                <a href="#uth-platform">@Localizer["Platform & Display"]</a>
+                <a href="#uth-storage">@Localizer["Installer & Storage"]</a>
+                <a href="#uth-perf">@Localizer["Memory, Drivers & AI"]</a>
+                <a href="#uth-build">@Localizer["Packages & Build"]</a>
+                <a href="#uth-compliance">@Localizer["Security & Compliance"]</a>
+            </nav>
+
+            <div class="sc-stat-strip" data-showcase-reveal>
+                <div class="sc-stat-cell">
+                    <strong>AMD64 + ARM64</strong>
+                    <span>@Localizer["Native UEFI ISOs (~2.4 GB)"]</span>
+                </div>
+                <div class="sc-stat-cell">
+                    <strong>@Localizer["100% Dracut"]</strong>
+                    <span>@Localizer["Installed OS + Live USB"]</span>
+                </div>
+                <div class="sc-stat-cell">
+                    <strong>900+</strong>
+                    <span>@Localizer["Declarative installer tests"]</span>
+                </div>
+                <div class="sc-stat-cell">
+                    <strong>0</strong>
+                    <span>@Localizer["Preinstalled Snap or first-party OS telemetry"]</span>
+                </div>
+            </div>
+
+            <div class="sc-gallery" data-showcase-reveal>
+                <button type="button" class="sc-shot-btn" data-detail-id="installer">
+                    <img src="~/images/showcase/installer-welcome.png" width="1280" height="800" fetchpriority="high"
+                         alt="@Localizer["AnduinOS GTK4 native installer welcome screen"]">
+                    <div class="sc-shot-meta">
+                        <strong>@Localizer["Declarative GTK4 Installer"]</strong>
+                        <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </button>
+                <button type="button" class="sc-shot-btn" data-detail-id="dual-fs">
+                    <img src="~/images/showcase/installer-storage.png" width="1280" height="800" loading="lazy"
+                         alt="@Localizer["AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen"]">
+                    <div class="sc-shot-meta">
+                        <strong>@Localizer["Btrfs & Dual-FS Storage"]</strong>
+                        <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="sc-container">
+        <div class="sc-ledger-hint">
+            <span><strong>@Localizer["20 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
+            <span>@Localizer["Details open on the right →"]</span>
+        </div>
+
+        <div class="sc-ledger-stack">
+            <!-- Group 1: Platform & Display -->
+            <section class="sc-ledger-group" id="uth-platform" aria-labelledby="uth-g-platform" data-showcase-reveal>
+                <div class="sc-ledger-head">
+                    <h2 id="uth-g-platform">@Localizer["Platform & Display"]</h2>
+                    <span>4</span>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="arm64" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Native ARM64 + AMD64"]</span>
+                    <span class="sc-row-brief">@Localizer["First-class AMD64 & ARM64 UEFI ISOs (~2.4 GB), signed boot chain & automated tests."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag sc-scope-tag--pro">@Localizer["Dual-Arch"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="arm64" data-category="@Localizer["Platform & Display"]" data-scope="@Localizer["Dual-Arch"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["First-class AMD64 and ARM64 desktop builds"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel & AMD PCs, ~2.40 GB) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines, ~2.42 GB)—covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures."]</p>
+                    <div class="sc-drawer-metrics">
+                        <div class="sc-drawer-metric">
+                            <strong>2.40 GB</strong>
+                            <span>@Localizer["AnduinOS 2.0.6 AMD64 ISO"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>2.42 GB</strong>
+                            <span>@Localizer["AnduinOS 2.0.6 ARM64 ISO"]</span>
+                        </div>
+                    </div>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["ARM64 desktop support does not guarantee every ARM device can boot the image; device-specific UEFI firmware, ACPI/Device Tree support, and upstream kernel drivers still apply."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-2" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>AnduinOS-2</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-installer-beta/DESIGN.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>Installer DESIGN.md</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="lts-base" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Ubuntu 26.04 LTS · Linux 7.0"]</span>
+                    <span class="sc-row-brief">@Localizer["Familiar desktop UX tracking Ubuntu 26.04 LTS & Linux 7.0 maintenance through April 2031."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="lts-base" data-category="@Localizer["Platform & Display"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Familiar desktop, upstream LTS foundation"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS 2.0 LTS builds a clean, familiar desktop experience on top of Ubuntu 26.04 LTS and its upstream Linux 7.0 kernel—keeping that foundation intact through installation and normal updates, tracking Ubuntu 26.04 LTS standard maintenance through April 2031 rather than maintaining an isolated kernel fork."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port."]</li>
+                        <li>@Localizer["Compact ~2.4 GB ISO with instant Live USB try-before-you-install support."]</li>
+                    </ul>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Free AnduinOS software is provided \"as is\" under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS's standard maintenance window and AnduinOS 2.0 LTS's target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>AnduinOS-Packages</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="wayland-hdr" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["All-in Wayland, HDR & VRR"]</span>
+                    <span class="sc-row-brief">@Localizer["GNOME 50 on pure Wayland (XWayland for legacy X11), HDR, color management & VRR."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="wayland-hdr" data-category="@Localizer["Platform & Display"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Pure Wayland with GNOME 50 HDR, VRR & fractional scaling"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["There is no legacy Xorg desktop session to switch back to, so niche Xorg-only utilities may not be supported. HDR and VRR availability also depends on compatible monitors, graphics drivers, and applications."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://release.gnome.org/50/" target="_blank" rel="noopener noreferrer"><i data-lucide="sparkles" aria-hidden="true"></i>GNOME 50 Release</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>AnduinOS-Packages</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="dracut" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["100% Dracut (Installed + Live)"]</span>
+                    <span class="sc-row-brief">@Localizer["Unified Dracut initramfs across installed OS & Live USB (Ubuntu 26.04 Live images use Casper)."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="dracut" data-category="@Localizer["Platform & Display"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Full Dracut migration—including the Live USB"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["In Ubuntu 26.04, installed systems default to Dracut while the upstream Live installation image uses initramfs-tools and Casper. AnduinOS uses Dracut across both environments: Dracut's dmsquash-live plus our custom anduinos-live-layers module handles Live boot, temporary or persistent writable USB layers, and USB layout repair, while anduinos-dracut-migration blocks incompatible initramfs-tools, casper, and finalrd packages."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Unifying installed and Live boot tooling under Dracut improves reliability, diagnostics, and maintenance; it is not a claim that every USB stick boots faster."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-live-layers" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-live-layers</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-dracut-migration" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-dracut-migration</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 2: Installer, Storage & Recovery -->
+            <section class="sc-ledger-group" id="uth-storage" aria-labelledby="uth-g-storage" data-showcase-reveal>
+                <div class="sc-ledger-head">
+                    <h2 id="uth-g-storage">@Localizer["Installer, Storage & Recovery"]</h2>
+                    <span>4</span>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="installer" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Declarative GTK4 Installer"]</span>
+                    <span class="sc-row-brief">@Localizer["Unprivileged planner + fixed privileged executor, read-only scan, 900+ automated tests."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="installer" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["A ground-up GTK4 native installer."]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS 2 replaces generic wrappers with a declarative, native GTK4 + libadwaita installer. The unprivileged UI validates hardware and emits a strongly typed installation plan; a separate privileged executor re-validates that plan and constructs fixed commands—never accepting arbitrary shell strings or raw paths from the UI."]</p>
+                    <figure class="sc-drawer-figure">
+                        <img src="~/images/showcase/installer-welcome.png" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS GTK4 native installer welcome screen"]">
+                        <figcaption>@Localizer["Native GTK4 + libadwaita installer with clean hardware checks and explicit confirmation."]</figcaption>
+                    </figure>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Strict privilege boundary: unprivileged UI planner + fixed privileged executor."]</li>
+                        <li>@Localizer["Read-only disk inspection until your final explicit confirmation; backed by 900+ automated tests."]</li>
+                        <li>@Localizer["Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager."]</li>
+                    </ul>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-installer-beta" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-installer-beta</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-installer-beta/DESIGN.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>DESIGN.md</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="dual-fs" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Btrfs Default + ext4 Dual-FS"]</span>
+                    <span class="sc-row-brief">@Localizer["Guided Btrfs (Zstd level 3, separated subvolumes) or ext4—plus manual XFS and F2FS."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Guided choice"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="dual-fs" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["Guided choice"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Btrfs by default, ext4 as a first-class option"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Guided installation defaults to Btrfs with Zstd level 3 transparent compression and isolated subvolumes (@root for the OS, @home for personal files, plus dedicated subvolumes for logs, containers, and virtual machines). Prefer classic simplicity? Select ext4 right in the guided installer, or configure XFS / F2FS in manual partitioning."]</p>
+                    <figure class="sc-drawer-figure">
+                        <img src="~/images/showcase/installer-storage.png" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen"]">
+                        <figcaption>@Localizer["Guided storage setup with clear Btrfs/ext4 selection and zero surprise writes."]</figcaption>
+                    </figure>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-installer-beta/BTRFS-DESIGN.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>BTRFS-DESIGN.md</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="btrfs-rollback" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Reversible Updates & File History"]</span>
+                    <span class="sc-row-brief">@Localizer["Auto pre-APT Btrfs snapshots, Nautilus file-version browsing, 40 GiB floor & online scrub."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="btrfs-rollback" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["Default Btrfs"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Roll back updates on reboot & browse file history live"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["On Btrfs, APT hooks automatically create copy-on-write snapshots before and after package installs, upgrades, and removals. Because @root and @home live on separate subvolumes, rolling back the OS in initramfs on reboot leaves personal documents untouched—while right-clicking any file or folder in Nautilus ('View File History…') lets you inspect and rescue earlier versions read-only with no reboot."]</p>
+                    <figure class="sc-drawer-figure">
+                        <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
+                        <figcaption>@Localizer["Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side."]</figcaption>
+                    </figure>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Smart time-bucket retention + configurable 40 GiB free-space floor skips new scheduled snapshots when space is low while keeping pinned milestones safe."]</li>
+                        <li>@Localizer["Automatic 30-day online Btrfs Scrub (50 MiB/s cap, pauses on battery, heals DUP/RAID1) + built-in S.M.A.R.T. Disk Health."]</li>
+                        <li>@Localizer["Optional AnduinOS 2 Pro (in development) adds a signed independent boot-time Recovery Environment when the desktop won't start."]</li>
+                    </ul>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-btrfs-snapshots-manager</a>
+                        <a class="sc-source-pill" asp-controller="Home" asp-action="Pro" asp-fragment="pro-foundation"><i data-lucide="rotate-ccw" aria-hidden="true"></i>@Localizer["Pro & Safe Recovery"]</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="factory-reset" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Built-in Factory Reset"]</span>
+                    <span class="sc-row-brief">@Localizer["Pinned New OS baseline restores a clean OS on reboot—no USB stick, personal files kept."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="factory-reset" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["Default Btrfs"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Factory reset without an installation USB"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Factory reset requires the original Btrfs baseline snapshots (not available on ext4). It is a system-recovery tool, not cryptographic data erasure for selling or disposing of a device."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-btrfs-snapshots-manager/docs/RECOVERY-SCOPE.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>RECOVERY-SCOPE.md</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 3: Memory, Drivers & Edge AI -->
+            <section class="sc-ledger-group" id="uth-perf" aria-labelledby="uth-g-perf" data-showcase-reveal>
+                <div class="sc-ledger-head">
+                    <h2 id="uth-g-perf">@Localizer["Memory, Drivers & Edge AI"]</h2>
+                    <span>4</span>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="uresourced" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Desktop Responsiveness (uresourced)"]</span>
+                    <span class="sc-row-brief">@Localizer["cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="uresourced" data-category="@Localizer["Memory, Drivers & Edge AI"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Your desktop stays smooth when builds run wild."]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS ships unmodified upstream uresourced (0.5.5) wired into Linux cgroups v2—reserving 250 MiB of protected MemoryMin plus higher CPU and I/O priority for the active desktop session while boosting the focused window over background workloads. Scoped systemd-oomd drop-ins (80% PSI / 20s) target user app.slice and background.slice instead of tearing down your entire session, with GUI tuning inside Swap Control."]</p>
+                    <div class="sc-drawer-metrics">
+                        <div class="sc-drawer-metric">
+                            <strong>-24.3%</strong>
+                            <span>@Localizer["Active window latency in GNOME VM stress tests (20.2→15.3 ms, 4/4 pairs)"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>8/8</strong>
+                            <span>@Localizer["VM OOM stress rounds keeping GNOME Shell responsive"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>250 MiB</strong>
+                            <span>@Localizer["Default cgroups v2 MemoryMin reservation"]</span>
+                        </div>
+                    </div>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Resource reservation keeps the desktop responsive longer under heavy load, but does not add physical RAM or stop extreme workloads from hitting out-of-memory limits."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-uresourced/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>anduinos-uresourced/ARCHITECTURE.md</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-swapcontrol-gtk/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>Swap Control ARCHITECTURE.md</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="swap" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Auto Swap, ZRAM & Swap Control"]</span>
+                    <span class="sc-row-brief">@Localizer["50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control & hibernation check."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="swap" data-category="@Localizer["Memory, Drivers & Edge AI"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Tiered memory compression, auto-sized Swap & GUI diagnostics"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation settings (capacity, resume target, and swapfile offsets)."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Memory compression does not replace physical RAM, and sufficient Swap space alone does not enable hibernation without compatible hardware and firmware resume support."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-swapcontrol-gtk/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>anduinos-swapcontrol-gtk/ARCHITECTURE.md</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="drivers" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Graphical Driver Center & NVIDIA"]</span>
+                    <span class="sc-row-brief">@Localizer["GTK4 Driver Center for NVIDIA & hardware drivers with Secure Boot & DKMS checks."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="drivers" data-category="@Localizer["Memory, Drivers & Edge AI"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Graphical Driver Center with NVIDIA Wayland & DKMS verification"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Combining Ubuntu 26.04 hardware drivers and GNOME 50's Wayland frame-timing improvements, AnduinOS includes a native GTK4 Driver Center to inspect and manage proprietary NVIDIA and kernel drivers alongside Secure Boot status, MOK key enrollment, and DKMS module signature checks—no hunting through terminal flags required."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-driver-center" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-driver-center</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="edge-ai" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Edge AI & Native Linux CLI"]</span>
+                    <span class="sc-row-brief">@Localizer["One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Optional"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="edge-ai" data-category="@Localizer["Memory, Drivers & Edge AI"]" data-scope="@Localizer["Optional"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Edge AI ready & built for real Linux workflows"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Need local offline AI inference without cloud lock-in? Install the optional anduinos-why-ai package in a single command (sudo apt install anduinos-why-ai), powered by llama.cpp and a bundled Google DeepMind Gemma 4 E2B (Q4_K_M) model. For developers and AI workflows, AnduinOS also supports standard Linux KVM virtualization, Docker containers, and native SSH/APT/filesystem tooling."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["anduinos-why-ai is optional and not preinstalled; local LLM speed requires adequate RAM/CPU/GPU. Its CLI code is GPL-3.0-or-later while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE). KVM and Docker require compatible hardware virtualization and separate installation."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Applications/Development/Why-AI/Why-AI.html" target="_blank" rel="noopener noreferrer"><i data-lucide="sparkles" aria-hidden="true"></i>@Localizer["Edge AI Documentation"]</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-why-ai/MODEL-NOTICE" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>MODEL-NOTICE</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 4: Packages, Apps & Build Chain -->
+            <section class="sc-ledger-group" id="uth-build" aria-labelledby="uth-g-build" data-showcase-reveal>
+                <div class="sc-ledger-head">
+                    <h2 id="uth-g-build">@Localizer["Packages, Apps & Build Chain"]</h2>
+                    <span>4</span>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="no-snap" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Zero Snap + Flatpak Ready"]</span>
+                    <span class="sc-row-brief">@Localizer["snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="no-snap" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Zero Snap by design, Flatpak out of the box"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS ships zero preinstalled Snap packages and installs anduinos-no-snapd—enforcing APT Pin-Priority: -10 alongside Conflicts/Replaces: snapd so Snap is not pulled back in automatically during upgrades. Core system packages remain native .deb packages via signed APT, while graphical desktop apps install sandboxed from Flatpak & Flathub with permission controls."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["This is a deliberate default software policy, not a claim that every application is packaged on Flathub."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-no-snapd" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-no-snapd</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="apkg" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Declarative Packaging (Apkg)"]</span>
+                    <span class="sc-row-brief">@Localizer["Declarative .aosproj files + MIT-licensed Apkg toolchain + public GPLv3 ISO builder."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Open Pipeline"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="apkg" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["Open Pipeline"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Declarative packaging & public first-party ISO build pipeline"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its first-party build chain openly: each native package is declared in an .aosproj file (target releases, AMD64/ARM64 architectures, dependencies, conflicts, services, AppStream metadata, and build checks), built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 AnduinOS-2 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses."]</p>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/Apkg" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>Apkg (MIT)</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-2" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>AnduinOS-2 (GPLv3)</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>AnduinOS-Packages</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="qa" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Public QEMU Automated Tests"]</span>
+                    <span class="sc-row-brief">@Localizer["Real AMD64 & ARM64 ISOs booted in QEMU, installed via AT-SPI/QMP, with public reports."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Public CI"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="qa" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["Public CI"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["End-to-end QEMU install, boot & desktop verification"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-2" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>AnduinOS-2</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="firefox" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Native Firefox .deb (Mozilla Permission)"]</span>
+                    <span class="sc-row-brief">@Localizer["Unmodified Mozilla .deb binaries with written Mozilla legal permission—no Snap wrapper."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="firefox" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Unmodified Firefox .deb with written Mozilla trademark permission"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla's IP & Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla's own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com."]</p>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/firefox-anduinos" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>firefox-anduinos</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 5: Security, Privacy & Compliance -->
+            <section class="sc-ledger-group" id="uth-compliance" aria-labelledby="uth-g-compliance" data-showcase-reveal>
+                <div class="sc-ledger-head">
+                    <h2 id="uth-g-compliance">@Localizer["Security, Privacy & Compliance"]</h2>
+                    <span>4</span>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="secure-boot" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Secure Boot & LUKS2"]</span>
+                    <span class="sc-row-brief">@Localizer["Upstream shim & Ubuntu kernels; local MOK signs GRUB & DKMS; Pro LUKS2 (in dev)."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default / Pro"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="secure-boot" data-category="@Localizer["Security, Privacy & Compliance"]" data-scope="@Localizer["On by default / Pro"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["End-to-end Secure Boot chain & LUKS2 encryption"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu's officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Free AnduinOS 2 includes full Secure Boot support and security updates out of the box."]</li>
+                        <li>@Localizer["Optional AnduinOS 2 Pro (currently in development and not yet available for purchase) is designed to add guided LUKS2 full-disk encryption covering system files, personal files, and disk swap while keeping Secure Boot enabled."]</li>
+                    </ul>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>@Localizer["Secure Boot Architecture"]</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-secureboot-toolkit" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-secureboot-toolkit</a>
+                        <a class="sc-source-pill" asp-controller="Home" asp-action="Pro"><i data-lucide="lock-keyhole" aria-hidden="true"></i>AnduinOS 2 Pro</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="telemetry" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Zero OS Telemetry & Honest Activation"]</span>
+                    <span class="sc-row-brief">@Localizer["Zero built-in first-party OS telemetry; reporting packages blocked in CI; no account for free OS."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="telemetry" data-category="@Localizer["Security, Privacy & Compliance"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Zero first-party OS telemetry & transparent activation"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical's terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license."]</p>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" asp-controller="Home" asp-action="Trust"><i data-lucide="shield-check" aria-hidden="true"></i>@Localizer["Security & Transparency"]</a>
+                        <a class="sc-source-pill" asp-controller="Home" asp-action="Privacy"><i data-lucide="file-text" aria-hidden="true"></i>@Localizer["Privacy Policy"]</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="oss" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Public OSS.md & GPLv3 Source"]</span>
+                    <span class="sc-row-brief">@Localizer["GPLv3 first-party code + full production ISO package & SPDX license manifests."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Auditable"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="oss" data-category="@Localizer["Security, Privacy & Compliance"]" data-scope="@Localizer["Auditable"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Public source code & third-party license inventory"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com."]</p>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-code-2" aria-hidden="true"></i>AnduinOS-2/OSS.md</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>AnduinOS-Packages</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="boundaries" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Honest Engineering Limits"]</span>
+                    <span class="sc-row-brief">@Localizer["Ubuntu LTS base, Wayland-only, local MOK trade-off, ARM64 firmware variance, not a backup."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Boundaries"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="boundaries" data-category="@Localizer["Security, Privacy & Compliance"]" data-scope="@Localizer["Boundaries"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Honest engineering boundaries."]</h2>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Ubuntu 26.04 LTS base: we inherit Ubuntu's kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository."]</li>
+                        <li>@Localizer["Wayland-only desktop session: GNOME runs on Wayland without a legacy Xorg session. Most X11 apps work via XWayland, but niche Xorg-only tools may not be supported."]</li>
+                        <li>@Localizer["ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support."]</li>
+                        <li>@Localizer["Machine-local MOK signing: signing native GRUB and DKMS modules with a local MOK is a documented trade-off compared to an offline distro signing key."]</li>
+                        <li>@Localizer["Not an off-device backup: Btrfs snapshots and LUKS2 cannot recover data from sudden SSD hardware failure—always keep independent external or cloud backups."]</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <aside class="sc-legal-notice" aria-label="@Localizer["Legal & trademark notices"]">
+            <p>@Localizer["AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners."]</p>
+            <p>
+                @Localizer["Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided \"as is\" under its applicable open-source licenses; optional AnduinOS 2 Pro features remain in development and are not yet available for purchase."]
+                <a asp-controller="Home" asp-action="Terms">@Localizer["Terms of Service"]</a> ·
+                <a asp-controller="Home" asp-action="Privacy">@Localizer["Privacy Policy"]</a> ·
+                <a asp-controller="Home" asp-action="Refund">@Localizer["Refund Policy"]</a>
+            </p>
+        </aside>
+
+        <section class="sc-bottom-bar" aria-labelledby="uth-cta-heading" data-showcase-reveal>
+            <div>
+                <h2 id="uth-cta-heading">@Localizer["See how updates stay reversible."]</h2>
+                <p>@Localizer["Btrfs snapshots, online integrity scrub, and Pro's independent Recovery Environment."]</p>
+            </div>
+            <div class="sc-bottom-actions">
+                <a class="sc-btn sc-btn--light" asp-controller="Home" asp-action="Pro" asp-fragment="pro-foundation">
+                    <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                    @Localizer["Pro & Safe Recovery"]
+                </a>
+                <a class="sc-btn sc-btn--ghost" href="/#download-links">
+                    @Localizer["Download AnduinOS 2"]
+                    <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Right-side flyout detail drawer -->
+    <div class="sc-drawer-backdrop" data-sc-backdrop></div>
+    <aside class="sc-drawer" data-sc-drawer role="dialog" aria-modal="true" aria-hidden="true" aria-label="@Localizer["Technical details"]">
+        <div class="sc-drawer-header">
+            <div class="sc-drawer-meta">
+                <span class="sc-drawer-cat" data-sc-drawer-cat></span>
+                <span class="sc-drawer-scope" data-sc-drawer-scope></span>
+            </div>
+            <div class="sc-drawer-controls">
+                <span class="sc-drawer-counter" data-sc-drawer-counter></span>
+                <button type="button" class="sc-icon-btn" data-sc-drawer-prev aria-label="@Localizer["Previous item"]">
+                    <i data-lucide="chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="sc-icon-btn" data-sc-drawer-next aria-label="@Localizer["Next item"]">
+                    <i data-lucide="chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="sc-icon-btn" data-sc-drawer-close aria-label="@Localizer["Close details"]">
+                    <i data-lucide="x" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <div class="sc-drawer-body" data-sc-drawer-body></div>
+    </aside>
+</div>
+
+<vc:marketing-footer></vc:marketing-footer>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    <meta name="description" content="@Localizer["Under the hood of AnduinOS 2: native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut live & installed boot, declarative GTK4 installer, Btrfs rollback & file history, uresourced & Swap Control, graphical Driver Center, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests."]">
+    <link rel="canonical" href="https://www.anduinos.com/under-the-hood">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AnduinOS">
+    <meta property="og:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
+    <meta property="og:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
+    <meta property="og:url" content="https://www.anduinos.com/under-the-hood">
+    <meta property="og:image" content="https://www.anduinos.com/images/showcase/installer-welcome.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
+    <meta name="twitter:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
+    <meta name="twitter:image" content="https://www.anduinos.com/images/showcase/installer-welcome.png">
+    <link rel="stylesheet" href="~/css/showcase.css" asp-append-version="true">
+}
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/js/showcase.js" asp-append-version="true" defer></script>
+}

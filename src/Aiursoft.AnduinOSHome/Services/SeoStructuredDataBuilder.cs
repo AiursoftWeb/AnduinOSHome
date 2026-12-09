@@ -194,6 +194,37 @@ public static class SeoStructuredDataBuilder
         return [Serialize(graph)];
     }
 
+    public static List<string> BuildUnderTheHoodScripts()
+    {
+        var graph = Obj(
+            ("@context", SchemaContext),
+            ("@graph", new object[]
+            {
+                BuildOrganization(),
+                Obj(
+                    ("@type", "TechArticle"),
+                    ("headline", "Under the Hood — Engineering Transparency in AnduinOS 2"),
+                    ("description", "How AnduinOS 2 is engineered underneath: native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut installed & live boot, declarative GTK4 native installer, dual-FS Btrfs rollback & file history, uresourced & Swap Control, graphical Driver Center, Edge AI, zero Snap + Flatpak, declarative Apkg builds, Secure Boot & LUKS2, zero first-party OS telemetry, unmodified Firefox .deb distribution with written Mozilla trademark permission, and public OSS.md manifests."),
+                    ("url", $"{PublicBaseUrl}/under-the-hood"),
+                    ("image", $"{PublicBaseUrl}/images/showcase/installer-welcome.png"),
+                    ("author", IdRef(OrganizationId)),
+                    ("publisher", IdRef(OrganizationId)),
+                    ("about", Obj(
+                        ("@type", "SoftwareApplication"),
+                        ("@id", SoftwareId),
+                        ("name", "AnduinOS"),
+                        ("url", $"{PublicBaseUrl}/"),
+                        ("softwareVersion", VersionData.Resolute.LatestPatch)))),
+                BuildBreadcrumbList(
+                [
+                    ("Home", $"{PublicBaseUrl}/"),
+                    ("Under the Hood", $"{PublicBaseUrl}/under-the-hood")
+                ])
+            }));
+
+        return [Serialize(graph)];
+    }
+
     public static List<string> BuildCompareScripts()
     {
         var graph = Obj(

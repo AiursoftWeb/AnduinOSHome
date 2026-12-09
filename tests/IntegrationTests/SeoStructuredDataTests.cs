@@ -87,6 +87,7 @@ public class SeoStructuredDataTests : TestBase
 
         var pageExpectations = new (string Path, string ExpectedType)[]
         {
+            ("/under-the-hood", "TechArticle"),
             ("/Compare.html", "WebPage"),
             ("/Container.html", "SoftwareApplication"),
             ("/HistoryBuilds.html", "WebPage"),

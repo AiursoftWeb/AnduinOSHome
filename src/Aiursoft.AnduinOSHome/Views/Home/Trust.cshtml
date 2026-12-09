@@ -62,10 +62,10 @@
                             @Localizer["Privacy & Telemetry"]
                         </h2>
                         <p class="text-muted">
-                            @Localizer["AnduinOS includes no built-in OS telemetry, advertising IDs, or background activation."]
+                            @Localizer["AnduinOS includes no built-in OS telemetry, advertising IDs, or background activation daemons."]
                         </p>
                         <ul class="mb-3">
-                            <li class="mb-2">@Localizer["Using AnduinOS requires no account or online activation."]</li>
+                            <li class="mb-2">@Localizer["Free AnduinOS requires no account or online activation. Optional AnduinOS 2 Pro uses user-initiated one-time online activation (licenses.anduinos.com) for a locally signed offline license, with no periodic phone-home service."]</li>
                             <li class="mb-2">@Localizer["System updates connect over HTTPS to Ubuntu archives and the signed AnduinOS APT repository."]</li>
                             <li>@Localizer["Optional services such as AnduinOS 2 Pro are documented separately in our legal policies."]</li>
                         </ul>
@@ -97,7 +97,7 @@
                             </li>
                             <li>
                                 <strong>@Localizer["Secure Boot:"]</strong>
-                                @Localizer["Documented kernel signing and guided one-time MOK enrollment."]
+                                @Localizer["Upstream-signed Ubuntu shim and kernels, locally MOK-signed AnduinOS GRUB and DKMS modules, with guided one-time MOK enrollment."]
                             </li>
                         </ul>
                         <div class="d-flex flex-wrap gap-2">
@@ -127,9 +127,17 @@
                             <li class="mb-2">@Localizer["Snap is removed by default, with Flatpak and Flathub ready out of the box."]</li>
                             <li>@Localizer["The desktop experience, installer, and utilities ship as standard .deb packages."]</li>
                         </ul>
-                        <a asp-controller="Home" asp-action="Compare" class="btn btn-sm btn-outline-primary btn-pill">
-                            @Localizer["Compare Distributions"]
-                        </a>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Home" asp-action="UnderTheHood" class="btn btn-sm btn-outline-primary btn-pill">
+                                @Localizer["Under the Hood"]
+                            </a>
+                            <a asp-controller="Home" asp-action="Pro" asp-fragment="pro-foundation" class="btn btn-sm btn-outline-primary btn-pill">
+                                @Localizer["Pro & Safe Recovery"]
+                            </a>
+                            <a asp-controller="Home" asp-action="Compare" class="btn btn-sm btn-outline-secondary btn-pill">
+                                @Localizer["Compare Distributions"]
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

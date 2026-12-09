@@ -42,4 +42,138 @@
 
     reducedMotion.addEventListener('change', configureMotion);
     configureMotion();
+
+    // Right-side flyout detail drawer for recovery & rollback architecture
+    const drawer = root.querySelector('[data-pro-drawer]');
+    const backdrop = root.querySelector('[data-pro-backdrop]');
+    if (!drawer || !backdrop) return;
+
+    const catEl = drawer.querySelector('[data-pro-drawer-cat]');
+    const scopeEl = drawer.querySelector('[data-pro-drawer-scope]');
+    const counterEl = drawer.querySelector('[data-pro-drawer-counter]');
+    const bodyEl = drawer.querySelector('[data-pro-drawer-body]');
+    const closeBtn = drawer.querySelector('[data-pro-drawer-close]');
+    const prevBtn = drawer.querySelector('[data-pro-drawer-prev]');
+    const nextBtn = drawer.querySelector('[data-pro-drawer-next]');
+
+    const primaryTriggers = Array.from(root.querySelectorAll('.pro-ledger-row[data-pro-detail-id]'));
+    const allTriggers = Array.from(root.querySelectorAll('[data-pro-detail-id]'));
+    const payloadMap = new Map();
+    root.querySelectorAll('.pro-drawer-payload[data-pro-payload-id]').forEach(el => {
+        payloadMap.set(el.getAttribute('data-pro-payload-id'), el);
+    });
+
+    let activeId = null;
+    let lastFocused = null;
+
+    function setExpandedState(id) {
+        allTriggers.forEach(btn => {
+            const isMatch = btn.getAttribute('data-pro-detail-id') === id;
+            if (btn.hasAttribute('aria-expanded')) {
+                btn.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+            }
+        });
+    }
+
+    function openDetail(id, openerEl, updateHash = true) {
+        const payload = payloadMap.get(id);
+        if (!payload) return;
+
+        if (openerEl) lastFocused = openerEl;
+        activeId = id;
+        setExpandedState(id);
+
+        const idx = primaryTriggers.findIndex(b => b.getAttribute('data-pro-detail-id') === id);
+        if (catEl) catEl.textContent = payload.getAttribute('data-category') || '';
+        if (scopeEl) {
+            const scope = payload.getAttribute('data-scope') || '';
+            scopeEl.textContent = scope;
+            scopeEl.hidden = !scope;
+        }
+        if (counterEl) {
+            counterEl.textContent = idx >= 0 ? `${idx + 1} / ${primaryTriggers.length}` : '';
+        }
+
+        bodyEl.replaceChildren();
+        Array.from(payload.childNodes).forEach(node => {
+            bodyEl.appendChild(node.cloneNode(true));
+        });
+        bodyEl.scrollTop = 0;
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons({ root: bodyEl });
+        }
+
+        drawer.setAttribute('aria-hidden', 'false');
+        drawer.classList.add('is-open');
+        backdrop.classList.add('is-open');
+        document.body.classList.add('pro-drawer-open');
+
+        if (updateHash && window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', `#pro-detail-${id}`);
+        }
+
+        closeBtn?.focus({ preventScroll: true });
+    }
+
+    function closeDetail(updateHash = true) {
+        if (!activeId) return;
+        activeId = null;
+        setExpandedState(null);
+        drawer.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('pro-drawer-open');
+
+        if (updateHash && window.location.hash.startsWith('#pro-detail-') && window.history?.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+            lastFocused.focus({ preventScroll: true });
+        }
+    }
+
+    function stepDetail(delta) {
+        if (!activeId || primaryTriggers.length === 0) return;
+        const idx = primaryTriggers.findIndex(b => b.getAttribute('data-pro-detail-id') === activeId);
+        const nextIdx = idx < 0 ? 0 : (idx + delta + primaryTriggers.length) % primaryTriggers.length;
+        const nextBtnEl = primaryTriggers[nextIdx];
+        const nextId = nextBtnEl.getAttribute('data-pro-detail-id');
+        openDetail(nextId, nextBtnEl);
+    }
+
+    allTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const id = trigger.getAttribute('data-pro-detail-id');
+            if (id) openDetail(id, trigger);
+        });
+    });
+
+    closeBtn?.addEventListener('click', () => closeDetail());
+    backdrop.addEventListener('click', () => closeDetail());
+    prevBtn?.addEventListener('click', () => stepDetail(-1));
+    nextBtn?.addEventListener('click', () => stepDetail(1));
+
+    document.addEventListener('keydown', event => {
+        if (!activeId) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeDetail();
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            stepDetail(-1);
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            stepDetail(1);
+        }
+    });
+
+    if (window.location.hash.startsWith('#pro-detail-')) {
+        const hashId = window.location.hash.slice('#pro-detail-'.length);
+        if (payloadMap.has(hashId)) {
+            const matchingBtn = root.querySelector(`[data-pro-detail-id="${CSS.escape(hashId)}"]`);
+            openDetail(hashId, matchingBtn, false);
+        }
+    }
 })();

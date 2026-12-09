@@ -72,6 +72,8 @@ public class SeoControllerTests : TestBase
         var locs = doc.Descendants(SitemapNs + "loc").Select(e => e.Value).ToList();
 
         Assert.IsTrue(locs.Any(u => u.EndsWith("/", StringComparison.Ordinal)), "Root URL missing from sitemap.");
+        Assert.IsTrue(locs.Any(u => u.EndsWith("/under-the-hood", StringComparison.Ordinal)), "/under-the-hood missing from sitemap.");
+        Assert.IsFalse(locs.Any(u => u.EndsWith("/recovery", StringComparison.Ordinal)), "/recovery should not be in sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/trust", StringComparison.Ordinal)), "/trust missing from sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/Compare.html", StringComparison.Ordinal)), "/Compare.html missing from sitemap.");
         Assert.IsTrue(locs.Any(u => u.EndsWith("/Hardware", StringComparison.Ordinal)), "/Hardware missing from sitemap.");
@@ -190,6 +192,20 @@ public class SeoControllerTests : TestBase
         Assert.Contains("lang=\"zh-CN\"", html, StringComparison.Ordinal);
         Assert.Contains("<title>安全与透明 | AnduinOS</title>", html, StringComparison.Ordinal);
 
+        using var uthRequest = new HttpRequestMessage(HttpMethod.Get, "/under-the-hood");
+        uthRequest.Headers.AcceptLanguage.ParseAdd("zh-CN,zh;q=0.9");
+        var uthResponse = await Http.SendAsync(uthRequest);
+        Assert.AreEqual(HttpStatusCode.OK, uthResponse.StatusCode);
+        var uthHtml = WebUtility.HtmlDecode(await uthResponse.Content.ReadAsStringAsync());
+        Assert.Contains("<title>底层架构与工程透明 | AnduinOS</title>", uthHtml, StringComparison.Ordinal);
+
+        using var proRequest = new HttpRequestMessage(HttpMethod.Get, "/pro");
+        proRequest.Headers.AcceptLanguage.ParseAdd("zh-CN,zh;q=0.9");
+        var proResponse = await Http.SendAsync(proRequest);
+        Assert.AreEqual(HttpStatusCode.OK, proResponse.StatusCode);
+        var proHtml = WebUtility.HtmlDecode(await proResponse.Content.ReadAsStringAsync());
+        Assert.Contains("lang=\"zh-CN\"", proHtml, StringComparison.Ordinal);
+
         var factory = GetService<IStringLocalizerFactory>();
         var assemblyName = typeof(Startup).Assembly.GetName().Name!;
         var trustLocalizer = factory.Create("Views.Home.Trust", assemblyName);
@@ -200,6 +216,16 @@ public class SeoControllerTests : TestBase
             var localizedTitle = trustLocalizer["Security & Transparency"];
             Assert.IsFalse(localizedTitle.ResourceNotFound, "Expected zh-CN resource for Views.Home.Trust.");
             Assert.AreNotEqual("Security & Transparency", localizedTitle.Value);
+
+            var uthLocalizer = factory.Create("Views.Home.UnderTheHood", assemblyName);
+            var uthHeadline = uthLocalizer["A ground-up GTK4 native installer."];
+            Assert.IsFalse(uthHeadline.ResourceNotFound, "Expected zh-CN resource for Views.Home.UnderTheHood.");
+            Assert.AreEqual("从零打造的 GTK4 原生安装器。", uthHeadline.Value);
+
+            var proLocalizer = factory.Create("Views.Home.Pro", assemblyName);
+            var proLedgerTitle = proLocalizer["How rollback & recovery work under the hood"];
+            Assert.IsFalse(proLedgerTitle.ResourceNotFound, "Expected zh-CN resource for Views.Home.Pro.");
+            Assert.AreEqual("底层机制：Btrfs 快照与系统恢复", proLedgerTitle.Value);
         }
         finally
         {
