@@ -47,6 +47,9 @@
   <data name="APKG builds AnduinOS packages from .aosproj project files. Each project records supported releases and processors, dependencies, conflicts, files, services, AppStream app information and build checks. Metapackages group these packages into the system you install. This is mainly useful to contributors maintaining or rebuilding AnduinOS." xml:space="preserve">
     <value>Το APKG δημιουργεί πακέτα AnduinOS από αρχεία έργου .aosproj. Κάθε έργο καταγράφει τις υποστηριζόμενες εκδόσεις και αρχιτεκτονικές επεξεργαστή, τις εξαρτήσεις, τις διενέξεις, τα αρχεία, τις υπηρεσίες, τις πληροφορίες εφαρμογών AppStream και τους ελέγχους κατασκευής. Τα μεταπακέτα ομαδοποιούν αυτά τα πακέτα στο σύστημα που εγκαθιστάτε. Αυτό είναι κυρίως χρήσιμο για όσους συνεισφέρουν στη συντήρηση ή την ανακατασκευή του AnduinOS.</value>
   </data>
+  <data name="APKG open-source toolchain" xml:space="preserve">
+    <value>APKG open-source toolchain</value>
+  </data>
   <data name="APT + Flatpak + Snap" xml:space="preserve">
     <value>APT + Flatpak + Snap</value>
   </data>
@@ -77,8 +80,17 @@
   <data name="An initramfs is the small environment that loads drivers and finds the system before normal startup. Zorin uses initramfs-tools from Ubuntu 24.04 to generate it, with Casper for the Live USB environment. This is a different boot-tool choice from Dracut, not the absence of boot support." xml:space="preserve">
     <value>Το initramfs είναι το μικρό περιβάλλον που φορτώνει προγράμματα οδήγησης και εντοπίζει το σύστημα πριν από την κανονική εκκίνηση. Το Zorin χρησιμοποιεί το initramfs-tools του Ubuntu 24.04 για τη δημιουργία του, με το Casper για το περιβάλλον του Live USB. Πρόκειται για διαφορετική επιλογή εργαλείου εκκίνησης από το Dracut, όχι για απουσία υποστήριξης εκκίνησης.</value>
   </data>
+  <data name="AnduinOS 2 Pro" xml:space="preserve">
+    <value>AnduinOS 2 Pro</value>
+  </data>
+  <data name="AnduinOS 2 Pro feature" xml:space="preserve">
+    <value>Λειτουργία AnduinOS 2 Pro</value>
+  </data>
   <data name="AnduinOS 2.0 LTS is based on Ubuntu 26.04 LTS and its Linux 7.0 kernel. The kernel connects software to your hardware. AnduinOS keeps this foundation through installation and normal updates, rather than changing it only in the installation image." xml:space="preserve">
     <value>Το AnduinOS 2.0 LTS βασίζεται στο Ubuntu 26.04 LTS και στον πυρήνα Linux 7.0. Ο πυρήνας συνδέει το λογισμικό με το υλικό του υπολογιστή σας. Το AnduinOS διατηρεί αυτή τη βάση κατά την εγκατάσταση και στις κανονικές ενημερώσεις, αντί να την αλλάζει μόνο στο είδωλο εγκατάστασης.</value>
+  </data>
+  <data name="AnduinOS Secure Boot architecture" xml:space="preserve">
+    <value>AnduinOS Secure Boot αρχιτεκτονική</value>
   </data>
   <data name="AnduinOS Snapshot Manager" xml:space="preserve">
     <value>AnduinOS Snapshot Manager</value>
@@ -86,14 +98,23 @@
   <data name="AnduinOS combines Ubuntu 26.04 drivers with GNOME 50&apos;s frame-timing improvements. Driver Center helps manage drivers alongside Secure Boot and DKMS signature checks. The installed driver and GPU still need to support the features you want to use." xml:space="preserve">
     <value>Το AnduinOS συνδυάζει τα προγράμματα οδήγησης του Ubuntu 26.04 με τις βελτιώσεις του GNOME 50 στον χρονισμό των καρέ. Το Driver Center βοηθά στη διαχείριση των προγραμμάτων οδήγησης, καθώς και στους ελέγχους υπογραφής του Secure Boot και του DKMS. Το εγκατεστημένο πρόγραμμα οδήγησης και η GPU πρέπει επίσης να υποστηρίζουν τις λειτουργίες που θέλετε να χρησιμοποιήσετε.</value>
   </data>
+  <data name="AnduinOS desktop resource policy" xml:space="preserve">
+    <value>AnduinOS πολιτική πόρων επιφάνειας εργασίας</value>
+  </data>
   <data name="AnduinOS images and tests" xml:space="preserve">
     <value>Εικόνες και δοκιμές του AnduinOS</value>
   </data>
   <data name="AnduinOS packages and source code" xml:space="preserve">
     <value>Πακέτα και πηγαίος κώδικας του AnduinOS</value>
   </data>
+  <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
+    <value>Το AnduinOS περιλαμβάνει το upstream uresourced (0.5.5) και το προτείνει στο metapackage του γραφείου. Χρησιμοποιώντας Linux cgroups v2, διατηρεί αποθεματική μνήμη (MemoryMin, 250 MiB ως προεπιλογή) και υψηλότερη προτεραιότητα CPU και I/O για την ενεργή συνεδρία γραφείου, ενώ ενισχύει την εστραμένη εφαρμογή έναντι των φορτίων στο παρασκήνιο.\n\nΤα στοχευμένα drop-ins του systemd-oomd παρακολουθούν τις τομές (slices) εφαρμογών χρήστη και παρασκηνίου αντί να τερματίζουν ολόκληρη τη συνεδρία χρήστη, και το Swap Control προσθέτει μια καρτέλα «Προστασία Μνήμης» για την ενεργοποίηση ή προσαρμογή αυτών των ορίων. Η διατήρηση πόρων διατηρεί το γραφείο ανταποκρινόμενο για μεγαλύτερο χρονικό διάστημα· δεν προσθέτει φυσική μνήμη RAM ούτε εμποδίζει τα ακραία φορτία να φτάσουν στα όρια ελλείμματος μνήμης.</value>
+  </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>Το AnduinOS παρέχει εικόνες εγκατάστασης για AMD64 και ARM64. Το AMD64 καλύπτει υπολογιστές Intel και AMD 64 bit· το ARM64 είναι διαφορετική οικογένεια επεξεργαστών. Και οι δύο αρχιτεκτονικές περιλαμβάνονται στο πρόγραμμα εγκατάστασης, στα υπογεγραμμένα αρχεία εκκίνησης UEFI και στις αυτοματοποιημένες δοκιμές. Η υποστήριξη ARM64 δεν σημαίνει ότι κάθε συσκευή ARM μπορεί να εκκινήσει από την εικόνα.</value>
+  </data>
+  <data name="AnduinOS publishes its operating system packages, ISO builder (AnduinOS-2) and automated test scripts under GPLv3, alongside its APKG packaging and repository toolchain under the MIT license.\n\nAnyone can inspect the exact source code, package definitions and image assembly pipeline used to produce official AMD64 and ARM64 ISOs, or rebuild the distribution from scratch without relying on hidden internal build scripts." xml:space="preserve">
+    <value>Το AnduinOS δημοσιεύει τα πακέτα λειτουργικού συστήματος, τον δημιουργό ISO (AnduinOS-2) και τα αυτόματα σενάρια ελέγχου υπό την άδεια GPLv3, ενώ το εργαλείο συσκευασίας και αποθετηρίου APKG υπό την άδεια MIT.\n\nΟποιοσδήποτε μπορεί να εξετάσει τον ακριβή κώδικα πηγής, τους ορισμούς πακέτων και τη γραμμή συναρμολόγησης εικόνων που χρησιμοποιείται για την παραγωγή επίσημων ISO AMD64 και ARM64, ή να ξανακτίσει τη διανομή από την αρχή χωρίς να βασίζεται σε κρυφά εσωτερικά σενάρια δημιουργίας.</value>
   </data>
   <data name="AnduinOS removes or blocks Ubuntu reporting components such as whoopsie and disables Canonical&apos;s online terminal news. These choices are applied through system packages. They concern operating-system components; separately installed apps and websites can have their own data-collection settings." xml:space="preserve">
     <value>Το AnduinOS αφαιρεί ή αποκλείει στοιχεία αναφοράς του Ubuntu, όπως το whoopsie, και απενεργοποιεί τις διαδικτυακές ειδήσεις του τερματικού της Canonical. Αυτές οι επιλογές εφαρμόζονται μέσω πακέτων συστήματος. Αφορούν στοιχεία του λειτουργικού συστήματος· οι εφαρμογές που εγκαθίστανται ξεχωριστά και οι ιστότοποι ενδέχεται να έχουν τις δικές τους ρυθμίσεις συλλογής δεδομένων.</value>
@@ -195,11 +216,17 @@
   <data name="Default filesystem" xml:space="preserve">
     <value>Προεπιλεγμένο σύστημα αρχείων</value>
   </data>
+  <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
+    <value>Απόκριση επιφάνειας εργασίας (uresourced)</value>
+  </data>
   <data name="Diagnostic features with configurable settings" xml:space="preserve">
     <value>Διαγνωστικές λειτουργίες με προσαρμόσιμες ρυθμίσεις</value>
   </data>
   <data name="Diagnostic reporting and privacy settings" xml:space="preserve">
     <value>Αναφορά διαγνωστικών στοιχείων και ρυθμίσεις απορρήτου</value>
+  </data>
+  <data name="Disk encryption" xml:space="preserve">
+    <value>Κρυπτογράφηση δίσκου</value>
   </data>
   <data name="Display features" xml:space="preserve">
     <value>Λειτουργίες οθόνης</value>
@@ -246,8 +273,25 @@
   <data name="Follows Ubuntu memory management" xml:space="preserve">
     <value>Ακολουθεί τη διαχείριση μνήμης του Ubuntu</value>
   </data>
+  <data name="Free LUKS and TPM-backed encryption with Secure Boot" xml:space="preserve">
+    <value>Δωρεάν κρυπτογράφηση LUKS και TPM με Secure Boot</value>
+  </data>
+  <data name="Free LUKS option; Secure Boot caveats" xml:space="preserve">
+    <value>Δωρεάν επιλογή LUKS; Προφυλάξεις για το Secure Boot</value>
+  </data>
+  <data name="Free LUKS option; driver and EFI caveats" xml:space="preserve">
+    <value>Δωρεάν επιλογή LUKS; προειδοποιήσεις σχετικά με οδήγηση και EFI</value>
+  </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>Από τις καθημερινές εφαρμογές έως την επαναφορά του συστήματος, συγκρίνετε τις λειτουργίες που σας κάνουν να νιώθετε σαν στο σπίτι σας και να έχετε τον έλεγχο.</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is a paid AnduinOS 2 Pro feature (one-time purchase, currently in development), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro is designed to encrypt system files, personal files and disk swap with LUKS2 while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, but users who want guided full-disk encryption out of the box should know it requires Pro." xml:space="preserve">
+    <value>Η κρυπτογράφηση του δίσκου από άκρο σε άκρο με ενεργό Secure Boot είναι ένα χρεωμένο χαρακτηριστικό του AnduinOS 2 Pro (μονοεπίπεδη αγορά, αυτή τη στιγμή σε ανάπτυξη), το οποίο δεν περιλαμβάνεται στην δωρεάν εγκατάσταση AnduinOS 2.
+
+Το AnduinOS 2 Pro σχεδιάστηκε για να κρυπτογραφεί τα αρχεία συστήματος, τα προσωπικά αρχεία και το swap του δίσκου με LUKS2, διατηρώντας παράλληλα ενεργό το Secure Boot μέσω υπογεγραμμένων στοιχείων εκκίνησης. Το δωρεάν AnduinOS 2 περιλαμβάνει Secure Boot και πλήρη ενημερώσεις ασφαλείας, αλλά οι χρήστες που θέλουν καθοδηγούμενη κρυπτογράφηση δίσκου από άκρο σε άκρο από την αρχή πρέπει να γνωρίζουν ότι απαιτείται η έκδοση Pro.</value>
+  </data>
+  <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
+    <value>Κρυπτογράφηση πλήρους δίσκου με ενεργοποιημένο το Secure Boot</value>
   </data>
   <data name="GNOME 50 brings HDR screen sharing, updated color management, improved variable refresh rate and fractional scaling. HDR supports a wider brightness range; VRR adjusts refresh timing; fractional scaling makes content fit high-resolution screens. Availability depends on the display, graphics driver and application." xml:space="preserve">
     <value>Το GNOME 50 προσφέρει κοινή χρήση οθόνης με HDR, ανανεωμένη διαχείριση χρωμάτων, βελτιωμένο μεταβλητό ρυθμό ανανέωσης και κλασματική κλιμάκωση. Το HDR υποστηρίζει ευρύτερο εύρος φωτεινότητας· το VRR προσαρμόζει τον χρονισμό ανανέωσης· η κλασματική κλιμάκωση προσαρμόζει το περιεχόμενο σε οθόνες υψηλής ανάλυσης. Η διαθεσιμότητα εξαρτάται από την οθόνη, το πρόγραμμα οδήγησης γραφικών και την εφαρμογή.</value>
@@ -321,8 +365,17 @@
   <data name="Linux Mint 22.3 release notes" xml:space="preserve">
     <value>Σημειώσεις έκδοσης Linux Mint 22.3</value>
   </data>
+  <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
+    <value>Το Linux Mint 22.3 βασίζεται στον τυπικό προγραμματισμό Linux στη βάση του Ubuntu 24.04, χωρίς το uresourced να είναι συσκευασμένο ή ενεργοποιημένο εξ ορισμού. Η εξετασμένη τεκμηρίωση έκδοσης δεν επιβεβαιώνει ενσωματωμένη επιφύλαξη μνήμης συνεδρίας cgroup v2 ή ενίσχυση εφαρμογών προσκήνιου.</value>
+  </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Το Linux Mint 22.3 χρησιμοποιεί από προεπιλογή το Cinnamon σε X11. Η συνεδρία Wayland παραμένει πειραματική σε αυτή την έκδοση. Το Mint έχει ανακοινώσει πλήρη υποστήριξη τόσο για το X11 όσο και για το Wayland στην επόμενη έκδοση του Cinnamon· αυτό δεν σημαίνει ότι η υποστήριξη περιλαμβάνεται ήδη στην έκδοση 22.3.</value>
+  </data>
+  <data name="Linux Mint on GitHub" xml:space="preserve">
+    <value>Linux Mint στο GitHub</value>
+  </data>
+  <data name="Linux Mint publishes its desktop environment, applications, installer and package build tools (mint-dev-tools) openly on GitHub, and builds ISOs using Debian&apos;s open-source live-build toolset.\n\nWhile the upstream live-build software and Mint&apos;s packages are open source, the team&apos;s Docker orchestration and exact release-image assembly configuration are maintained internally rather than published as a public ISO builder repository." xml:space="preserve">
+    <value>Η Linux Mint δημοσιεύει ανοιχτά στο GitHub το περιβάλλον εργασίας της, τις εφαρμογές, τον εγκαταστάτη και τα εργαλεία δημιουργίας πακέτων (mint-dev-tools), και δημιουργεί αρχεία ISO χρησιμοποιώντας το εργαλείο ανοιχτού κώδικα live-build της Debian.\n\nΕνώ το λογισμικό live-build upstream και τα πακέτα της Mint είναι ανοιχτού κώδικα, η ορχήστρωση Docker της ομάδας και η ακριβής ρύθμιση συναρμολόγησης των εικόνων έκδοσης διατηρούνται εσωτερικά αντί να δημοσιεύονται ως δημόσιο αποθετήριο δημιουργού ISO.</value>
   </data>
   <data name="Live USB migrated to Dracut" xml:space="preserve">
     <value>Το Live USB μεταφέρθηκε στο Dracut</value>
@@ -369,6 +422,9 @@
   <data name="Mint inherits Ubuntu&apos;s signed bootloader and kernel components. These let supported machines start with Secure Boot enabled. Mint also documents workarounds for Secure Boot violations; driver and firmware compatibility still matter." xml:space="preserve">
     <value>Το Mint κληρονομεί τα υπογεγραμμένα στοιχεία του φορτωτή εκκίνησης και του πυρήνα του Ubuntu. Αυτά επιτρέπουν σε υποστηριζόμενους υπολογιστές να εκκινούν με ενεργοποιημένο το Secure Boot. Το Mint τεκμηριώνει επίσης λύσεις για παραβιάσεις του Secure Boot· η συμβατότητα των προγραμμάτων οδήγησης και του υλικολογισμικού εξακολουθεί να έχει σημασία.</value>
   </data>
+  <data name="Mint installation documentation" xml:space="preserve">
+    <value>Τεκμηρίωση εγκατάστασης Mint</value>
+  </data>
   <data name="Mint integrates APT and Flatpak and blocks Snap by default. Users can deliberately change that setting and enable Snap. The default reflects Mint&apos;s software policy rather than an inability to run Snap at all." xml:space="preserve">
     <value>Το Mint ενσωματώνει τα APT και Flatpak και αποκλείει το Snap από προεπιλογή. Οι χρήστες μπορούν να αλλάξουν σκόπιμα αυτήν τη ρύθμιση και να ενεργοποιήσουν το Snap. Η προεπιλογή αντικατοπτρίζει την πολιτική λογισμικού του Mint και όχι αδυναμία εκτέλεσης του Snap.</value>
   </data>
@@ -396,6 +452,9 @@
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Το Mint χρησιμοποιεί πακέτα Debian, μεταπακέτα που ομαδοποιούν εξαρτήσεις και τα δικά του εργαλεία έργων για τη δημιουργία του περιβάλλοντος εργασίας. Αυτός είναι ένας καθιερωμένος τρόπος οργάνωσης μιας διανομής· η χρήση διαφορετικής μορφής έργου δεν σημαίνει ότι λείπουν λειτουργίες για τους χρήστες.</value>
   </data>
+  <data name="Mint&apos;s free installer offers guided LVM and LUKS full-disk encryption as well as home-folder encryption, using Ubuntu&apos;s signed Secure Boot components.\n\nMint&apos;s official installation documentation warns of known issues between full-disk encryption and some NVIDIA drivers, notes the unlock prompt defaults to the en_US keyboard layout, and lists disabling Secure Boot as a fallback for Secure Boot violations." xml:space="preserve">
+    <value>Ο δωρεάν εγκαταστάτης του Mint προσφέρει καθοδηγούμενη κρυπτογράφηση ολόκληρου του δίσκου LVM και LUKS, καθώς και κρυπτογράφηση του φάκελου χρήστη, χρησιμοποιώντας τα υπογεγραμμένα στοιχεία Secure Boot του Ubuntu.\n\nΗ επίσημη τεκμηρίωση εγκατάστασης του Mint προειδοποιεί για γνωστά προβλήματα μεταξύ της κρυπτογράφησης ολόκληρου του δίσκου και ορισμένων οδήγων NVIDIA, αναφέρει ότι το παράθυρο αποκλειδώματος χρησιμοποιεί ως προεπιλογή τη διάταξη πληκτρολογίου en_US και αναφέρει την απενεργοποίηση του Secure Boot ως εναλλακτική λύση σε περιπτώσεις παραβιάσεων Secure Boot.</value>
+  </data>
   <data name="More than a familiar desktop" xml:space="preserve">
     <value>Περισσότερα από μια οικεία επιφάνεια εργασίας</value>
   </data>
@@ -411,6 +470,9 @@
   <data name="Not confirmed" xml:space="preserve">
     <value>Δεν έχει επιβεβαιωθεί</value>
   </data>
+  <data name="OS packages, ISO builder and packaging toolchain" xml:space="preserve">
+    <value>Πακέτα λειτουργικού συστήματος, δημιουργός ISO και εργαλεία συσκευασίας</value>
+  </data>
   <data name="Official x86-64 images" xml:space="preserve">
     <value>Επίσημες εικόνες x86-64</value>
   </data>
@@ -423,17 +485,35 @@
   <data name="On Btrfs, hooks in APT create snapshots before and after installing, updating or removing system packages. Each snapshot records package state and follows the system&apos;s retention and recovery settings. This protects APT changes; it does not mean every Flatpak or personal-file change creates a system snapshot." xml:space="preserve">
     <value>Στο Btrfs, τα hooks στο APT δημιουργούν στιγμιότυπα πριν και μετά την εγκατάσταση, την ενημέρωση ή την αφαίρεση πακέτων συστήματος. Κάθε στιγμιότυπο καταγράφει την κατάσταση των πακέτων και ακολουθεί τις ρυθμίσεις διατήρησης και ανάκτησης του συστήματος. Αυτό προστατεύει τις αλλαγές μέσω APT· δεν σημαίνει ότι κάθε αλλαγή σε Flatpak ή σε προσωπικά αρχεία δημιουργεί στιγμιότυπο συστήματος.</value>
   </data>
+  <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
+    <value>Λειτουργικό σύστημα ανοιχτού κώδικα, κατασκευαστής ISO και εργαλεία APKG</value>
+  </data>
+  <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
+    <value>Συστοιχίες ανοιχτού κώδικα; εσωτερική οργάνωση ISO</value>
+  </data>
+  <data name="Open-source packages, livecd-rootfs and ubuntu-cdimage" xml:space="preserve">
+    <value>Πακέτα ανοιχτού κώδικα, livecd-rootfs και ubuntu-cdimage</value>
+  </data>
+  <data name="Open-source transparency" xml:space="preserve">
+    <value>Διαφάνεια ανοιχτού κώδικα</value>
+  </data>
   <data name="Our system" xml:space="preserve">
     <value>Το σύστημά μας</value>
   </data>
   <data name="Package build and archive testing tools" xml:space="preserve">
     <value>Εργαλεία δημιουργίας πακέτων και δοκιμής αποθετηρίων</value>
   </data>
+  <data name="Packages open-source; ISO builder not public" xml:space="preserve">
+    <value>Πακέτα open-source; δημιουργός ISO μη δημόσιος</value>
+  </data>
   <data name="Personal files need a separate backup" xml:space="preserve">
     <value>Τα προσωπικά αρχεία χρειάζονται ξεχωριστό αντίγραφο ασφαλείας</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Σχεδιασμός και εγκατάσταση του συστήματός σας</value>
+  </data>
+  <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
+    <value>Προϋπορυθμισμένο uresourced με ελεγκτικά GUI</value>
   </data>
   <data name="Preparing the files needed to boot" xml:space="preserve">
     <value>Προετοιμασία των αρχείων που απαιτούνται για την εκκίνηση</value>
@@ -455,6 +535,9 @@
   </data>
   <data name="Release testing" xml:space="preserve">
     <value>Δοκιμές έκδοσης</value>
+  </data>
+  <data name="Reserving resources for the active desktop session" xml:space="preserve">
+    <value>Αποδιάθεση πόρων για τη δραστική συνεδρία επιφάνειας εργασίας</value>
   </data>
   <data name="Restore a snapshot or reinstall" xml:space="preserve">
     <value>Επαναφορά στιγμιότυπου ή επανεγκατάσταση</value>
@@ -564,8 +647,16 @@
   <data name="Ubuntu 24.04 · Linux 6.17" xml:space="preserve">
     <value>Ubuntu 24.04 · Linux 6.17</value>
   </data>
+  <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
+    <value>Το Ubuntu 26.04 LTS προσφέρει τόσο την τυπική κρυπτογράφηση LUKS με κωδικό πρόσβασης όσο και την γενικά διαθέσιμη κρυπτογράφηση δίσκου υλικού με υποστήριξη TPM στον δωρεάν εγκαταστάτη επιφάνειας εργασίας, απαιτώντας Secure Boot.\n\nΗ κρυπτογράφηση με υποστήριξη TPM ενσωματώνεται με τα κλειδιά ανάκτησης και το Security Center, αν και απαιτεί συμβατό υλικό UEFI/TPM 2.0 και περιορίζει προς το παρόν τα μη ενσωματωμένα (out-of-tree) πυρήνες DKMS πέρα από τους υποστηριζόμενους οδηγούς NVIDIA.</value>
+  </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Το Ubuntu 26.04 LTS παρέχει τον πυρήνα Linux 7.0 και πέντε χρόνια τυπικής συντήρησης LTS. Το LTS σημαίνει μακροχρόνια υποστήριξη. Αυτή είναι η έκδοση του Ubuntu στην οποία βασίζεται το AnduinOS 2.</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
+    <value>Το Ubuntu 26.04 LTS παρέχει το systemd-oomd στο γραφείο για να ανταποκρίνεται σε σοβαρή πίεση μνήμης, αλλά δεν συσκευάζει ή ενεργοποιεί το uresourced εξ ορισμού.
+
+Χωρίς το uresourced, το Ubuntu βασίζεται στις προεπιλεγμένες τιμές των τμημάτων (slice) του systemd αντί να επιφυλάσσει το cgroup v2 MemoryMin για την ενεργή συνεδρία του γραφείου και να ενισχύει δυναμικά το εστιασμένο παράθυρο.</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
@@ -603,6 +694,12 @@
   <data name="Ubuntu Secure Boot documentation" xml:space="preserve">
     <value>Τεκμηρίωση του Ubuntu για το Secure Boot</value>
   </data>
+  <data name="Ubuntu hardware-backed disk encryption" xml:space="preserve">
+    <value>Κρυπτογράφηση δίσκου Ubuntu με υποστήριξη από υλικό</value>
+  </data>
+  <data name="Ubuntu image builder (ubuntu-cdimage)" xml:space="preserve">
+    <value>Δημιουργός εικόνων Ubuntu (ubuntu-cdimage)</value>
+  </data>
   <data name="Ubuntu includes diagnostic and online-service components whose controls depend on the release. Review the privacy options offered during setup and in system settings. These defaults differ from removing or blocking the components in AnduinOS." xml:space="preserve">
     <value>Το Ubuntu περιλαμβάνει διαγνωστικά στοιχεία και στοιχεία διαδικτυακών υπηρεσιών, των οποίων οι ρυθμίσεις ελέγχου εξαρτώνται από την έκδοση. Ελέγξτε τις επιλογές απορρήτου που προσφέρονται κατά τη ρύθμιση και στις ρυθμίσεις συστήματος. Αυτές οι προεπιλεγμένες ρυθμίσεις διαφέρουν από την αφαίρεση ή τον αποκλεισμό των στοιχείων στο AnduinOS.</value>
   </data>
@@ -617,6 +714,11 @@
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Το Ubuntu παρέχει τον υποκείμενο πυρήνα και τα εργαλεία εγκατάστασης για το Swap. Η επιτραπέζια διαμόρφωση που εξετάστηκε δεν επιβεβαιώνει την ύπαρξη ενσωματωμένης εφαρμογής που συνδυάζει τη ρύθμιση του μεγέθους του Swap με διαγνωστικούς ελέγχους αδρανοποίησης. Πριν βασιστείτε στην αδρανοποίηση, ελέγξτε την υποστήριξη του υλικού και τη διαμόρφωση επαναφοράς.</value>
+  </data>
+  <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu&apos;s infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
+    <value>Η Ubuntu δημοσιεύει δημόσια στο Launchpad τα αρχεία πηγαίου κώδικα του αρχείου της, τα seeds των γευμάτων (flavors), τα hooks εικόνας του livecd-rootfs και τον συντονιστή συσκευασίας ubuntu-cdimage, μαζί με δημόσια αρχεία καταγραφής συσκευασίας.
+
+Και η Ubuntu και η AnduinOS δημοσιεύουν ανοιχτά τις γραμμές παραγωγής εικόνων τους, αν και η υποδομή της Ubuntu λειτουργεί σε κλίμακα πολυγευστικού αρχείου, ενώ η AnduinOS χρησιμοποιεί το APKG και ένα αυτόνομο αποθετήριο κατασκευαστή ISO.</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS&apos;s combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>Το Ubuntu παρέχει τις δυνατότητες διαχείρισης μνήμης και Swap του Linux με τις συνήθεις προεπιλεγμένες ρυθμίσεις για επιτραπέζιους υπολογιστές. Η προεπιλεγμένη διαμόρφωσή του διαφέρει από τον συνδυασμό προρυθμισμένου Zram, αποκλειστικού διαμερίσματος Swap και εργαλείου διαχείρισης με γραφικό περιβάλλον του AnduinOS.</value>
@@ -647,6 +749,9 @@
   </data>
   <data name="Ubuntu-based graphical installer" xml:space="preserve">
     <value>Γραφικό πρόγραμμα εγκατάστασης βασισμένο στο Ubuntu</value>
+  </data>
+  <data name="Upstream uresourced project" xml:space="preserve">
+    <value>Αναβαθμισμένο upstream uresourced project</value>
   </data>
   <data name="Uses Ubuntu Secure Boot" xml:space="preserve">
     <value>Χρησιμοποιεί το Secure Boot του Ubuntu</value>
@@ -699,6 +804,18 @@
   <data name="Zorin OS 18.1 uses Ubuntu 24.04 LTS and Linux 6.17. Its desktop and system software follow the Ubuntu 24.04 base; a newer kernel does not by itself bring the desktop features of Ubuntu 26.04 or GNOME 50." xml:space="preserve">
     <value>Το Zorin OS 18.1 χρησιμοποιεί το Ubuntu 24.04 LTS και το Linux 6.17. Το περιβάλλον εργασίας και το λογισμικό συστήματός του βασίζονται στο Ubuntu 24.04· ένας νεότερος πυρήνας δεν προσφέρει από μόνος του τις δυνατότητες περιβάλλοντος εργασίας του Ubuntu 26.04 ή του GNOME 50.</value>
   </data>
+  <data name="Zorin OS 18.1 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
+    <value>Το Zorin OS 18.1 χρησιμοποιεί την τυπική προγραμματιστική ατζέντα (scheduling) και διαχείριση μνήμης του Linux από το Ubuntu 24.04. Ни το uresourced, ни μια ενσωματωμένη διεπαφή επιφύλαξης μνήμης για την επιφάνεια εργασίας δεν επιβεβαιώνονται στα εξετασμένα τεχνικά χαρακτηριστικά του Zorin.</value>
+  </data>
+  <data name="Zorin OS on GitHub" xml:space="preserve">
+    <value>Zorin OS στο GitHub</value>
+  </data>
+  <data name="Zorin OS publishes open-source Debian source packages via Launchpad PPAs and hosts desktop themes and utilities on GitHub.\n\nHowever, the official ISO builder and automated image-assembly pipeline used to produce release ISOs are not publicly published, so users cannot inspect or reproduce official release images from a public builder repository." xml:space="preserve">
+    <value>Το Zorin OS δημοσιεύει πακέτα πηγαίου κώδικα Debian ανοιχτού κώδικα μέσω Launchpad PPAs και φιλοξενεί θέματα και εργαλεία επιφάνειας εργασίας στο GitHub.\n\nΩστόσο, ο επίσημος δημιουργός ISO και η αυτόματη γραμμή συναρμολόγησης εικόνων που χρησιμοποιείται για την παραγωγή των ISO εκδόσεων δεν έχουν δημοσιευτεί δημόσια, οπότε οι χρήστες δεν μπορούν να εξετάσουν ή να αναπαράγουν τις επίσημες εικόνες εκδόσεων από ένα δημόσιο αποθετήριο δημιουργού.</value>
+  </data>
+  <data name="Zorin OS source code page" xml:space="preserve">
+    <value>Σελίδα πηγαίου κώδικα Zorin OS</value>
+  </data>
   <data name="Zorin OS specifications" xml:space="preserve">
     <value>Προδιαγραφές του Zorin OS</value>
   </data>
@@ -710,6 +827,9 @@
   </data>
   <data name="Zorin defaults to Wayland but also offers an Xorg session at login. Switching to Xorg can help with applications or graphics drivers that have trouble under Wayland, while allowing users to keep the newer session as their usual choice." xml:space="preserve">
     <value>Το Zorin χρησιμοποιεί από προεπιλογή το Wayland, αλλά προσφέρει επίσης συνεδρία Xorg κατά τη σύνδεση. Η μετάβαση στο Xorg μπορεί να βοηθήσει με εφαρμογές ή προγράμματα οδήγησης γραφικών που παρουσιάζουν προβλήματα στο Wayland, ενώ οι χρήστες μπορούν να διατηρήσουν τη νεότερη συνεδρία ως τη συνήθη επιλογή τους.</value>
+  </data>
+  <data name="Zorin installation guide" xml:space="preserve">
+    <value>Οδηγός εγκατάστασης Zorin</value>
   </data>
   <data name="Zorin lets you try its desktop from a USB before installing. Its Live environment uses the Ubuntu-derived Casper and initramfs-tools approach. Persistent storage saves changes across boots when configured; it is separate from simply being able to start a Live session." xml:space="preserve">
     <value>Το Zorin σάς επιτρέπει να δοκιμάσετε το περιβάλλον εργασίας του από ένα USB πριν από την εγκατάσταση. Το ζωντανό περιβάλλον του χρησιμοποιεί την προσέγγιση Casper και initramfs-tools που προέρχεται από το Ubuntu. Ο χώρος αποθήκευσης με δυνατότητα διατήρησης αποθηκεύει τις αλλαγές μεταξύ των εκκινήσεων, όταν ρυθμιστεί κατάλληλα· είναι κάτι διαφορετικό από την απλή δυνατότητα εκκίνησης μιας ζωντανής συνεδρίας.</value>
@@ -750,6 +870,11 @@
   <data name="Zorin&apos;s default installation uses ext4, a widely used Linux filesystem. The reviewed documentation does not establish a built-in Btrfs layout with the same integrated recovery features. This does not rule out configuring other storage tools yourself." xml:space="preserve">
     <value>Η προεπιλεγμένη εγκατάσταση του Zorin χρησιμοποιεί ext4, ένα ευρέως διαδεδομένο σύστημα αρχείων του Linux. Η τεκμηρίωση που εξετάστηκε δεν τεκμηριώνει ενσωματωμένη διάταξη Btrfs με τις ίδιες ενσωματωμένες δυνατότητες ανάκτησης. Αυτό δεν αποκλείει τη δυνατότητα να ρυθμίσετε μόνοι σας άλλα εργαλεία αποθήκευσης.</value>
   </data>
+  <data name="Zorin&apos;s free installer includes guided LVM and LUKS full-disk encryption under Erase disk -&gt; Advanced features, using Ubuntu&apos;s signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning." xml:space="preserve">
+    <value>Ο δωρεάν εγκαταστάτης της Zorin περιλαμβάνει καθοδηγούμενη κρυπτογράφηση ολόκληρου του δίσκου LVM και LUKS στην ενότητα Διαγραφή δίσκου -&gt; Προχωρημένες λειτουργίες, χρησιμοποιώντας την υπογεγραμμένη επιφάνεια Secure Boot της Ubuntu.
+
+Οι επίσημοι οδηγοί βοήθειας της Zorin αναφέρουν ότι ενδέχεται να χρειαστεί να απενεργοποιηθεί η Secure Boot όταν οι ιδιαιτέρως καταχωρημένες οπτικές κάρτες NVIDIA ή οι προγράμματα οδήγησης Wi-Fi τρίτων δεν φορτώνονται σωστά, και ότι η κρυπτογράφηση σε λειτουργία διπλής εκκίνησης απαιτεί χειροκίνητη διαμόρφωση τμημάτων.</value>
+  </data>
   <data name="Zram compresses data in RAM before lower-priority disk Swap is used. AnduinOS configures LZ4 Zram at 50% of RAM and sizes a disk Swap partition during installation. Swap Control manages Zram and optional Zswap, runs stress tests and checks hibernation settings. Compression does not replace physical RAM." xml:space="preserve">
     <value>Το Zram συμπιέζει δεδομένα στη RAM πριν χρησιμοποιηθεί ο δίσκος Swap, χαμηλότερης προτεραιότητας. Το AnduinOS ρυθμίζει το Zram με LZ4 στο 50% της RAM και ορίζει το μέγεθος ενός διαμερίσματος Swap στον δίσκο κατά την εγκατάσταση. Το Swap Control διαχειρίζεται το Zram και το προαιρετικό Zswap, εκτελεί δοκιμές καταπόνησης και ελέγχει τις ρυθμίσεις αδρανοποίησης. Η συμπίεση δεν υποκαθιστά τη φυσική RAM.</value>
   </data>
@@ -764,6 +889,12 @@
   </data>
   <data name="initramfs-tools and Casper" xml:space="preserve">
     <value>initramfs-tools και Casper</value>
+  </data>
+  <data name="systemd-oomd by default; no uresourced" xml:space="preserve">
+    <value>systemd-oomd από προεπιλογή; χωρίς uresourced</value>
+  </data>
+  <data name="uresourced not included by default" xml:space="preserve">
+    <value>το uresourced δεν περιλαμβάνεται εξ ορισμού</value>
   </data>
 
 </root>

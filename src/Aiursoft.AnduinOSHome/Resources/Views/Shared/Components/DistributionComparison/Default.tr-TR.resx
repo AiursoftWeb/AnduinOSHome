@@ -47,6 +47,9 @@ Bu, varsayılan olarak Dracut kullanan kurulu Ubuntu sisteminden farklıdır. An
   <data name="APKG builds AnduinOS packages from .aosproj project files. Each project records supported releases and processors, dependencies, conflicts, files, services, AppStream app information and build checks. Metapackages group these packages into the system you install. This is mainly useful to contributors maintaining or rebuilding AnduinOS." xml:space="preserve">
     <value>APKG, .aosproj proje dosyalarından AnduinOS paketleri oluşturur. Her proje; desteklenen sürümleri ve işlemcileri, bağımlılıkları, çakışmaları, dosyaları, hizmetleri, AppStream uygulama bilgilerini ve derleme denetimlerini kaydeder. Meta paketler bu paketleri yüklediğiniz sistemde bir araya getirir. Bu, özellikle AnduinOS&apos;u sürdüren veya yeniden derleyen katkıda bulunanlar için yararlıdır.</value>
   </data>
+  <data name="APKG open-source toolchain" xml:space="preserve">
+    <value>APKG açık kaynak araç zinciri</value>
+  </data>
   <data name="APT + Flatpak + Snap" xml:space="preserve">
     <value>APT + Flatpak + Snap</value>
   </data>
@@ -77,8 +80,17 @@ Bu, varsayılan olarak Dracut kullanan kurulu Ubuntu sisteminden farklıdır. An
   <data name="An initramfs is the small environment that loads drivers and finds the system before normal startup. Zorin uses initramfs-tools from Ubuntu 24.04 to generate it, with Casper for the Live USB environment. This is a different boot-tool choice from Dracut, not the absence of boot support." xml:space="preserve">
     <value>initramfs, normal açılıştan önce sürücüleri yükleyen ve sistemi bulan küçük bir ortamdır. Zorin, bu ortamı oluşturmak için Ubuntu 24.04&apos;ün initramfs-tools araçlarını, Live USB ortamı içinse Casper&apos;ı kullanır. Bu, Dracut&apos;tan farklı bir açılış aracı tercihidir; açılış desteğinin olmadığı anlamına gelmez.</value>
   </data>
+  <data name="AnduinOS 2 Pro" xml:space="preserve">
+    <value>AnduinOS 2 Pro</value>
+  </data>
+  <data name="AnduinOS 2 Pro feature" xml:space="preserve">
+    <value>AnduinOS 2 Pro özelliği</value>
+  </data>
   <data name="AnduinOS 2.0 LTS is based on Ubuntu 26.04 LTS and its Linux 7.0 kernel. The kernel connects software to your hardware. AnduinOS keeps this foundation through installation and normal updates, rather than changing it only in the installation image." xml:space="preserve">
     <value>AnduinOS 2.0 LTS, Ubuntu 26.04 LTS ve Linux 7.0 çekirdeği temel alınarak geliştirilmiştir. Çekirdek, yazılımları donanımınıza bağlar. AnduinOS, bu temeli yalnızca kurulum imajında değiştirmek yerine kurulum sırasında ve olağan güncellemelerde korur.</value>
+  </data>
+  <data name="AnduinOS Secure Boot architecture" xml:space="preserve">
+    <value>AnduinOS Güvenli Önyükleme mimarisi</value>
   </data>
   <data name="AnduinOS Snapshot Manager" xml:space="preserve">
     <value>AnduinOS Anlık Görüntü Yöneticisi</value>
@@ -86,14 +98,27 @@ Bu, varsayılan olarak Dracut kullanan kurulu Ubuntu sisteminden farklıdır. An
   <data name="AnduinOS combines Ubuntu 26.04 drivers with GNOME 50&apos;s frame-timing improvements. Driver Center helps manage drivers alongside Secure Boot and DKMS signature checks. The installed driver and GPU still need to support the features you want to use." xml:space="preserve">
     <value>AnduinOS, Ubuntu 26.04 sürücülerini GNOME 50&apos;nin kare zamanlaması iyileştirmeleriyle bir araya getirir. Driver Center, Secure Boot ve DKMS imza denetimlerinin yanı sıra sürücüleri yönetmeye yardımcı olur. Yüklü sürücünün ve GPU&apos;nun da kullanmak istediğiniz özellikleri desteklemesi gerekir.</value>
   </data>
+  <data name="AnduinOS desktop resource policy" xml:space="preserve">
+    <value>AnduinOS masaüstü kaynak politikası</value>
+  </data>
   <data name="AnduinOS images and tests" xml:space="preserve">
     <value>AnduinOS kalıpları ve testleri</value>
   </data>
   <data name="AnduinOS packages and source code" xml:space="preserve">
     <value>AnduinOS paketleri ve kaynak kodu</value>
   </data>
+  <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
+    <value>AnduinOS, upstream uresourced (0.5.5) paketini içerir ve masaüstü metapaketinde önerir. Linux cgroups v2&apos;yi kullanarak etkin masaüstü oturumu için korumalı bellek (MemoryMin, varsayılan olarak 250 MiB) ve daha yüksek CPU ve G/Ö önceliği ayırırken, odaklanan uygulamayı arka plan iş yüklerinin önüne geçirir.
+
+Kapsamlı systemd-oomd drop-in&apos;leri, tüm kullanıcı oturumunu sonlandırmak yerine kullanıcı uygulama ve arka plan dilimlerini izler ve Swap Control, bu sınırları açmak veya ayarlamak için Bellek Koruması sekmesi ekler. Kaynak ayırma, masaüstünün daha uzun süre duyarlı kalmasını sağlar; ancak fiziksel RAM eklemeyi veya aşırı iş yüklerinin bellek dışı (out-of-memory) sınırlarına ulaşmasını engellemeyi sağlamaz.</value>
+  </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS, AMD64 ve ARM64 için kurulum imajları sunar. AMD64, 64 bit Intel ve AMD bilgisayarları kapsar; ARM64 ise farklı bir işlemci ailesidir. Her ikisi de yükleyiciye, imzalı UEFI önyükleme dosyalarına ve otomatik testlere dâhildir. ARM64 desteği, her ARM cihazının bu imajla önyükleme yapabileceği anlamına gelmez.</value>
+  </data>
+  <data name="AnduinOS publishes its operating system packages, ISO builder (AnduinOS-2) and automated test scripts under GPLv3, alongside its APKG packaging and repository toolchain under the MIT license.\n\nAnyone can inspect the exact source code, package definitions and image assembly pipeline used to produce official AMD64 and ARM64 ISOs, or rebuild the distribution from scratch without relying on hidden internal build scripts." xml:space="preserve">
+    <value>AnduinOS, işletim sistemi paketlerini, ISO oluşturucusunu (AnduinOS-2) ve otomatik test betiklerini GPLv3 lisansı altında; APKG paketleme ve depo araç zincirini ise MIT lisansı altında yayımlar.
+
+Herkes, resmi AMD64 ve ARM64 ISO&apos;larını oluşturmak için kullanılan tam kaynak kodu, paket tanımlarını ve görüntü derleme hattını inceleyebilir veya gizli dahili derleme betiklerine bağımlı kalmadan dağıtımı sıfırdan yeniden derleyebilir.</value>
   </data>
   <data name="AnduinOS removes or blocks Ubuntu reporting components such as whoopsie and disables Canonical&apos;s online terminal news. These choices are applied through system packages. They concern operating-system components; separately installed apps and websites can have their own data-collection settings." xml:space="preserve">
     <value>AnduinOS, whoopsie gibi Ubuntu raporlama bileşenlerini kaldırır veya engeller ve Canonical&apos;ın çevrimiçi terminal haberlerini devre dışı bırakır. Bu tercihler sistem paketleri aracılığıyla uygulanır. Bunlar işletim sistemi bileşenleriyle ilgilidir; ayrıca yüklenen uygulamaların ve web sitelerinin kendi veri toplama ayarları olabilir.</value>
@@ -195,11 +220,17 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Default filesystem" xml:space="preserve">
     <value>Varsayılan dosya sistemi</value>
   </data>
+  <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
+    <value>Masaüstü tepkisi (uresourced)</value>
+  </data>
   <data name="Diagnostic features with configurable settings" xml:space="preserve">
     <value>Yapılandırılabilir ayarlara sahip tanılama özellikleri</value>
   </data>
   <data name="Diagnostic reporting and privacy settings" xml:space="preserve">
     <value>Tanılama raporlaması ve gizlilik ayarları</value>
+  </data>
+  <data name="Disk encryption" xml:space="preserve">
+    <value>Disk şifreleme</value>
   </data>
   <data name="Display features" xml:space="preserve">
     <value>Ekran özellikleri</value>
@@ -246,8 +277,23 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Follows Ubuntu memory management" xml:space="preserve">
     <value>Ubuntu&apos;nun bellek yönetimini kullanır</value>
   </data>
+  <data name="Free LUKS and TPM-backed encryption with Secure Boot" xml:space="preserve">
+    <value>Güvenli Önyükleme ile ücretsiz LUKS ve TPM destekli şifreleme</value>
+  </data>
+  <data name="Free LUKS option; Secure Boot caveats" xml:space="preserve">
+    <value>Ücretsiz LUKS seçeneği; Secure Boot uyarıları</value>
+  </data>
+  <data name="Free LUKS option; driver and EFI caveats" xml:space="preserve">
+    <value>Ücretsiz LUKS seçeneği; sürücü ve EFI uyarıları</value>
+  </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>Günlük uygulamalardan sistem kurtarmaya kadar, kendinizi evinizde hissetmenize ve kontrolü elinizde tutmanıza yardımcı olan özellikleri karşılaştırın.</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is a paid AnduinOS 2 Pro feature (one-time purchase, currently in development), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro is designed to encrypt system files, personal files and disk swap with LUKS2 while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, but users who want guided full-disk encryption out of the box should know it requires Pro." xml:space="preserve">
+    <value>Secure Boot altında tam disk şifreleme, ücretli bir AnduinOS 2 Pro özelliğidir (tek seferlik satın alma, şu anda geliştirme aşamasındadır) ve ücretsiz AnduinOS 2 kurulumuna dahil değildir.\n\nAnduinOS 2 Pro, imzalı önyükleme bileşenleri aracılığıyla Secure Boot&apos;un aktif kalmasını sağlarken sistem dosyalarını, kişisel dosyaları ve disk takasını LUKS2 ile şifrelemek üzere tasarlanmıştır. Ücretsiz AnduinOS 2, Secure Boot ve tüm güvenlik güncellemelerini içerir; ancak kutudan çıktığı gibi kılavuzlu tam disk şifreleme isteyen kullanıcıların bunun Pro sürümünü gerektirdiğini bilmeleri gerekir.</value>
+  </data>
+  <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
+    <value>Secure Boot etkin tutularak tam disk şifreleme</value>
   </data>
   <data name="GNOME 50 brings HDR screen sharing, updated color management, improved variable refresh rate and fractional scaling. HDR supports a wider brightness range; VRR adjusts refresh timing; fractional scaling makes content fit high-resolution screens. Availability depends on the display, graphics driver and application." xml:space="preserve">
     <value>GNOME 50, HDR ekran paylaşımını, güncellenmiş renk yönetimini, iyileştirilmiş değişken yenileme hızını ve kesirli ölçeklendirmeyi sunuyor. HDR daha geniş bir parlaklık aralığını destekler; VRR yenileme zamanlamasını ayarlar; kesirli ölçeklendirme içeriğin yüksek çözünürlüklü ekranlara sığmasını sağlar. Kullanılabilirlik ekrana, grafik sürücüsüne ve uygulamaya bağlıdır.</value>
@@ -321,8 +367,19 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Linux Mint 22.3 release notes" xml:space="preserve">
     <value>Linux Mint 22.3 sürüm notları</value>
   </data>
+  <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
+    <value>Linux Mint 22.3, Ubuntu 24.04 tabanında standart Linux zamanlamasına dayanmakta olup uresourced varsayılan olarak paketlenmemiş veya etkinleştirilmemiştir. İncelenen sürüm belgeleri, yerleşik cgroup v2 oturum bellek ayırma veya ön plan uygulaması önceliklendirme özelliklerini onaylamamaktadır.</value>
+  </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Linux Mint 22.3, varsayılan olarak Cinnamon’ı X11 üzerinde kullanır. Bu sürümde Wayland oturumu deneysel olmayı sürdürür. Mint, bir sonraki Cinnamon sürümünde hem X11 hem de Wayland için tam destek sunacağını duyurdu; ancak bu, söz konusu desteğin 22.3’te zaten sunulduğu anlamına gelmez.</value>
+  </data>
+  <data name="Linux Mint on GitHub" xml:space="preserve">
+    <value>GitHub&apos;daki Linux Mint</value>
+  </data>
+  <data name="Linux Mint publishes its desktop environment, applications, installer and package build tools (mint-dev-tools) openly on GitHub, and builds ISOs using Debian&apos;s open-source live-build toolset.\n\nWhile the upstream live-build software and Mint&apos;s packages are open source, the team&apos;s Docker orchestration and exact release-image assembly configuration are maintained internally rather than published as a public ISO builder repository." xml:space="preserve">
+    <value>Linux Mint, masaüstü ortamını, uygulamalarını, kurulum programını ve paket derleme araçlarını (mint-dev-tools) açıkça GitHub üzerinde yayınlar ve ISO&apos;ları Debian&apos;ın açık kaynaklı live-build araç setini kullanarak oluşturur.
+
+Yukarı akış (upstream) live-build yazılımı ve Mint&apos;in paketleri açık kaynak olsa da, ekibin Docker orkestrasyonu ve tam sürüm görüntüsü derleme yapılandırması, herkese açık bir ISO oluşturucu deposu olarak yayınlanmak yerine içerde tutulmaktadır.</value>
   </data>
   <data name="Live USB migrated to Dracut" xml:space="preserve">
     <value>Canlı USB Dracut’a geçirildi</value>
@@ -369,6 +426,9 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Mint inherits Ubuntu&apos;s signed bootloader and kernel components. These let supported machines start with Secure Boot enabled. Mint also documents workarounds for Secure Boot violations; driver and firmware compatibility still matter." xml:space="preserve">
     <value>Mint, Ubuntu&apos;nun imzalı önyükleyici ve çekirdek bileşenlerini devralır. Bunlar, desteklenen makinelerin Secure Boot etkin durumdayken başlatılmasını sağlar. Mint ayrıca Secure Boot ihlalleri için geçici çözümleri de belgeler; sürücü ve ürün yazılımı uyumluluğu yine de önemlidir.</value>
   </data>
+  <data name="Mint installation documentation" xml:space="preserve">
+    <value>Mint kurulum belgeleri</value>
+  </data>
   <data name="Mint integrates APT and Flatpak and blocks Snap by default. Users can deliberately change that setting and enable Snap. The default reflects Mint&apos;s software policy rather than an inability to run Snap at all." xml:space="preserve">
     <value>Mint, APT ve Flatpak’ı entegre eder ve Snap’i varsayılan olarak engeller. Kullanıcılar bu ayarı bilerek değiştirip Snap’i etkinleştirebilir. Bu varsayılan tercih, Snap’i çalıştırmanın hiç mümkün olmamasından değil, Mint’in yazılım politikasından kaynaklanır.</value>
   </data>
@@ -396,6 +456,11 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint, masaüstünü oluşturmak için Debian paketlerini, bağımlılıkları gruplandıran meta paketleri ve kendi proje araçlarını kullanır. Bu, bir dağıtımı düzenlemenin yerleşik bir yoludur; farklı bir proje biçimi kullanılması, kullanıcı özelliklerinin eksik olduğu anlamına gelmez.</value>
   </data>
+  <data name="Mint&apos;s free installer offers guided LVM and LUKS full-disk encryption as well as home-folder encryption, using Ubuntu&apos;s signed Secure Boot components.\n\nMint&apos;s official installation documentation warns of known issues between full-disk encryption and some NVIDIA drivers, notes the unlock prompt defaults to the en_US keyboard layout, and lists disabling Secure Boot as a fallback for Secure Boot violations." xml:space="preserve">
+    <value>Mint&apos;in ücretsiz kurucusu, Ubuntu&apos;nun imzalı Secure Boot bileşenlerini kullanarak yönlendirilmiş LVM ve LUKS tüm disk şifrelemesi ile ev klasörü şifrelemesi sunar.
+
+Mint&apos;in resmi kurulum belgeleri, tüm disk şifrelemesi ile bazı NVIDIA sürücüleri arasındaki bilinen sorunlara dikkat çeker, kilidi açma isteminin varsayılan olarak en_US klavye düzenini kullandığını belirtir ve Secure Boot ihlalleri için Secure Boot&apos;un devre dışı bırakılmasını bir yedek çözüm olarak listeler.</value>
+  </data>
   <data name="More than a familiar desktop" xml:space="preserve">
     <value>Tanıdık bir masaüstünden daha fazlası</value>
   </data>
@@ -411,6 +476,9 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Not confirmed" xml:space="preserve">
     <value>Doğrulanmadı</value>
   </data>
+  <data name="OS packages, ISO builder and packaging toolchain" xml:space="preserve">
+    <value>İS paketleri, ISO oluşturucu ve paketleme araç zinciri</value>
+  </data>
   <data name="Official x86-64 images" xml:space="preserve">
     <value>Resmî x86-64 kalıpları</value>
   </data>
@@ -423,17 +491,35 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="On Btrfs, hooks in APT create snapshots before and after installing, updating or removing system packages. Each snapshot records package state and follows the system&apos;s retention and recovery settings. This protects APT changes; it does not mean every Flatpak or personal-file change creates a system snapshot." xml:space="preserve">
     <value>Btrfs üzerinde APT kancaları, sistem paketleri yüklenmeden, güncellenmeden veya kaldırılmadan önce ve sonra anlık görüntüler oluşturur. Her anlık görüntü paket durumunu kaydeder ve sistemin saklama ve kurtarma ayarlarına uyar. Bu, APT değişikliklerini korur; Flatpak&apos;teki veya kişisel dosyalardaki her değişikliğin sistem anlık görüntüsü oluşturduğu anlamına gelmez.</value>
   </data>
+  <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
+    <value>Açık kaynak OS, ISO oluşturucu ve APKG araç zinciri</value>
+  </data>
+  <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
+    <value>Açık kaynak bileşenler; dahili ISO orkestrasyonu</value>
+  </data>
+  <data name="Open-source packages, livecd-rootfs and ubuntu-cdimage" xml:space="preserve">
+    <value>Açık kaynak paketler, livecd-rootfs ve ubuntu-cdimage</value>
+  </data>
+  <data name="Open-source transparency" xml:space="preserve">
+    <value>Açık kaynak şeffaflığı</value>
+  </data>
   <data name="Our system" xml:space="preserve">
     <value>Sistemimiz</value>
   </data>
   <data name="Package build and archive testing tools" xml:space="preserve">
     <value>Paket derleme ve arşiv test araçları</value>
   </data>
+  <data name="Packages open-source; ISO builder not public" xml:space="preserve">
+    <value>Paketler açık kaynak; ISO oluşturucu kamuya açık değil</value>
+  </data>
   <data name="Personal files need a separate backup" xml:space="preserve">
     <value>Kişisel dosyalar için ayrı bir yedekleme gerekir</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Sisteminizi planlama ve kurma</value>
+  </data>
+  <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
+    <value>Grafiksel kullanıcı arayüzü kontrollerine sahip önceden yapılandırılmış uresourced</value>
   </data>
   <data name="Preparing the files needed to boot" xml:space="preserve">
     <value>Önyükleme için gereken dosyalar hazırlanıyor</value>
@@ -455,6 +541,9 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   </data>
   <data name="Release testing" xml:space="preserve">
     <value>Sürüm testleri</value>
+  </data>
+  <data name="Reserving resources for the active desktop session" xml:space="preserve">
+    <value>Aktif masaüstü oturumu için kaynak ayırma</value>
   </data>
   <data name="Restore a snapshot or reinstall" xml:space="preserve">
     <value>Anlık görüntüyü geri yükleyin veya yeniden yükleyin</value>
@@ -564,8 +653,18 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Ubuntu 24.04 · Linux 6.17" xml:space="preserve">
     <value>Ubuntu 24.04 · Linux 6.17</value>
   </data>
+  <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS, ücretsiz masaüstü kurucusunda hem standart parolalı LUKS şifrelemeyi hem de genel olarak kullanılabilir TPM tabanlı donanım disk şifrelemesini sunmakta olup Secure Boot gerektirir.
+
+TPM tabanlı şifreleme, kurtarma anahtarları ve Güvenlik Merkezi ile entegre olsa da uyumlu UEFI/TPM 2.0 donanımı gerektirir ve şu anda desteklenen NVIDIA sürücülerinin ötesinde ağaç dışı (out-of-tree) DKMS çekirdek modüllerini kısıtlar.</value>
+  </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS, Linux 7.0 çekirdeğini ve beş yıl boyunca standart LTS bakımını sunar. LTS, uzun süreli destek anlamına gelir. AnduinOS 2.0 LTS&apos;nin temel aldığı Ubuntu sürümü budur.</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS, masaüstünde ciddi bellek baskısına yanıt vermek için systemd-oomd ile birlikte gelir, ancak uresourced&apos;u varsayılan olarak paketlemez veya etkinleştirmez.
+
+uresourced olmadan Ubuntu, etkin masaüstü oturumu için cgroup v2 MemoryMin ayırmak ve odaklanan pencereyi dinamik olarak önceliklendirmek yerine standart systemd dilim varsayılanlarına dayanır.</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
@@ -603,6 +702,12 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Ubuntu Secure Boot documentation" xml:space="preserve">
     <value>Ubuntu Güvenli Önyükleme belgeleri</value>
   </data>
+  <data name="Ubuntu hardware-backed disk encryption" xml:space="preserve">
+    <value>Ubuntu donanımlı destekli disk şifreleme</value>
+  </data>
+  <data name="Ubuntu image builder (ubuntu-cdimage)" xml:space="preserve">
+    <value>Ubuntu görüntü oluşturucu (ubuntu-cdimage)</value>
+  </data>
   <data name="Ubuntu includes diagnostic and online-service components whose controls depend on the release. Review the privacy options offered during setup and in system settings. These defaults differ from removing or blocking the components in AnduinOS." xml:space="preserve">
     <value>Ubuntu, denetimleri sürüme göre değişen tanılama ve çevrimiçi hizmet bileşenleri içerir. Kurulum sırasında sunulan ve sistem ayarlarında bulunan gizlilik seçeneklerini inceleyin. Bu varsayılanlar, bileşenleri AnduinOS&apos;ta kaldırmaktan veya engellemekten farklıdır.</value>
   </data>
@@ -617,6 +722,11 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu, Swap için gerekli çekirdek altyapısını ve kurulum araçlarını sağlar. İncelenen masaüstü kurulumunda, Swap boyutlandırma ve hazırda bekletme tanılamasını bir arada sunan yerleşik bir uygulama olduğu doğrulanmamıştır. Hazırda bekletmeye güvenmeden önce donanım desteğini ve devam etme yapılandırmasını kontrol edin.</value>
+  </data>
+  <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu&apos;s infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
+    <value>Ubuntu, arşiv kaynak paketlerini, sürüm tohumlarını, livecd-rootfs görüntü kancalarını ve ubuntu-cdimage derleme orkestratörünü Launchpad üzerinde kamuya açık olarak yayımlar; kamuya açık derleme günlükleriyle birlikte.
+
+Hem Ubuntu hem de AnduinOS, görüntü oluşturma hatlarını açıkça yayımlar; ancak Ubuntu&apos;nun altyapısı çoklu sürüm arşiv ölçeğinde çalışırken AnduinOS, APKG ve kendi kendine yeten bir ISO oluşturucu deposu kullanır.</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS&apos;s combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>Ubuntu, genel masaüstü varsayılanlarıyla Linux bellek yönetimi ve Swap özellikleri sunar. Varsayılan yapılandırması, AnduinOS&apos;un önceden yapılandırılmış Zram, özel bir Swap bölümü ve grafik arayüzlü bir yönetim aracını bir araya getiren çözümünden farklıdır.</value>
@@ -647,6 +757,9 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   </data>
   <data name="Ubuntu-based graphical installer" xml:space="preserve">
     <value>Ubuntu tabanlı grafik arayüzlü yükleyici</value>
+  </data>
+  <data name="Upstream uresourced project" xml:space="preserve">
+    <value>Upstream uresourced projesi</value>
   </data>
   <data name="Uses Ubuntu Secure Boot" xml:space="preserve">
     <value>Ubuntu Secure Boot&apos;u kullanır</value>
@@ -699,6 +812,20 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Zorin OS 18.1 uses Ubuntu 24.04 LTS and Linux 6.17. Its desktop and system software follow the Ubuntu 24.04 base; a newer kernel does not by itself bring the desktop features of Ubuntu 26.04 or GNOME 50." xml:space="preserve">
     <value>Zorin OS 18.1, Ubuntu 24.04 LTS ve Linux 6.17&apos;yi kullanır. Masaüstü ve sistem yazılımları Ubuntu 24.04 temelini izler; daha yeni bir çekirdek, tek başına Ubuntu 26.04 veya GNOME 50&apos;nin masaüstü özelliklerini sunmaz.</value>
   </data>
+  <data name="Zorin OS 18.1 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
+    <value>Zorin OS 18.1, Ubuntu 24.04&apos;ün standart Linux zamanlama ve bellek yönetimini kullanır. İncelenen Zorin spesifikasyonlarında ne uresourced ne de yerleşik bir masaüstü bellek ayırma arayüzünün varlığı onaylanmıştır.</value>
+  </data>
+  <data name="Zorin OS on GitHub" xml:space="preserve">
+    <value>Zorin OS GitHub&apos;da</value>
+  </data>
+  <data name="Zorin OS publishes open-source Debian source packages via Launchpad PPAs and hosts desktop themes and utilities on GitHub.\n\nHowever, the official ISO builder and automated image-assembly pipeline used to produce release ISOs are not publicly published, so users cannot inspect or reproduce official release images from a public builder repository." xml:space="preserve">
+    <value>Zorin OS, açık kaynaklı Debian kaynak paketlerini Launchpad PPAs aracılığıyla yayımlar ve masaüstü temalarını ile yardımcı programlarını GitHub üzerinde barındırır.
+
+Ancak, sürüm ISO&apos;larını oluşturmak için kullanılan resmi ISO oluşturucu ve otomatik görüntü derleme hattı kamuya açık olarak yayımlanmadığından, kullanıcılar resmi sürüm görüntülerini kamuya açık bir oluşturucu deposundan denetleyemez veya yeniden üretemez.</value>
+  </data>
+  <data name="Zorin OS source code page" xml:space="preserve">
+    <value>Zorin OS kaynak kod sayfası</value>
+  </data>
   <data name="Zorin OS specifications" xml:space="preserve">
     <value>Zorin OS teknik özellikleri</value>
   </data>
@@ -710,6 +837,9 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   </data>
   <data name="Zorin defaults to Wayland but also offers an Xorg session at login. Switching to Xorg can help with applications or graphics drivers that have trouble under Wayland, while allowing users to keep the newer session as their usual choice." xml:space="preserve">
     <value>Zorin, Wayland’i varsayılan olarak kullanır ancak oturum açarken Xorg oturumu da sunar. Xorg’a geçmek, Wayland’de sorun çıkaran uygulamaların veya grafik sürücülerinin daha iyi çalışmasına yardımcı olabilir; kullanıcılar da yeni oturumu her zamanki tercihleri olarak kullanmayı sürdürebilir.</value>
+  </data>
+  <data name="Zorin installation guide" xml:space="preserve">
+    <value>Zorin kurulum kılavuzu</value>
   </data>
   <data name="Zorin lets you try its desktop from a USB before installing. Its Live environment uses the Ubuntu-derived Casper and initramfs-tools approach. Persistent storage saves changes across boots when configured; it is separate from simply being able to start a Live session." xml:space="preserve">
     <value>Zorin, yükleme yapmadan önce masaüstünü USB üzerinden denemenize olanak tanır. Live ortamında Ubuntu tabanlı Casper ve initramfs-tools yaklaşımı kullanılır. Yapılandırıldığında kalıcı depolama, yeniden başlatmalar arasında değişiklikleri saklar; bu, Live oturumunu başlatabilmekten ayrı bir özelliktir.</value>
@@ -750,6 +880,11 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Zorin&apos;s default installation uses ext4, a widely used Linux filesystem. The reviewed documentation does not establish a built-in Btrfs layout with the same integrated recovery features. This does not rule out configuring other storage tools yourself." xml:space="preserve">
     <value>Zorin&apos;ın varsayılan kurulumu, yaygın olarak kullanılan bir Linux dosya sistemi olan ext4&apos;ü kullanır. İncelenen belgeler, aynı entegre kurtarma özelliklerine sahip yerleşik bir Btrfs düzeninin bulunduğunu doğrulamıyor. Bu, diğer depolama araçlarını kendiniz yapılandıramayacağınız anlamına gelmez.</value>
   </data>
+  <data name="Zorin&apos;s free installer includes guided LVM and LUKS full-disk encryption under Erase disk -&gt; Advanced features, using Ubuntu&apos;s signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning." xml:space="preserve">
+    <value>Zorin&apos;in ücretsiz kurucusu, Ubuntu&apos;nun imzalı Secure Boot shim&apos;ini kullanarak Diski Sil -&gt; Gelişmiş özellikler altında yönlendirilmiş LVM ve LUKS tam disk şifrelemesini içerir.
+
+Resmi Zorin yardım kılavuzları, tescilli NVIDIA veya üçüncü taraf Wi-Fi sürücülerinin yüklenememesi durumunda Secure Boot&apos;un devre dışı bırakılması gerekebileceğini ve çift önyükleme şifrelemesinin manuel bölümleme gerektirdiğini belirtir.</value>
+  </data>
   <data name="Zram compresses data in RAM before lower-priority disk Swap is used. AnduinOS configures LZ4 Zram at 50% of RAM and sizes a disk Swap partition during installation. Swap Control manages Zram and optional Zswap, runs stress tests and checks hibernation settings. Compression does not replace physical RAM." xml:space="preserve">
     <value>Zram, daha düşük önceliğe sahip diskteki Swap kullanılmadan önce RAM’deki verileri sıkıştırır. AnduinOS, LZ4 Zram’ı RAM’in %50’si olacak şekilde yapılandırır ve kurulum sırasında disk Swap bölümünün boyutunu belirler. Swap Control, Zram’ı ve isteğe bağlı Zswap’ı yönetir, stres testleri çalıştırır ve hazırda bekletme ayarlarını denetler. Sıkıştırma, fiziksel RAM’in yerini tutmaz.</value>
   </data>
@@ -764,6 +899,12 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   </data>
   <data name="initramfs-tools and Casper" xml:space="preserve">
     <value>initramfs-tools ve Casper</value>
+  </data>
+  <data name="systemd-oomd by default; no uresourced" xml:space="preserve">
+    <value>Varsayılan olarak systemd-oomd; uresourced yok</value>
+  </data>
+  <data name="uresourced not included by default" xml:space="preserve">
+    <value>uresourced varsayılan olarak dahil edilmez</value>
   </data>
 
 </root>
