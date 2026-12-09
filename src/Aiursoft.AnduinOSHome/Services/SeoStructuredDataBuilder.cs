@@ -204,7 +204,7 @@ public static class SeoStructuredDataBuilder
                 Obj(
                     ("@type", "TechArticle"),
                     ("headline", "Under the Hood — Engineering Transparency in AnduinOS 2"),
-                    ("description", "How AnduinOS 2 is engineered underneath: ground-up GTK4 native installer, zero Snap, Dracut live boot, desktop responsiveness protection, Secure Boot & LUKS2 architecture, zero first-party OS telemetry, Mozilla-reviewed Firefox packaging, and public OSS.md package manifests."),
+                    ("description", "How AnduinOS 2 is engineered underneath: native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut installed & live boot, declarative GTK4 native installer, dual-FS Btrfs rollback & file history, uresourced & Swap Control, graphical Driver Center, Edge AI, zero Snap + Flatpak, declarative Apkg builds, Secure Boot & LUKS2, zero first-party OS telemetry, Mozilla-reviewed Firefox packaging, and public OSS.md manifests."),
                     ("url", $"{PublicBaseUrl}/under-the-hood"),
                     ("image", $"{PublicBaseUrl}/images/showcase/installer-welcome.png"),
                     ("author", IdRef(OrganizationId)),

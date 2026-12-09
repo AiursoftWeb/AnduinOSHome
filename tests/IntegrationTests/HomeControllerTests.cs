@@ -539,6 +539,19 @@ public class HomeControllerTests : TestBase
         Assert.Contains("js/showcase.js", html, StringComparison.Ordinal);
         Assert.Contains("data-sc-drawer", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"firefox\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"arm64\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"wayland-hdr\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"swap\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"drivers\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"factory-reset\"", html, StringComparison.Ordinal);
+        Assert.Contains("ARM64", decoded, StringComparison.Ordinal);
+        Assert.Contains("HDR", decoded, StringComparison.Ordinal);
+        Assert.Contains("VRR", decoded, StringComparison.Ordinal);
+        Assert.Contains("Swap Control", decoded, StringComparison.Ordinal);
+        Assert.Contains("Driver Center", decoded, StringComparison.Ordinal);
+        Assert.Contains("Flatpak", decoded, StringComparison.Ordinal);
+        Assert.Contains("Factory Reset", decoded, StringComparison.Ordinal);
+        Assert.Contains("anduinos-why-ai", decoded, StringComparison.Ordinal);
         Assert.Contains("GTK4", decoded, StringComparison.Ordinal);
         Assert.Contains("Zero Snap", decoded, StringComparison.Ordinal);
         Assert.Contains("Dracut", decoded, StringComparison.Ordinal);
@@ -559,6 +572,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/firefox-anduinos", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/Apkg", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-swapcontrol-gtk/ARCHITECTURE.md", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-dracut-migration", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Official Mozilla Firefox brand authorization", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("kernel signing", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("ZRAM multi-compression", decoded, StringComparison.Ordinal);
