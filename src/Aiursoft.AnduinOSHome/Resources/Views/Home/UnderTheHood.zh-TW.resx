@@ -27,6 +27,12 @@
   <data name="20 Engineering Decisions" xml:space="preserve">
     <value>20 項工程決策</value>
   </data>
+  <data name="22 Engineering Decisions" xml:space="preserve">
+    <value>22 項工程決策</value>
+  </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>30 天檢查和驗證（50 MiB/s 上限，電池供電時暫停）、磁碟健康狀態與備份限制。</value>
+  </data>
   <data name="50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control &amp; hibernation check." xml:space="preserve">
     <value>50% LZ4 ZRAM + 自動調整大小的磁碟 Swap 分割區 + GTK4 Swap 控制與休眠檢查。</value>
   </data>
@@ -69,11 +75,17 @@
   <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
     <value>AnduinOS 快照管理員總覽，顯示系統與個人檔案快照</value>
   </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>AnduinOS 快照管理員排程快照保留設定</value>
+  </data>
   <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
     <value>AnduinOS 全面採用 Wayland 搭配 GNOME 50——帶來 HDR 顯示支援與 HDR 螢幕分享、更新的色彩管理、針對高更新率顯示器的可變更新率（VRR）以實現流暢體驗，以及針對 HiDPI 顯示器的最佳化分數縮放。傳統 X11 應用程式可透過 XWayland 無縫繼續執行。</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS 是由 AIURSOFT LIMITED（香港特別行政區）維護的獨立開源專案，與 Canonical、Mozilla、Microsoft、NVIDIA、GNOME、Docker、Google 或其他具名第三方組織均無隸屬、贊助或背書關係。Ubuntu、Firefox、Linux、GNOME、NVIDIA、Docker、Intel、AMD、Microsoft、Flatpak 及其他所有第三方名稱與標誌均為其各自所有者的商標。</value>
+  </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS 會定期線上驗證 Btrfs 資料與中繼資料的檢查碼，以及早發現靜默損壞——並在冗餘（Metadata DUP / RAID1）配置上自動修復受損區塊。內建的 S.M.A.R.T. 磁碟健康監控（由 smartmontools 驅動）會顯示磁碟磨損、溫度以及 NVMe/SATA 可靠性計數器，而不會為不支援的欄位偽裝出健康的零值。</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation settings (capacity, resume target, and swapfile offsets)." xml:space="preserve">
     <value>AnduinOS 預先設定 50% RAM 容量的 LZ4 ZRAM，以優先壓縮 RAM 中的記憶體頁面，並由安裝期間自動調整大小的低優先級專用磁碟 Swap 分區作為後備。內建的 GTK4 Swap Control 應用程式可管理 ZRAM 與選用的 Zswap、調整 uresourced 記憶體保護、執行記憶體壓力測試，並驗證休眠設定（容量、復原目標及 swapfile 偏移量）。</value>
@@ -90,6 +102,9 @@
   <data name="Auditable" xml:space="preserve">
     <value>可稽核</value>
   </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>自動 Btrfs 快照於 DPKG 更新前；@root 回滾保留 @home 完整。</value>
+  </data>
   <data name="Auto Swap, ZRAM &amp; Swap Control" xml:space="preserve">
     <value>自動交換、ZRAM 與交換空間控制</value>
   </data>
@@ -105,6 +120,12 @@
   <data name="Automatic 30-day online Btrfs Scrub (50 MiB/s cap, pauses on battery, heals DUP/RAID1) + built-in S.M.A.R.T. Disk Health." xml:space="preserve">
     <value>自動 30 天線上 Btrfs Scrub（50 MiB/s 上限、使用電池時暫停、修復 DUP/RAID1）+ 內建 S.M.A.R.T. 磁碟健康狀態。</value>
   </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>電池安全</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>在 APT 安裝或升級系統套件之前——以及依您所選擇的排程——AnduinOS 會立即執行低開銷的 Btrfs 複製時寫入（copy-on-write）快照。您的作業系統位於 @root，而個人檔案則位於 @home，因此桌面回滾（會先進行安全快照）會在重新啟動後還原作業系統，且不會影響文件、照片或桌面檔案。</value>
+  </data>
   <data name="Boundaries" xml:space="preserve">
     <value>邊界</value>
   </data>
@@ -117,11 +138,20 @@
   <data name="Btrfs Default + ext4 Dual-FS" xml:space="preserve">
     <value>預設 Btrfs + ext4 雙檔案系統</value>
   </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub、S.M.A.R.T. 磁碟健康狀態與真實限制</value>
+  </data>
   <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
     <value>預設使用 Btrfs，ext4 為一級選項</value>
   </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Btrfs 快照與新作業系統原廠重設需要預設的 Btrfs 安裝（若根目錄為 ext4、XFS 或 F2FS，恢復環境僅顯示唯讀的系統資訊與重新啟動，且無快照回滾功能）。快照仍位於同一顆磁碟上——請務必為無法取代的檔案保留獨立的離機備份。</value>
+  </data>
   <data name="Btrfs snapshots, online integrity scrub, and Pro&apos;s independent Recovery Environment." xml:space="preserve">
     <value>Btrfs 快照、線上完整性檢查，以及 Pro 版的獨立恢復環境。</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>內建 40 GiB 可用空間下限（可設定），當磁碟空間吃緊時會暫停新的排程快照——同時保持保留期清理功能運作，且絕不阻擋手動、封裝前或已釘選的新作業系統快照。</value>
   </data>
   <data name="Built-in Factory Reset" xml:space="preserve">
     <value>內建恢復出廠設定</value>
@@ -141,6 +171,9 @@
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>在控制面板、外觀、驅動程式中心、安全開機工具組、交換空間控制與快照管理器之間共用一致的 GTK4 + libadwaita 設計。</value>
   </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>週期 + 30 天初始寬限期</value>
+  </data>
   <data name="Declarative .aosproj files + MIT-licensed Apkg toolchain + public GPLv3 ISO builder." xml:space="preserve">
     <value>宣告式 .aosproj 檔案 + MIT 授權的 Apkg 工具鏈 + 公開的 GPLv3 ISO 建置器。</value>
   </data>
@@ -159,8 +192,14 @@
   <data name="Default Btrfs" xml:space="preserve">
     <value>預設 Btrfs</value>
   </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>預設 I/O 上限（10–500）</value>
+  </data>
   <data name="Default cgroups v2 MemoryMin reservation" xml:space="preserve">
     <value>預設 cgroups v2 MemoryMin 保留</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>延遲並恢復檢查點</value>
   </data>
   <data name="Desktop Responsiveness (uresourced)" xml:space="preserve">
     <value>桌面響應性（uresourced）</value>
@@ -197,6 +236,9 @@
   </data>
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu&apos;s officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
     <value>每個 ISO 映像檔皆發布 SHA-256 校驗和，且每個 AnduinOS 套件皆經 APT 簽署並驗證。在新的 2.0.5+ Resolute 安裝環境中（Live USB 透過 Ubuntu 官方簽署的開機載入器啟動），Secure Boot 鏈結為：上游 Microsoft 簽署的 Ubuntu shim → 本地 MOK 簽署的 AnduinOS GRUB（sbsign，於引導式一次性 MOK 註冊後）→ 官方簽署的 Ubuntu 核心（本地 DKMS 模組透過同一個 MOK 簽署），並由我們在 AMD64 和 ARM64 上的 GTK4 Secure Boot Toolkit 支援。對於選配的 AnduinOS 2 Pro（開發中，尚未可供購買），GRUB 亦設計為在啟動恢復環境前，使用 OpenPGP（SHA256SUMS.sig）驗證該環境。</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>.Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal. 還原出廠設定與刪除快照歷史屬於復原功能，並非用於裝置報廢的加密資料抹除。</value>
   </data>
   <data name="Factory reset requires the original Btrfs baseline snapshots (not available on ext4). It is a system-recovery tool, not cryptographic data erasure for selling or disposing of a device." xml:space="preserve">
     <value>原廠重設需要原始的 Btrfs 基準快照（ext4 不支援）。這是一款系統還原工具，並非用於出售或處置裝置時的加密資料抹除。</value>
@@ -257,6 +299,9 @@
   </data>
   <data name="Honest engineering boundaries." xml:space="preserve">
     <value>誠實的工程界線。</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>重要工程限制</value>
   </data>
   <data name="In Ubuntu 26.04, installed systems default to Dracut while the upstream Live installation image uses initramfs-tools and Casper. AnduinOS uses Dracut across both environments: Dracut&apos;s dmsquash-live plus our custom anduinos-live-layers module handles Live boot, temporary or persistent writable USB layers, and USB layout repair, while anduinos-dracut-migration blocks incompatible initramfs-tools, casper, and finalrd packages." xml:space="preserve">
     <value>在 Ubuntu 26.04 中，已安裝系統預設使用 Dracut，而上游 Live 安裝映像檔則使用 initramfs-tools 和 Casper。AnduinOS 在兩種環境中皆使用 Dracut：Dracut 的 dmsquash-live 加上我們自訂的 anduinos-live-layers 模組負責處理 Live 啟動、暫存或持久可寫 USB 圖層，以及 USB 佈局修復；而 anduinos-dracut-migration 則會封鎖不相容的 initramfs-tools、casper 和 finalrd 套件。</value>
@@ -330,6 +375,9 @@
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>一條指令安裝的本地 LLM（anduinos-why-ai）、原生 KVM + Docker，以及真正的 SSH/CLI Linux。</value>
   </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>線上 Scrub、S.M.A.R.T. 與限制</value>
+  </data>
   <data name="Open Pipeline" xml:space="preserve">
     <value>開放式管線</value>
   </data>
@@ -354,8 +402,17 @@
   <data name="Pinned New OS baseline restores a clean OS on reboot—no USB stick, personal files kept." xml:space="preserve">
     <value>固定的新 OS 基準可在重啟後還原乾淨的系統——無需 USB 隨身碟，個人檔案得以保留。</value>
   </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>固定的新 OS 原廠基準線：在全新的 Btrfs 安裝中為 @root 和 @home 兩者擷取，並排除於自動清理之外；原廠重設預設保留 @home。</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>已釘選的快照（包括您的新 OS 原廠基準與手動里程碑）將受到保護，免於自動修剪。</value>
+  </data>
   <data name="Platform &amp; Display" xml:space="preserve">
     <value>平台與顯示</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>更新前快照與 @home 分割</value>
   </data>
   <data name="Preinstalled Snap or first-party OS telemetry" xml:space="preserve">
     <value>預先安裝的 Snap 或第一方 OS 遙測</value>
@@ -387,6 +444,9 @@
   <data name="Read-only disk inspection until your final explicit confirmation; backed by 900+ automated tests." xml:space="preserve">
     <value>唯讀磁碟檢查，直到您最終明確確認為止；由 900 多項自動化測試支援。</value>
   </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+    <value>唯讀單檔救援：可直接從磁碟快照管理員或 Nautilus（「檢視檔案歷史…」）瀏覽 @home 的过往快照，無需重新啟動。</value>
+  </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via AT-SPI/QMP, with public reports." xml:space="preserve">
     <value>在 QEMU 中啟動真實的 AMD64 與 ARM64 ISO，透過 AT-SPI/QMP 進行安裝，並提供公開報告。</value>
   </data>
@@ -396,11 +456,20 @@
   <data name="Resource reservation keeps the desktop responsive longer under heavy load, but does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>資源保留可讓桌面在高負載下保持更長時間的響應性，但無法增加實體記憶體，也無法阻止極端工作負載觸及記憶體不足限制。</value>
   </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>保留策略與 40 GiB 下限</value>
+  </data>
   <data name="Reversible Updates &amp; File History" xml:space="preserve">
     <value>可還原的更新與檔案歷史</value>
   </data>
   <data name="Roll back updates on reboot &amp; browse file history live" xml:space="preserve">
     <value>重新啟動時還原更新並即時瀏覽檔案歷史</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>排程的系統與主目錄策略彼此獨立（1–24 小時新穎度），並將歷史記錄整理為明確的時間區間（近期、每日、每週、每月、每年）。</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>排程快照，具備智慧型時間區間保留機制與可用空間保護。</value>
   </data>
   <data name="Secure Boot &amp; LUKS2" xml:space="preserve">
     <value>Secure Boot 與 LUKS2</value>
@@ -419,6 +488,9 @@
   </data>
   <data name="See how updates stay reversible." xml:space="preserve">
     <value>看看更新如何保持可逆。</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>智慧時間分桶保留策略與 40 GiB 下限</value>
   </data>
   <data name="Smart time-bucket retention + configurable 40 GiB free-space floor skips new scheduled snapshots when space is low while keeping pinned milestones safe." xml:space="preserve">
     <value>智慧時間桶保留策略＋可配置的 40 GiB 剩餘空間下限，當空間不足時會跳過新的排程快照，同時確保已固定的里程碑安全無虞。</value>
@@ -449,6 +521,9 @@
   </data>
   <data name="Tiered memory compression, auto-sized Swap &amp; GUI diagnostics" xml:space="preserve">
     <value>分層記憶體壓縮、自動調整大小的 Swap 與 GUI 診斷</value>
+  </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>時間區間清理；略過小於 40 GiB 的新排程快照。</value>
   </data>
   <data name="Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port." xml:space="preserve">
     <value>適時的 Ubuntu 安全性修補程式與廣泛的硬體／軟體相容性，無需等待自訂核心移植。</value>
@@ -536,82 +611,6 @@
   </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>透過 APT Pin-Priority -10 封鎖 snapd；系統使用原生 APT，應用程式使用沙箱化的 Flatpak（Flathub）。</value>
-  </data>
-
-  <data name="22 Engineering Decisions" xml:space="preserve">
-    <value>22 項工程決策</value>
-  </data>
-  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
-    <value>30 天檢查和驗證（50 MiB/s 上限，電池供電時暫停）、磁碟健康狀態與備份限制。</value>
-  </data>
-  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
-    <value>AnduinOS 快照管理員排程快照保留設定</value>
-  </data>
-  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
-    <value>AnduinOS 會定期線上驗證 Btrfs 資料與中繼資料的檢查碼，以及早發現靜默損壞——並在冗餘（Metadata DUP / RAID1）配置上自動修復受損區塊。內建的 S.M.A.R.T. 磁碟健康監控（由 smartmontools 驅動）會顯示磁碟磨損、溫度以及 NVMe/SATA 可靠性計數器，而不會為不支援的欄位偽裝出健康的零值。</value>
-  </data>
-  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
-    <value>自動 Btrfs 快照於 DPKG 更新前；@root 回滾保留 @home 完整。</value>
-  </data>
-  <data name="Battery-safe" xml:space="preserve">
-    <value>電池安全</value>
-  </data>
-  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>在 APT 安裝或升級系統套件之前——以及依您所選擇的排程——AnduinOS 會立即執行低開銷的 Btrfs 複製時寫入（copy-on-write）快照。您的作業系統位於 @root，而個人檔案則位於 @home，因此桌面回滾（會先進行安全快照）會在重新啟動後還原作業系統，且不會影響文件、照片或桌面檔案。</value>
-  </data>
-  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
-    <value>Btrfs Scrub、S.M.A.R.T. 磁碟健康狀態與真實限制</value>
-  </data>
-  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
-    <value>Btrfs 快照與新作業系統原廠重設需要預設的 Btrfs 安裝（若根目錄為 ext4、XFS 或 F2FS，恢復環境僅顯示唯讀的系統資訊與重新啟動，且無快照回滾功能）。快照仍位於同一顆磁碟上——請務必為無法取代的檔案保留獨立的離機備份。</value>
-  </data>
-  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
-    <value>內建 40 GiB 可用空間下限（可設定），當磁碟空間吃緊時會暫停新的排程快照——同時保持保留期清理功能運作，且絕不阻擋手動、封裝前或已釘選的新作業系統快照。</value>
-  </data>
-  <data name="Cycle + 30-day initial grace" xml:space="preserve">
-    <value>週期 + 30 天初始寬限期</value>
-  </data>
-  <data name="Default I/O cap (10–500)" xml:space="preserve">
-    <value>預設 I/O 上限（10–500）</value>
-  </data>
-  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
-    <value>延遲並恢復檢查點</value>
-  </data>
-  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
-    <value>.Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal. 還原出廠設定與刪除快照歷史屬於復原功能，並非用於裝置報廢的加密資料抹除。</value>
-  </data>
-  <data name="Important engineering boundaries" xml:space="preserve">
-    <value>重要工程限制</value>
-  </data>
-  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
-    <value>線上 Scrub、S.M.A.R.T. 與限制</value>
-  </data>
-  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
-    <value>固定的新 OS 原廠基準線：在全新的 Btrfs 安裝中為 @root 和 @home 兩者擷取，並排除於自動清理之外；原廠重設預設保留 @home。</value>
-  </data>
-  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
-    <value>已釘選的快照（包括您的新 OS 原廠基準與手動里程碑）將受到保護，免於自動修剪。</value>
-  </data>
-  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
-    <value>更新前快照與 @home 分割</value>
-  </data>
-  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
-    <value>唯讀單檔救援：可直接從磁碟快照管理員或 Nautilus（「檢視檔案歷史…」）瀏覽 @home 的过往快照，無需重新啟動。</value>
-  </data>
-  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
-    <value>保留策略與 40 GiB 下限</value>
-  </data>
-  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
-    <value>排程的系統與主目錄策略彼此獨立（1–24 小時新穎度），並將歷史記錄整理為明確的時間區間（近期、每日、每週、每月、每年）。</value>
-  </data>
-  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
-    <value>排程快照，具備智慧型時間區間保留機制與可用空間保護。</value>
-  </data>
-  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
-    <value>智慧時間分桶保留策略與 40 GiB 下限</value>
-  </data>
-  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
-    <value>時間區間清理；略過小於 40 GiB 的新排程快照。</value>
   </data>
 
 </root>

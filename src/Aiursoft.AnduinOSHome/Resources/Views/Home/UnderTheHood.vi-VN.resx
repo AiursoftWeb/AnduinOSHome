@@ -27,6 +27,12 @@
   <data name="20 Engineering Decisions" xml:space="preserve">
     <value>20 Quyết định kỹ thuật</value>
   </data>
+  <data name="22 Engineering Decisions" xml:space="preserve">
+    <value>22 Quyết định kỹ thuật</value>
+  </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>Kiểm tra checksum 30 ngày (giới hạn 50 MiB/s, tạm dừng khi dùng pin), sức khỏe ổ đĩa &amp; giới hạn sao lưu.</value>
+  </data>
   <data name="50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control &amp; hibernation check." xml:space="preserve">
     <value>50% LZ4 ZRAM + phân vùng Swap đĩa tự động kích thước + Kiểm soát Swap GTK4 &amp; kiểm tra ngủ đông.</value>
   </data>
@@ -69,11 +75,17 @@
   <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
     <value>Tổng quan Trình quản lý Snapshot AnduinOS hiển thị các snapshot tệp hệ thống và cá nhân</value>
   </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>Cài đặt lưu giữ ảnh chụp nhanh theo lịch trình của Trình quản lý Ảnh chụp nhanh AnduinOS</value>
+  </data>
   <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
     <value>AnduinOS tập trung hoàn toàn vào Wayland với GNOME 50—mang đến hỗ trợ hiển thị HDR và chia sẻ màn hình HDR, quản lý màu được cập nhật, tốc độ làm mới thay đổi (VRR) cho các màn hình tần số quét cao mượt mà, và thu phóng phân số được tối ưu cho các màn hình HiDPI. Các ứng dụng X11 cũ vẫn tiếp tục chạy liền mạch thông qua XWayland.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS là một dự án mã nguồn mở độc lập do AIURSOFT LIMITED (Đặc khu Hành chính Hồng Kông) duy trì và không có mối quan hệ liên kết, tài trợ hay được bảo trợ bởi Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google hay bất kỳ bên thứ ba nào khác được nêu tên. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak và tất cả các tên gọi và nhãn hiệu của bên thứ ba khác đều là nhãn hiệu của các chủ sở hữu tương ứng.</value>
+  </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS định kỳ xác minh các mã kiểm tra (checksum) dữ liệu và siêu dữ liệu Btrfs trực tuyến để phát hiện sớm sự hỏng hóc âm thầm—và tự động tự sửa chữa các khối bị hỏng trên các hồ sơ dự phòng (Metadata DUP / RAID1). Tính năng Sức khỏe Ổ đĩa S.M.A.R.T. tích hợp (do smartmontools cung cấp) hiển thị mức hao mòn, nhiệt độ và bộ đếm độ tin cậy NVMe/SATA của ổ đĩa mà không giả lập các con số không lành mạnh cho các trường không được hỗ trợ.</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation settings (capacity, resume target, and swapfile offsets)." xml:space="preserve">
     <value>AnduinOS được cấu hình sẵn LZ4 ZRAM ở mức 50% dung lượng RAM để nén các trang bộ nhớ trong RAM trước, với sự hỗ trợ của một phân vùng Swap trên ổ đĩa riêng có mức ưu tiên thấp hơn, được tự động điều chỉnh kích thước trong quá trình cài đặt. Ứng dụng Swap Control tích hợp sẵn dựa trên GTK4 quản lý ZRAM và Zswap tùy chọn, tinh chỉnh cơ chế bảo vệ bộ nhớ của uresourced, chạy các bài kiểm tra tải bộ nhớ và xác minh cài đặt hibernation (dung lượng, đích khởi động lại và độ lệch tệp swap).</value>
@@ -90,6 +102,9 @@
   <data name="Auditable" xml:space="preserve">
     <value>Có thể kiểm toán</value>
   </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>Tự động tạo bản chụp Btrfs trước khi cập nhật DPKG; hoàn tác @root giữ nguyên @home.</value>
+  </data>
   <data name="Auto Swap, ZRAM &amp; Swap Control" xml:space="preserve">
     <value>Tự động Swap, ZRAM &amp; Kiểm soát Swap</value>
   </data>
@@ -105,6 +120,12 @@
   <data name="Automatic 30-day online Btrfs Scrub (50 MiB/s cap, pauses on battery, heals DUP/RAID1) + built-in S.M.A.R.T. Disk Health." xml:space="preserve">
     <value>Scrub trực tuyến Btrfs tự động 30 ngày (giới hạn 50 MiB/s, tạm dừng khi dùng pin, tự sửa lỗi DUP/RAID1) + tính năng Sức khỏe ổ đĩa S.M.A.R.T. tích hợp.</value>
   </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>An toàn cho pin</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>Trước khi APT cài đặt hoặc nâng cấp các gói hệ thống—and theo lịch trình bạn chọn—AnduinOS tạo một bản chụp Btrfs copy-on-write tức thời, ít tốn kém. Hệ điều hành của bạn nằm trong @root trong khi các tệp cá nhân nằm trong @home, vì vậy việc hoàn tác trên desktop (tạo bản chụp an toàn trước) sẽ khôi phục hệ điều hành khi khởi động lại mà không chạm đến tài liệu, ảnh hay tệp trên desktop.</value>
+  </data>
   <data name="Boundaries" xml:space="preserve">
     <value>Giới hạn</value>
   </data>
@@ -117,11 +138,20 @@
   <data name="Btrfs Default + ext4 Dual-FS" xml:space="preserve">
     <value>Btrfs Mặc định + ext4 Dual-FS</value>
   </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub, S.M.A.R.T. Sức khỏe ổ đĩa &amp; Giới hạn trung thực</value>
+  </data>
   <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
     <value>Mặc định Btrfs, ext4 là tùy chọn hàng đầu</value>
   </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Ảnh chụp nhanh Btrfs và đặt lại về mặc định hệ điều hành mới yêu cầu cài đặt Btrfs mặc định (trên các bộ gốc ext4, XFS hoặc F2FS, Môi trường Khôi phục chỉ hiển thị Thông tin Hệ thống chỉ đọc và Khởi động lại mà không có hoàn tác ảnh chụp nhanh). Các ảnh chụp nhanh vẫn nằm trên cùng một ổ đĩa—luôn giữ các bản sao lưu độc lập ngoài thiết bị cho các tệp không thể thay thế.</value>
+  </data>
   <data name="Btrfs snapshots, online integrity scrub, and Pro&apos;s independent Recovery Environment." xml:space="preserve">
     <value>Ảnh chụp nhanh Btrfs, kiểm tra tính toàn vẹn trực tuyến và Môi trường Khôi phục độc lập của bản Pro.</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>Ngưỡng dung lượng trống 40 GiB tích hợp (có thể cấu hình) sẽ tạm dừng các bản sao lưu có lịch mới khi không gian đĩa sắp hết—đồng thời vẫn duy trì hoạt động dọn dẹp theo chính sách giữ và không bao giờ chặn các bản sao lưu thủ công, trước khi cài gói, hoặc bản sao lưu OS mới được ghim.</value>
   </data>
   <data name="Built-in Factory Reset" xml:space="preserve">
     <value>Khôi phục về mặc định nhà sản xuất tích hợp</value>
@@ -141,6 +171,9 @@
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>Thiết kế GTK4 + libadwaita nhất quán được chia sẻ trên Bảng điều khiển, Giao diện, Trung tâm trình điều khiển, Bộ công cụ Khởi động an toàn, Kiểm soát Swap và Trình quản lý Bản sao lưu.</value>
   </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>Chu kỳ + 30 ngày ân hạn ban đầu</value>
+  </data>
   <data name="Declarative .aosproj files + MIT-licensed Apkg toolchain + public GPLv3 ISO builder." xml:space="preserve">
     <value>Tệp .aosproj khai báo + Chuỗi công cụ Apkg được cấp phép MIT + Trình xây dựng ISO GPLv3 công khai.</value>
   </data>
@@ -159,8 +192,14 @@
   <data name="Default Btrfs" xml:space="preserve">
     <value>Btrfs mặc định</value>
   </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>Giới hạn I/O mặc định (10–500)</value>
+  </data>
   <data name="Default cgroups v2 MemoryMin reservation" xml:space="preserve">
     <value>Dự trữ MemoryMin mặc định của cgroups v2</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>Tạm hoãn &amp; tiếp tục điểm kiểm tra</value>
   </data>
   <data name="Desktop Responsiveness (uresourced)" xml:space="preserve">
     <value>Độ phản hồi của màn hình máy tính (uresourced)</value>
@@ -197,6 +236,9 @@
   </data>
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu&apos;s officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
     <value>Mọi ISO đều công bố các giá trị băm SHA-256 và mọi gói AnduinOS đều được ký và xác minh bởi APT. Trên các cài đặt Resolute mới từ phiên bản 2.0.5 trở lên (trong khi USB Live khởi động thông qua các trình khởi động được ký chính thức của Ubuntu), Secure Boot kết nối shim Ubuntu được ký bởi Microsoft từ nguồn gốc → GRUB AnduinOS được ký MOK cục bộ (sbsign, sau khi đăng ký MOK một lần có hướng dẫn) → các nhân Ubuntu được ký chính thức (kèm các mô-đun DKMS cục bộ được ký thông qua cùng một MOK), được hỗ trợ bởi Bộ công cụ Secure Boot GTK4 của chúng tôi trên AMD64 và ARM64. Đối với AnduinOS 2 Pro tùy chọn (đang trong quá trình phát triển, chưa có sẵn để mua), GRUB cũng được thiết kế để xác minh Môi trường Khôi phục bằng OpenPGP (SHA256SUMS.sig) trước khi khởi động nó.</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>Đặt lại về mặc định nhà sản xuất và xóa lịch sử bản sao lưu là các tính năng phục hồi, không phải xóa dữ liệu bằng mật mã để xử lý thiết bị.</value>
   </data>
   <data name="Factory reset requires the original Btrfs baseline snapshots (not available on ext4). It is a system-recovery tool, not cryptographic data erasure for selling or disposing of a device." xml:space="preserve">
     <value>Khôi phục về mặc định nhà sản xuất yêu cầu các bản sao lưu gốc của Btrfs (không có sẵn trên ext4). Đây là công cụ phục hồi hệ thống, không phải công cụ xóa dữ liệu bằng mật mã để bán hoặc thanh lý thiết bị.</value>
@@ -257,6 +299,9 @@
   </data>
   <data name="Honest engineering boundaries." xml:space="preserve">
     <value>Những giới hạn kỹ thuật trung thực.</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>Các ranh giới kỹ thuật quan trọng</value>
   </data>
   <data name="In Ubuntu 26.04, installed systems default to Dracut while the upstream Live installation image uses initramfs-tools and Casper. AnduinOS uses Dracut across both environments: Dracut&apos;s dmsquash-live plus our custom anduinos-live-layers module handles Live boot, temporary or persistent writable USB layers, and USB layout repair, while anduinos-dracut-migration blocks incompatible initramfs-tools, casper, and finalrd packages." xml:space="preserve">
     <value>Trên Ubuntu 26.04, các hệ thống đã cài đặt mặc định sử dụng Dracut, trong khi hình ảnh cài đặt Live từ nguồn gốc sử dụng initramfs-tools và Casper. AnduinOS sử dụng Dracut ở cả hai môi trường: dmsquash-live của Dracut cùng với module tùy chỉnh anduinos-live-layers của chúng tôi xử lý khởi động Live, các lớp ghi USB tạm thời hoặc vĩnh viễn, và sửa chữa bố cục USB, trong khi anduinos-dracut-migration chặn các gói initramfs-tools, casper và finalrd không tương thích.</value>
@@ -330,6 +375,9 @@
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>LLM cục bộ một lệnh (anduinos-why-ai), KVM + Docker bản địa, và Linux SSH/CLI thực thụ.</value>
   </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>Kiểm tra trực tuyến, S.M.A.R.T. &amp; Giới hạn</value>
+  </data>
   <data name="Open Pipeline" xml:space="preserve">
     <value>Quy trình mở</value>
   </data>
@@ -354,8 +402,17 @@
   <data name="Pinned New OS baseline restores a clean OS on reboot—no USB stick, personal files kept." xml:space="preserve">
     <value>Nền tảng hệ điều hành mới được ghim khôi phục hệ điều hành sạch sẽ khi khởi động lại—không cần USB, giữ nguyên các tệp cá nhân.</value>
   </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>Điểm chuẩn gốc hệ điều hành mới được ghim: chụp tại các cài đặt Btrfs mới cho cả @root và @home, được loại trừ khỏi quá trình dọn dẹp tự động; đặt lại về trạng thái gốc sẽ giữ nguyên @home theo mặc định.</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>Các bản chụp được ghim—including baseline gốc của hệ điều hành mới và các mốc thủ công của bạn—được bảo vệ khỏi việc cắt giảm tự động.</value>
+  </data>
   <data name="Platform &amp; Display" xml:space="preserve">
     <value>Nền tảng &amp; Màn hình</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>Ảnh chụp trước khi cập nhật &amp; Tách @home</value>
   </data>
   <data name="Preinstalled Snap or first-party OS telemetry" xml:space="preserve">
     <value>Snap cài sẵn hoặc thông tin đo lường hệ điều hành của bên thứ nhất</value>
@@ -387,6 +444,9 @@
   <data name="Read-only disk inspection until your final explicit confirmation; backed by 900+ automated tests." xml:space="preserve">
     <value>Kiểm tra ổ đĩa chỉ đọc cho đến khi bạn xác nhận rõ ràng lần cuối; được hỗ trợ bởi hơn 900 bài kiểm tra tự động.</value>
   </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+    <value>Khôi phục tệp đơn chỉ đọc: duyệt các bản chụp @home trước đó trực tiếp từ Disk Snapshots Manager hoặc Nautilus (&apos;Xem Lịch Sử Tệp…&apos;) mà không cần khởi động lại.</value>
+  </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via AT-SPI/QMP, with public reports." xml:space="preserve">
     <value>Các ISO AMD64 &amp; ARM64 thực tế được khởi động trong QEMU, cài đặt qua AT-SPI/QMP, kèm báo cáo công khai.</value>
   </data>
@@ -396,11 +456,20 @@
   <data name="Resource reservation keeps the desktop responsive longer under heavy load, but does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>Dự trữ tài nguyên giúp desktop phản hồi nhanh lâu hơn dưới tải nặng, nhưng không thêm RAM vật lý hay ngăn các tác vụ cực đoan chạm đến giới hạn hết bộ nhớ.</value>
   </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>Giữ dữ liệu &amp; Ngưỡng 40 GiB</value>
+  </data>
   <data name="Reversible Updates &amp; File History" xml:space="preserve">
     <value>Cập nhật có thể đảo ngược &amp; Lịch sử tệp</value>
   </data>
   <data name="Roll back updates on reboot &amp; browse file history live" xml:space="preserve">
     <value>Hoàn tác bản cập nhật khi khởi động lại &amp; xem lịch sử tệp trực tiếp</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>Chính sách System và Home được lên lịch là độc lập (tần suất mới 1–24 giờ) và tổ chức lịch sử thành các thùng thời gian rõ ràng (gần đây, hàng ngày, hàng tuần, hàng tháng, hàng năm).</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>Ảnh chụp màn hình được lên lịch với chính sách lưu trữ theo cụm thời gian thông minh và bảo vệ dung lượng trống.</value>
   </data>
   <data name="Secure Boot &amp; LUKS2" xml:space="preserve">
     <value>Secure Boot &amp; LUKS2</value>
@@ -419,6 +488,9 @@
   </data>
   <data name="See how updates stay reversible." xml:space="preserve">
     <value>Xem cách các bản cập nhật luôn có thể hoàn tác.</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>Lưu giữ thông minh theo bucket thời gian &amp; ngưỡng tối thiểu 40 GiB</value>
   </data>
   <data name="Smart time-bucket retention + configurable 40 GiB free-space floor skips new scheduled snapshots when space is low while keeping pinned milestones safe." xml:space="preserve">
     <value>Giữ lại thông minh theo bucket thời gian + ngưỡng dung lượng trống 40 GiB có thể cấu hình sẽ bỏ qua các bản chụp mới theo lịch khi dung lượng thấp, đồng thời giữ an toàn cho các mốc được ghim.</value>
@@ -449,6 +521,9 @@
   </data>
   <data name="Tiered memory compression, auto-sized Swap &amp; GUI diagnostics" xml:space="preserve">
     <value>Nén bộ nhớ phân tầng, Swap tự động điều chỉnh kích thước &amp; chẩn đoán GUI</value>
+  </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>Dọn dẹp theo nhóm thời gian; bỏ qua các bản sao lưu lịch mới dưới 40 GiB.</value>
   </data>
   <data name="Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port." xml:space="preserve">
     <value>Các bản vá bảo mật Ubuntu kịp thời và khả năng tương thích phần cứng/phần mềm rộng rãi mà không cần chờ đợi bản port kernel tùy chỉnh.</value>
@@ -536,82 +611,6 @@
   </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>snapd bị chặn thông qua APT Pin-Priority -10; APT bản địa cho hệ thống, Flatpak (Flathub) được cô lập cho ứng dụng.</value>
-  </data>
-
-  <data name="22 Engineering Decisions" xml:space="preserve">
-    <value>22 Quyết định kỹ thuật</value>
-  </data>
-  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
-    <value>Kiểm tra checksum 30 ngày (giới hạn 50 MiB/s, tạm dừng khi dùng pin), sức khỏe ổ đĩa &amp; giới hạn sao lưu.</value>
-  </data>
-  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
-    <value>Cài đặt lưu giữ ảnh chụp nhanh theo lịch trình của Trình quản lý Ảnh chụp nhanh AnduinOS</value>
-  </data>
-  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
-    <value>AnduinOS định kỳ xác minh các mã kiểm tra (checksum) dữ liệu và siêu dữ liệu Btrfs trực tuyến để phát hiện sớm sự hỏng hóc âm thầm—và tự động tự sửa chữa các khối bị hỏng trên các hồ sơ dự phòng (Metadata DUP / RAID1). Tính năng Sức khỏe Ổ đĩa S.M.A.R.T. tích hợp (do smartmontools cung cấp) hiển thị mức hao mòn, nhiệt độ và bộ đếm độ tin cậy NVMe/SATA của ổ đĩa mà không giả lập các con số không lành mạnh cho các trường không được hỗ trợ.</value>
-  </data>
-  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
-    <value>Tự động tạo bản chụp Btrfs trước khi cập nhật DPKG; hoàn tác @root giữ nguyên @home.</value>
-  </data>
-  <data name="Battery-safe" xml:space="preserve">
-    <value>An toàn cho pin</value>
-  </data>
-  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>Trước khi APT cài đặt hoặc nâng cấp các gói hệ thống—and theo lịch trình bạn chọn—AnduinOS tạo một bản chụp Btrfs copy-on-write tức thời, ít tốn kém. Hệ điều hành của bạn nằm trong @root trong khi các tệp cá nhân nằm trong @home, vì vậy việc hoàn tác trên desktop (tạo bản chụp an toàn trước) sẽ khôi phục hệ điều hành khi khởi động lại mà không chạm đến tài liệu, ảnh hay tệp trên desktop.</value>
-  </data>
-  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
-    <value>Btrfs Scrub, S.M.A.R.T. Sức khỏe ổ đĩa &amp; Giới hạn trung thực</value>
-  </data>
-  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
-    <value>Ảnh chụp nhanh Btrfs và đặt lại về mặc định hệ điều hành mới yêu cầu cài đặt Btrfs mặc định (trên các bộ gốc ext4, XFS hoặc F2FS, Môi trường Khôi phục chỉ hiển thị Thông tin Hệ thống chỉ đọc và Khởi động lại mà không có hoàn tác ảnh chụp nhanh). Các ảnh chụp nhanh vẫn nằm trên cùng một ổ đĩa—luôn giữ các bản sao lưu độc lập ngoài thiết bị cho các tệp không thể thay thế.</value>
-  </data>
-  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
-    <value>Ngưỡng dung lượng trống 40 GiB tích hợp (có thể cấu hình) sẽ tạm dừng các bản sao lưu có lịch mới khi không gian đĩa sắp hết—đồng thời vẫn duy trì hoạt động dọn dẹp theo chính sách giữ và không bao giờ chặn các bản sao lưu thủ công, trước khi cài gói, hoặc bản sao lưu OS mới được ghim.</value>
-  </data>
-  <data name="Cycle + 30-day initial grace" xml:space="preserve">
-    <value>Chu kỳ + 30 ngày ân hạn ban đầu</value>
-  </data>
-  <data name="Default I/O cap (10–500)" xml:space="preserve">
-    <value>Giới hạn I/O mặc định (10–500)</value>
-  </data>
-  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
-    <value>Tạm hoãn &amp; tiếp tục điểm kiểm tra</value>
-  </data>
-  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
-    <value>Đặt lại về mặc định nhà sản xuất và xóa lịch sử bản sao lưu là các tính năng phục hồi, không phải xóa dữ liệu bằng mật mã để xử lý thiết bị.</value>
-  </data>
-  <data name="Important engineering boundaries" xml:space="preserve">
-    <value>Các ranh giới kỹ thuật quan trọng</value>
-  </data>
-  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
-    <value>Kiểm tra trực tuyến, S.M.A.R.T. &amp; Giới hạn</value>
-  </data>
-  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
-    <value>Điểm chuẩn gốc hệ điều hành mới được ghim: chụp tại các cài đặt Btrfs mới cho cả @root và @home, được loại trừ khỏi quá trình dọn dẹp tự động; đặt lại về trạng thái gốc sẽ giữ nguyên @home theo mặc định.</value>
-  </data>
-  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
-    <value>Các bản chụp được ghim—including baseline gốc của hệ điều hành mới và các mốc thủ công của bạn—được bảo vệ khỏi việc cắt giảm tự động.</value>
-  </data>
-  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
-    <value>Ảnh chụp trước khi cập nhật &amp; Tách @home</value>
-  </data>
-  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
-    <value>Khôi phục tệp đơn chỉ đọc: duyệt các bản chụp @home trước đó trực tiếp từ Disk Snapshots Manager hoặc Nautilus ('Xem Lịch Sử Tệp…') mà không cần khởi động lại.</value>
-  </data>
-  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
-    <value>Giữ dữ liệu &amp; Ngưỡng 40 GiB</value>
-  </data>
-  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
-    <value>Chính sách System và Home được lên lịch là độc lập (tần suất mới 1–24 giờ) và tổ chức lịch sử thành các thùng thời gian rõ ràng (gần đây, hàng ngày, hàng tuần, hàng tháng, hàng năm).</value>
-  </data>
-  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
-    <value>Ảnh chụp màn hình được lên lịch với chính sách lưu trữ theo cụm thời gian thông minh và bảo vệ dung lượng trống.</value>
-  </data>
-  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
-    <value>Lưu giữ thông minh theo bucket thời gian &amp; ngưỡng tối thiểu 40 GiB</value>
-  </data>
-  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
-    <value>Dọn dẹp theo nhóm thời gian; bỏ qua các bản sao lưu lịch mới dưới 40 GiB.</value>
   </data>
 
 </root>

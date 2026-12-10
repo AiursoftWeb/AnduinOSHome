@@ -27,6 +27,12 @@
   <data name="20 Engineering Decisions" xml:space="preserve">
     <value>20 Decisiones de ingeniería</value>
   </data>
+  <data name="22 Engineering Decisions" xml:space="preserve">
+    <value>22 Decisiones de ingeniería</value>
+  </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>Verificación de sumas de control de 30 días (límite de 50 MiB/s, se pausa con batería), estado del disco y límites de copia de seguridad.</value>
+  </data>
   <data name="50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control &amp; hibernation check." xml:space="preserve">
     <value>50 % LZ4 ZRAM + partición de Swap en disco de tamaño automático + Control de Swap GTK4 y comprobación de hibernación.</value>
   </data>
@@ -69,11 +75,17 @@
   <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
     <value>Vista general del administrador de instantáneas de AnduinOS, que muestra instantáneas de archivos del sistema y personales</value>
   </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>Configuración de retención de instantáneas programadas del AnduinOS Snapshot Manager</value>
+  </data>
   <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
     <value>AnduinOS se centra por completo en Wayland con GNOME 50, lo que aporta soporte para pantallas HDR y compartición de pantalla HDR, gestión del color actualizada, tasa de refresco variable (VRR) para monitores de alta tasa de refresco fluidos y escalado fraccional optimizado para pantallas HiDPI. Las aplicaciones heredadas de X11 continúan ejecutándose sin problemas a través de XWayland.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS es un proyecto de código abierto independiente mantenido por AIURSOFT LIMITED (Región Administrativa Especial de Hong Kong) y no está afiliado, patrocinado ni respaldado por Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google u otras terceras partes mencionadas. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak y todos los demás nombres y marcas de terceros son marcas comerciales de sus respectivos propietarios.</value>
+  </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS verifica periódicamente en línea las sumas de verificación de datos y metadatos de Btrfs para detectar la corrupción silenciosa a tiempo y repara automáticamente los bloques dañados en perfiles redundantes (Metadata DUP / RAID1). El estado de salud de los discos S.M.A.R.T. integrado (propulsado por smartmontools) muestra el desgaste del disco, la temperatura y los contadores de fiabilidad NVMe/SATA sin falsar ceros sanos para los campos no compatibles.</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation settings (capacity, resume target, and swapfile offsets)." xml:space="preserve">
     <value>AnduinOS preconfigura LZ4 ZRAM al 50 % de la RAM para comprimir primero las páginas de memoria en la RAM, respaldado por una partición de Swap dedicada en disco de menor prioridad, dimensionada automáticamente durante la instalación. La aplicación integrada GTK4 Swap Control gestiona ZRAM y Zswap opcional, ajusta la protección de memoria de uresourced, ejecuta pruebas de estrés de memoria y valida la configuración de hibernación (capacidad, destino de reanudación y desplazamientos del archivo de intercambio).</value>
@@ -90,6 +102,9 @@
   <data name="Auditable" xml:space="preserve">
     <value>Auditable</value>
   </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>Instantánea Btrfs automática antes de las actualizaciones de DPKG; la reversión de @root deja @home intacto.</value>
+  </data>
   <data name="Auto Swap, ZRAM &amp; Swap Control" xml:space="preserve">
     <value>Intercambio automático, ZRAM y control del intercambio</value>
   </data>
@@ -105,6 +120,12 @@
   <data name="Automatic 30-day online Btrfs Scrub (50 MiB/s cap, pauses on battery, heals DUP/RAID1) + built-in S.M.A.R.T. Disk Health." xml:space="preserve">
     <value>Scrub Btrfs en línea automático de 30 días (límite de 50 MiB/s, se pausa en batería, repara DUP/RAID1) + Salud del disco S.M.A.R.T. integrada.</value>
   </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>Seguro para batería</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>Antes de que APT instale o actualice paquetes del sistema, y según el horario que elijas, AnduinOS crea una instantánea Btrfs de copia bajo escritura (copy-on-write) inmediata y con baja sobrecarga. Tu sistema operativo reside en @root, mientras que los archivos personales residen en @home, por lo que la restauración desde el escritorio (que primero crea una instantánea de seguridad) restaura el sistema operativo al reiniciar sin afectar a documentos, fotos ni archivos del escritorio.</value>
+  </data>
   <data name="Boundaries" xml:space="preserve">
     <value>Límites</value>
   </data>
@@ -117,11 +138,20 @@
   <data name="Btrfs Default + ext4 Dual-FS" xml:space="preserve">
     <value>Btrfs predeterminado + ext4 Dual-FS</value>
   </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub, salud del disco S.M.A.R.T. y límites honestos</value>
+  </data>
   <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
     <value>Btrfs por defecto, ext4 como opción de primera clase</value>
   </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Las instantáneas de Btrfs y la restauración de fábrica del nuevo sistema operativo requieren la instalación predeterminada de Btrfs (con raíces ext4, XFS o F2FS, el Entorno de recuperación solo muestra Información del sistema de solo lectura y Reiniciar, sin reversión de instantáneas). Las instantáneas siguen almacenándose en el mismo disco: mantenga siempre copias de seguridad independientes fuera del dispositivo para archivos irremplazables.</value>
+  </data>
   <data name="Btrfs snapshots, online integrity scrub, and Pro&apos;s independent Recovery Environment." xml:space="preserve">
     <value>Instantáneas de Btrfs, verificación de integridad en línea y el entorno de recuperación independiente de Pro.</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>El umbral integrado de 40 GiB de espacio libre (configurable) pausa nuevas instantáneas programadas cuando el espacio en disco se agota, manteniendo activa la limpieza por retención y sin bloquear nunca las instantáneas manuales, previas al empaquetado o ancladas del nuevo sistema operativo.</value>
   </data>
   <data name="Built-in Factory Reset" xml:space="preserve">
     <value>Restablecimiento de fábrica integrado</value>
@@ -141,6 +171,9 @@
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>Diseño GTK4 + libadwaita coherente compartido entre el Panel de control, Apariencia, Centro de controladores, Kit de arranque seguro, Control de swap y Gestor de instantáneas.</value>
   </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>Ciclo + 30 días de gracia inicial</value>
+  </data>
   <data name="Declarative .aosproj files + MIT-licensed Apkg toolchain + public GPLv3 ISO builder." xml:space="preserve">
     <value>Archivos .aosproj declarativos + cadena de herramientas Apkg con licencia MIT + generador de ISO GPLv3 público.</value>
   </data>
@@ -159,8 +192,14 @@
   <data name="Default Btrfs" xml:space="preserve">
     <value>Btrfs predeterminado</value>
   </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>Límite de E/S predeterminado (10–500)</value>
+  </data>
   <data name="Default cgroups v2 MemoryMin reservation" xml:space="preserve">
     <value>Reserva predeterminada de MemoryMin de cgroups v2</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>Pausa y reanuda el punto de control</value>
   </data>
   <data name="Desktop Responsiveness (uresourced)" xml:space="preserve">
     <value>Responsividad del escritorio (uresourced)</value>
@@ -197,6 +236,9 @@
   </data>
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu&apos;s officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
     <value>Cada ISO publica sumas de verificación SHA-256 y cada paquete de AnduinOS está firmado y verificado por APT. En las nuevas instalaciones de Resolute 2.0.5+ (mientras el USB Live se inicia mediante los cargadores de arranque oficialmente firmados por Ubuntu), Secure Boot encadena el shim de Ubuntu firmado por Microsoft → el GRUB de AnduinOS firmado localmente con MOK (sbsign, tras un registro de MOK guiado de una sola vez) → los núcleos de Ubuntu oficialmente firmados (con módulos DKMS locales firmados mediante el mismo MOK), respaldado por nuestro Secure Boot Toolkit de GTK4 en AMD64 y ARM64. Para el AnduinOS 2 Pro opcional (en desarrollo, aún no disponible para la compra), GRUB también está diseñado para verificar el Entorno de Recuperación con OpenPGP (SHA256SUMS.sig) antes de iniciarlo.</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>La restauración de fábrica y la eliminación del historial de instantáneas son funciones de recuperación, no una borrado criptográfico de datos para la disposición del dispositivo.</value>
   </data>
   <data name="Factory reset requires the original Btrfs baseline snapshots (not available on ext4). It is a system-recovery tool, not cryptographic data erasure for selling or disposing of a device." xml:space="preserve">
     <value>La restauración de fábrica requiere las instantáneas de línea base originales de Btrfs (no disponibles en ext4). Es una herramienta de recuperación del sistema, no una borrado criptográfico de datos para vender o desechar un dispositivo.</value>
@@ -257,6 +299,9 @@
   </data>
   <data name="Honest engineering boundaries." xml:space="preserve">
     <value>Límites honestos de la ingeniería.</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>Límites de ingeniería importantes</value>
   </data>
   <data name="In Ubuntu 26.04, installed systems default to Dracut while the upstream Live installation image uses initramfs-tools and Casper. AnduinOS uses Dracut across both environments: Dracut&apos;s dmsquash-live plus our custom anduinos-live-layers module handles Live boot, temporary or persistent writable USB layers, and USB layout repair, while anduinos-dracut-migration blocks incompatible initramfs-tools, casper, and finalrd packages." xml:space="preserve">
     <value>En Ubuntu 26.04, los sistemas instalados utilizan Dracut por defecto, mientras que la imagen de instalación Live de upstream utiliza initramfs-tools y Casper. AnduinOS utiliza Dracut en ambos entornos: dmsquash-live de Dracut junto con nuestro módulo personalizado anduinos-live-layers gestiona la iniciación Live, las capas USB escritas temporales o persistentes y la reparación del esquema USB, mientras que anduinos-dracut-migration bloquea los paquetes incompatibles initramfs-tools, casper y finalrd.</value>
@@ -330,6 +375,9 @@
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>LLM local con un solo comando (anduinos-why-ai), KVM + Docker nativos y Linux real con SSH/CLI.</value>
   </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>Scrub en línea, S.M.A.R.T. y límites</value>
+  </data>
   <data name="Open Pipeline" xml:space="preserve">
     <value>Pipeline abierto</value>
   </data>
@@ -354,8 +402,17 @@
   <data name="Pinned New OS baseline restores a clean OS on reboot—no USB stick, personal files kept." xml:space="preserve">
     <value>La línea base del nuevo SO fijada restaura un sistema operativo limpio al reiniciar: sin USB, se conservan los archivos personales.</value>
   </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>Línea base de fábrica del nuevo SO fijada: capturada en instalaciones nuevas de Btrfs para @root y @home, excluida de la limpieza automática; el restablecimiento de fábrica conserva @home de forma predeterminada.</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>Las instantáneas fijadas, incluida la línea base de fábrica del nuevo sistema operativo y los hitos manuales, están protegidas de la poda automática.</value>
+  </data>
   <data name="Platform &amp; Display" xml:space="preserve">
     <value>Plataforma y pantalla</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>Instantáneas previas a la actualización y separación de @home</value>
   </data>
   <data name="Preinstalled Snap or first-party OS telemetry" xml:space="preserve">
     <value>Snap preinstalado o telemetría del SO de primera parte</value>
@@ -387,6 +444,9 @@
   <data name="Read-only disk inspection until your final explicit confirmation; backed by 900+ automated tests." xml:space="preserve">
     <value>Inspección de disco de solo lectura hasta su confirmación final explícita; respaldada por más de 900 pruebas automatizadas.</value>
   </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+    <value>Rescate de archivo individual de solo lectura: explore las instantáneas anteriores de @home directamente desde Disk Snapshots Manager o Nautilus («Ver historial de archivos…») sin necesidad de reiniciar.</value>
+  </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via AT-SPI/QMP, with public reports." xml:space="preserve">
     <value>ISOs reales de AMD64 y ARM64 iniciadas en QEMU, instaladas mediante AT-SPI/QMP, con informes públicos.</value>
   </data>
@@ -396,11 +456,20 @@
   <data name="Resource reservation keeps the desktop responsive longer under heavy load, but does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>La reserva de recursos mantiene el escritorio más tiempo responsivo bajo cargas intensas, pero no añade RAM física ni impide que las cargas de trabajo extremadas alcancen los límites de memoria insuficiente.</value>
   </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>Retención y umbral de 40 GiB</value>
+  </data>
   <data name="Reversible Updates &amp; File History" xml:space="preserve">
     <value>Actualizaciones reversibles e historial de archivos</value>
   </data>
   <data name="Roll back updates on reboot &amp; browse file history live" xml:space="preserve">
     <value>Revertir actualizaciones al reiniciar y explorar el historial de archivos en tiempo real</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>Las políticas programadas de System y Home son independientes (frescura de 1 a 24 horas) y organizan el historial en intervalos de tiempo explícitos (reciente, diario, semanal, mensual, anual).</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>Instantáneas programadas con retención inteligente por intervalos de tiempo y protección del espacio libre.</value>
   </data>
   <data name="Secure Boot &amp; LUKS2" xml:space="preserve">
     <value>Secure Boot &amp; LUKS2</value>
@@ -419,6 +488,9 @@
   </data>
   <data name="See how updates stay reversible." xml:space="preserve">
     <value>Mira cómo las actualizaciones siguen siendo reversibles.</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>Retención inteligente por intervalos de tiempo y umbral de 40 GiB</value>
   </data>
   <data name="Smart time-bucket retention + configurable 40 GiB free-space floor skips new scheduled snapshots when space is low while keeping pinned milestones safe." xml:space="preserve">
     <value>Retención inteligente por intervalos temporales + umbral configurable de 40 GiB de espacio libre omite las nuevas instantáneas programadas cuando el espacio es bajo, manteniendo a salvo los hitos fijados.</value>
@@ -449,6 +521,9 @@
   </data>
   <data name="Tiered memory compression, auto-sized Swap &amp; GUI diagnostics" xml:space="preserve">
     <value>Compresión de memoria por niveles, Swap de tamaño automático y diagnóstico por GUI</value>
+  </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>Limpieza por intervalos temporales; omite nuevas instantáneas programadas inferiores a 40 GiB.</value>
   </data>
   <data name="Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port." xml:space="preserve">
     <value>Parches de seguridad de Ubuntu a tiempo y amplia compatibilidad con hardware y software sin esperar a un port de kernel personalizado.</value>
@@ -536,82 +611,6 @@
   </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>snapd bloqueado mediante APT Pin-Priority -10; APT nativo para el sistema, Flatpak en contenedor (Flathub) para aplicaciones.</value>
-  </data>
-
-  <data name="22 Engineering Decisions" xml:space="preserve">
-    <value>22 Decisiones de ingeniería</value>
-  </data>
-  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
-    <value>Verificación de sumas de control de 30 días (límite de 50 MiB/s, se pausa con batería), estado del disco y límites de copia de seguridad.</value>
-  </data>
-  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
-    <value>Configuración de retención de instantáneas programadas del AnduinOS Snapshot Manager</value>
-  </data>
-  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
-    <value>AnduinOS verifica periódicamente en línea las sumas de verificación de datos y metadatos de Btrfs para detectar la corrupción silenciosa a tiempo y repara automáticamente los bloques dañados en perfiles redundantes (Metadata DUP / RAID1). El estado de salud de los discos S.M.A.R.T. integrado (propulsado por smartmontools) muestra el desgaste del disco, la temperatura y los contadores de fiabilidad NVMe/SATA sin falsar ceros sanos para los campos no compatibles.</value>
-  </data>
-  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
-    <value>Instantánea Btrfs automática antes de las actualizaciones de DPKG; la reversión de @root deja @home intacto.</value>
-  </data>
-  <data name="Battery-safe" xml:space="preserve">
-    <value>Seguro para batería</value>
-  </data>
-  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>Antes de que APT instale o actualice paquetes del sistema, y según el horario que elijas, AnduinOS crea una instantánea Btrfs de copia bajo escritura (copy-on-write) inmediata y con baja sobrecarga. Tu sistema operativo reside en @root, mientras que los archivos personales residen en @home, por lo que la restauración desde el escritorio (que primero crea una instantánea de seguridad) restaura el sistema operativo al reiniciar sin afectar a documentos, fotos ni archivos del escritorio.</value>
-  </data>
-  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
-    <value>Btrfs Scrub, salud del disco S.M.A.R.T. y límites honestos</value>
-  </data>
-  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
-    <value>Las instantáneas de Btrfs y la restauración de fábrica del nuevo sistema operativo requieren la instalación predeterminada de Btrfs (con raíces ext4, XFS o F2FS, el Entorno de recuperación solo muestra Información del sistema de solo lectura y Reiniciar, sin reversión de instantáneas). Las instantáneas siguen almacenándose en el mismo disco: mantenga siempre copias de seguridad independientes fuera del dispositivo para archivos irremplazables.</value>
-  </data>
-  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
-    <value>El umbral integrado de 40 GiB de espacio libre (configurable) pausa nuevas instantáneas programadas cuando el espacio en disco se agota, manteniendo activa la limpieza por retención y sin bloquear nunca las instantáneas manuales, previas al empaquetado o ancladas del nuevo sistema operativo.</value>
-  </data>
-  <data name="Cycle + 30-day initial grace" xml:space="preserve">
-    <value>Ciclo + 30 días de gracia inicial</value>
-  </data>
-  <data name="Default I/O cap (10–500)" xml:space="preserve">
-    <value>Límite de E/S predeterminado (10–500)</value>
-  </data>
-  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
-    <value>Pausa y reanuda el punto de control</value>
-  </data>
-  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
-    <value>La restauración de fábrica y la eliminación del historial de instantáneas son funciones de recuperación, no una borrado criptográfico de datos para la disposición del dispositivo.</value>
-  </data>
-  <data name="Important engineering boundaries" xml:space="preserve">
-    <value>Límites de ingeniería importantes</value>
-  </data>
-  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
-    <value>Scrub en línea, S.M.A.R.T. y límites</value>
-  </data>
-  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
-    <value>Línea base de fábrica del nuevo SO fijada: capturada en instalaciones nuevas de Btrfs para @root y @home, excluida de la limpieza automática; el restablecimiento de fábrica conserva @home de forma predeterminada.</value>
-  </data>
-  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
-    <value>Las instantáneas fijadas, incluida la línea base de fábrica del nuevo sistema operativo y los hitos manuales, están protegidas de la poda automática.</value>
-  </data>
-  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
-    <value>Instantáneas previas a la actualización y separación de @home</value>
-  </data>
-  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
-    <value>Rescate de archivo individual de solo lectura: explore las instantáneas anteriores de @home directamente desde Disk Snapshots Manager o Nautilus («Ver historial de archivos…») sin necesidad de reiniciar.</value>
-  </data>
-  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
-    <value>Retención y umbral de 40 GiB</value>
-  </data>
-  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
-    <value>Las políticas programadas de System y Home son independientes (frescura de 1 a 24 horas) y organizan el historial en intervalos de tiempo explícitos (reciente, diario, semanal, mensual, anual).</value>
-  </data>
-  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
-    <value>Instantáneas programadas con retención inteligente por intervalos de tiempo y protección del espacio libre.</value>
-  </data>
-  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
-    <value>Retención inteligente por intervalos de tiempo y umbral de 40 GiB</value>
-  </data>
-  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
-    <value>Limpieza por intervalos temporales; omite nuevas instantáneas programadas inferiores a 40 GiB.</value>
   </data>
 
 </root>
