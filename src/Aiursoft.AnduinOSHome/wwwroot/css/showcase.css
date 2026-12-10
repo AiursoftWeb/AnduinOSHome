@@ -542,6 +542,8 @@ body.sc-drawer-open { overflow: hidden; }
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    row-gap: 10px;
+    flex-wrap: wrap;
     padding: 16px 24px;
     border-bottom: 1px solid var(--sc-line);
     flex-shrink: 0;
@@ -550,6 +552,8 @@ body.sc-drawer-open { overflow: hidden; }
     display: flex;
     align-items: center;
     gap: 8px;
+    row-gap: 6px;
+    flex-wrap: wrap;
     min-width: 0;
 }
 .sc-drawer-cat {
@@ -558,7 +562,7 @@ body.sc-drawer-open { overflow: hidden; }
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sc-accent);
-    white-space: nowrap;
+    white-space: normal;
 }
 .sc-drawer-scope {
     font-size: 11px;
@@ -572,6 +576,7 @@ body.sc-drawer-open { overflow: hidden; }
     display: flex;
     align-items: center;
     gap: 6px;
+    margin-left: auto;
 }
 .sc-drawer-counter {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

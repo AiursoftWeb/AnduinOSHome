@@ -13,7 +13,12 @@ public abstract class BrowserTestBase : TestBase
 
     public TestContext TestContext { get; set; } = null!;
     protected IPage Page { get; private set; } = null!;
-    protected override string[] ServerArguments => ["AppSettings:AuthProvider=Local"];
+
+    // Serve static files from the app project's wwwroot; the test output only contains wwwroot/node_modules.
+    private static string AppProjectPath => Path.GetFullPath(
+        Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "src", "Aiursoft.AnduinOSHome"));
+
+    protected override string[] ServerArguments => ["AppSettings:AuthProvider=Local", $"contentRoot={AppProjectPath}"];
     protected virtual IBrowserType BrowserType(IPlaywright playwright) => playwright.Chromium;
     protected virtual BrowserTypeLaunchOptions LaunchOptions => new()
     {

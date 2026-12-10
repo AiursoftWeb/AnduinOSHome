@@ -65,6 +65,34 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task DetailDrawerHeaderWrapsWithoutOverlapOnNarrowViewport()
+    {
+        await Page.SetViewportSizeAsync(390, 844);
+
+        await NavigateAsync("/under-the-hood#detail-installer");
+        await Expect(Page.Locator(".sc-drawer.is-open")).ToBeVisibleAsync();
+        var showcaseOverlaps = await Page.EvaluateAsync<bool>(@"() => {
+            const header = document.querySelector('.sc-drawer-header');
+            const metaRects = [...header.querySelectorAll('.sc-drawer-cat, .sc-drawer-scope')].map(el => el.getBoundingClientRect());
+            const controls = header.querySelector('.sc-drawer-controls').getBoundingClientRect();
+            const intersects = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+            return metaRects.some(rect => intersects(rect, controls)) || header.scrollWidth > header.clientWidth;
+        }");
+        Assert.IsFalse(showcaseOverlaps, "Showcase drawer header overlaps its controls on a narrow viewport.");
+
+        await NavigateAsync("/pro#pro-detail-pro-env");
+        await Expect(Page.Locator(".pro-drawer.is-open")).ToBeVisibleAsync();
+        var proOverlaps = await Page.EvaluateAsync<bool>(@"() => {
+            const header = document.querySelector('.pro-drawer-header');
+            const metaRects = [...header.querySelectorAll('.pro-drawer-cat, .pro-drawer-scope')].map(el => el.getBoundingClientRect());
+            const controls = header.querySelector('.pro-drawer-controls').getBoundingClientRect();
+            const intersects = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+            return metaRects.some(rect => intersects(rect, controls)) || header.scrollWidth > header.clientWidth;
+        }");
+        Assert.IsFalse(proOverlaps, "Pro drawer header overlaps its controls on a narrow viewport.");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();
