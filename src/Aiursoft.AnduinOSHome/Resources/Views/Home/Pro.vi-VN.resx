@@ -21,6 +21,9 @@
       <data name="+ applicable taxes · One-time purchase" xml:space="preserve">
     <value>+ thuế áp dụng · Mua một lần</value>
   </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>Kiểm tra checksum 30 ngày (giới hạn 50 MiB/s, tạm dừng khi dùng pin), sức khỏe ổ đĩa &amp; giới hạn sao lưu.</value>
+  </data>
   <data name="A few things to know." xml:space="preserve">
     <value>Một vài điều cần biết.</value>
   </data>
@@ -39,6 +42,9 @@
   <data name="And there&apos;s more to come." xml:space="preserve">
     <value>Và còn nhiều hơn nữa.</value>
   </data>
+  <data name="AnduinOS 2 Pro" xml:space="preserve">
+    <value>AnduinOS 2 Pro</value>
+  </data>
   <data name="AnduinOS 2 Pro (covering the 2.x release series) is in development. The listed price is US$29 excluding applicable taxes; applicable VAT, GST, or sales tax is calculated and added at checkout by Paddle. Final launch features will match what is available at release." xml:space="preserve">
     <value>AnduinOS 2 Pro (bao gồm các bản phát hành 2.x) đang trong quá trình phát triển. Giá niêm yết là 29 USD, chưa bao gồm thuế áp dụng; thuế GTGT, GST hoặc thuế bán hàng áp dụng sẽ được Paddle tính toán và thêm vào khi thanh toán. Các tính năng cuối cùng khi ra mắt sẽ tương ứng với những gì có sẵn tại thời điểm phát hành.</value>
   </data>
@@ -54,11 +60,26 @@
   <data name="AnduinOS Recovery Environment showing a system snapshot and the Roll Back action" xml:space="preserve">
     <value>Môi trường Khôi phục AnduinOS hiển thị bản chụp hệ thống và hành động Quay lại (Roll Back)</value>
   </data>
+  <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
+    <value>Tổng quan Trình quản lý Snapshot AnduinOS hiển thị các bản snapshot tệp hệ thống và cá nhân</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>Cài đặt lưu giữ ảnh chụp nhanh theo lịch trình của Trình quản lý Ảnh chụp nhanh AnduinOS</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager: clear views for System Recovery (@root) and Personal Files (@home)." xml:space="preserve">
+    <value>AnduinOS Snapshot Manager: các chế độ xem rõ ràng cho Khôi phục Hệ thống (@root) và Tệp Cá nhân (@home).</value>
+  </data>
   <data name="AnduinOS and planned AnduinOS Pro benefits. Pro is not yet available to purchase." xml:space="preserve">
     <value>Các lợi ích của AnduinOS và AnduinOS Pro dự kiến. Phiên bản Pro hiện chưa có sẵn để mua.</value>
   </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS định kỳ xác minh các mã kiểm tra (checksum) dữ liệu và siêu dữ liệu Btrfs trực tuyến để phát hiện sớm sự hỏng hóc âm thầm—và tự động tự sửa chữa các khối bị hỏng trên các hồ sơ dự phòng (Metadata DUP / RAID1). Tính năng Sức khỏe Ổ đĩa S.M.A.R.T. tích hợp (do smartmontools cung cấp) hiển thị mức hao mòn, nhiệt độ và bộ đếm độ tin cậy NVMe/SATA của ổ đĩa mà không giả lập các con số không lành mạnh cho các trường không được hỗ trợ.</value>
+  </data>
   <data name="AnduinOS will continue to receive free security updates. AnduinOS Pro adds built-in disk encryption to protect your files if your computer is lost or stolen while it’s powered off." xml:space="preserve">
     <value>AnduinOS sẽ tiếp tục nhận các bản cập nhật bảo mật miễn phí. AnduinOS Pro bổ sung tính năng mã hóa ổ đĩa tích hợp để bảo vệ các tệp của bạn trong trường hợp máy tính bị mất hoặc bị đánh cắp khi đang tắt nguồn.</value>
+  </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>Tự động tạo bản chụp Btrfs trước khi cập nhật DPKG; hoàn tác @root giữ nguyên @home.</value>
   </data>
   <data name="Back to image" xml:space="preserve">
     <value>Quay lại hình ảnh</value>
@@ -66,11 +87,38 @@
   <data name="Back to reference" xml:space="preserve">
     <value>Quay lại tham chiếu</value>
   </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>An toàn cho pin</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>Trước khi APT cài đặt hoặc nâng cấp các gói hệ thống—and theo lịch trình bạn chọn—AnduinOS tạo một bản chụp Btrfs copy-on-write tức thời, ít tốn kém. Hệ điều hành của bạn nằm trong @root trong khi các tệp cá nhân nằm trong @home, vì vậy việc hoàn tác trên desktop (tạo bản chụp an toàn trước) sẽ khôi phục hệ điều hành khi khởi động lại mà không chạm đến tài liệu, ảnh hay tệp trên desktop.</value>
+  </data>
+  <data name="Boundary" xml:space="preserve">
+    <value>Giới hạn</value>
+  </data>
   <data name="Bring updates to computers without a live internet connection." xml:space="preserve">
     <value>Mang cập nhật đến các máy tính không có kết nối internet trực tiếp.</value>
   </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub, S.M.A.R.T. Sức khỏe ổ đĩa &amp; Giới hạn trung thực</value>
+  </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Ảnh chụp nhanh Btrfs và đặt lại về mặc định hệ điều hành mới yêu cầu cài đặt Btrfs mặc định (trên các bộ gốc ext4, XFS hoặc F2FS, Môi trường Khôi phục chỉ hiển thị Thông tin Hệ thống chỉ đọc và Khởi động lại mà không có hoàn tác ảnh chụp nhanh). Các ảnh chụp nhanh vẫn nằm trên cùng một ổ đĩa—luôn giữ các bản sao lưu độc lập ngoài thiết bị cho các tệp không thể thay thế.</value>
+  </data>
+  <data name="Btrfs snapshots, factory reset &amp; scrub" xml:space="preserve">
+    <value>Ảnh chụp Btrfs, đặt lại về mặc định của nhà sản xuất &amp; kiểm tra (scrub)</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>Ngưỡng dung lượng trống 40 GiB tích hợp (có thể cấu hình) sẽ tạm dừng các bản sao lưu có lịch mới khi không gian đĩa sắp hết—đồng thời vẫn duy trì hoạt động dọn dẹp theo chính sách giữ và không bao giờ chặn các bản sao lưu thủ công, trước khi cài gói, hoặc bản sao lưu OS mới được ghim.</value>
+  </data>
   <data name="Choose what works for you" xml:space="preserve">
     <value>Chọn những gì phù hợp với bạn</value>
+  </data>
+  <data name="Click any item for specs &amp; source →" xml:space="preserve">
+    <value>Nhấp vào bất kỳ mục nào để xem thông số &amp; nguồn →</value>
+  </data>
+  <data name="Close details" xml:space="preserve">
+    <value>Đóng chi tiết</value>
   </data>
   <data name="Community" xml:space="preserve">
     <value>Community</value>
@@ -86,6 +134,18 @@
   </data>
   <data name="Current desktop. Extra wallpapers are in development." xml:space="preserve">
     <value>Máy tính để bàn hiện tại. Hình nền bổ sung đang được phát triển.</value>
+  </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>Chu kỳ + 30 ngày ân hạn ban đầu</value>
+  </data>
+  <data name="Dedicated AOS_RECOVERY kernel + LVGL UI when desktop won&apos;t boot." xml:space="preserve">
+    <value>Nhân AOS_RECOVERY riêng biệt + giao diện LVGL khi màn hình desktop không khởi động được.</value>
+  </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>Giới hạn I/O mặc định (10–500)</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>Tạm hoãn &amp; tiếp tục điểm kiểm tra</value>
   </data>
   <data name="Desktop, apps and ordinary updates" xml:space="preserve">
     <value>Máy tính để bàn, ứng dụng và cập nhật thông thường</value>
@@ -114,6 +174,12 @@
   <data name="Even offline." xml:space="preserve">
     <value>Ngay cả khi ngoại tuyến.</value>
   </data>
+  <data name="Explicit Snapshot Current State before rollback; password or recovery key." xml:space="preserve">
+    <value>Chụp nhanh trạng thái hiện tại rõ ràng trước khi hoàn tác; mật khẩu hoặc khóa phục hồi.</value>
+  </data>
+  <data name="Explicit safety snapshot &amp; LUKS2 unlock" xml:space="preserve">
+    <value>Chụp ảnh an toàn rõ ràng &amp; mở khóa LUKS2</value>
+  </data>
   <data name="Explore Pro" xml:space="preserve">
     <value>Khám phá Pro</value>
   </data>
@@ -125,6 +191,9 @@
   </data>
   <data name="Extra wallpapers" xml:space="preserve">
     <value>Hình nền bổ sung</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>Đặt lại về mặc định nhà sản xuất và xóa lịch sử bản sao lưu là các tính năng phục hồi, không phải xóa dữ liệu bằng mật mã để xử lý thiết bị.</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Tính năng</value>
@@ -141,11 +210,20 @@
   <data name="Free" xml:space="preserve">
     <value>Miễn phí</value>
   </data>
+  <data name="Free AnduinOS 2" xml:space="preserve">
+    <value>AnduinOS 2 miễn phí</value>
+  </data>
   <data name="Freedom to modify your system" xml:space="preserve">
     <value>Tự do chỉnh sửa hệ thống của bạn</value>
   </data>
   <data name="Full-disk encryption is primarily needed in professional and IT environments where a powered-off laptop or drive might be physically lost or stolen — much like BitLocker is a Windows Pro feature rather than part of Windows Home." xml:space="preserve">
     <value>Mã hóa ổ đĩa toàn phần chủ yếu được cần đến trong các môi trường chuyên nghiệp và CNTT, nơi một chiếc laptop hoặc ổ đĩa đã tắt nguồn có thể bị mất hoặc bị đánh cắp về mặt vật lý — giống như BitLocker là một tính năng của Windows Pro chứ không phải một phần của Windows Home.</value>
+  </data>
+  <data name="GRUB verifies SHA256SUMS.sig before loading recovery kernel/initramfs." xml:space="preserve">
+    <value>GRUB xác minh SHA256SUMS.sig trước khi nạp kernel/initramfs phục hồi.</value>
+  </data>
+  <data name="GRUB → Recovery Environment trust chain" xml:space="preserve">
+    <value>Chuỗi niềm tin GRUB → Môi trường phục hồi</value>
   </data>
   <data name="Get back to your desktop." xml:space="preserve">
     <value>Quay lại máy tính để bàn của bạn.</value>
@@ -158,6 +236,15 @@
   </data>
   <data name="How do refunds work?" xml:space="preserve">
     <value>Hoàn tiền hoạt động như thế nào?</value>
+  </data>
+  <data name="How rollback &amp; recovery work under the hood" xml:space="preserve">
+    <value>Cách hoạt động của rollback &amp; recovery bên trong</value>
+  </data>
+  <data name="If a bad driver or broken update prevents your main OS from reaching the login screen, AnduinOS 2 Pro boots an independent minimal kernel and native LVGL framebuffer/DRM interface (with text fallback) from a dedicated AOS_RECOVERY ext4 volume (&gt;= 256 MiB)—no GNOME, Wayland, or USB stick required." xml:space="preserve">
+    <value>Nếu trình điều khiển lỗi hoặc bản cập nhật hỏng khiến hệ điều hành chính của bạn không thể đến màn hình đăng nhập, AnduinOS 2 Pro sẽ khởi động một kernel tối giản độc lập và giao diện framebuffer/DRM LVGL bản địa (có phương án dự phòng dạng văn bản) từ phân vùng ext4 AOS_RECOVERY chuyên dụng (&gt;= 256 MiB)—không cần GNOME, Wayland hay ổ USB.</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>Các ranh giới kỹ thuật quan trọng</value>
   </data>
   <data name="In AnduinOS 2 and AnduinOS 2 Pro" xml:space="preserve">
     <value>Trên AnduinOS 2 và AnduinOS 2 Pro</value>
@@ -174,8 +261,20 @@
   <data name="Included" xml:space="preserve">
     <value>Bao gồm</value>
   </data>
+  <data name="Included free" xml:space="preserve">
+    <value>Đi kèm miễn phí</value>
+  </data>
+  <data name="Includes an explicit Snapshot Current State step before rolling back (showing a prominent data-loss warning until saved), and unlocks the installer&apos;s single LUKS2 encrypted root with your disk password or emergency recovery key. The public AOS_RECOVERY partition never stores your machine unlock credential." xml:space="preserve">
+    <value>Bao gồm một bước Chụp nhanh trạng thái hiện tại rõ ràng trước khi hoàn tác (hiển thị cảnh báo mất dữ liệu nổi bật cho đến khi được lưu), và mở khóa gốc mã hóa LUKS2 duy nhất của trình cài đặt bằng mật khẩu ổ đĩa hoặc khóa khôi phục khẩn cấp của bạn. Phân vùng AOS_RECOVERY công khai không bao giờ lưu trữ thông tin xác thực mở khóa máy của bạn.</value>
+  </data>
   <data name="Independent Recovery Environment" xml:space="preserve">
     <value>Môi trường Khôi phục Độc lập</value>
+  </data>
+  <data name="Independent Recovery OS" xml:space="preserve">
+    <value>Hệ điều hành phục hồi độc lập</value>
+  </data>
+  <data name="Inspect recovery architecture" xml:space="preserve">
+    <value>Kiểm tra kiến trúc khôi phục</value>
   </data>
   <data name="Installation and use of AnduinOS on up to seven eligible devices under one account. Support hours, response targets and detailed terms will be published before sales open." xml:space="preserve">
     <value>Cài đặt và sử dụng AnduinOS trên tối đa bảy thiết bị đủ điều kiện dưới một tài khoản. Giờ hỗ trợ, mục tiêu phản hồi và điều khoản chi tiết sẽ được công bố trước khi bắt đầu bán.</value>
@@ -188,6 +287,9 @@
   </data>
   <data name="Keep your privacy." xml:space="preserve">
     <value>Giữ bí mật riêng tư.</value>
+  </data>
+  <data name="LUKS2 Unlock &amp; Safety Step" xml:space="preserve">
+    <value>Mở khóa LUKS2 &amp; Bước an toàn</value>
   </data>
   <data name="Life happens." xml:space="preserve">
     <value>Cuộc sống xảy ra.</value>
@@ -221,6 +323,9 @@
   </data>
   <data name="More with Pro" xml:space="preserve">
     <value>Nhiều hơn với Pro</value>
+  </data>
+  <data name="Next item" xml:space="preserve">
+    <value>Mục tiếp theo</value>
   </data>
   <data name="No. AnduinOS 2 Pro is a one-time payment of US$29 plus applicable taxes calculated at checkout by Paddle. It covers the AnduinOS 2.x release series (such as 2.0, 2.1, and subsequent 2.x updates) with permanent offline local Pro features and one year of official support. Purchasing again under the same AIURSOFT account automatically extends your official support period by one additional year. Future major release generations (such as AnduinOS 3 Pro) may be sold separately." xml:space="preserve">
     <value>Không. AnduinOS 2 Pro là hình thức thanh toán một lần với mức giá 29 USD, chưa bao gồm các loại thuế áp dụng được tính tại thời điểm thanh toán bởi Paddle. Gói này bao gồm các bản phát hành trong dòng AnduinOS 2.x (như 2.0, 2.1 và các bản cập nhật 2.x tiếp theo), đi kèm các tính năng Pro cục bộ ngoại tuyến vĩnh viễn và một năm hỗ trợ chính thức. Việc mua lại dưới cùng một tài khoản AIURSOFT sẽ tự động gia hạn thời gian hỗ trợ chính thức của bạn thêm một năm. Các thế hệ bản phát hành lớn trong tương lai (như AnduinOS 3 Pro) có thể được bán riêng.</value>
@@ -270,6 +375,9 @@
   <data name="Offline updates" xml:space="preserve">
     <value>Cập nhật ngoại tuyến</value>
   </data>
+  <data name="On UEFI systems, both the installed GRUB recovery entry and the MOK-signed fallback menu call anduinos_verify_recovery—verifying the detached OpenPGP signature (SHA256SUMS.sig) and SHA-256 digests of vmlinuz and initrd.img before booting. Any tampered manifest, signature, kernel, or initramfs is rejected." xml:space="preserve">
+    <value>Trên các hệ thống UEFI, cả mục khôi phục GRUB đã cài đặt lẫn menu dự phòng được ký MOK đều gọi anduinos_verify_recovery—xác minh chữ ký OpenPGP tách rời (SHA256SUMS.sig) và các tiêu bản SHA-256 của vmlinuz và initrd.img trước khi khởi động. Bất kỳ danh sách, chữ ký, nhân hoặc initramfs nào bị sửa đổi đều sẽ bị từ chối.</value>
+  </data>
   <data name="On supported installations" xml:space="preserve">
     <value>Trên các cài đặt được hỗ trợ</value>
   </data>
@@ -291,11 +399,29 @@
   <data name="One year of official support for official, unmodified AnduinOS on up to seven (7) eligible devices under one AIURSOFT account. Annual ticket quotas: up to 4 Urgent tickets (24/7 coverage, 25-minute initial response target) and 25 Standard tickets (24-hour initial response target) per support year; purchasing again under the same account automatically extends support by one year without stacking same-year ticket quotas. Tickets are submitted via www.anduinos.com (follow-up may use email or Discord) and may use AI-assisted triage alongside human engineers. Official support does not guarantee resolving every issue, adding new features, or covering third-party software or security outside official AnduinOS packaging." xml:space="preserve">
     <value>Một năm hỗ trợ chính thức cho AnduinOS chính thức, không bị chỉnh sửa trên tối đa bảy (7) thiết bị đủ điều kiện dưới một tài khoản AIURSOFT. Hạn ngạch ticket hàng năm: tối đa 4 ticket Cấp bách (phục vụ 24/7, mục tiêu phản hồi ban đầu trong 25 phút) và 25 ticket Tiêu chuẩn (mục tiêu phản hồi ban đầu trong 24 giờ) mỗi năm hỗ trợ; mua lại dưới cùng một tài khoản sẽ tự động gia hạn hỗ trợ thêm một năm mà không cộng dồn hạn ngạch ticket trong cùng năm. Ticket được gửi qua www.anduinos.com (theo dõi có thể sử dụng email hoặc Discord) và có thể sử dụng phân loại hỗ trợ bằng AI cùng với các kỹ sư con người. Hỗ trợ chính thức không đảm bảo giải quyết mọi vấn đề, thêm các tính năng mới, hoặc bao gồm phần mềm bên thứ ba hoặc bảo mật bên ngoài gói AnduinOS chính thức.</value>
   </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>Kiểm tra trực tuyến, S.M.A.R.T. &amp; Giới hạn</value>
+  </data>
+  <data name="OpenPGP Boot Verification" xml:space="preserve">
+    <value>Xác minh khởi động OpenPGP</value>
+  </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>Điểm chuẩn gốc hệ điều hành mới được ghim: chụp tại các cài đặt Btrfs mới cho cả @root và @home, được loại trừ khỏi quá trình dọn dẹp tự động; đặt lại về trạng thái gốc sẽ giữ nguyên @home theo mặc định.</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>Các bản chụp được ghim—including baseline gốc của hệ điều hành mới và các mốc thủ công của bạn—được bảo vệ khỏi việc cắt giảm tự động.</value>
+  </data>
   <data name="Planned" xml:space="preserve">
     <value>Đã lên kế hoạch</value>
   </data>
   <data name="Planned one-time price" xml:space="preserve">
     <value>Giá một lần mua đã lên kế hoạch</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>Ảnh chụp trước khi cập nhật &amp; Tách @home</value>
+  </data>
+  <data name="Previous item" xml:space="preserve">
+    <value>Mục trước</value>
   </data>
   <data name="Pro brings extra protection and official support to the desktop you already love." xml:space="preserve">
     <value>Pro mang lại lớp bảo vệ bổ sung và hỗ trợ chính thức cho máy tính để bàn mà bạn đã yêu thích.</value>
@@ -312,6 +438,9 @@
   <data name="Pro is in development. Final features, taxes and support terms will be confirmed before purchase." xml:space="preserve">
     <value>Pro đang trong quá trình phát triển. Tính năng cuối cùng, thuế và điều khoản hỗ trợ sẽ được xác nhận trước khi mua.</value>
   </data>
+  <data name="Pro · In dev" xml:space="preserve">
+    <value>Pro · Đang phát triển</value>
+  </data>
   <data name="Protects data when powered off. Encryption is not a backup." xml:space="preserve">
     <value>Bảo vệ dữ liệu khi tắt nguồn. Mã hóa không phải là sao lưu.</value>
   </data>
@@ -324,8 +453,20 @@
   <data name="Read the documentation" xml:space="preserve">
     <value>Đọc tài liệu</value>
   </data>
+  <data name="Read-only single-file rescue: browse past @home snapshots straight from Disk Snapshots Manager or Nautilus (&apos;View File History…&apos;) with zero reboot." xml:space="preserve">
+    <value>Khôi phục tệp đơn chỉ đọc: duyệt các bản chụp @home trước đó trực tiếp từ Disk Snapshots Manager hoặc Nautilus (&apos;Xem Lịch Sử Tệp…&apos;) mà không cần khởi động lại.</value>
+  </data>
   <data name="Real development build. Interface may change." xml:space="preserve">
     <value>Bản build phát triển thực tế. Giao diện có thể thay đổi.</value>
+  </data>
+  <data name="Real development preview of AnduinOS 2 Pro&apos;s LVGL Recovery Environment." xml:space="preserve">
+    <value>Bản xem trước phát triển thực tế của Môi trường Khôi phục LVGL của AnduinOS 2 Pro.</value>
+  </data>
+  <data name="Recovery Environment currently provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer&apos;s single LUKS2 partition (LVM and RAID layouts are not supported). AnduinOS 2 Pro is currently in development and not yet available for purchase." xml:space="preserve">
+    <value>Môi trường Khôi phục hiện chỉ cung cấp giao diện đồ họa bằng tiếng Anh (có phương án dự phòng bằng văn bản) và hỗ trợ các phân vùng đơn giản hoặc phân vùng LUKS2 duy nhất của trình cài đặt (không hỗ trợ các bố cục LVM và RAID). AnduinOS 2 Pro hiện đang trong giai đoạn phát triển và chưa có sẵn để mua.</value>
+  </data>
+  <data name="Recovery details" xml:space="preserve">
+    <value>Chi tiết khôi phục</value>
   </data>
   <data name="Recovery environment" xml:space="preserve">
     <value>Môi trường khôi phục</value>
@@ -336,14 +477,29 @@
   <data name="Refund Policy" xml:space="preserve">
     <value>Chính sách hoàn tiền</value>
   </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>Giữ dữ liệu &amp; Ngưỡng 40 GiB</value>
+  </data>
   <data name="Same freedom." xml:space="preserve">
     <value>Tự do như cũ.</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>Chính sách System và Home được lên lịch là độc lập (tần suất mới 1–24 giờ) và tổ chức lịch sử thành các thùng thời gian rõ ràng (gần đây, hàng ngày, hàng tuần, hàng tháng, hàng năm).</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>Ảnh chụp màn hình được lên lịch với chính sách lưu trữ theo cụm thời gian thông minh và bảo vệ dung lượng trống.</value>
+  </data>
+  <data name="Scope &amp; status" xml:space="preserve">
+    <value>Phạm vi &amp; trạng thái</value>
   </data>
   <data name="Secure Boot compatibility" xml:space="preserve">
     <value>Tương thích Secure Boot</value>
   </data>
   <data name="Secure Boot may require key enrollment; modified boot components may need signing." xml:space="preserve">
     <value>Secure Boot có thể yêu cầu đăng ký khóa; các thành phần khởi động đã sửa đổi có thể cần được ký.</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>Lưu giữ thông minh theo bucket thời gian &amp; ngưỡng tối thiểu 40 GiB</value>
   </data>
   <data name="Stay up to date." xml:space="preserve">
     <value>Luôn cập nhật.</value>
@@ -366,6 +522,9 @@
   <data name="The desktop you love. With more possibilities." xml:space="preserve">
     <value>Máy tính để bàn bạn yêu thích. Với nhiều khả năng hơn.</value>
   </data>
+  <data name="The encrypted AnduinOS 2 Pro recovery path is still being validated in development." xml:space="preserve">
+    <value>Đường dẫn khôi phục AnduinOS 2 Pro đã mã hóa vẫn đang được xác thực trong giai đoạn phát triển.</value>
+  </data>
   <data name="The full Pro feature list will be announced before launch." xml:space="preserve">
     <value>Danh sách tính năng Pro đầy đủ sẽ được công bố trước khi ra mắt.</value>
   </data>
@@ -375,8 +534,14 @@
   <data name="The supported encrypted installation covers system files, personal files and disk swap. Store your recovery key separately and keep independent backups." xml:space="preserve">
     <value>Cài đặt mã hóa được hỗ trợ bao gồm tệp hệ thống, tệp cá nhân và bộ đệm đổi (swap) của ổ đĩa. Lưu trữ khóa khôi phục riêng biệt và duy trì các bản sao lưu độc lập.</value>
   </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>Dọn dẹp theo nhóm thời gian; bỏ qua các bản sao lưu lịch mới dưới 40 GiB.</value>
+  </data>
   <data name="Try AnduinOS for free" xml:space="preserve">
     <value>Thử AnduinOS miễn phí</value>
+  </data>
+  <data name="UEFI · Pro (In dev)" xml:space="preserve">
+    <value>UEFI · Pro (Đang phát triển)</value>
   </data>
   <data name="USD + applicable taxes · One-time purchase" xml:space="preserve">
     <value>USD + thuế áp dụng · Mua một lần</value>
@@ -384,14 +549,26 @@
   <data name="Unchanged" xml:space="preserve">
     <value>Không thay đổi</value>
   </data>
+  <data name="Under the Hood" xml:space="preserve">
+    <value>Bên trong hệ thống</value>
+  </data>
   <data name="Up to seven eligible devices under one account." xml:space="preserve">
     <value>Tối đa bảy thiết bị đủ điều kiện dưới một tài khoản.</value>
+  </data>
+  <data name="Updates you can undo. Personal files stay put." xml:space="preserve">
+    <value>Cập nhật có thể hoàn tác. Tệp cá nhân được giữ nguyên.</value>
   </data>
   <data name="Useful extras. Help when you need it." xml:space="preserve">
     <value>Tiện ích bổ sung. Hỗ trợ khi bạn cần.</value>
   </data>
+  <data name="Validation status" xml:space="preserve">
+    <value>Trạng thái xác thực</value>
+  </data>
   <data name="What does official support cover?" xml:space="preserve">
     <value>Hỗ trợ chính thức bao gồm những gì?</value>
+  </data>
+  <data name="When the desktop won&apos;t start, your lifeline still does." xml:space="preserve">
+    <value>Khi màn hình desktop không khởi động được, đường dây cứu sinh của bạn vẫn hoạt động.</value>
   </data>
   <data name="When your system won’t start, Pro’s independent recovery environment helps you restore it to working order, while keeping your personal files in place." xml:space="preserve">
     <value>Khi hệ thống không khởi động được, môi trường khôi phục độc lập của Pro giúp bạn đưa hệ thống trở lại hoạt động bình thường, trong khi giữ nguyên các tệp cá nhân của bạn.</value>
