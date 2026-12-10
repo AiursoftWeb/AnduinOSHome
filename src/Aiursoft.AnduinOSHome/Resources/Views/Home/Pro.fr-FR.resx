@@ -21,6 +21,9 @@
       <data name="+ applicable taxes · One-time purchase" xml:space="preserve">
     <value>+ taxes applicables · Achat unique</value>
   </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>Vérification des sommes de contrôle sur 30 jours (limite de 50 Mo/s, pause sur batterie), santé du disque et limites de sauvegarde.</value>
+  </data>
   <data name="A few things to know." xml:space="preserve">
     <value>Quelques choses à savoir.</value>
   </data>
@@ -39,6 +42,9 @@
   <data name="And there&apos;s more to come." xml:space="preserve">
     <value>Et ce n&apos;est pas tout.</value>
   </data>
+  <data name="AnduinOS 2 Pro" xml:space="preserve">
+    <value>AnduinOS 2 Pro</value>
+  </data>
   <data name="AnduinOS 2 Pro (covering the 2.x release series) is in development. The listed price is US$29 excluding applicable taxes; applicable VAT, GST, or sales tax is calculated and added at checkout by Paddle. Final launch features will match what is available at release." xml:space="preserve">
     <value>AnduinOS 2 Pro (couvrant la série de versions 2.x) est en cours de développement. Le prix affiché est de 29 USD, hors taxes applicables ; la TVA, la GST ou la taxe sur les ventes applicable est calculée et ajoutée lors du paiement par Paddle. Les fonctionnalités finales au lancement correspondront à celles disponibles au moment de la sortie.</value>
   </data>
@@ -54,11 +60,26 @@
   <data name="AnduinOS Recovery Environment showing a system snapshot and the Roll Back action" xml:space="preserve">
     <value>Environnement de récupération AnduinOS affichant une instantanée système et l&apos;action Roll Back</value>
   </data>
+  <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
+    <value>Aperçu du gestionnaire d&apos;instantanés AnduinOS montrant les instantanés des fichiers système et personnels</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>Paramètres de rétention des instantanés planifiés du Gestionnaire d&apos;instantanés AnduinOS</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager: clear views for System Recovery (@root) and Personal Files (@home)." xml:space="preserve">
+    <value>Gestionnaire d&apos;instantanés AnduinOS : vues claires pour la récupération du système (@root) et les fichiers personnels (@home).</value>
+  </data>
   <data name="AnduinOS and planned AnduinOS Pro benefits. Pro is not yet available to purchase." xml:space="preserve">
     <value>Avantages d’AnduinOS et d’AnduinOS Pro prévus. AnduinOS Pro n’est pas encore disponible à l’achat.</value>
   </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS vérifie périodiquement en ligne les sommes de contrôle des données et des métadonnées Btrfs pour détecter rapidement les corruptions silencieuses — et répare automatiquement les blocs endommagés sur les profils redondants (Metadata DUP / RAID1). La surveillance intégrée de la santé des disques S.M.A.R.T. (propulsée par smartmontools) affiche l&apos;usure des disques, la température et les compteurs de fiabilité NVMe/SATA, sans afficher de zéros sains fictifs pour les champs non pris en charge.</value>
+  </data>
   <data name="AnduinOS will continue to receive free security updates. AnduinOS Pro adds built-in disk encryption to protect your files if your computer is lost or stolen while it’s powered off." xml:space="preserve">
     <value>AnduinOS continuera de recevoir des mises à jour de sécurité gratuites. AnduinOS Pro ajoute un chiffrement de disque intégré pour protéger vos fichiers en cas de perte ou de vol de votre ordinateur alors qu&apos;il est éteint.</value>
+  </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>Instantané Btrfs automatique avant les mises à jour DPKG ; le retour arrière de @root laisse @home intact.</value>
   </data>
   <data name="Back to image" xml:space="preserve">
     <value>Retour à l&apos;image</value>
@@ -66,11 +87,38 @@
   <data name="Back to reference" xml:space="preserve">
     <value>Retour à la référence</value>
   </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>Compatible avec la batterie</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>Avant qu&apos;APT installe ou mette à niveau les paquets système — et selon l&apos;horaire de votre choix — AnduinOS prend une instantanée Btrfs copie-à-l&apos;écriture (copy-on-write) immédiate et à faible surcharge. Votre système d&apos;exploitation réside dans @root tandis que les fichiers personnels résident dans @home, de sorte que le retour arrière du bureau (qui prend d&apos;abord un instantané de sécurité) restaure le système d&apos;exploitation au redémarrage sans toucher aux documents, aux photos ou aux fichiers du bureau.</value>
+  </data>
+  <data name="Boundary" xml:space="preserve">
+    <value>Limite</value>
+  </data>
   <data name="Bring updates to computers without a live internet connection." xml:space="preserve">
     <value>Apportez les mises à jour sur des ordinateurs sans connexion Internet active.</value>
   </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub, S.M.A.R.T. Santé du disque et limites honnêtes</value>
+  </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Les instantanés Btrfs et la réinitialisation d&apos;usine du nouveau système d&apos;exploitation nécessitent l&apos;installation Btrfs par défaut (sur les racines ext4, XFS ou F2FS, l&apos;Environnement de récupération n&apos;affiche que les Informations système en lecture seule et le Redémarrage, sans retour aux instantanés). Les instantanés résident toujours sur le même disque : conservez toujours des sauvegardes indépendantes hors appareil pour les fichiers irremplaçables.</value>
+  </data>
+  <data name="Btrfs snapshots, factory reset &amp; scrub" xml:space="preserve">
+    <value>Instantanés Btrfs, réinitialisation d&apos;usine et scrub</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>Plancher intégré de 40 Go d&apos;espace libre (configurable) met en pause les nouvelles instantanés planifiés lorsque l&apos;espace disque se raréfie — tout en maintenant actif le nettoyage de rétention et sans jamais bloquer les instantanés manuels, pré-emballage ou épinglés du nouveau système d&apos;exploitation.</value>
+  </data>
   <data name="Choose what works for you" xml:space="preserve">
     <value>Choisissez ce qui vous convient</value>
+  </data>
+  <data name="Click any item for specs &amp; source →" xml:space="preserve">
+    <value>Cliquez sur un élément pour les spécifications et la source →</value>
+  </data>
+  <data name="Close details" xml:space="preserve">
+    <value>Fermer les détails</value>
   </data>
   <data name="Community" xml:space="preserve">
     <value>Community</value>
@@ -86,6 +134,18 @@
   </data>
   <data name="Current desktop. Extra wallpapers are in development." xml:space="preserve">
     <value>Bureau actuel. Les fonds d&apos;écran supplémentaires sont en développement.</value>
+  </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>Cycle + délai initial de 30 jours</value>
+  </data>
+  <data name="Dedicated AOS_RECOVERY kernel + LVGL UI when desktop won&apos;t boot." xml:space="preserve">
+    <value>Noyau AOS_RECOVERY dédié + interface utilisateur LVGL lorsque le bureau ne démarre pas.</value>
+  </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>Plafond I/O par défaut (10–500)</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>Diffère et reprend le point de contrôle</value>
   </data>
   <data name="Desktop, apps and ordinary updates" xml:space="preserve">
     <value>Bureau, applications et mises à jour ordinaires</value>
@@ -114,6 +174,12 @@
   <data name="Even offline." xml:space="preserve">
     <value>Même hors ligne.</value>
   </data>
+  <data name="Explicit Snapshot Current State before rollback; password or recovery key." xml:space="preserve">
+    <value>Instantané explicite de l&apos;état actuel avant restauration ; mot de passe ou clé de récupération.</value>
+  </data>
+  <data name="Explicit safety snapshot &amp; LUKS2 unlock" xml:space="preserve">
+    <value>Instantané de sécurité explicite et déverrouillage LUKS2</value>
+  </data>
   <data name="Explore Pro" xml:space="preserve">
     <value>Découvrir Pro</value>
   </data>
@@ -125,6 +191,9 @@
   </data>
   <data name="Extra wallpapers" xml:space="preserve">
     <value>Fonds d&apos;écran supplémentaires</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>La réinitialisation d&apos;usine et la suppression de l&apos;historique des instantanés sont des fonctionnalités de récupération, et non un effacement cryptographique des données pour l&apos;élimination de l&apos;appareil.</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Fonctionnalités</value>
@@ -141,11 +210,20 @@
   <data name="Free" xml:space="preserve">
     <value>Gratuit</value>
   </data>
+  <data name="Free AnduinOS 2" xml:space="preserve">
+    <value>AnduinOS 2 Gratuit</value>
+  </data>
   <data name="Freedom to modify your system" xml:space="preserve">
     <value>Liberté de modifier votre système</value>
   </data>
   <data name="Full-disk encryption is primarily needed in professional and IT environments where a powered-off laptop or drive might be physically lost or stolen — much like BitLocker is a Windows Pro feature rather than part of Windows Home." xml:space="preserve">
     <value>Le chiffrement complet du disque est principalement nécessaire dans les environnements professionnels et informatiques où un ordinateur portable ou un disque éteint pourrait être physiquement perdu ou volé — de la même manière que BitLocker est une fonctionnalité de Windows Pro et non une partie de Windows Home.</value>
+  </data>
+  <data name="GRUB verifies SHA256SUMS.sig before loading recovery kernel/initramfs." xml:space="preserve">
+    <value>GRUB vérifie SHA256SUMS.sig avant de charger le noyau/initramfs de récupération.</value>
+  </data>
+  <data name="GRUB → Recovery Environment trust chain" xml:space="preserve">
+    <value>GRUB → Chaîne de confiance de l&apos;environnement de récupération</value>
   </data>
   <data name="Get back to your desktop." xml:space="preserve">
     <value>Revenez à votre bureau.</value>
@@ -158,6 +236,15 @@
   </data>
   <data name="How do refunds work?" xml:space="preserve">
     <value>Comment fonctionnent les remboursements ?</value>
+  </data>
+  <data name="How rollback &amp; recovery work under the hood" xml:space="preserve">
+    <value>Fonctionnement interne de la restauration et de la récupération</value>
+  </data>
+  <data name="If a bad driver or broken update prevents your main OS from reaching the login screen, AnduinOS 2 Pro boots an independent minimal kernel and native LVGL framebuffer/DRM interface (with text fallback) from a dedicated AOS_RECOVERY ext4 volume (&gt;= 256 MiB)—no GNOME, Wayland, or USB stick required." xml:space="preserve">
+    <value>Si un pilote défectueux ou une mise à jour corrompue empêche votre système d&apos;exploitation principal d&apos;atteindre l&apos;écran de connexion, AnduinOS 2 Pro démarre un noyau minimal indépendant et une interface framebuffer/DRM native LVGL (avec retour au mode texte) depuis un volume ext4 dédié AOS_RECOVERY (&gt;= 256 Mio) — sans GNOME, Wayland ni clé USB requis.</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>Limites techniques importantes</value>
   </data>
   <data name="In AnduinOS 2 and AnduinOS 2 Pro" xml:space="preserve">
     <value>Dans AnduinOS 2 et AnduinOS 2 Pro</value>
@@ -174,8 +261,20 @@
   <data name="Included" xml:space="preserve">
     <value>Inclus</value>
   </data>
+  <data name="Included free" xml:space="preserve">
+    <value>Inclus gratuitement</value>
+  </data>
+  <data name="Includes an explicit Snapshot Current State step before rolling back (showing a prominent data-loss warning until saved), and unlocks the installer&apos;s single LUKS2 encrypted root with your disk password or emergency recovery key. The public AOS_RECOVERY partition never stores your machine unlock credential." xml:space="preserve">
+    <value>Comprend une étape explicite « Instantané de l&apos;état actuel » avant le retour en arrière (affichant un avertissement de perte de données proéminent jusqu&apos;à ce que l&apos;instantané soit enregistré) et déverrouille la racine chiffrée LUKS2 unique de l&apos;installateur avec votre mot de passe disque ou votre clé de récupération d&apos;urgence. La partition publique AOS_RECOVERY ne stocke jamais vos identifiants de déverrouillage de la machine.</value>
+  </data>
   <data name="Independent Recovery Environment" xml:space="preserve">
     <value>Environnement de récupération indépendant</value>
+  </data>
+  <data name="Independent Recovery OS" xml:space="preserve">
+    <value>Système de récupération indépendant</value>
+  </data>
+  <data name="Inspect recovery architecture" xml:space="preserve">
+    <value>Inspecter l&apos;architecture de récupération</value>
   </data>
   <data name="Installation and use of AnduinOS on up to seven eligible devices under one account. Support hours, response targets and detailed terms will be published before sales open." xml:space="preserve">
     <value>L&apos;installation et l&apos;utilisation d&apos;AnduinOS sur jusqu&apos;à sept appareils éligibles sous un même compte. Les heures de support, les délais de réponse et les conditions détaillées seront publiés avant l&apos;ouverture des ventes.</value>
@@ -188,6 +287,9 @@
   </data>
   <data name="Keep your privacy." xml:space="preserve">
     <value>Préserver votre vie privée.</value>
+  </data>
+  <data name="LUKS2 Unlock &amp; Safety Step" xml:space="preserve">
+    <value>Déverrouillage LUKS2 et étape de sécurité</value>
   </data>
   <data name="Life happens." xml:space="preserve">
     <value>La vie a ses imprévus.</value>
@@ -221,6 +323,9 @@
   </data>
   <data name="More with Pro" xml:space="preserve">
     <value>Plus avec Pro</value>
+  </data>
+  <data name="Next item" xml:space="preserve">
+    <value>Élément suivant</value>
   </data>
   <data name="No. AnduinOS 2 Pro is a one-time payment of US$29 plus applicable taxes calculated at checkout by Paddle. It covers the AnduinOS 2.x release series (such as 2.0, 2.1, and subsequent 2.x updates) with permanent offline local Pro features and one year of official support. Purchasing again under the same AIURSOFT account automatically extends your official support period by one additional year. Future major release generations (such as AnduinOS 3 Pro) may be sold separately." xml:space="preserve">
     <value>Non. AnduinOS 2 Pro est un paiement unique de 29 USD, auquel s&apos;ajoutent les taxes applicables calculées lors du paiement par Paddle. Il couvre la série de versions AnduinOS 2.x (telles que 2.0, 2.1 et les mises à jour 2.x suivantes) avec des fonctionnalités Pro locales et hors ligne permanentes et une année de support officiel. Un nouvel achat sous le même compte AIURSOFT prolonge automatiquement votre période de support officiel d&apos;une année supplémentaire. Les futures générations de versions majeures (telles qu&apos;AnduinOS 3 Pro) peuvent être vendues séparément.</value>
@@ -270,6 +375,9 @@
   <data name="Offline updates" xml:space="preserve">
     <value>Mises à jour hors ligne</value>
   </data>
+  <data name="On UEFI systems, both the installed GRUB recovery entry and the MOK-signed fallback menu call anduinos_verify_recovery—verifying the detached OpenPGP signature (SHA256SUMS.sig) and SHA-256 digests of vmlinuz and initrd.img before booting. Any tampered manifest, signature, kernel, or initramfs is rejected." xml:space="preserve">
+    <value>Sur les systèmes UEFI, à la fois l&apos;entrée de récupération GRUB installée et le menu de secours signé MOK appellent anduinos_verify_recovery — vérifiant la signature OpenPGP détachée (SHA256SUMS.sig) et les empreintes SHA-256 de vmlinuz et initrd.img avant le démarrage. Tout manifeste, signature, noyau ou initramfs altéré est rejeté.</value>
+  </data>
   <data name="On supported installations" xml:space="preserve">
     <value>Sur les installations prises en charge</value>
   </data>
@@ -291,11 +399,29 @@
   <data name="One year of official support for official, unmodified AnduinOS on up to seven (7) eligible devices under one AIURSOFT account. Annual ticket quotas: up to 4 Urgent tickets (24/7 coverage, 25-minute initial response target) and 25 Standard tickets (24-hour initial response target) per support year; purchasing again under the same account automatically extends support by one year without stacking same-year ticket quotas. Tickets are submitted via www.anduinos.com (follow-up may use email or Discord) and may use AI-assisted triage alongside human engineers. Official support does not guarantee resolving every issue, adding new features, or covering third-party software or security outside official AnduinOS packaging." xml:space="preserve">
     <value>Un an de support officiel pour AnduinOS officiel, non modifié, sur un maximum de sept (7) appareils éligibles sous un compte AIURSOFT unique. Quotas annuels de tickets : jusqu&apos;à 4 tickets Urgents (couverture 24h/24 et 7j/7, objectif de première réponse de 25 minutes) et 25 tickets Standards (objectif de première réponse de 24 heures) par année de support ; un nouvel achat sous le même compte prolonge automatiquement le support d&apos;un an sans cumuler les quotas de tickets de la même année. Les tickets sont soumis via www.anduinos.com (le suivi peut se faire par e-mail ou Discord) et peuvent faire l&apos;objet d&apos;un tri assisté par IA en complément des ingénieurs humains. Le support officiel ne garantit pas la résolution de tous les problèmes, l&apos;ajout de nouvelles fonctionnalités, ni la prise en charge des logiciels tiers ou de la sécurité en dehors de l&apos;emballage officiel d&apos;AnduinOS.</value>
   </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>Scrub en ligne, S.M.A.R.T. et limites</value>
+  </data>
+  <data name="OpenPGP Boot Verification" xml:space="preserve">
+    <value>Vérification du démarrage OpenPGP</value>
+  </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>Référence d&apos;usine du nouveau système d&apos;exploitation épinglée : capturée lors d&apos;installations Btrfs fraîches pour @root et @home, exclue du nettoyage automatique ; la réinitialisation d&apos;usine conserve @home par défaut.</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>Les instantanés épinglés — y compris votre ligne de base d&apos;usine du nouveau système d&apos;exploitation et vos jalons manuels — sont protégés contre l&apos;élagage automatique.</value>
+  </data>
   <data name="Planned" xml:space="preserve">
     <value>Prévu</value>
   </data>
   <data name="Planned one-time price" xml:space="preserve">
     <value>Prix unique prévu</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>Instantanés avant mise à jour &amp; séparation de @home</value>
+  </data>
+  <data name="Previous item" xml:space="preserve">
+    <value>Élément précédent</value>
   </data>
   <data name="Pro brings extra protection and official support to the desktop you already love." xml:space="preserve">
     <value>Pro apporte une protection supplémentaire et un support officiel au bureau que vous aimez déjà.</value>
@@ -312,6 +438,9 @@
   <data name="Pro is in development. Final features, taxes and support terms will be confirmed before purchase." xml:space="preserve">
     <value>Pro est en développement. Les fonctionnalités finales, les taxes et les conditions de support seront confirmées avant l&apos;achat.</value>
   </data>
+  <data name="Pro · In dev" xml:space="preserve">
+    <value>Pro · En cours de développement</value>
+  </data>
   <data name="Protects data when powered off. Encryption is not a backup." xml:space="preserve">
     <value>Protège les données lorsque l&apos;appareil est éteint. Le chiffrement n&apos;est pas une sauvegarde.</value>
   </data>
@@ -324,8 +453,20 @@
   <data name="Read the documentation" xml:space="preserve">
     <value>Lire la documentation</value>
   </data>
+  <data name="Read-only single-file rescue: browse past @home snapshots straight from Disk Snapshots Manager or Nautilus (&apos;View File History…&apos;) with zero reboot." xml:space="preserve">
+    <value>Secours en lecture seule pour un fichier unique : parcourez les instantanés précédents de @home directement depuis Disk Snapshots Manager ou Nautilus (« Afficher l’historique du fichier… ») sans redémarrage.</value>
+  </data>
   <data name="Real development build. Interface may change." xml:space="preserve">
     <value>Vraie version de développement. L&apos;interface peut changer.</value>
+  </data>
+  <data name="Real development preview of AnduinOS 2 Pro&apos;s LVGL Recovery Environment." xml:space="preserve">
+    <value>Aperçu réel du développement de l&apos;environnement de récupération LVGL d&apos;AnduinOS 2 Pro.</value>
+  </data>
+  <data name="Recovery Environment currently provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer&apos;s single LUKS2 partition (LVM and RAID layouts are not supported). AnduinOS 2 Pro is currently in development and not yet available for purchase." xml:space="preserve">
+    <value>L&apos;environnement de récupération fournit actuellement une interface graphique en anglais uniquement (avec repli sur le texte) et prend en charge les partitions simples ou la partition LUKS2 unique de l&apos;installateur (les configurations LVM et RAID ne sont pas prises en charge). AnduinOS 2 Pro est actuellement en cours de développement et n&apos;est pas encore disponible à la vente.</value>
+  </data>
+  <data name="Recovery details" xml:space="preserve">
+    <value>Détails de récupération</value>
   </data>
   <data name="Recovery environment" xml:space="preserve">
     <value>Environnement de récupération</value>
@@ -336,14 +477,29 @@
   <data name="Refund Policy" xml:space="preserve">
     <value>Politique de remboursement</value>
   </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>Conservation &amp; seuil de 40 Gio</value>
+  </data>
   <data name="Same freedom." xml:space="preserve">
     <value>La même liberté.</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>Les politiques planifiées pour le système et l&apos;espace personnel sont indépendantes (fraîcheur de 1 à 24 heures) et organisent l&apos;historique en intervalles temporels explicites (récents, quotidiens, hebdomadaires, mensuels, annuels).</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>Instantanés planifiés avec rétention intelligente par intervalles de temps et protection de l&apos;espace libre.</value>
+  </data>
+  <data name="Scope &amp; status" xml:space="preserve">
+    <value>Portée et statut</value>
   </data>
   <data name="Secure Boot compatibility" xml:space="preserve">
     <value>Compatibilité Secure Boot</value>
   </data>
   <data name="Secure Boot may require key enrollment; modified boot components may need signing." xml:space="preserve">
     <value>Secure Boot peut nécessiter l&apos;enregistrement de clés ; les composants de démarrage modifiés peuvent nécessiter une signature.</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>Conservation intelligente par intervalles de temps et seuil de 40 Gio</value>
   </data>
   <data name="Stay up to date." xml:space="preserve">
     <value>Restez à jour.</value>
@@ -366,6 +522,9 @@
   <data name="The desktop you love. With more possibilities." xml:space="preserve">
     <value>Le bureau que vous aimez. Avec plus de possibilités.</value>
   </data>
+  <data name="The encrypted AnduinOS 2 Pro recovery path is still being validated in development." xml:space="preserve">
+    <value>Le chemin de récupération chiffré d&apos;AnduinOS 2 Pro est toujours en cours de validation en développement.</value>
+  </data>
   <data name="The full Pro feature list will be announced before launch." xml:space="preserve">
     <value>La liste complète des fonctionnalités Pro sera annoncée avant le lancement.</value>
   </data>
@@ -375,8 +534,14 @@
   <data name="The supported encrypted installation covers system files, personal files and disk swap. Store your recovery key separately and keep independent backups." xml:space="preserve">
     <value>L&apos;installation chiffrée prise en charge couvre les fichiers système, les fichiers personnels et l&apos;espace d&apos;échange du disque. Stockez votre clé de récupération séparément et effectuez des sauvegardes indépendantes.</value>
   </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>Nettoyage par intervalles temporels ; ignore les nouvelles instantanés planifiés inférieurs à 40 Gio.</value>
+  </data>
   <data name="Try AnduinOS for free" xml:space="preserve">
     <value>Essayez AnduinOS gratuitement</value>
+  </data>
+  <data name="UEFI · Pro (In dev)" xml:space="preserve">
+    <value>UEFI · Pro (En développement)</value>
   </data>
   <data name="USD + applicable taxes · One-time purchase" xml:space="preserve">
     <value>USD + taxes applicables · Achat unique</value>
@@ -384,14 +549,26 @@
   <data name="Unchanged" xml:space="preserve">
     <value>Inchangé</value>
   </data>
+  <data name="Under the Hood" xml:space="preserve">
+    <value>Sous le capot</value>
+  </data>
   <data name="Up to seven eligible devices under one account." xml:space="preserve">
     <value>Jusqu&apos;à sept appareils éligibles sous un même compte.</value>
+  </data>
+  <data name="Updates you can undo. Personal files stay put." xml:space="preserve">
+    <value>Des mises à jour que vous pouvez annuler. Vos fichiers personnels restent intacts.</value>
   </data>
   <data name="Useful extras. Help when you need it." xml:space="preserve">
     <value>Des extras utiles. De l&apos;aide quand vous en avez besoin.</value>
   </data>
+  <data name="Validation status" xml:space="preserve">
+    <value>Statut de validation</value>
+  </data>
   <data name="What does official support cover?" xml:space="preserve">
     <value>Que couvre le support officiel ?</value>
+  </data>
+  <data name="When the desktop won&apos;t start, your lifeline still does." xml:space="preserve">
+    <value>Lorsque le bureau ne démarre pas, votre planche de salut, lui, démarre toujours.</value>
   </data>
   <data name="When your system won’t start, Pro’s independent recovery environment helps you restore it to working order, while keeping your personal files in place." xml:space="preserve">
     <value>Lorsque votre système ne démarre pas, l&apos;environnement de récupération indépendant de Pro vous aide à le remettre en état de marche, tout en conservant vos fichiers personnels en place.</value>
