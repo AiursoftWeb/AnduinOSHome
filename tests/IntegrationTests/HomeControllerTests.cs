@@ -61,6 +61,10 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("data-share-download-url", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Browsing on your phone?", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Verify checksums", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://x.com/anduin17\"", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://www.linkedin.com/company/aiursoft-limited/\"", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://reddit.com/r/AnduinOS/\"", html, StringComparison.Ordinal);
+        Assert.Contains("Reddit (Community-run)", html, StringComparison.Ordinal);
         var navEnd = html.IndexOf("</nav>", StringComparison.Ordinal);
         Assert.IsTrue(navEnd > 0);
         Assert.DoesNotContain("href=\"/trust\"", html[..navEnd], StringComparison.Ordinal);

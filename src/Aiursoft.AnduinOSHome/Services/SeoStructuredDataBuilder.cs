@@ -428,6 +428,9 @@ public static class SeoStructuredDataBuilder
                 "https://github.com/AiursoftWeb/AnduinOS-2",
                 "https://github.com/AiursoftWeb/AnduinOSHome",
                 "https://discord.gg/YGBzvmyBrR",
+                "https://x.com/anduin17",
+                "https://www.linkedin.com/company/aiursoft-limited/",
+                "https://reddit.com/r/AnduinOS/",
                 "https://news.aiursoft.com"
             }));
     }
