@@ -289,6 +289,10 @@ public class HomeControllerTests : TestBase
         Assert.AreEqual("https://discord.gg/YGBzvmyBrR", GetAnchorHrefById(html, "thankyou-discord-link"));
         Assert.AreEqual("https://reddit.com/r/AnduinOS/", GetAnchorHrefById(html, "thankyou-reddit-link"));
         Assert.AreEqual("https://github.com/Anduin2017/AnduinOS/discussions", GetAnchorHrefById(html, "thankyou-github-discussions-link"));
+        Assert.AreEqual("https://docs.anduinos.com/", GetAnchorHrefById(html, "thankyou-docs-assistant-link"));
+        Assert.AreEqual("https://x.com/anduin17", GetAnchorHrefById(html, "thankyou-x-link"));
+        Assert.AreEqual("https://www.linkedin.com/company/aiursoft-limited/", GetAnchorHrefById(html, "thankyou-linkedin-link"));
+        Assert.AreEqual("https://news.aiursoft.com/", GetAnchorHrefById(html, "thankyou-news-link"));
     }
 
     [TestMethod]
