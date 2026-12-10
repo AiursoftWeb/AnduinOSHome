@@ -538,4 +538,80 @@
     <value>snapdをAPT Pin-Priority -10でブロック; システムにはネイティブAPT、アプリにはサンドボックス化されたFlatpak (Flathub)を使用。</value>
   </data>
 
+  <data name="22 Engineering Decisions" xml:space="preserve">
+    <value>22のエンジニアリング判断</value>
+  </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>30日間のチェックサム検証（50 MiB/s 上限、バッテリー駆動時は一時停止）、ディスクの健全性およびバックアップの制限</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>AnduinOS スナップショットマネージャーのスケジュール済みスナップショット保持設定</value>
+  </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS は定期的にオンラインで Btrfs のデータおよびメタデータのチェックサムを検証し、サイレントな破損を早期に検出します。また、冗長プロファイル（Metadata DUP / RAID1）では、損傷したブロックを自動的に自己修復します。内蔵の S.M.A.R.T. ディスクヘルス機能（smartmontools により提供）は、ドライブの摩耗、温度、および NVMe/SATA の信頼性カウンタを表示しますが、サポートされていないフィールドに対して正常なゼロを偽装することはありません。</value>
+  </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>DPKG更新前にBtrfsスナップショットを自動作成。@rootのロールバックは@homeをそのまま維持します。</value>
+  </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>バッテリー対応</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>APTがシステムパッケージをインストールまたはアップグレードする前に、また、あなたが選択したスケジュールに基づいて、AnduinOSは即時かつ低オーバーヘッドなBtrfsのコピーオンライトスナップショットを取得します。OSは@rootに、個人ファイルは@homeに保存されるため、デスクトップからのロールバック（まず安全スナップショットを取得します）は、再起動時にOSを復元しますが、文書、写真、デスクトップファイルには一切影響を与えません。</value>
+  </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub、S.M.A.R.T. ディスクヘルス &amp; 正直な制限</value>
+  </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>BtrfsスナップショットとNew OSの工場出荷時リセットには、デフォルトのBtrfsインストールが必要です（ext4、XFS、またはF2FSルートでは、Recovery Environmentはスナップショットロールバックなしで、読み取り専用のシステム情報と再起動のみを表示します）。スナップショットは依然として同じドライブ上に存在します—代替不可能なファイルには、常にデバイス外の独立したバックアップを保持してください。</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>内蔵の40 GiB空き容量の下限（設定可能）により、ディスク容量が逼迫すると新しいスケジュールスナップショットが一時停止されます。ただし、保持期間のクリーンアップは引き続き有効なまま、手動、パッケージインストール前、またはピン留めされたNew OSスナップショットは決してブロックされません。</value>
+  </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>サイクル + 30日間の初期猶予</value>
+  </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>デフォルト I/O 上限（10〜500）</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>チェックポイントを保留し再開</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>ファクトリーリセットとスナップショット履歴の削除は復旧機能であり、デバイス処分のための暗号データ消去ではありません。</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>重要なエンジニアリング上の境界</value>
+  </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>オンラインスクラブ、S.M.A.R.T. および制限</value>
+  </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>固定された新OSファクトリーベースライン：@rootと@homeの両方の新規Btrfsインストール時に取得され、自動クリーンアップの対象外です。ファクトリーリセットでは、デフォルトで@homeが保持されます。</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>ピン留めされたスナップショット（New OSのファクトリーベースラインや手動のマイルストーンを含む）は、自動プルーニングから保護されます。</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>更新前スナップショット &amp; @home 分離</value>
+  </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+    <value>読み取り専用の単一ファイル救済: Disk Snapshots Manager または Nautilus（「ファイル履歴を表示…」）から、再起動なしで過去の @home スナップショットを直接閲覧できます。</value>
+  </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>保持ポリシー &amp; 40 GiB 下限</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>スケジュールされたシステムとホームのポリシーは独立しており（鮮度1〜24時間）、履歴を明示的な時間バケット（最近、毎日、毎週、毎月、毎年）に整理します。</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>スマートな時間バケット保留と空き領域保護を備えたスケジュールスナップショット。</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>スマートな時間バケット保持 &amp; 40 GiB 下限</value>
+  </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>タイムバケットによるクリーンアップ; 40 GiB未満の新しいスケジュールスナップショットはスキップ。</value>
+  </data>
+
 </root>

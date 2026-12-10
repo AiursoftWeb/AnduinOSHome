@@ -538,4 +538,80 @@
     <value>透過 APT Pin-Priority -10 封鎖 snapd；系統使用原生 APT，應用程式使用沙箱化 Flatpak（Flathub）。</value>
   </data>
 
+  <data name="22 Engineering Decisions" xml:space="preserve">
+    <value>22 項工程決策</value>
+  </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>30日校驗和檢查（50 MiB/s 上限，電池供電時暫停）、磁碟健康狀態及備份限制。</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>AnduinOS 快照管理員定時快照保留設定</value>
+  </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS 會定期在線驗證 Btrfs 數據及元數據校驗和，以及早發現靜默損壞，並自動修復冗餘（Metadata DUP / RAID1）配置下受損的區塊。內置 S.M.A.R.T. 磁盤健康監測（由 smartmontools 提供支援）會顯示磁盤磨損、溫度及 NVMe/SATA 可靠性計數器，而不會對不支援的欄位偽裝健康的零值。</value>
+  </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>自動 Btrfs 快照於 DPKG 更新前；@root 回滾保留 @home 不變。</value>
+  </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>電池安全</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>喺 APT 安裝或升級系統套件之前，以及按照你設定嘅時間表，AnduinOS 會即刻拍一張低開銷嘅 Btrfs 寫時複製（copy-on-write）快照。你嘅作業系統存放在 @root，而個人檔案則存放在 @home，所以桌面回滾（會先拍一張安全快照）會喺重新開機後還原作業系統，而唔會影響文件、相片或者桌面檔案。</value>
+  </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub、S.M.A.R.T. 磁碟健康狀況及誠實限制</value>
+  </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Btrfs 快照及新系統原廠重置需要使用預設嘅 Btrfs 安裝方式（如果係 ext4、XFS 或 F2FS 根目錄，恢復環境只會顯示唯讀嘅系統資訊同重新開機，唔支援快照回滾）。快照仍然儲存喺同一塊磁碟上——請務必為無可替代嘅檔案保留獨立嘅離機備份。</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>內建 40 GiB 可用空間下限（可配置），當磁碟空間趨緊時會暫停新的排程快照——同時保持保留期清理功能運作，且絕不阻擋手動、預打包或已釘選的 New OS 快照。</value>
+  </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>週期 + 30 日初始寬限期</value>
+  </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>預設 I/O 上限（10–500）</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>延遲並恢復檢查點</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>復原出廠設定同刪除快照記錄係還原功能，唔係用於裝置報廢嘅密碼學資料抹除。</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>重要工程邊界</value>
+  </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>線上 Scrub、S.M.A.R.T. 及限制</value>
+  </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>釘選新 OS 原廠基準：於全新 Btrfs 安裝時同時為 @root 及 @home 捕捉，並排除於自動清理之外；原廠重設預設會保留 @home。</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>已釘選的快照——包括您的新系統原廠基準及手動里程碑——會受到保護，免受自動修剪。</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>更新前快照及 @home 分割</value>
+  </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+    <value>唯讀單檔救援：可直接喺磁碟快照管理器或 Nautilus（「檢視檔案歷史記錄…」）度瀏覽之前嘅 @home 快照，完全唔使重啟。</value>
+  </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>保留政策及 40 GiB 下限</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>排程嘅系統同主目錄策略係獨立嘅（1至24小時新鮮度），並將歷史記錄整理入明確嘅時間分組（近期、每日、每週、每月、每年）。</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>定期快照，具備智能時間分桶保留機制及可用空間保護。</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>智慧時間分桶保留策略及 40 GiB 下限</value>
+  </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>時間分桶清理；跳過小於 40 GiB 嘅新排程快照。</value>
+  </data>
+
 </root>

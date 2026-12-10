@@ -538,4 +538,80 @@
     <value>snapd bloqueado mediante APT Pin-Priority -10; APT nativo para el sistema, Flatpak en contenedor (Flathub) para aplicaciones.</value>
   </data>
 
+  <data name="22 Engineering Decisions" xml:space="preserve">
+    <value>22 Decisiones de ingeniería</value>
+  </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>Verificación de sumas de control de 30 días (límite de 50 MiB/s, se pausa con batería), estado del disco y límites de copia de seguridad.</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>Configuración de retención de instantáneas programadas del AnduinOS Snapshot Manager</value>
+  </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS verifica periódicamente en línea las sumas de verificación de datos y metadatos de Btrfs para detectar la corrupción silenciosa a tiempo y repara automáticamente los bloques dañados en perfiles redundantes (Metadata DUP / RAID1). El estado de salud de los discos S.M.A.R.T. integrado (propulsado por smartmontools) muestra el desgaste del disco, la temperatura y los contadores de fiabilidad NVMe/SATA sin falsar ceros sanos para los campos no compatibles.</value>
+  </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>Instantánea Btrfs automática antes de las actualizaciones de DPKG; la reversión de @root deja @home intacto.</value>
+  </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>Seguro para batería</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>Antes de que APT instale o actualice paquetes del sistema, y según el horario que elijas, AnduinOS crea una instantánea Btrfs de copia bajo escritura (copy-on-write) inmediata y con baja sobrecarga. Tu sistema operativo reside en @root, mientras que los archivos personales residen en @home, por lo que la restauración desde el escritorio (que primero crea una instantánea de seguridad) restaura el sistema operativo al reiniciar sin afectar a documentos, fotos ni archivos del escritorio.</value>
+  </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub, salud del disco S.M.A.R.T. y límites honestos</value>
+  </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Las instantáneas de Btrfs y la restauración de fábrica del nuevo sistema operativo requieren la instalación predeterminada de Btrfs (con raíces ext4, XFS o F2FS, el Entorno de recuperación solo muestra Información del sistema de solo lectura y Reiniciar, sin reversión de instantáneas). Las instantáneas siguen almacenándose en el mismo disco: mantenga siempre copias de seguridad independientes fuera del dispositivo para archivos irremplazables.</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>El umbral integrado de 40 GiB de espacio libre (configurable) pausa nuevas instantáneas programadas cuando el espacio en disco se agota, manteniendo activa la limpieza por retención y sin bloquear nunca las instantáneas manuales, previas al empaquetado o ancladas del nuevo sistema operativo.</value>
+  </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>Ciclo + 30 días de gracia inicial</value>
+  </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>Límite de E/S predeterminado (10–500)</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>Pausa y reanuda el punto de control</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>La restauración de fábrica y la eliminación del historial de instantáneas son funciones de recuperación, no una borrado criptográfico de datos para la disposición del dispositivo.</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>Límites de ingeniería importantes</value>
+  </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>Scrub en línea, S.M.A.R.T. y límites</value>
+  </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>Línea base de fábrica del nuevo SO fijada: capturada en instalaciones nuevas de Btrfs para @root y @home, excluida de la limpieza automática; el restablecimiento de fábrica conserva @home de forma predeterminada.</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>Las instantáneas fijadas, incluida la línea base de fábrica del nuevo sistema operativo y los hitos manuales, están protegidas de la poda automática.</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>Instantáneas previas a la actualización y separación de @home</value>
+  </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+    <value>Rescate de archivo individual de solo lectura: explore las instantáneas anteriores de @home directamente desde Disk Snapshots Manager o Nautilus («Ver historial de archivos…») sin necesidad de reiniciar.</value>
+  </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>Retención y umbral de 40 GiB</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>Las políticas programadas de System y Home son independientes (frescura de 1 a 24 horas) y organizan el historial en intervalos de tiempo explícitos (reciente, diario, semanal, mensual, anual).</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>Instantáneas programadas con retención inteligente por intervalos de tiempo y protección del espacio libre.</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>Retención inteligente por intervalos de tiempo y umbral de 40 GiB</value>
+  </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>Limpieza por intervalos temporales; omite nuevas instantáneas programadas inferiores a 40 GiB.</value>
+  </data>
+
 </root>

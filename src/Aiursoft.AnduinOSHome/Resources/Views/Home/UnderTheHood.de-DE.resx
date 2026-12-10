@@ -538,4 +538,80 @@
     <value>snapd blockiert über APT Pin-Priority -10; natives APT für das System, sandboxes Flatpak (Flathub) für Apps.</value>
   </data>
 
+  <data name="22 Engineering Decisions" xml:space="preserve">
+    <value>22 Engineering-Entscheidungen</value>
+  </data>
+  <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
+    <value>30-Tage-Prüfsummenprüfung (begrenzt auf 50 MiB/s, pausiert bei Akkubetrieb), Festplattenstatus und Backup-Limits.</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>AnduinOS Snapshot Manager: Einstellungen für die Aufbewahrung geplanter Snapshots</value>
+  </data>
+  <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
+    <value>AnduinOS prüft regelmäßig online die Prüfsummen von Btrfs-Daten und -Metadaten, um stille Korruption frühzeitig zu erkennen, und repariert beschädigte Blöcke auf redundanten Profilen (Metadata DUP / RAID1) automatisch selbst. Die integrierte S.M.A.R.T.-Festplattenüberwachung (angetrieben von smartmontools) zeigt Verschleiß, Temperatur und Zuverlässigkeitszähler für NVMe/SATA an, ohne für nicht unterstützte Felder gesunde Nullwerte vorzutäuschen.</value>
+  </data>
+  <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
+    <value>Automatischer Btrfs-Snapshot vor DPKG-Updates; @root-Rollback lässt @home unverändert.</value>
+  </data>
+  <data name="Battery-safe" xml:space="preserve">
+    <value>Akku-sicher</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>Bevor APT Systempakete installiert oder aktualisiert – und nach Ihrem gewählten Zeitplan – erstellt AnduinOS einen sofortigen, ressourcenschonenden Btrfs-Copy-on-Write-Snapshot. Ihr Betriebssystem befindet sich in @root, während persönliche Dateien in @home liegen. So stellt der Desktop-Rollback (der zuvor einen Sicherheitssnapshot anlegt) das Betriebssystem beim Neustart wieder her, ohne Dokumente, Fotos oder Desktop-Dateien zu verändern.</value>
+  </data>
+  <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
+    <value>Btrfs Scrub, S.M.A.R.T.-Festplattengesundheit &amp; ehrliche Grenzen</value>
+  </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Btrfs-Snapshots und der Werksreset des neuen Betriebssystems erfordern die Standard-Btrfs-Installation (bei ext4-, XFS- oder F2FS-Roots zeigt die Wiederhergebungs-Umgebung nur die schreibgeschützte Systeminformation und Neustart an, ohne Snapshot-Rollback). Snapshots befinden sich weiterhin auf derselben Festplatte – bewahren Sie immer unabhängige, außerhalb des Geräts gespeicherte Sicherungen für unersetzliche Dateien auf.</value>
+  </data>
+  <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
+    <value>Eingebaute 40-GiB-Freiplatzgrenze (konfigurierbar) pausiert neue geplante Snapshots, wenn der Speicherplatz knapp wird – während die Aufräumung gemäß der Aufbewahrungsrichtlinie aktiv bleibt und manuelle, vor der Paketinstallation erstellte oder als „Neues Betriebssystem“ markierte Snapshots nie blockiert werden.</value>
+  </data>
+  <data name="Cycle + 30-day initial grace" xml:space="preserve">
+    <value>30-Tage-Zyklus + 30 Tage anfängliche Schonfrist</value>
+  </data>
+  <data name="Default I/O cap (10–500)" xml:space="preserve">
+    <value>Standard-I/O-Limit (10–500)</value>
+  </data>
+  <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
+    <value>Verschiebt und setzt Checkpoint fort</value>
+  </data>
+  <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
+    <value>Werkseinstellung und das Löschen der Snapshot-Historie sind Wiederherstellungsfunktionen, keine kryptografische Datenerasure zur Geräteentsorgung.</value>
+  </data>
+  <data name="Important engineering boundaries" xml:space="preserve">
+    <value>Wichtige technische Grenzen</value>
+  </data>
+  <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
+    <value>Online-Scrub, S.M.A.R.T. &amp; Limits</value>
+  </data>
+  <data name="Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default." xml:space="preserve">
+    <value>Angeheftete neue OS-Werkseinstellungsbasis: erfasst bei frischen Btrfs-Installationen für sowohl @root als auch @home, von der automatischen Bereinigung ausgenommen; ein Zurücksetzen auf Werkseinstellungen behält @home standardmäßig bei.</value>
+  </data>
+  <data name="Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning." xml:space="preserve">
+    <value>Angeheftete Snapshots – einschließlich Ihrer New-OS-Werksabnahme und manuellen Meilensteine – sind vor dem automatischen Bereinigen geschützt.</value>
+  </data>
+  <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
+    <value>Snapshots vor dem Update &amp; @home-Aufteilung</value>
+  </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+    <value>Schreibgeschütztes Einzeldatei-Rettungsfeature: Durchsuchen Sie frühere @home-Snapshots direkt über den Disk Snapshots Manager oder Nautilus („Dateiverlauf anzeigen…“) ohne Neustart.</value>
+  </data>
+  <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
+    <value>Beibehaltung &amp; 40-GiB-Untergrenze</value>
+  </data>
+  <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
+    <value>Die geplanten System- und Home-Richtlinien sind unabhängig voneinander (Aktualisierungsintervall von 1–24 Stunden) und gliedern den Verlauf in eindeutige Zeitfenster (aktuell, täglich, wöchentlich, monatlich, jährlich).</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>Geplante Snapshots mit intelligenter Zeitfenster-Retention und Freiraum-Schutz.</value>
+  </data>
+  <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
+    <value>Intelligente Zeitfenster-Retention &amp; 40-GiB-Mindestgrenze</value>
+  </data>
+  <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
+    <value>Zeitbasierte Bereinigung; überspringt neue geplante Snapshots unter 40 GiB.</value>
+  </data>
+
 </root>

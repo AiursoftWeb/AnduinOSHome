@@ -67,7 +67,7 @@
 
     <main class="sc-container">
         <div class="sc-ledger-hint">
-            <span><strong>@Localizer["20 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
+            <span><strong>@Localizer["22 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
             <span>@Localizer["Details open on the right →"]</span>
         </div>
 
@@ -181,7 +181,26 @@
             <section class="sc-ledger-group" id="uth-storage" aria-labelledby="uth-g-storage" data-showcase-reveal>
                 <div class="sc-ledger-head">
                     <h2 id="uth-g-storage">@Localizer["Installer, Storage & Recovery"]</h2>
-                    <span>4</span>
+                    <span>6</span>
+                </div>
+
+                <div class="sc-group-gallery">
+                    <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="btrfs-rollback">
+                        <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy"
+                             alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
+                        <div class="sc-shot-meta">
+                            <strong>@Localizer["Pre-Update Snapshots & @home Split"]</strong>
+                            <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </button>
+                    <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="btrfs-retention">
+                        <img src="~/images/showcase/snapshots-scheduled.png" width="1280" height="720" loading="lazy"
+                             alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
+                        <div class="sc-shot-meta">
+                            <strong>@Localizer["Retention & 40 GiB Floor"]</strong>
+                            <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </button>
                 </div>
 
                 <button type="button" class="sc-ledger-row" data-detail-id="installer" aria-expanded="false">
@@ -235,8 +254,8 @@
                 </div>
 
                 <button type="button" class="sc-ledger-row" data-detail-id="btrfs-rollback" aria-expanded="false">
-                    <span class="sc-row-title">@Localizer["Reversible Updates & File History"]</span>
-                    <span class="sc-row-brief">@Localizer["Auto pre-APT Btrfs snapshots, Nautilus file-version browsing, 40 GiB floor & online scrub."]</span>
+                    <span class="sc-row-title">@Localizer["Pre-Update Snapshots & @home Split"]</span>
+                    <span class="sc-row-brief">@Localizer["Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -244,19 +263,82 @@
                 </button>
                 <div class="sc-drawer-payload" data-payload-id="btrfs-rollback" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["Default Btrfs"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Roll back updates on reboot & browse file history live"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["On Btrfs, APT hooks automatically create copy-on-write snapshots before and after package installs, upgrades, and removals. Because @root and @home live on separate subvolumes, rolling back the OS in initramfs on reboot leaves personal documents untouched—while right-clicking any file or folder in Nautilus ('View File History…') lets you inspect and rescue earlier versions read-only with no reboot."]</p>
+                    <p class="sc-drawer-lead">@Localizer["Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files."]</p>
                     <figure class="sc-drawer-figure">
                         <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
                         <figcaption>@Localizer["Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side."]</figcaption>
                     </figure>
                     <ul class="sc-drawer-list">
-                        <li>@Localizer["Smart time-bucket retention + configurable 40 GiB free-space floor skips new scheduled snapshots when space is low while keeping pinned milestones safe."]</li>
-                        <li>@Localizer["Automatic 30-day online Btrfs Scrub (50 MiB/s cap, pauses on battery, heals DUP/RAID1) + built-in S.M.A.R.T. Disk Health."]</li>
+                        <li>@Localizer["Pinned New OS factory baseline: captured on fresh Btrfs installs for both @root and @home, excluded from automatic cleanup; factory reset preserves @home by default."]</li>
+                        <li>@Localizer["Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot."]</li>
                         <li>@Localizer["Optional AnduinOS 2 Pro (in development) adds a signed independent boot-time Recovery Environment when the desktop won't start."]</li>
                     </ul>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal."]
+                    </div>
                     <div class="sc-drawer-sources">
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-btrfs-snapshots-manager</a>
                         <a class="sc-source-pill" asp-controller="Home" asp-action="Pro" asp-fragment="pro-foundation"><i data-lucide="rotate-ccw" aria-hidden="true"></i>@Localizer["Pro & Safe Recovery"]</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="btrfs-retention" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Retention & 40 GiB Floor"]</span>
+                    <span class="sc-row-brief">@Localizer["Time-bucket cleanup; skips new scheduled snapshots below 40 GiB."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="btrfs-retention" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["Default Btrfs"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Smart time-bucket retention & 40 GiB floor"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)."]</p>
+                    <figure class="sc-drawer-figure">
+                        <img src="~/images/showcase/snapshots-scheduled.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
+                        <figcaption>@Localizer["Scheduled snapshots with smart time-bucket retention and free-space protection."]</figcaption>
+                    </figure>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots."]</li>
+                        <li>@Localizer["Pinned snapshots—including your New OS factory baseline and manual milestones—are protected from automatic pruning."]</li>
+                    </ul>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-btrfs-snapshots-manager</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="btrfs-scrub" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Online Scrub, S.M.A.R.T. & Limits"]</span>
+                    <span class="sc-row-brief">@Localizer["30-day checksum check (50 MiB/s cap, pauses on battery), disk health & backup limits."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="btrfs-scrub" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["Default Btrfs"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Btrfs Scrub, S.M.A.R.T. Disk Health & Honest Limits"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields."]</p>
+                    <div class="sc-drawer-metrics">
+                        <div class="sc-drawer-metric">
+                            <strong>30d</strong>
+                            <span>@Localizer["Cycle + 30-day initial grace"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>50 MiB/s</strong>
+                            <span>@Localizer["Default I/O cap (10–500)"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>@Localizer["Battery-safe"]</strong>
+                            <span>@Localizer["Defers & resumes checkpoint"]</span>
+                        </div>
+                    </div>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Important engineering boundaries"]</strong>
+                        @Localizer["Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-btrfs-snapshots-manager</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-btrfs-snapshots-manager/docs/RECOVERY-SCOPE.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>RECOVERY-SCOPE.md</a>
                     </div>
                 </div>
 

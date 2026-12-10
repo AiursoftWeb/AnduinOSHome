@@ -473,6 +473,23 @@ body.pro-drawer-open { overflow: hidden; }
     color: var(--pro-blue);
     transform: translateX(3px);
 }
+.pro-ledger-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    flex-wrap: wrap;
+    padding: 15px 24px;
+    background: #f8fbff;
+    border-top: 1px solid var(--pro-line);
+    font-size: 13px;
+    color: var(--pro-secondary);
+}
+.pro-ledger-foot .pro-text-link {
+    font-size: 13px;
+    font-weight: 550;
+    white-space: nowrap;
+}
 
 /* Right-side frosted-glass detail drawer */
 .pro-drawer-backdrop {
@@ -686,6 +703,7 @@ body.pro-drawer-open { overflow: hidden; }
     .pro-ledger-row { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 15px 18px; }
     .pro-ledger-brief { grid-column: 1 / -1; order: 3; }
     .pro-ledger-head { padding: 14px 18px; flex-wrap: wrap; }
+    .pro-ledger-foot { padding: 14px 18px; }
 }
 @media (max-width: 600px) {
     .pro-recovery-ledger-wrap { margin-top: 28px; }
