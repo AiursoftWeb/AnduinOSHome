@@ -529,19 +529,21 @@ body.pro-drawer-open { overflow: hidden; }
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    row-gap: 10px;
+    flex-wrap: wrap;
     padding: 16px 24px;
     border-bottom: 1px solid var(--pro-line);
     background: #f6faff;
     flex-shrink: 0;
 }
-.pro-drawer-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pro-drawer-meta { display: flex; align-items: center; gap: 8px; row-gap: 6px; flex-wrap: wrap; min-width: 0; }
 .pro-drawer-cat {
     font-size: 11px;
     font-weight: 650;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--pro-blue);
-    white-space: nowrap;
+    white-space: normal;
 }
 .pro-drawer-scope {
     font-size: 11px;
@@ -552,7 +554,7 @@ body.pro-drawer-open { overflow: hidden; }
     border-radius: 999px;
     white-space: nowrap;
 }
-.pro-drawer-controls { display: flex; align-items: center; gap: 6px; }
+.pro-drawer-controls { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .pro-drawer-counter {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 11px;
