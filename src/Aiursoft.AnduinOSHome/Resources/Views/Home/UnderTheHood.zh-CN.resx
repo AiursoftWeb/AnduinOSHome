@@ -613,4 +613,31 @@
     <value>通过 APT Pin-Priority -10 彻底封堵 snapd；系统用原生 APT，桌面应用用沙盒化 Flatpak（Flathub）。</value>
   </data>
 
+  <data name="23 Engineering Decisions" xml:space="preserve">
+    <value>23 项核心工程决策</value>
+  </data>
+  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
+    <value>内核抢占与分层 Sysctl 调优</value>
+  </data>
+  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
+    <value>preempt=full、524,288 inotify 上限、TCP BBR + fq、脏页回写调优与 10 秒桌面会话关机。</value>
+  </data>
+  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
+    <value>交互式内核抢占与分层 sysctl.d 默认策略</value>
+  </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>AnduinOS 完整保留上游 Ubuntu generic/HWE 内核，并将 /etc/default/grub.d/99-anduinos-desktop.cfg（preempt=full）与分层 /etc/sysctl.d/ 配置配合使用：60-anduinos-tweaks.conf 设定 524,288 inotify 上限、TCP BBR 搭配 fq 调度、TCP Fast Open、更低脏页回写阈值（5%/10%）、Electron/AppImage 所需的 AppArmor 用户命名空间兼容及 10 秒用户会话停止超时；70-anduinos-swap.conf 保持 Zram swappiness=100，且 90-anduinos-swapcontrol.conf 与 95-* 用户自定义配置始终优先生效。</value>
+  </data>
+  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
+    <value>将 AnduinOS 的 drop-in 编号从 60- 起排，可避免上游 /usr/lib/sysctl.d/ 文件（如 30-localsearch.conf 或 55-bufferbloat.conf）在开机时静默将 max_user_watches 覆写回 65,536 或将 default_qdisc 重置为 fq_codel。</value>
+  </data>
+  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
+    <value>面向无头与服务器负载另提供专用的 anduinos-system-tweaks-server 配置包（60-anduinos-tweaks-server.conf），保持严格 AppArmor 限制、更高的文件与 AIO 描述符上限（2,097,152）以及 somaxconn=4096。</value>
+  </data>
+  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
+    <value>AnduinOS 不维护魔改内核分支；524,288 inotify watches 是在开发者工作流与 4–16 GB 机器不可交换内核 Slab 内存之间取得的平衡（32 GB 及以上工作站可在 95-*.conf 中安全调高并执行 sudo sysctl --system）。</value>
+  </data>
+  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
+    <value>系统调优与 Sysctl 文档</value>
+  </data>
 </root>
