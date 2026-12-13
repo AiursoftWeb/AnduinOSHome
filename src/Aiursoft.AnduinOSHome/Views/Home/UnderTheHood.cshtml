@@ -67,7 +67,7 @@
 
     <main class="sc-container">
         <div class="sc-ledger-hint">
-            <span><strong>@Localizer["22 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
+            <span><strong>@Localizer["23 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
             <span>@Localizer["Details open on the right →"]</span>
         </div>
 
@@ -367,7 +367,7 @@
             <section class="sc-ledger-group" id="uth-perf" aria-labelledby="uth-g-perf" data-showcase-reveal>
                 <div class="sc-ledger-head">
                     <h2 id="uth-g-perf">@Localizer["Memory, Drivers & Edge AI"]</h2>
-                    <span>4</span>
+                    <span>5</span>
                 </div>
 
                 <button type="button" class="sc-ledger-row" data-detail-id="uresourced" aria-expanded="false">
@@ -422,6 +422,32 @@
                     </div>
                     <div class="sc-drawer-sources">
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-swapcontrol-gtk/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>anduinos-swapcontrol-gtk/ARCHITECTURE.md</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="kernel-sysctl" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Kernel Preemption & Layered Sysctl Tuning"]</span>
+                    <span class="sc-row-brief">@Localizer["preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning & 10s desktop shutdown."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="kernel-sysctl" data-category="@Localizer["Memory, Drivers & Edge AI"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Interactive kernel preemption & layered sysctl.d defaults"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot."]</li>
+                        <li>@Localizer["A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096."]</li>
+                    </ul>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Skills/System-Management/System-Tweaks-and-Sysctl.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["System Tweaks & Sysctl Docs"]</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-system-tweaks" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-system-tweaks</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-kernel-parameters" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-kernel-parameters</a>
                     </div>
                 </div>
 

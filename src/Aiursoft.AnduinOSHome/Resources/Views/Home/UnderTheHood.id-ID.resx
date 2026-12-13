@@ -595,4 +595,31 @@
     <value>snapd diblokir melalui APT Pin-Priority -10; APT native untuk sistem, Flatpak terisolasi (Flathub) untuk aplikasi.</value>
   </data>
 
+  <data name="23 Engineering Decisions" xml:space="preserve">
+    <value>23 Keputusan Rekayasa</value>
+  </data>
+  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
+    <value>Preempsi Kernel &amp; Penyetelan Sysctl Berlapis</value>
+  </data>
+  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
+    <value>preempt=full, batas inotify 524.288, TCP BBR + fq, penyetelan dirty writeback &amp; shutdown desktop 10 dtk.</value>
+  </data>
+  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
+    <value>Preempsi kernel interaktif &amp; bawaan sysctl.d berlapis</value>
+  </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>AnduinOS mempertahankan kernel Ubuntu generic/HWE asli dan memadukan /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) dengan berkas /etc/sysctl.d/ berlapis: 60-anduinos-tweaks.conf mengatur batas inotify 524.288, TCP BBR dengan fq, TCP Fast Open, rasio dirty-writeback lebih rendah (5%/10%), kompatibilitas user-namespace AppArmor untuk Electron/AppImage, dan batas waktu henti sesi 10 detik, sementara 70-anduinos-swap.conf mempertahankan Zram swappiness=100 dan 90-anduinos-swapcontrol.conf / 95-* selalu menjadi prioritas tertinggi.</value>
+  </data>
+  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
+    <value>Memulai berkas drop-in AnduinOS dari 60- mencegah berkas upstream di /usr/lib/sysctl.d/ (seperti 30-localsearch.conf atau 55-bufferbloat.conf) mengembalikan max_user_watches ke 65.536 atau default_qdisc ke fq_codel secara diam-diam saat boot.</value>
+  </data>
+  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
+    <value>Profil khusus anduinos-system-tweaks-server (60-anduinos-tweaks-server.conf) tersedia untuk beban kerja server dengan AppArmor ketat, deskriptor berkas/AIO lebih tinggi (2.097.152), dan somaxconn=4096.</value>
+  </data>
+  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
+    <value>AnduinOS tidak merilis kernel fork; 524.288 watch inotify menyeimbangkan alur kerja pengembang dengan memori Slab kernel yang tidak dapat di-swap pada sistem 4–16 GB (workstation 32 GB+ dapat menaikkan batas secara aman lewat 95-*.conf dan menjalankan sudo sysctl --system).</value>
+  </data>
+  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
+    <value>Dokumentasi System Tweaks &amp; Sysctl</value>
+  </data>
 </root>
