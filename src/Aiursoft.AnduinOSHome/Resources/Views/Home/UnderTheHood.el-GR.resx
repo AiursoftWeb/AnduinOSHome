@@ -27,11 +27,17 @@
   <data name="22 Engineering Decisions" xml:space="preserve">
     <value>22 Μονάδες Λήψης Αποφάσεων</value>
   </data>
+  <data name="23 Engineering Decisions" xml:space="preserve">
+    <value>23 Μονάδες Λήψης Αποφάσεων</value>
+  </data>
   <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
     <value>Έλεγχος checksum 30 ημερών (οριακό 50 MiB/s, παύση σε μπαταρία), υγεία δίσκου &amp; όρια αντιγράφων ασφαλείας.</value>
   </data>
   <data name="50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control &amp; hibernation check." xml:space="preserve">
     <value>50% LZ4 ZRAM + αυτόματο μεγέθους διαμέρισμα Swap δίσκου + GTK4 Swap Control &amp; έλεγχος υπνίλασης.</value>
+  </data>
+  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
+    <value>Για διακομιστές διατίθεται το ειδικό προφίλ anduinos-system-tweaks-server (60-anduinos-tweaks-server.conf) με αυστηρό AppArmor, υψηλότερους περιγραφείς αρχείων/AIO (2.097.152) και somaxconn=4096.</value>
   </data>
   <data name="A ground-up GTK4 native installer." xml:space="preserve">
     <value>Ένας εγγενής εγκαταστάτης GTK4, σχεδιασμένος από την αρχή.</value>
@@ -75,11 +81,17 @@
   <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
     <value>Ρυθμίσεις διατήρησης προγραμματισμένων στιγμιοτύπων του AnduinOS Snapshot Manager</value>
   </data>
+  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
+    <value>Το AnduinOS δεν διανέμει τροποποιημένο fork πυρήνα· τα 524.288 inotify watches ισορροπούν τις ανάγκες ανάπτυξης με τη μη αντιμεταθέσιμη μνήμη Slab του πυρήνα σε συστήματα 4–16 GB (σταθμοί 32 GB+ μπορούν να αυξήσουν το όριο σε ένα αρχείο 95-*.conf και να εκτελέσουν sudo sysctl --system).</value>
+  </data>
   <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
     <value>Το AnduinOS押άρεται πλήρως στο Wayland με το GNOME 50—προσφέροντας υποστήριξη οθόνης HDR και διαμοιρασμό οθόνης HDR, ενημερωμένη διαχείριση χρωμάτων, μεταβλητό ρυθμό ανανέωσης (VRR) για ομαλές οθόνες υψηλού ρυθμού ανανέωσης και βελτιστοποιημένη κλιμάκωση κλασματικών τιμών για οθόνες HiDPI. Οι παλαιές εφαρμογές X11 συνεχίζουν να εκτελούνται άψογα μέσω του XWayland.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>Το AnduinOS είναι ένα ανεξάρτητο έργο ανοιχτού κώδικα που διαχειρίζεται η AIURSOFT LIMITED (Ειδική Διοικητική Περιοχή Χονγκ Κονγκ) και δεν έχει σχέση, δεν χορηγείται από και δεν εγκρίνεται από τις Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google ή άλλες ονομασμένες τρίτες πλευρές. Τα Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak και όλα τα άλλα ονόματα και σήματα τρίτων πλευρών είναι εμπορικά σήματα των αντίστοιχων κατόχων τους.</value>
+  </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>Το AnduinOS διατηρεί ανέπαφο τον πυρήνα Ubuntu generic/HWE και συνδυάζει το /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) με πολυεπίπεδα αρχεία /etc/sysctl.d/: το 60-anduinos-tweaks.conf ορίζει όρια inotify 524.288, TCP BBR με fq, TCP Fast Open, χαμηλότερα όρια dirty writeback (5%/10%), συμβατότητα AppArmor για Electron/AppImage και όριο τερματισμού συνεδρίας 10 δευτ., ενώ το 70-anduinos-swap.conf διατηρεί το Zram swappiness=100 και τα 90-anduinos-swapcontrol.conf / 95-* υπερισχύουν πάντα.</value>
   </data>
   <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
     <value>Το AnduinOS επαληθεύει περιοδικά online τα checksums δεδομένων και μεταδεδομένων του Btrfs για να εντοπίζει έγκαιρα την αθόρυβη φθορά — και αυτοεπιδιόρθωση αυτόματα τις βλαβηρείς μπλοκ σε προφίλ με αναπαραγωγιμότητα (Metadata DUP / RAID1). Η ενσωματωμένη Υγεία Δίσκου S.M.A.R.T. (με βάση τα smartmontools) παρουσιάζει τη φθορά του δίσκου, τη θερμοκρασία και τους μετρητές αξιοπιστίας NVMe/SATA χωρίς να υποκρίνεται υγιή μηδενικά για μη υποστηριζόμενα πεδία.</value>
@@ -315,6 +327,12 @@
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots." xml:space="preserve">
     <value>Οι ενσωματωμένες λήψεις στιγμιαίας κατάστασης Btrfs, το ιστορικό αρχείων και η επαναφορά εργοστασιακών ρυθμίσεων νέου ΛΕ απαιτούν τη προεπιλεγμένη διάταξη Btrfs και δεν είναι διαθέσιμες σε ρίζες ext4, XFS ή F2FS.</value>
   </data>
+  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
+    <value>Διαδραστική προεκχώρηση πυρήνα &amp; πολυεπίπεδες προεπιλογές sysctl.d</value>
+  </data>
+  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
+    <value>Προεκχώρηση Πυρήνα &amp; Πολυεπίπεδη Ρύθμιση Sysctl</value>
+  </data>
   <data name="Legal &amp; trademark notices" xml:space="preserve">
     <value>Νομικές &amp; εμπορικές σημειώσεις</value>
   </data>
@@ -483,8 +501,14 @@
   <data name="Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy." xml:space="preserve">
     <value>Οι τυπικές ενημερώσεις συστήματος και οι εγκαταστάσεις εφαρμογών συνδέονται μέσω HTTPS με τα αρχεία Ubuntu, το packages.anduinos.com ή το Flathub. Οι εφαρμογές upstream ή τρίτων (συμπεριλαμβανομένης της προεγκατεστημένης Mozilla Firefox) έχουν τις δικές τους ρυθμίσεις και πολιτικές απορρήτου, όπως αναλύονται στην Πολιτική Απορρήτου μας.</value>
   </data>
+  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
+    <value>Η αρίθμηση των αρχείων AnduinOS από το 60- αποτρέπει τα αρχεία του /usr/lib/sysctl.d/ (όπως 30-localsearch.conf ή 55-bufferbloat.conf) από το να επαναφέρουν αθόρυβα το max_user_watches σε 65.536 ή το default_qdisc σε fq_codel κατά την εκκίνηση.</value>
+  </data>
   <data name="Strict privilege boundary: unprivileged UI planner + fixed privileged executor." xml:space="preserve">
     <value>Αυστηρό όριο προνομίων: σχεδιαστής UI χωρίς προνόμια + σταθερός εκτελεστής με προνόμια.</value>
+  </data>
+  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
+    <value>Τεκμηρίωση System Tweaks &amp; Sysctl</value>
   </data>
   <data name="Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; optional AnduinOS 2 Pro features remain in development and are not yet available for purchase." xml:space="preserve">
     <value>Οι τεχνικές περιγραφές σε αυτή τη σελίδα αντικατοπτρίζουν το AnduinOS 2.0 LTS όπως καταγράφεται στα δημόσια αποθετήρια μας και δεν αποτελούν ρητή εγγύηση. Το δωρεάν λογισμικό AnduinOS παρέχεται «ως έχει» βάσει των εφαρμοστέων αδειών ανοιχτού κώδικα. Τα προαιρετικά χαρακτηριστικά AnduinOS 2 Pro βρίσκονται ακόμη σε ανάπτυξη και δεν είναι ακόμη διαθέσιμα προς αγορά.</value>
@@ -591,35 +615,11 @@
   <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
     <value>cgroups v2 MemoryMin (250 MiB), ενίσχυση εστιασμένου παραθύρου και περιορισμένο systemd-oomd.</value>
   </data>
+  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
+    <value>preempt=full, όρια inotify 524.288, TCP BBR + fq, ρύθμιση dirty writeback &amp; τερματισμός συνεδρίας σε 10s.</value>
+  </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>Το snapd αποκλείεται μέσω APT Pin-Priority -10; εγγενές APT για το σύστημα, απομονωμένο Flatpak (Flathub) για εφαρμογές.</value>
   </data>
 
-  <data name="23 Engineering Decisions" xml:space="preserve">
-    <value>23 Μονάδες Λήψης Αποφάσεων</value>
-  </data>
-  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
-    <value>Προεκχώρηση Πυρήνα &amp; Πολυεπίπεδη Ρύθμιση Sysctl</value>
-  </data>
-  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
-    <value>preempt=full, όρια inotify 524.288, TCP BBR + fq, ρύθμιση dirty writeback &amp; τερματισμός συνεδρίας σε 10s.</value>
-  </data>
-  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
-    <value>Διαδραστική προεκχώρηση πυρήνα &amp; πολυεπίπεδες προεπιλογές sysctl.d</value>
-  </data>
-  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
-    <value>Το AnduinOS διατηρεί ανέπαφο τον πυρήνα Ubuntu generic/HWE και συνδυάζει το /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) με πολυεπίπεδα αρχεία /etc/sysctl.d/: το 60-anduinos-tweaks.conf ορίζει όρια inotify 524.288, TCP BBR με fq, TCP Fast Open, χαμηλότερα όρια dirty writeback (5%/10%), συμβατότητα AppArmor για Electron/AppImage και όριο τερματισμού συνεδρίας 10 δευτ., ενώ το 70-anduinos-swap.conf διατηρεί το Zram swappiness=100 και τα 90-anduinos-swapcontrol.conf / 95-* υπερισχύουν πάντα.</value>
-  </data>
-  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
-    <value>Η αρίθμηση των αρχείων AnduinOS από το 60- αποτρέπει τα αρχεία του /usr/lib/sysctl.d/ (όπως 30-localsearch.conf ή 55-bufferbloat.conf) από το να επαναφέρουν αθόρυβα το max_user_watches σε 65.536 ή το default_qdisc σε fq_codel κατά την εκκίνηση.</value>
-  </data>
-  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
-    <value>Για διακομιστές διατίθεται το ειδικό προφίλ anduinos-system-tweaks-server (60-anduinos-tweaks-server.conf) με αυστηρό AppArmor, υψηλότερους περιγραφείς αρχείων/AIO (2.097.152) και somaxconn=4096.</value>
-  </data>
-  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
-    <value>Το AnduinOS δεν διανέμει τροποποιημένο fork πυρήνα· τα 524.288 inotify watches ισορροπούν τις ανάγκες ανάπτυξης με τη μη αντιμεταθέσιμη μνήμη Slab του πυρήνα σε συστήματα 4–16 GB (σταθμοί 32 GB+ μπορούν να αυξήσουν το όριο σε ένα αρχείο 95-*.conf και να εκτελέσουν sudo sysctl --system).</value>
-  </data>
-  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
-    <value>Τεκμηρίωση System Tweaks &amp; Sysctl</value>
-  </data>
 </root>

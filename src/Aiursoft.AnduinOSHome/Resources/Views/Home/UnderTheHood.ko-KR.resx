@@ -30,11 +30,17 @@
   <data name="22 Engineering Decisions" xml:space="preserve">
     <value>22개의 엔지니어링 결정</value>
   </data>
+  <data name="23 Engineering Decisions" xml:space="preserve">
+    <value>23개의 엔지니어링 결정</value>
+  </data>
   <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
     <value>30일 체크섬 검사 (50 MiB/s 제한, 배터리 사용 시 일시 정지), 디스크 상태 및 백업 제한</value>
   </data>
   <data name="50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control &amp; hibernation check." xml:space="preserve">
     <value>50% LZ4 ZRAM + 자동 크기 조절 디스크 Swap 파티션 + GTK4 Swap Control &amp; 휴ibernation 검사</value>
+  </data>
+  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
+    <value>헤드리스 및 서버 워크로드에는 엄격한 AppArmor 적용, 높은 파일/AIO 디스크립터 한도(2,097,152), somaxconn=4096을 제공하는 전용 anduinos-system-tweaks-server 프로필(60-anduinos-tweaks-server.conf)을 사용할 수 있습니다.</value>
   </data>
   <data name="A ground-up GTK4 native installer." xml:space="preserve">
     <value>전면 재설계된 GTK4 네이티브 설치 프로그램.</value>
@@ -78,11 +84,17 @@
   <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
     <value>AnduinOS 스냅샷 관리자 예약 스냅샷 보존 설정</value>
   </data>
+  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
+    <value>AnduinOS는 포크된 커널을 배포하지 않습니다. 524,288 inotify watches는 개발 워크플로와 4~16 GB 시스템의 스왑 불가능한 커널 Slab 메모리 사이의 균형점이며, 32 GB 이상 워크스테이션은 95-*.conf에서 안전하게 상향하고 sudo sysctl --system을 실행할 수 있습니다.</value>
+  </data>
   <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
     <value>AnduinOS는 GNOME 50과 함께 Wayland에 전적으로 집중하여 HDR 디스플레이 지원 및 HDR 화면 공유, 업데이트된 색상 관리, 부드러운 고주사율 모니터를 위한 가변 주사율(VRR), 그리고 HiDPI 디스플레이를 위한 최적화된 분수 배율을 제공합니다. 기존 X11 애플리케이션은 XWayland를 통해 원활하게 계속 실행됩니다.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS는 AIURSOFT LIMITED(홍콩 특별행정구)가 관리하는 독립적인 오픈소스 프로젝트이며, Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google 또는 기타 명시된 제3자와 제휴, 후원, 승인을 받지 않았습니다. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak 및 기타 모든 제3자 명칭과 상표는 각 소유자의 상표입니다.</value>
+  </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>AnduinOS는 업스트림 Ubuntu generic/HWE 커널을 그대로 유지하면서 /etc/default/grub.d/99-anduinos-desktop.cfg(preempt=full)와 계층형 /etc/sysctl.d/ 설정을 결합합니다. 60-anduinos-tweaks.conf는 524,288 inotify 한도, fq 페이싱 기반 TCP BBR, TCP Fast Open, 낮은 더티 라이트백 비율(5%/10%), Electron/AppImage용 AppArmor 사용자 네임스페이스 호환성, 10초 사용자 세션 종료 타임아웃을 설정하며, 70-anduinos-swap.conf는 Zram swappiness=100을 유지하고 90-anduinos-swapcontrol.conf 및 95-* 사용자 재정의가 항상 우선합니다.</value>
   </data>
   <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
     <value>AnduinOS는 온라인으로 Btrfs 데이터 및 메타데이터 체크섬을 주기적으로 검증하여 조용한 손상(silent corruption)을 조기에 발견하며, 중복(Metadata DUP / RAID1) 프로필에서 손상된 블록을 자동으로 자가 복구합니다. 내장 S.M.A.R.T. 디스크 건강 상태(smartmontools 기반)는 지원하지 않는 필드에 대해 건강한 0을 위장하지 않으면서 드라이브 마모, 온도, NVMe/SATA 신뢰성 카운터를 표시합니다.</value>
@@ -324,6 +336,12 @@
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots." xml:space="preserve">
     <value>통합 Btrfs 스냅샷, 파일 히스토리, 그리고 새 OS 공장 초기화는 기본 Btrfs 레이아웃이 필요하며, ext4, XFS, F2FS 루트에서는 사용할 수 없습니다.</value>
   </data>
+  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
+    <value>대화형 커널 선점 및 계층형 sysctl.d 기본값</value>
+  </data>
+  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
+    <value>커널 선점 및 계층형 Sysctl 튜닝</value>
+  </data>
   <data name="Legal &amp; trademark notices" xml:space="preserve">
     <value>법적 고지 및 상표권 안내</value>
   </data>
@@ -501,8 +519,14 @@
   <data name="Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy." xml:space="preserve">
     <value>표준 시스템 업데이트 및 앱 설치는 HTTPS를 통해 Ubuntu 아카이브, packages.anduinos.com 또는 Flathub에 연결됩니다. 업스트림 또는 제3자 애플리케이션(사전 설치된 Mozilla Firefox 포함)에는 당사 개인정보 처리방침에 명시된 대로 자체적인 개인정보 설정 및 정책이 적용됩니다.</value>
   </data>
+  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
+    <value>AnduinOS drop-in을 60-부터 배치하여 부팅 시 업스트림 /usr/lib/sysctl.d/ 파일(예: 30-localsearch.conf 또는 55-bufferbloat.conf)이 max_user_watches를 65,536으로, default_qdisc를 fq_codel로 조용히 되돌리는 것을 방지합니다.</value>
+  </data>
   <data name="Strict privilege boundary: unprivileged UI planner + fixed privileged executor." xml:space="preserve">
     <value>엄격한 권한 경계: 비특권 UI 플래너 + 고정된 특권 실행기.</value>
+  </data>
+  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
+    <value>System Tweaks &amp; Sysctl 문서</value>
   </data>
   <data name="Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; optional AnduinOS 2 Pro features remain in development and are not yet available for purchase." xml:space="preserve">
     <value>이 페이지의 기술적 설명은 공개 저장소에 문서화된 AnduinOS 2.0 LTS를 반영하며, 명시적인 보증으로 간주되지 않습니다. 무료 AnduinOS 소프트웨어는 해당 오픈소스 라이선스에 따라 &quot;있는 그대로(as is)&quot; 제공됩니다. 선택적 AnduinOS 2 Pro 기능은 개발 중이며 아직 구매할 수 없습니다.</value>
@@ -609,35 +633,11 @@
   <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
     <value>cgroups v2 MemoryMin(250 MiB), 포커스된 창 부스트, 범위 지정 systemd-oomd.</value>
   </data>
+  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
+    <value>preempt=full, 524,288 inotify 한도, TCP BBR + fq, 더티 라이트백 튜닝 및 10초 데스크톱 종료.</value>
+  </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>APT Pin-Priority -10을 통해 snapd 차단; 시스템은 네이티브 APT, 앱은 샌드박스 Flatpak(Flathub) 사용.</value>
   </data>
 
-  <data name="23 Engineering Decisions" xml:space="preserve">
-    <value>23개의 엔지니어링 결정</value>
-  </data>
-  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
-    <value>커널 선점 및 계층형 Sysctl 튜닝</value>
-  </data>
-  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
-    <value>preempt=full, 524,288 inotify 한도, TCP BBR + fq, 더티 라이트백 튜닝 및 10초 데스크톱 종료.</value>
-  </data>
-  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
-    <value>대화형 커널 선점 및 계층형 sysctl.d 기본값</value>
-  </data>
-  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
-    <value>AnduinOS는 업스트림 Ubuntu generic/HWE 커널을 그대로 유지하면서 /etc/default/grub.d/99-anduinos-desktop.cfg(preempt=full)와 계층형 /etc/sysctl.d/ 설정을 결합합니다. 60-anduinos-tweaks.conf는 524,288 inotify 한도, fq 페이싱 기반 TCP BBR, TCP Fast Open, 낮은 더티 라이트백 비율(5%/10%), Electron/AppImage용 AppArmor 사용자 네임스페이스 호환성, 10초 사용자 세션 종료 타임아웃을 설정하며, 70-anduinos-swap.conf는 Zram swappiness=100을 유지하고 90-anduinos-swapcontrol.conf 및 95-* 사용자 재정의가 항상 우선합니다.</value>
-  </data>
-  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
-    <value>AnduinOS drop-in을 60-부터 배치하여 부팅 시 업스트림 /usr/lib/sysctl.d/ 파일(예: 30-localsearch.conf 또는 55-bufferbloat.conf)이 max_user_watches를 65,536으로, default_qdisc를 fq_codel로 조용히 되돌리는 것을 방지합니다.</value>
-  </data>
-  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
-    <value>헤드리스 및 서버 워크로드에는 엄격한 AppArmor 적용, 높은 파일/AIO 디스크립터 한도(2,097,152), somaxconn=4096을 제공하는 전용 anduinos-system-tweaks-server 프로필(60-anduinos-tweaks-server.conf)을 사용할 수 있습니다.</value>
-  </data>
-  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
-    <value>AnduinOS는 포크된 커널을 배포하지 않습니다. 524,288 inotify watches는 개발 워크플로와 4~16 GB 시스템의 스왑 불가능한 커널 Slab 메모리 사이의 균형점이며, 32 GB 이상 워크스테이션은 95-*.conf에서 안전하게 상향하고 sudo sysctl --system을 실행할 수 있습니다.</value>
-  </data>
-  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
-    <value>System Tweaks &amp; Sysctl 문서</value>
-  </data>
 </root>

@@ -27,11 +27,17 @@
   <data name="22 Engineering Decisions" xml:space="preserve">
     <value>22 ingeniørløsninger</value>
   </data>
+  <data name="23 Engineering Decisions" xml:space="preserve">
+    <value>23 ingeniørløsninger</value>
+  </data>
   <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
     <value>30-dages checksum-tjek (50 MiB/s-grænse, sættes på pause ved batteridrift), diskehelsed og backupgrænser.</value>
   </data>
   <data name="50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control &amp; hibernation check." xml:space="preserve">
     <value>50% LZ4 ZRAM + automatisk størrelsesbestemt disk-Swap-partition + GTK4 Swap Control &amp; hiberneringskontrol.</value>
+  </data>
+  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
+    <value>En dedikeret anduinos-system-tweaks-server-profil (60-anduinos-tweaks-server.conf) er tilgængelig til servere med streng AppArmor-håndhævelse, højere fil-/AIO-deskriptorer (2.097.152) og somaxconn=4096.</value>
   </data>
   <data name="A ground-up GTK4 native installer." xml:space="preserve">
     <value>Et fra bunden bygget GTK4-nativt installationsprogram.</value>
@@ -75,11 +81,17 @@
   <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
     <value>AnduinOS Snapshot Manager indstillinger for opbevaring af planlagte snapshots</value>
   </data>
+  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
+    <value>AnduinOS udsender ikke en forket kerne; 524.288 inotify-watches balancerer udviklerarbejdsgange mod ikke-swappable Slab-kernehukommelse på 4–16 GB-systemer (32 GB+ arbejdsstationer kan sikkert hæve grænsen i en 95-*.conf-fil og køre sudo sysctl --system).</value>
+  </data>
   <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
     <value>AnduinOS satser alt på Wayland med GNOME 50—med understøttelse af HDR-visninger og HDR-skærmdeling, opdateret farvestyring, variabel opdateringshastighed (VRR) til glatte højopdateringsmonitorer og optimeret brøkdelsstigning til HiDPI-visninger. �ldags X11-programmer fortsætter med at køre problemfrit via XWayland.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS er et uafhængigt open source-projekt vedligeholdt af AIURSOFT LIMITED (Hong Kong SAR) og er ikke tilknyttet, sponsoreret af eller godkendt af Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google eller andre nævnte tredjeparter. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak og alle andre tredjepartsnavne og -mærker er varemærker for deres respektive ejere.</value>
+  </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>AnduinOS bevarer upstream Ubuntu generic/HWE-kernen intakt og kombinerer /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) med lagdelte /etc/sysctl.d/-filer: 60-anduinos-tweaks.conf sætter 524.288 inotify-grænser, TCP BBR med fq, TCP Fast Open, lavere dirty-writeback-grænser (5%/10%), AppArmor-brugernavnerumskompatibilitet til Electron/AppImage og 10 sekunders stop-timeout for brugersessioner, mens 70-anduinos-swap.conf bevarer Zram swappiness=100, og 90-anduinos-swapcontrol.conf / 95-* brugeroverstyringer altid vinder.</value>
   </data>
   <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
     <value>AnduinOS verificerer periodisk Btrfs-data- og metadata-tjeksummer online for at fange stille korruption tidligt – og helbreder automatisk beskadigede blokke på redundante (Metadata DUP / RAID1) profiler. Indbygget S.M.A.R.T. disk-sundhed (drevet af smartmontools) viser slitage, temperatur og NVMe/SATA-pålidelighedstællere uden at finge sunde nul-værdier for understøttede felter.</value>
@@ -315,6 +327,12 @@
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots." xml:space="preserve">
     <value>Integrerede Btrfs-snapshots, filhistorik og fabriksreset af nyt OS kræver det standard Btrfs-layout og er ikke tilgængelige på ext4-, XFS- eller F2FS-roots.</value>
   </data>
+  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
+    <value>Interaktiv kernepræemption &amp; lagdelte sysctl.d-standarder</value>
+  </data>
+  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
+    <value>Kernepræemption &amp; lagdelt Sysctl-tuning</value>
+  </data>
   <data name="Legal &amp; trademark notices" xml:space="preserve">
     <value>Juridiske og varemærkebesked</value>
   </data>
@@ -483,8 +501,14 @@
   <data name="Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy." xml:space="preserve">
     <value>Standardsystemopdateringer og app-installationer forbindes via HTTPS til Ubuntu-arkiver, packages.anduinos.com eller Flathub. Upstream- eller tredjepartsapplikationer (inklusive den forudinstallerede Mozilla Firefox) har deres egne privatlivsindstillinger og politikker, som er beskrevet i vores privatlivspolitik.</value>
   </data>
+  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
+    <value>At starte AnduinOS drop-ins ved 60- forhindrer upstream-filer i /usr/lib/sysctl.d/ (som 30-localsearch.conf eller 55-bufferbloat.conf) i lydløst at nulstille max_user_watches til 65.536 eller default_qdisc til fq_codel ved opstart.</value>
+  </data>
   <data name="Strict privilege boundary: unprivileged UI planner + fixed privileged executor." xml:space="preserve">
     <value>Stram privilegiegrænse: ikke-privilegeret UI-planlægger + fast privilegeret eksekutor.</value>
+  </data>
+  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
+    <value>System Tweaks &amp; Sysctl-dokumentation</value>
   </data>
   <data name="Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; optional AnduinOS 2 Pro features remain in development and are not yet available for purchase." xml:space="preserve">
     <value>De tekniske beskrivelser på denne side afspejler AnduinOS 2.0 LTS, som dokumenteret i vores offentlige repositories, og udgør ikke en udtrykkelig garanti. Gratis AnduinOS-software leveres &quot;som den er&quot; under de gældende open source-licenser; valgfri AnduinOS 2 Pro-funktioner er stadig under udvikling og er endnu ikke tilgængelige til køb.</value>
@@ -591,35 +615,11 @@
   <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
     <value>cgroups v2 MemoryMin (250 MiB), boost til fokuseret vindue og scope-baseret systemd-oomd.</value>
   </data>
+  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
+    <value>preempt=full, 524.288 inotify-grænser, TCP BBR + fq, dirty-writeback-tuning &amp; 10s desktop-nedlukning.</value>
+  </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>snapd blokeret via APT Pin-Priority -10; nativ APT til system, sandboxet Flatpak (Flathub) til apps.</value>
   </data>
 
-  <data name="23 Engineering Decisions" xml:space="preserve">
-    <value>23 ingeniørløsninger</value>
-  </data>
-  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
-    <value>Kernepræemption &amp; lagdelt Sysctl-tuning</value>
-  </data>
-  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
-    <value>preempt=full, 524.288 inotify-grænser, TCP BBR + fq, dirty-writeback-tuning &amp; 10s desktop-nedlukning.</value>
-  </data>
-  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
-    <value>Interaktiv kernepræemption &amp; lagdelte sysctl.d-standarder</value>
-  </data>
-  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
-    <value>AnduinOS bevarer upstream Ubuntu generic/HWE-kernen intakt og kombinerer /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) med lagdelte /etc/sysctl.d/-filer: 60-anduinos-tweaks.conf sætter 524.288 inotify-grænser, TCP BBR med fq, TCP Fast Open, lavere dirty-writeback-grænser (5%/10%), AppArmor-brugernavnerumskompatibilitet til Electron/AppImage og 10 sekunders stop-timeout for brugersessioner, mens 70-anduinos-swap.conf bevarer Zram swappiness=100, og 90-anduinos-swapcontrol.conf / 95-* brugeroverstyringer altid vinder.</value>
-  </data>
-  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
-    <value>At starte AnduinOS drop-ins ved 60- forhindrer upstream-filer i /usr/lib/sysctl.d/ (som 30-localsearch.conf eller 55-bufferbloat.conf) i lydløst at nulstille max_user_watches til 65.536 eller default_qdisc til fq_codel ved opstart.</value>
-  </data>
-  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
-    <value>En dedikeret anduinos-system-tweaks-server-profil (60-anduinos-tweaks-server.conf) er tilgængelig til servere med streng AppArmor-håndhævelse, højere fil-/AIO-deskriptorer (2.097.152) og somaxconn=4096.</value>
-  </data>
-  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
-    <value>AnduinOS udsender ikke en forket kerne; 524.288 inotify-watches balancerer udviklerarbejdsgange mod ikke-swappable Slab-kernehukommelse på 4–16 GB-systemer (32 GB+ arbejdsstationer kan sikkert hæve grænsen i en 95-*.conf-fil og køre sudo sysctl --system).</value>
-  </data>
-  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
-    <value>System Tweaks &amp; Sysctl-dokumentation</value>
-  </data>
 </root>

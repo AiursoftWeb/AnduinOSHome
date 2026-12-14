@@ -30,11 +30,17 @@
   <data name="22 Engineering Decisions" xml:space="preserve">
     <value>22 Quyết định kỹ thuật</value>
   </data>
+  <data name="23 Engineering Decisions" xml:space="preserve">
+    <value>23 Quyết định kỹ thuật</value>
+  </data>
   <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
     <value>Kiểm tra checksum 30 ngày (giới hạn 50 MiB/s, tạm dừng khi dùng pin), sức khỏe ổ đĩa &amp; giới hạn sao lưu.</value>
   </data>
   <data name="50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control &amp; hibernation check." xml:space="preserve">
     <value>50% LZ4 ZRAM + phân vùng Swap đĩa tự động kích thước + Kiểm soát Swap GTK4 &amp; kiểm tra ngủ đông.</value>
+  </data>
+  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
+    <value>Hồ sơ chuyên dụng anduinos-system-tweaks-server (60-anduinos-tweaks-server.conf) dành cho máy chủ không giao diện đi kèm AppArmor nghiêm ngặt, giới hạn bộ mô tả tệp/AIO cao hơn (2.097.152) và somaxconn=4096.</value>
   </data>
   <data name="A ground-up GTK4 native installer." xml:space="preserve">
     <value>Trình cài đặt GTK4 bản địa được xây dựng từ đầu.</value>
@@ -78,11 +84,17 @@
   <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
     <value>Cài đặt lưu giữ ảnh chụp nhanh theo lịch trình của Trình quản lý Ảnh chụp nhanh AnduinOS</value>
   </data>
+  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
+    <value>AnduinOS không phát hành hạt nhân fork riêng; mức 524.288 inotify watches cân bằng giữa nhu cầu lập trình và bộ nhớ Slab không thể swap của hạt nhân trên máy 4–16 GB RAM (máy trạm 32 GB+ có thể nâng giới hạn an toàn trong tệp 95-*.conf rồi chạy sudo sysctl --system).</value>
+  </data>
   <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
     <value>AnduinOS tập trung hoàn toàn vào Wayland với GNOME 50—mang đến hỗ trợ hiển thị HDR và chia sẻ màn hình HDR, quản lý màu được cập nhật, tốc độ làm mới thay đổi (VRR) cho các màn hình tần số quét cao mượt mà, và thu phóng phân số được tối ưu cho các màn hình HiDPI. Các ứng dụng X11 cũ vẫn tiếp tục chạy liền mạch thông qua XWayland.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS là một dự án mã nguồn mở độc lập do AIURSOFT LIMITED (Đặc khu Hành chính Hồng Kông) duy trì và không có mối quan hệ liên kết, tài trợ hay được bảo trợ bởi Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google hay bất kỳ bên thứ ba nào khác được nêu tên. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak và tất cả các tên gọi và nhãn hiệu của bên thứ ba khác đều là nhãn hiệu của các chủ sở hữu tương ứng.</value>
+  </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>AnduinOS giữ nguyên hạt nhân Ubuntu generic/HWE gốc và kết hợp /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) với các tệp /etc/sysctl.d/ phân lớp: 60-anduinos-tweaks.conf đặt giới hạn inotify 524.288, TCP BBR kèm bộ lập lịch fq, TCP Fast Open, ngưỡng dirty-writeback thấp hơn (5%/10%), tương thích user-namespace AppArmor cho Electron/AppImage và giới hạn 10 giây khi dừng phiên người dùng, trong khi 70-anduinos-swap.conf giữ Zram swappiness=100 và 90-anduinos-swapcontrol.conf / 95-* của người dùng luôn được ưu tiên cao nhất.</value>
   </data>
   <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
     <value>AnduinOS định kỳ xác minh các mã kiểm tra (checksum) dữ liệu và siêu dữ liệu Btrfs trực tuyến để phát hiện sớm sự hỏng hóc âm thầm—và tự động tự sửa chữa các khối bị hỏng trên các hồ sơ dự phòng (Metadata DUP / RAID1). Tính năng Sức khỏe Ổ đĩa S.M.A.R.T. tích hợp (do smartmontools cung cấp) hiển thị mức hao mòn, nhiệt độ và bộ đếm độ tin cậy NVMe/SATA của ổ đĩa mà không giả lập các con số không lành mạnh cho các trường không được hỗ trợ.</value>
@@ -324,6 +336,12 @@
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots." xml:space="preserve">
     <value>Chức năng chụp ảnh nhanh Btrfs tích hợp, lịch sử tệp và đặt lại về trạng thái nhà máy của hệ điều hành mới yêu cầu bố cục Btrfs mặc định và không khả dụng trên các bộ gốc ext4, XFS hoặc F2FS.</value>
   </data>
+  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
+    <value>Preemption hạt nhân tương tác &amp; cấu hình sysctl.d phân lớp</value>
+  </data>
+  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
+    <value>Preemption hạt nhân &amp; Tinh chỉnh Sysctl phân lớp</value>
+  </data>
   <data name="Legal &amp; trademark notices" xml:space="preserve">
     <value>Thông báo pháp lý và nhãn hiệu</value>
   </data>
@@ -501,8 +519,14 @@
   <data name="Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy." xml:space="preserve">
     <value>Các bản cập nhật hệ thống và cài đặt ứng dụng tiêu chuẩn được kết nối qua HTTPS đến kho lưu trữ Ubuntu, packages.anduinos.com hoặc Flathub. Các ứng dụng thượng nguồn hoặc bên thứ ba (bao gồm Mozilla Firefox được cài đặt sẵn) có các cài đặt và chính sách riêng tư của riêng chúng, như được nêu chi tiết trong Chính sách Quyền riêng tư của chúng tôi.</value>
   </data>
+  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
+    <value>Bắt đầu các tệp drop-in của AnduinOS từ 60- giúp ngăn các tệp gốc trong /usr/lib/sysctl.d/ (như 30-localsearch.conf hoặc 55-bufferbloat.conf) âm thầm đưa max_user_watches về 65.536 hoặc default_qdisc về fq_codel khi khởi động.</value>
+  </data>
   <data name="Strict privilege boundary: unprivileged UI planner + fixed privileged executor." xml:space="preserve">
     <value>Biên giới đặc quyền nghiêm ngặt: lập kế hoạch UI không đặc quyền + trình thực thi đặc quyền cố định.</value>
+  </data>
+  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
+    <value>Tài liệu System Tweaks &amp; Sysctl</value>
   </data>
   <data name="Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; optional AnduinOS 2 Pro features remain in development and are not yet available for purchase." xml:space="preserve">
     <value>Các mô tả kỹ thuật trên trang này phản ánh AnduinOS 2.0 LTS như được tài liệu hóa trong các kho lưu trữ công khai của chúng tôi và không cấu thành một bảo hành rõ ràng. Phần mềm AnduinOS miễn phí được cung cấp &quot;như hiện trạng&quot; theo các giấy phép mã nguồn mở tương ứng; các tính năng tùy chọn của AnduinOS 2 Pro vẫn đang trong quá trình phát triển và chưa sẵn sàng để mua.</value>
@@ -609,35 +633,11 @@
   <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
     <value>cgroups v2 MemoryMin (250 MiB), tăng tốc cửa sổ đang tập trung và systemd-oomd có phạm vi.</value>
   </data>
+  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
+    <value>preempt=full, giới hạn inotify 524.288, TCP BBR + fq, tối ưu dirty writeback &amp; tắt phiên desktop trong 10 giây.</value>
+  </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>snapd bị chặn thông qua APT Pin-Priority -10; APT bản địa cho hệ thống, Flatpak (Flathub) được cô lập cho ứng dụng.</value>
   </data>
 
-  <data name="23 Engineering Decisions" xml:space="preserve">
-    <value>23 Quyết định kỹ thuật</value>
-  </data>
-  <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
-    <value>Preemption hạt nhân &amp; Tinh chỉnh Sysctl phân lớp</value>
-  </data>
-  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
-    <value>preempt=full, giới hạn inotify 524.288, TCP BBR + fq, tối ưu dirty writeback &amp; tắt phiên desktop trong 10 giây.</value>
-  </data>
-  <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
-    <value>Preemption hạt nhân tương tác &amp; cấu hình sysctl.d phân lớp</value>
-  </data>
-  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
-    <value>AnduinOS giữ nguyên hạt nhân Ubuntu generic/HWE gốc và kết hợp /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) với các tệp /etc/sysctl.d/ phân lớp: 60-anduinos-tweaks.conf đặt giới hạn inotify 524.288, TCP BBR kèm bộ lập lịch fq, TCP Fast Open, ngưỡng dirty-writeback thấp hơn (5%/10%), tương thích user-namespace AppArmor cho Electron/AppImage và giới hạn 10 giây khi dừng phiên người dùng, trong khi 70-anduinos-swap.conf giữ Zram swappiness=100 và 90-anduinos-swapcontrol.conf / 95-* của người dùng luôn được ưu tiên cao nhất.</value>
-  </data>
-  <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
-    <value>Bắt đầu các tệp drop-in của AnduinOS từ 60- giúp ngăn các tệp gốc trong /usr/lib/sysctl.d/ (như 30-localsearch.conf hoặc 55-bufferbloat.conf) âm thầm đưa max_user_watches về 65.536 hoặc default_qdisc về fq_codel khi khởi động.</value>
-  </data>
-  <data name="A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096." xml:space="preserve">
-    <value>Hồ sơ chuyên dụng anduinos-system-tweaks-server (60-anduinos-tweaks-server.conf) dành cho máy chủ không giao diện đi kèm AppArmor nghiêm ngặt, giới hạn bộ mô tả tệp/AIO cao hơn (2.097.152) và somaxconn=4096.</value>
-  </data>
-  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
-    <value>AnduinOS không phát hành hạt nhân fork riêng; mức 524.288 inotify watches cân bằng giữa nhu cầu lập trình và bộ nhớ Slab không thể swap của hạt nhân trên máy 4–16 GB RAM (máy trạm 32 GB+ có thể nâng giới hạn an toàn trong tệp 95-*.conf rồi chạy sudo sysctl --system).</value>
-  </data>
-  <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
-    <value>Tài liệu System Tweaks &amp; Sysctl</value>
-  </data>
 </root>
