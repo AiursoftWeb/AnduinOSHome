@@ -125,8 +125,18 @@ html:has(.pro-experience) { scroll-behavior: smooth; }
 .pro-laptop-symbol svg { width: 125px; height: 125px; stroke-width: .9; }
 .pro-personal { background: #edf3fc; }
 .pro-personal .pro-personal-preview { width: 100%; margin-top: auto; padding-top: 10px; }
-.pro-personal-preview img { border: 5px solid #17385f; border-radius: 12px; box-shadow: 0 15px 28px #14396730; }
-.pro-personal-preview figcaption { font-size: 10px; color: var(--pro-secondary); margin-top: 16px; text-align: center; }
+.pro-wallpaper-stack { position: relative; width: 100%; padding-top: 6px; padding-bottom: 4px; }
+.pro-wallpaper-stack img { display: block; height: auto; border-radius: 13px; transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease; }
+.pro-wallpaper-back { width: 78%; margin-inline-start: auto; border: 3px solid #17385f; box-shadow: 0 14px 28px #0c264838; transform: rotate(2.1deg); opacity: .98; }
+.pro-wallpaper-front { width: 78%; margin-top: -28%; position: relative; z-index: 2; border: 4px solid #17385f; box-shadow: 0 22px 42px #091d3652; transform: rotate(-1.4deg); }
+.pro-wallpaper-stack:hover .pro-wallpaper-back { transform: rotate(2.6deg) translate(4px, -4px); }
+.pro-wallpaper-stack:hover .pro-wallpaper-front { transform: rotate(-1.8deg) translate(-4px, 3px); box-shadow: 0 26px 48px #091d3662; }
+@media (prefers-reduced-motion: reduce) {
+    .pro-wallpaper-stack img,
+    .pro-wallpaper-stack:hover .pro-wallpaper-back,
+    .pro-wallpaper-stack:hover .pro-wallpaper-front { transition: none; }
+}
+.pro-personal-preview figcaption { font-size: 10px; color: var(--pro-secondary); margin-top: 18px; text-align: center; }
 
 /* A familiar brand moment, with concise copy rather than another technical chapter. */
 .pro-freedom { padding-block: 78px; color: #fff; background: var(--pro-stage); }
