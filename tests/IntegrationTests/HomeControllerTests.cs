@@ -505,6 +505,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("much like BitLocker is a Windows Pro feature rather than part of Windows Home.", decoded, StringComparison.Ordinal);
         Assert.Contains("not a requirement for day-to-day safety", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Firefox and ordinary updates work without Pro activation.", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"pro-preview\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("11111-11111-11111-11111", html, StringComparison.Ordinal);
     }
 
     [TestMethod]

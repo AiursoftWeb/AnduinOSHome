@@ -43,6 +43,65 @@
     reducedMotion.addEventListener('change', configureMotion);
     configureMotion();
 
+    // One-click copy for Public Preview activation code
+    root.querySelectorAll('[data-pro-copy-code]').forEach(copyBtn => {
+        let resetTimer = null;
+        const labelEl = copyBtn.querySelector('[data-pro-copy-label]');
+        const statusEl = copyBtn.parentElement?.querySelector('[data-pro-copy-status]');
+        const defaultLabel = copyBtn.getAttribute('data-label-copy') || labelEl?.textContent || 'Copy code';
+        const copiedLabel = copyBtn.getAttribute('data-label-copied') || 'Copied';
+
+        async function copyText(text) {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                } catch {
+                    // Fall through to legacy selection copy when clipboard permission is denied.
+                }
+            }
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (!ok) {
+                throw new Error('Copy command failed');
+            }
+        }
+
+        copyBtn.addEventListener('click', async () => {
+            const code = copyBtn.getAttribute('data-pro-copy-code') || '';
+            if (!code) return;
+            try {
+                await copyText(code);
+                copyBtn.classList.add('is-copied');
+                if (labelEl) labelEl.textContent = copiedLabel;
+                if (statusEl) statusEl.textContent = copiedLabel;
+                if (resetTimer) window.clearTimeout(resetTimer);
+                resetTimer = window.setTimeout(() => {
+                    copyBtn.classList.remove('is-copied');
+                    if (labelEl) labelEl.textContent = defaultLabel;
+                    if (statusEl) statusEl.textContent = '';
+                }, 2200);
+            } catch {
+                // Keep text selectable even if clipboard permissions are blocked.
+                const codeEl = copyBtn.parentElement?.querySelector('[data-pro-code-display]');
+                if (codeEl && window.getSelection) {
+                    const range = document.createRange();
+                    range.selectNodeContents(codeEl);
+                    const selection = window.getSelection();
+                    selection?.removeAllRanges();
+                    selection?.addRange(range);
+                }
+            }
+        });
+    });
+
     // Right-side flyout detail drawer for recovery & rollback architecture
     const drawer = root.querySelector('[data-pro-drawer]');
     const backdrop = root.querySelector('[data-pro-backdrop]');
