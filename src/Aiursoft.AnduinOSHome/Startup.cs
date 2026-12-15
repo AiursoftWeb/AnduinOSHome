@@ -34,6 +34,11 @@ public class Startup : IWebStartup
             .Validate(options => options.IsValid(),
                 "Every release architecture must provide valid HTTPS ISO, torrent, and checksum URLs.")
             .ValidateOnStart();
+        services.AddOptions<ProPreviewOptions>()
+            .Bind(configuration.GetSection(ProPreviewOptions.SectionName))
+            .Validate(options => options.IsValid(),
+                "When ProPreview is enabled, ActivationCode, DurationDays (1-365), and an HTTP/HTTPS FeedbackUrl must be configured.")
+            .ValidateOnStart();
 
         // Relational database
         var (connectionString, dbType, allowCache) = configuration.GetDbSettings();

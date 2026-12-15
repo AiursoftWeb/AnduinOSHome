@@ -14,10 +14,14 @@ public class HomeController : Controller
     private const string TorrentSuffix = "-torrent";
     private const string LegacyFastTrackChannel = "fast-track";
     private readonly ReleaseArtifactsOptions _releaseArtifacts;
+    private readonly ProPreviewOptions _proPreview;
 
-    public HomeController(IOptions<ReleaseArtifactsOptions> releaseArtifacts)
+    public HomeController(
+        IOptions<ReleaseArtifactsOptions> releaseArtifacts,
+        IOptions<ProPreviewOptions> proPreview)
     {
         _releaseArtifacts = releaseArtifacts.Value;
+        _proPreview = proPreview.Value;
     }
 
     public IActionResult Index()
@@ -51,6 +55,10 @@ public class HomeController : Controller
     {
         return this.SimpleView(new ProViewModel
         {
+            PreviewEnabled = _proPreview.Enabled,
+            PreviewActivationCode = _proPreview.ActivationCode,
+            PreviewDurationDays = _proPreview.DurationDays,
+            PreviewFeedbackUrl = _proPreview.FeedbackUrl,
             Seo = new UiStackSeoViewModel
             {
                 JsonLdScripts = SeoStructuredDataBuilder.BuildProScripts()
