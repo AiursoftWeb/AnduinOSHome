@@ -635,6 +635,8 @@ public class HomeControllerTests : TestBase
         var decoded = System.Net.WebUtility.HtmlDecode(html);
 
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/pro\">", html, StringComparison.Ordinal);
+        Assert.Contains("/images/pro/wallpaper-nz-night.webp", html, StringComparison.Ordinal);
+        Assert.Contains("/images/pro/wallpaper-cyber-core.webp", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-drawer", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-detail-id=\"pro-env\"", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-detail-id=\"pro-sig\"", html, StringComparison.Ordinal);
