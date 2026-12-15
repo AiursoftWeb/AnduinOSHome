@@ -11,7 +11,14 @@
                     {
                         <a class="pro-status-pill" href="#pro-preview">
                             <span class="pro-status-dot" aria-hidden="true"></span>
-                            <span>@Localizer["{0}-day Public Preview · Free to test", Model.PreviewDurationDays]</span>
+                            @if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn))
+                            {
+                                <span>@Localizer["{0}-day Public Preview · Ends {1}", Model.PreviewDurationDays, Model.FormattedPreviewEndsOn]</span>
+                            }
+                            else
+                            {
+                                <span>@Localizer["{0}-day Public Preview", Model.PreviewDurationDays]</span>
+                            }
                             <i data-lucide="arrow-down" aria-hidden="true"></i>
                         </a>
                     }
@@ -288,8 +295,8 @@
                 {
                     <details>
                         <summary>@Localizer["How does the {0}-day Public Preview work?", Model.PreviewDurationDays]</summary>
-                        <p>@Localizer["Enter the public preview activation code {0} while connected to the internet—either during a fresh AnduinOS 2 installation or inside About AnduinOS on an updated system. Each device gets one {1}-day preview window with no account or payment required.", Model.PreviewActivationCode, Model.PreviewDurationDays]</p>
-                        <p>@Localizer["Public Preview does not include official support tickets; please share bugs and suggestions in our community feedback thread. After {0} days, your system smoothly returns to standard AnduinOS 2 while keeping any full-disk encryption, Recovery Environment, and exclusive wallpapers you already installed—never locking you out or removing your files.", Model.PreviewDurationDays]</p>
+                        <p>@Localizer["Enter the preview code {0} online—either during a fresh AnduinOS 2 install or inside About AnduinOS on an updated system. Each device gets one {1}-day window with no account required.", Model.PreviewActivationCode, Model.PreviewDurationDays]@if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn)){<text> </text>@Localizer["New preview activations close on {0}; any device activated before then still gets its full {1} days.", Model.FormattedPreviewEndsOn, Model.PreviewDurationDays]}</p>
+                        <p>@Localizer["Public Preview does not include official support tickets. After {0} days, your system returns to standard AnduinOS 2 while keeping any disk encryption, Recovery Environment, and wallpapers you already installed.", Model.PreviewDurationDays]</p>
                         <p><a href="@Model.PreviewFeedbackUrl" target="_blank" rel="noopener noreferrer">@Localizer["Open community feedback"] <span aria-hidden="true">↗</span></a></p>
                     </details>
                 }
@@ -331,14 +338,14 @@
                         <div class="pro-preview-intro">
                             <p class="pro-preview-eyebrow">
                                 <span class="pro-status-dot" aria-hidden="true"></span>
-                                @Localizer["Public Preview · Free for {0} days", Model.PreviewDurationDays]
+                                @Localizer["Public Preview · {0} days free", Model.PreviewDurationDays]
                             </p>
-                            <h2 id="pro-preview-heading">@Localizer["Test drive AnduinOS 2 Pro."]<br><span>@Localizer["Before launch day."]</span></h2>
-                            <p class="pro-preview-lead">@Localizer["Try full-disk encryption, the independent Recovery Environment, and exclusive wallpapers with our public preview code—no account or payment required."]</p>
+                            <h2 id="pro-preview-heading">@Localizer["Try AnduinOS 2 Pro."]<br><span>@Localizer["Before launch day."]</span></h2>
+                            <p class="pro-preview-lead">@Localizer["No account. No payment. Just enter the code below."]</p>
                         </div>
                         <div class="pro-preview-head-actions">
                             <a class="pro-button" href="/#download-links">@Localizer["Download AnduinOS 2"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-                            <a class="pro-ghost-button" href="@Model.PreviewFeedbackUrl" target="_blank" rel="noopener noreferrer">@Localizer["Share preview feedback"] <i data-lucide="message-square" aria-hidden="true"></i></a>
+                            <a class="pro-ghost-button" href="@Model.PreviewFeedbackUrl" target="_blank" rel="noopener noreferrer">@Localizer["Community feedback"] <i data-lucide="message-square" aria-hidden="true"></i></a>
                         </div>
                     </div>
 
@@ -349,12 +356,21 @@
                                 <span>AnduinOS 2 Pro</span>
                                 <span class="pro-pass-chip">@Localizer["Preview Pass"]</span>
                             </div>
-                            <span class="pro-pass-meta">@Localizer["Online activation · {0} days per device", Model.PreviewDurationDays]</span>
+                            <span class="pro-pass-meta">
+                                @if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn))
+                                {
+                                    @Localizer["Online · {0} days · Activate before {1}", Model.PreviewDurationDays, Model.FormattedPreviewEndsOn]
+                                }
+                                else
+                                {
+                                    @Localizer["Online · {0} days per device", Model.PreviewDurationDays]
+                                }
+                            </span>
                         </div>
 
                         <div class="pro-key-vault">
                             <div class="pro-key-vault-copy">
-                                <span class="pro-key-label">@Localizer["Public preview activation code"]</span>
+                                <span class="pro-key-label">@Localizer["Preview code"]</span>
                                 <code class="pro-key-code" data-pro-code-display>@Model.PreviewActivationCode</code>
                             </div>
                             <button type="button"
@@ -374,15 +390,14 @@
                                 <div class="pro-path-head">
                                     <span class="pro-path-icon"><i data-lucide="hard-drive-download" aria-hidden="true"></i></span>
                                     <div>
-                                        <h3>@Localizer["New installation"]</h3>
-                                        <span class="pro-path-tag">@Localizer["Full Pro experience"]</span>
+                                        <h3>@Localizer["New install"]</h3>
+                                        <span class="pro-path-tag">@Localizer["Encryption, Recovery & wallpapers"]</span>
                                     </div>
                                 </div>
-                                <p class="pro-path-summary">@Localizer["Try LUKS2 full-disk encryption, Recovery Environment, and exclusive wallpapers right from setup."]</p>
                                 <ol class="pro-path-steps">
-                                    <li><span class="pro-step-num" aria-hidden="true">01</span><span>@Localizer["Download the free AnduinOS 2 ISO"]</span></li>
-                                    <li><span class="pro-step-num" aria-hidden="true">02</span><span>@Localizer["Choose AnduinOS 2 Pro during installation"]</span></li>
-                                    <li><span class="pro-step-num" aria-hidden="true">03</span><span>@Localizer["Stay connected online and enter the preview code"]</span></li>
+                                    <li><span class="pro-step-num" aria-hidden="true">01</span><span>@Localizer["Download the free ISO"]</span></li>
+                                    <li><span class="pro-step-num" aria-hidden="true">02</span><span>@Localizer["Choose Pro during setup"]</span></li>
+                                    <li><span class="pro-step-num" aria-hidden="true">03</span><span>@Localizer["Enter the code online"]</span></li>
                                 </ol>
                             </article>
 
@@ -391,14 +406,13 @@
                                     <span class="pro-path-icon"><i data-lucide="sparkles" aria-hidden="true"></i></span>
                                     <div>
                                         <h3>@Localizer["Already on AnduinOS 2?"]</h3>
-                                        <span class="pro-path-tag">@Localizer["No reinstall needed"]</span>
+                                        <span class="pro-path-tag">@Localizer["No reinstall"]</span>
                                     </div>
                                 </div>
-                                <p class="pro-path-summary">@Localizer["Unlock exclusive wallpapers, Pro control panel options, and recovery setup on your current desktop."]</p>
                                 <ol class="pro-path-steps">
-                                    <li><span class="pro-step-num" aria-hidden="true">01</span><span>@Localizer["Install the latest AnduinOS 2 system updates"]</span></li>
-                                    <li><span class="pro-step-num" aria-hidden="true">02</span><span>@Localizer["Open About AnduinOS from settings or the menu"]</span></li>
-                                    <li><span class="pro-step-num" aria-hidden="true">03</span><span>@Localizer["Click Activate and enter the preview code online"]</span></li>
+                                    <li><span class="pro-step-num" aria-hidden="true">01</span><span>@Localizer["Install latest updates"]</span></li>
+                                    <li><span class="pro-step-num" aria-hidden="true">02</span><span>@Localizer["Open About AnduinOS"]</span></li>
+                                    <li><span class="pro-step-num" aria-hidden="true">03</span><span>@Localizer["Click Activate & enter code"]</span></li>
                                 </ol>
                             </article>
                         </div>
@@ -408,22 +422,29 @@
                         <div class="pro-rule-card">
                             <span class="pro-rule-icon"><i data-lucide="shield-check" aria-hidden="true"></i></span>
                             <div>
-                                <h3>@Localizer["Everything you install stays yours"]</h3>
-                                <p>@Localizer["After {0} days, your system simply returns to standard AnduinOS 2. Disk encryption, Recovery Environment, and wallpapers remain intact—no lockouts and no deleted files.", Model.PreviewDurationDays]</p>
+                                <h3>@Localizer["Keep what you install"]</h3>
+                                <p>@Localizer["Encrypted drives, Recovery Environment, and wallpapers stay yours after {0} days.", Model.PreviewDurationDays]</p>
                             </div>
                         </div>
                         <div class="pro-rule-card">
                             <span class="pro-rule-icon"><i data-lucide="wifi" aria-hidden="true"></i></span>
                             <div>
                                 <h3>@Localizer["Online · Once per device"]</h3>
-                                <p>@Localizer["Preview activation requires an internet connection and grants one {0}-day preview window per device without creating an account.", Model.PreviewDurationDays]</p>
+                                @if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn))
+                                {
+                                    <p>@Localizer["Activate online before {0} to get a full {1}-day preview.", Model.FormattedPreviewEndsOn, Model.PreviewDurationDays]</p>
+                                }
+                                else
+                                {
+                                    <p>@Localizer["Requires internet. One {0}-day preview per machine, no account needed.", Model.PreviewDurationDays]</p>
+                                }
                             </div>
                         </div>
                         <div class="pro-rule-card">
                             <span class="pro-rule-icon"><i data-lucide="messages-square" aria-hidden="true"></i></span>
                             <div>
-                                <h3>@Localizer["Community feedback, no official tickets"]</h3>
-                                <p>@Localizer["Official support tickets are reserved for paid Pro licenses. Report bugs and share ideas in our community discussion thread."]</p>
+                                <h3>@Localizer["Community feedback only"]</h3>
+                                <p>@Localizer["No official support tickets—share bugs and ideas with the community."]</p>
                             </div>
                         </div>
                     </div>

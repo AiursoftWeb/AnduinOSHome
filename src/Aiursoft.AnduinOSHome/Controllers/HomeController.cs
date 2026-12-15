@@ -58,6 +58,7 @@ public class HomeController : Controller
             PreviewEnabled = _proPreview.Enabled,
             PreviewActivationCode = _proPreview.ActivationCode,
             PreviewDurationDays = _proPreview.DurationDays,
+            PreviewEndsOn = _proPreview.ParsedEndsOn,
             PreviewFeedbackUrl = _proPreview.FeedbackUrl,
             Seo = new UiStackSeoViewModel
             {

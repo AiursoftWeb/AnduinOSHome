@@ -13,6 +13,7 @@ public class ProPreviewTests : TestBase
         "ProPreview:Enabled=true",
         "ProPreview:ActivationCode=11111-11111-11111-11111",
         "ProPreview:DurationDays=30",
+        "ProPreview:EndsOn=2027-02-01",
         $"ProPreview:FeedbackUrl={CustomFeedbackUrl}"
     ];
 
@@ -31,10 +32,12 @@ public class ProPreviewTests : TestBase
         Assert.Contains("data-pro-copy-code=\"11111-11111-11111-11111\"", html, StringComparison.Ordinal);
         Assert.Contains("11111-11111-11111-11111", html, StringComparison.Ordinal);
         Assert.Contains("30-day Public Preview", decoded, StringComparison.Ordinal);
-        Assert.Contains("New installation", decoded, StringComparison.Ordinal);
+        Assert.Contains("Feb 1, 2027", decoded, StringComparison.Ordinal);
+        Assert.Contains("Activate before Feb 1, 2027", decoded, StringComparison.Ordinal);
+        Assert.Contains("New install", decoded, StringComparison.Ordinal);
         Assert.Contains("Already on AnduinOS 2?", decoded, StringComparison.Ordinal);
-        Assert.Contains("Everything you install stays yours", decoded, StringComparison.Ordinal);
-        Assert.Contains("Community feedback, no official tickets", decoded, StringComparison.Ordinal);
+        Assert.Contains("Keep what you install", decoded, StringComparison.Ordinal);
+        Assert.Contains("Community feedback only", decoded, StringComparison.Ordinal);
         Assert.Contains(CustomFeedbackUrl, html, StringComparison.Ordinal);
         Assert.Contains("How does the 30-day Public Preview work?", decoded, StringComparison.Ordinal);
 
@@ -57,6 +60,9 @@ public class ProPreviewTests : TestBase
     {
         Assert.IsTrue(new ProPreviewOptions { Enabled = false, ActivationCode = "", DurationDays = 0, FeedbackUrl = "" }.IsValid());
         Assert.IsTrue(new ProPreviewOptions { Enabled = true }.IsValid());
+        Assert.IsTrue(new ProPreviewOptions { Enabled = true, EndsOn = "2027-02-01" }.IsValid());
+        Assert.IsFalse(new ProPreviewOptions { Enabled = true, EndsOn = "not-a-date" }.IsValid());
+        Assert.IsFalse(new ProPreviewOptions { Enabled = true, EndsOn = "2027/02/01" }.IsValid());
         Assert.IsFalse(new ProPreviewOptions { Enabled = true, ActivationCode = "   " }.IsValid());
         Assert.IsFalse(new ProPreviewOptions { Enabled = true, DurationDays = 0 }.IsValid());
         Assert.IsFalse(new ProPreviewOptions { Enabled = true, DurationDays = 400 }.IsValid());

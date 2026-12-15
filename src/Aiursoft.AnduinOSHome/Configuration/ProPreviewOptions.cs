@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Aiursoft.AnduinOSHome.Configuration;
 
 public class ProPreviewOptions
@@ -10,7 +12,15 @@ public class ProPreviewOptions
 
     public int DurationDays { get; set; } = 30;
 
+    public string? EndsOn { get; set; }
+
     public string FeedbackUrl { get; set; } = "https://github.com/Anduin2017/AnduinOS/discussions";
+
+    public DateOnly? ParsedEndsOn =>
+        !string.IsNullOrWhiteSpace(EndsOn) &&
+        DateOnly.TryParseExact(EndsOn.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date
+            : null;
 
     public bool IsValid()
     {
@@ -19,7 +29,9 @@ public class ProPreviewOptions
             return true;
         }
 
-        return !string.IsNullOrWhiteSpace(ActivationCode)
+        var endsOnValid = string.IsNullOrWhiteSpace(EndsOn) || ParsedEndsOn.HasValue;
+        return endsOnValid
+               && !string.IsNullOrWhiteSpace(ActivationCode)
                && DurationDays is > 0 and <= 365
                && Uri.TryCreate(FeedbackUrl, UriKind.Absolute, out var feedbackUri)
                && (feedbackUri.Scheme == Uri.UriSchemeHttps || feedbackUri.Scheme == Uri.UriSchemeHttp);

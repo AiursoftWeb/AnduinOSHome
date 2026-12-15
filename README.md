@@ -91,6 +91,7 @@ The `/pro` page supports a gated **Public Preview Pass** section controlled by t
 - `ProPreview__Enabled` (`false` by default): toggles the Public Preview hero pill, comparison link, FAQ entry, and `#pro-preview` Preview Pass card without altering approved `$29 USD` pricing or legal links.
 - `ProPreview__ActivationCode` (default `11111-11111-11111-11111`): public preview activation code displayed with one-click copy.
 - `ProPreview__DurationDays` (default `30`): preview duration shown across the page.
+- `ProPreview__EndsOn` (optional `yyyy-MM-dd`, e.g. `2027-02-01`): date when new preview activations close; devices activated before this date still keep their full preview duration.
 - `ProPreview__FeedbackUrl` (default `https://github.com/Anduin2017/AnduinOS/discussions`): community feedback link.
 
 ### Automatic hardware content translation
