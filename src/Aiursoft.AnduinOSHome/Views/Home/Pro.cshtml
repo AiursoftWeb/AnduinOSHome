@@ -462,7 +462,7 @@
                         </button>
                     </div>
                     <h2 class="pro-modal-title" id="pro-buy-modal-title">@Localizer["AnduinOS 2 Pro is in Public Preview"]</h2>
-                    <p class="pro-modal-lead">@Localizer["Paid US$29 licenses open right after the preview. Try all Pro features free for {0} days right now—no account or payment required.", Model.PreviewDurationDays]</p>
+                    <p class="pro-modal-lead">@string.Format(@Localizer["Paid US$29 licenses open right after the preview. Try all Pro features free for {0} days right now—no account or payment required."].Value, Model.PreviewDurationDays)</p>
 
                     <div class="pro-key-vault pro-modal-vault">
                         <div class="pro-key-vault-copy">
@@ -483,11 +483,11 @@
 
                     @if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn))
                     {
-                        <p class="pro-modal-meta">@Localizer["Activate online before {0} to get a full {1}-day preview. Everything you install stays yours.", Model.FormattedPreviewEndsOn, Model.PreviewDurationDays]</p>
+                        <p class="pro-modal-meta">@string.Format(@Localizer["Activate online before {0} to get a full {1}-day preview. Everything you install stays yours."].Value, Model.FormattedPreviewEndsOn, Model.PreviewDurationDays)</p>
                     }
                     else
                     {
-                        <p class="pro-modal-meta">@Localizer["Activate online for a full {0}-day preview per device. Everything you install stays yours.", Model.PreviewDurationDays]</p>
+                        <p class="pro-modal-meta">@string.Format(@Localizer["Activate online for a full {0}-day preview per device. Everything you install stays yours."].Value, Model.PreviewDurationDays)</p>
                     }
 
                     <div class="pro-modal-actions">
