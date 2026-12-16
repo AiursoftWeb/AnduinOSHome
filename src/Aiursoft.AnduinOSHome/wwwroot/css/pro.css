@@ -1129,3 +1129,130 @@ body.pro-drawer-open { overflow: hidden; }
     .pro-rule-card { padding: 16px; border-radius: 15px; }
 }
 
+/* Buy CTA button & Public Preview modal */
+.pro-buy-btn {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+.pro-compare-buy-btn {
+    appearance: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+body.pro-modal-open { overflow: hidden; }
+.pro-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(6, 20, 40, 0.58);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.pro-modal-backdrop.is-open { opacity: 1; visibility: visible; }
+.pro-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.pro-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+.pro-modal-card {
+    width: min(620px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border-radius: 26px;
+    padding: 28px 30px 30px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse 75% 65% at 12% 8%, rgba(79, 168, 255, 0.30) 0%, transparent 62%),
+        linear-gradient(155deg, #0d2b50 0%, #134176 58%, #185191 100%);
+    border: 1px solid rgba(200, 227, 255, 0.34);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 34px 80px rgba(3, 14, 30, 0.58);
+    transform: translateY(14px) scale(0.985);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pro-modal.is-open .pro-modal-card { transform: translateY(0) scale(1); }
+.pro-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(200, 227, 255, 0.18);
+}
+.pro-modal-close {
+    appearance: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 227, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+.pro-modal-close:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(200, 227, 255, 0.52); }
+.pro-modal-close:focus-visible { outline: 3px solid #7ec0ff; outline-offset: 3px; }
+.pro-modal-close svg { width: 16px; height: 16px; }
+.pro-modal-title {
+    margin-top: 20px !important;
+    font-size: clamp(24px, 2.5vw, 30px) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.035em;
+}
+.pro-modal-lead {
+    margin-top: 10px !important;
+    font-size: 14.5px;
+    color: #d7ebff;
+    line-height: 1.6;
+}
+.pro-modal-vault {
+    margin-top: 20px;
+    padding: 18px 20px;
+}
+.pro-modal-vault .pro-key-code {
+    font-size: clamp(16px, 2vw, 23px);
+}
+.pro-modal-meta {
+    margin-top: 14px !important;
+    font-size: 12.5px;
+    color: #bed9f7;
+    line-height: 1.55;
+}
+.pro-modal-actions {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.pro-modal-actions .pro-button {
+    color: #124e9e;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(4, 21, 44, 0.30);
+}
+.pro-modal-actions .pro-button:hover { background: #e6f2ff; }
+@media (max-width: 600px) {
+    .pro-modal { padding: 14px; }
+    .pro-modal-card { padding: 20px; border-radius: 20px; }
+    .pro-modal-vault { flex-direction: column; align-items: stretch; padding: 16px; gap: 14px; }
+    .pro-modal-vault .pro-key-code { font-size: clamp(14px, 4.3vw, 19px); }
+    .pro-modal-actions > a { width: 100%; }
+}
+
+

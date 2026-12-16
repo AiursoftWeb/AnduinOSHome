@@ -486,7 +486,11 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("free community edition", html, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("USD + applicable taxes", html, StringComparison.Ordinal);
         Assert.Contains("One-time purchase", html, StringComparison.Ordinal);
-        Assert.Contains("In development", html, StringComparison.Ordinal);
+        Assert.Contains("Buy AnduinOS 2 Pro", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://licenses.anduinos.com/Buy\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("In development", html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("id=\"pro-buy-modal\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-pro-buy-trigger", html, StringComparison.Ordinal);
         Assert.Contains("one individual user on up to seven", html, StringComparison.Ordinal);
         Assert.DoesNotContain("non-commercial", html, StringComparison.Ordinal);
         Assert.Contains("licenses.anduinos.com/MyLicenses", html, StringComparison.Ordinal);
@@ -655,7 +659,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("SHA256SUMS.sig", decoded, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env", html, StringComparison.Ordinal);
         Assert.Contains("Snapshot Current State", decoded, StringComparison.Ordinal);
-        Assert.Contains("not yet available for purchase", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("not yet available for purchase", decoded, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("English-only graphical UI", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Creates an automatic safety snapshot before rolling back", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("automatically trims old automatic snapshots", decoded, StringComparison.Ordinal);
