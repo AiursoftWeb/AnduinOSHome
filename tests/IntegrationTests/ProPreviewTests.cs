@@ -39,8 +39,6 @@ public class ProPreviewTests : TestBase
         Assert.Contains("Activate before Feb 1, 2027", decoded, StringComparison.Ordinal);
         Assert.Contains("New install", decoded, StringComparison.Ordinal);
         Assert.Contains("Already on AnduinOS 2?", decoded, StringComparison.Ordinal);
-        Assert.Contains("Keep what you install", decoded, StringComparison.Ordinal);
-        Assert.Contains("Community feedback only", decoded, StringComparison.Ordinal);
         Assert.Contains(CustomFeedbackUrl, html, StringComparison.Ordinal);
         Assert.Contains("How does the 30-day Public Preview work?", decoded, StringComparison.Ordinal);
 

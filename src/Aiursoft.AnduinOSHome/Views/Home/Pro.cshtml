@@ -19,7 +19,6 @@
                             {
                                 <span>@Localizer["{0}-day Public Preview", Model.PreviewDurationDays]</span>
                             }
-                            <i data-lucide="arrow-down" aria-hidden="true"></i>
                         </a>
                     }
                     <h1 id="pro-heading">@Localizer["More possibilities."]<br><span>@Localizer["Same freedom."]</span></h1>
@@ -31,14 +30,11 @@
                             <button type="button" class="pro-button pro-buy-btn" data-pro-buy-trigger>
                                 @Localizer["Buy AnduinOS 2 Pro"] <i data-lucide="shopping-bag" aria-hidden="true"></i>
                             </button>
-                            <a class="pro-text-link" href="#pro-preview">@Localizer["Try {0}-day Preview", Model.PreviewDurationDays] <span aria-hidden="true">↓</span></a>
-                            <a class="pro-text-link" href="#pro-compare">@Localizer["Compare editions"] <span aria-hidden="true">↗</span></a>
                         }
                         else
                         {
                             <a class="pro-button" href="@Model.BuyUrl">@Localizer["Buy AnduinOS 2 Pro"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
                             <a class="pro-text-link" href="#pro-benefits">@Localizer["Explore Pro"]</a>
-                            <a class="pro-text-link" href="#pro-compare">@Localizer["Compare editions"] <span aria-hidden="true">↗</span></a>
                         }
                     </div>
                 </div>
@@ -412,37 +408,6 @@
                                     <li><span class="pro-step-num" aria-hidden="true">03</span><span>@Localizer["Click Activate & enter code"]</span></li>
                                 </ol>
                             </article>
-                        </div>
-                    </div>
-
-                    <div class="pro-preview-rules" data-pro-reveal>
-                        <div class="pro-rule-card">
-                            <span class="pro-rule-icon"><i data-lucide="shield-check" aria-hidden="true"></i></span>
-                            <div>
-                                <h3>@Localizer["Keep what you install"]</h3>
-                                <p>@Localizer["Encrypted drives, Recovery Environment, and wallpapers stay yours after {0} days.", Model.PreviewDurationDays]</p>
-                            </div>
-                        </div>
-                        <div class="pro-rule-card">
-                            <span class="pro-rule-icon"><i data-lucide="wifi" aria-hidden="true"></i></span>
-                            <div>
-                                <h3>@Localizer["Online · Once per device"]</h3>
-                                @if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn))
-                                {
-                                    <p>@Localizer["Activate online before {0} to get a full {1}-day preview.", Model.FormattedPreviewEndsOn, Model.PreviewDurationDays]</p>
-                                }
-                                else
-                                {
-                                    <p>@Localizer["Requires internet. One {0}-day preview per machine, no account needed.", Model.PreviewDurationDays]</p>
-                                }
-                            </div>
-                        </div>
-                        <div class="pro-rule-card">
-                            <span class="pro-rule-icon"><i data-lucide="messages-square" aria-hidden="true"></i></span>
-                            <div>
-                                <h3>@Localizer["Community feedback only"]</h3>
-                                <p>@Localizer["No official support tickets—share bugs and ideas with the community."]</p>
-                            </div>
                         </div>
                     </div>
                 </div>
