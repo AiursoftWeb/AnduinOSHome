@@ -42,6 +42,12 @@
   <data name="A ground-up GTK4 native installer." xml:space="preserve">
     <value>Perusteeltaan rakennettu GTK4-natiiviasennusohjelma.</value>
   </data>
+  <data name="ARM64 desktop support does not guarantee every ARM device can boot the image; device-specific UEFI firmware, ACPI/Device Tree support, and upstream kernel drivers still apply." xml:space="preserve">
+    <value>ARM64-tuella ei taata, että jokainen ARM-laitteisto pystyy käynnistämään kuvan; laitteistokohtainen UEFI-lähdetiedosto, ACPI/Device Tree -tuki ja ylävirtauksen ydinkuljettajat ovat silti voimassa.</value>
+  </data>
+  <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
+    <value>ARM64-laiterivaihtelu: natiivisten ARM64-UEFI-kuvien julkaiseminen ei takaa käynnistymistä tai laiteyhteensopivuutta kaikilla ARM-lautakorteilla tai kannettavilla ilman valmistajan firmwaren/tukijärjestelmän tukea.</value>
+  </data>
   <data name="Active window latency in GNOME VM stress tests (20.2→15.3 ms, 4/4 pairs)" xml:space="preserve">
     <value>Aktiivisen ikkunan viive GNOME VM:n kuormitustesteissä (20,2→15,3 ms, 4/4 paria)</value>
   </data>
@@ -63,17 +69,23 @@
   <data name="AnduinOS 2.0.6 ARM64 ISO" xml:space="preserve">
     <value>AnduinOS 2.0.6 ARM64 ISO</value>
   </data>
-  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
-    <value>AnduinOS ei jakele omaa ytimen haaraa; 524 288 inotify-seurantaa tasapainottaa kehitystyön ja sivuttamattoman ytimen Slab-muistin 4–16 Gt -koneilla (32 Gt+ työasemat voivat nostaa rajaa turvallisesti 95-*.conf-tiedostolla ja sudo sysctl --system -komennolla).</value>
-  </data>
-  <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
-    <value>AnduinOS panettaa kaiken Waylandiin GNOME 50:n kanssa — tuoden HDR-näytötuen ja HDR-näytönjakamisen, päivitetyn värienhallinnan, muuttuvan virkistystahti (VRR) sujuvia korkean virkistystahtin näyttöjä varten sekä optimoidun murtolukuskaalauksen HiDPI-näyttöille. Vanhat X11-sovellukset jatkavat toimimista saumattomasti XWaylandin kautta.</value>
-  </data>
   <data name="AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen" xml:space="preserve">
     <value>AnduinOS GTK4:n natiiviasentajan tallennustila ja Btrfs/ext4-ositusruutu</value>
   </data>
   <data name="AnduinOS GTK4 native installer welcome screen" xml:space="preserve">
     <value>AnduinOS GTK4 -natiiviasennuksen tervetuloskuva</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
+    <value>AnduinOS Snapshot Managerin yleiskuva, jossa näkyy järjestelmä- ja henkilökohtaiset tiedostokopiot</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>AnduinOS Snapshot Managerin ajoitetun snapshotin säilytysasetukset</value>
+  </data>
+  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
+    <value>AnduinOS ei jakele omaa ytimen haaraa; 524 288 inotify-seurantaa tasapainottaa kehitystyön ja sivuttamattoman ytimen Slab-muistin 4–16 Gt -koneilla (32 Gt+ työasemat voivat nostaa rajaa turvallisesti 95-*.conf-tiedostolla ja sudo sysctl --system -komennolla).</value>
+  </data>
+  <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
+    <value>AnduinOS panettaa kaiken Waylandiin GNOME 50:n kanssa — tuoden HDR-näytötuen ja HDR-näytönjakamisen, päivitetyn värienhallinnan, muuttuvan virkistystahti (VRR) sujuvia korkean virkistystahtin näyttöjä varten sekä optimoidun murtolukuskaalauksen HiDPI-näyttöille. Vanhat X11-sovellukset jatkavat toimimista saumattomasti XWaylandin kautta.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS on itsenäinen avoimen lähdekoodin projekti, jota ylläpitää AIURSOFT LIMITED (Hong Kong SAR). Se ei ole yhteydessä, sen sponsoreina toimivat tai sen suosittelevat Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google tai muut mainitut kolmannet osapuolet. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak ja kaikki muutkin kolmansien osapuolten nimet ja merkit ovat niiden omistajien tavaramerkkejä.</value>
@@ -93,23 +105,8 @@
   <data name="AnduinOS ships zero preinstalled Snap packages and installs anduinos-no-snapd—enforcing APT Pin-Priority: -10 alongside Conflicts/Replaces: snapd so Snap is not pulled back in automatically during upgrades. Core system packages remain native .deb packages via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS sisältää nollaa esiasennettuja Snap-paketteja ja asenta anduinos-no-snapd-paketin, joka pakottaa APT:n Pin-Priority: -10 yhdessä Conflicts/Replaces: snapd -asetusten kanssa, jotta Snap-paketteja ei vedetä takaisin automaattisesti päivitysten aikana. Ydinjärjestelmäpaketteet pysyvät natiiveina .deb-paketteina allekirjoitetun APT:n kautta, kun taas graafiset työpöytäsovellukset asennetaan Flatpak- ja Flathub-alustalta hiekkalaatikossa luvanhallinnalla.</value>
   </data>
-  <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
-    <value>AnduinOS Snapshot Managerin yleiskuva, jossa näkyy järjestelmä- ja henkilökohtaiset tiedostokopiot</value>
-  </data>
-  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
-    <value>AnduinOS Snapshot Managerin ajoitetun snapshotin säilytysasetukset</value>
-  </data>
-  <data name="anduinos-why-ai is optional and not preinstalled; local LLM speed requires adequate RAM/CPU/GPU. Its CLI code is GPL-3.0-or-later while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE). KVM and Docker require compatible hardware virtualization and separate installation." xml:space="preserve">
-    <value>anduinos-why-ai on valinnainen eikä sitä asenneta valmiiksi; paikallisen LLM:n nopeus edellyttää riittävän tehokkaita RAM/CPU/GPU-laitteistoja. Sen CLI-koodi on lisenssoitu GPL-3.0-or-later-lisenssillä, kun taas mukana toimitettu Gemma 4 E2B -malli on erikseen lisenssoitu Apache-2.0-lisenssillä (ks. MODEL-NOTICE). KVM ja Docker vaativat yhteensopivan laitteistovirtualisoinnin ja erillisen asennuksen.</value>
-  </data>
   <data name="Architecture sections" xml:space="preserve">
     <value>Arkkitehtuuri-osiot</value>
-  </data>
-  <data name="ARM64 desktop support does not guarantee every ARM device can boot the image; device-specific UEFI firmware, ACPI/Device Tree support, and upstream kernel drivers still apply." xml:space="preserve">
-    <value>ARM64-tuella ei taata, että jokainen ARM-laitteisto pystyy käynnistämään kuvan; laitteistokohtainen UEFI-lähdetiedosto, ACPI/Device Tree -tuki ja ylävirtauksen ydinkuljettajat ovat silti voimassa.</value>
-  </data>
-  <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
-    <value>ARM64-laiterivaihtelu: natiivisten ARM64-UEFI-kuvien julkaiseminen ei takaa käynnistymistä tai laiteyhteensopivuutta kaikilla ARM-lautakorteilla tai kannettavilla ilman valmistajan firmwaren/tukijärjestelmän tukea.</value>
   </data>
   <data name="Auditable" xml:space="preserve">
     <value>Tarkastettava</value>
@@ -120,11 +117,11 @@
   <data name="Auto Swap, ZRAM &amp; Swap Control" xml:space="preserve">
     <value>Automaattinen Swap, ZRAM ja Swap-ohjaus</value>
   </data>
-  <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
-    <value>Automaattiset hyväksyntätestit käynnistävät todelliset julkaisun ISO-kuvat QEMU-virtuaalikoneissa, ohjaavat GTK4-asennusohjelmaa AT-SPI-pääsykontrollien ja QMP:n avulla, käynnistävät koneen uudelleen asennettuun työpöytään ja tarkistavat keskeiset toiminnallisuudet — julkistaen kuvakaappaukset ja lokit julkisesti.</value>
-  </data>
   <data name="Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical&apos;s terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
     <value>Automaattiset CI-tarkistukset estävät valitut raportointipaketit (kuten ubuntu-report, popularity-contest, apport, whoopsie, snapd ja Ubuntu Pro -komponentit) sekä Canonicalin terminaalin uutiset, ja AnduinOS sisältää nolla sisäänrakennettua ensisijaisen osapuolen käyttöjärjestelmän telemetriaa, mainos-identifiointinumeroita tai taustalla ajettavia aktivointiprosesseja. Ilmaisessa AnduinOS 2:ssa ei vaadita tiliä eikä aktivointia. Jos valitset vapaaehtoisesti valinnaisen AnduinOS 2 Pro -version (kehitysvaiheessa), aktivointi on käyttäjän aloittama, kerran tehtävä verkkopohjainen aktivointi osoitteessa licenses.anduinos.com, jossa siirretään vain laitteentunnisteet ja yksisuuntainen kryptografinen laitteiston sormenjäljen tiiviste, jotka on dokumentoitu yksityisyyskäytännössämme, paikallisesti allekirjoitetun offline-lisenssin myöntämiseksi.</value>
+  </data>
+  <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
+    <value>Automaattiset hyväksyntätestit käynnistävät todelliset julkaisun ISO-kuvat QEMU-virtuaalikoneissa, ohjaavat GTK4-asennusohjelmaa AT-SPI-pääsykontrollien ja QMP:n avulla, käynnistävät koneen uudelleen asennettuun työpöytään ja tarkistavat keskeiset toiminnallisuudet — julkistaen kuvakaappaukset ja lokit julkisesti.</value>
   </data>
   <data name="Battery-safe" xml:space="preserve">
     <value>Akusturvallinen</value>
@@ -141,14 +138,14 @@
   <data name="Btrfs &amp; Dual-FS Storage" xml:space="preserve">
     <value>Btrfs &amp; kaksinkertainen FS-tallennus</value>
   </data>
-  <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
-    <value>Btrfs oletuksena, ext4 ensiluokkaisena vaihtoehtona</value>
-  </data>
   <data name="Btrfs Default + ext4 Dual-FS" xml:space="preserve">
     <value>Btrfs oletus + ext4 kaksitiedostojärjestelmä</value>
   </data>
   <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
     <value>Btrfs Scrub, S.M.A.R.T. levyn kunto ja rehelliset rajat</value>
+  </data>
+  <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
+    <value>Btrfs oletuksena, ext4 ensiluokkaisena vaihtoehtona</value>
   </data>
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
     <value>Btrfs-snapshotit ja New OS -tehdasasetus vaativat oletus-Btrfs-asennuksen (ext4-, XFS- tai F2FS-juurihakemistoilla Palautusympäristö näyttää vain luku-only-järjestelmätiedot ja Käynnistä uudelleen -valikon ilman snapshot-palautusta). Snapshotit sijaitsevat silti samalla levyllä — pidä aina itsenäisiä varmuuskopioita laitteelta poispäin korvaamattomista tiedostoista.</value>
@@ -161,9 +158,6 @@
   </data>
   <data name="Built-in Factory Reset" xml:space="preserve">
     <value>Sisäänrakennettu tehdasasetusten palautus</value>
-  </data>
-  <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
-    <value>cgroups v2 MemoryMin (250 MiB), fokusoitujen ikkunoiden priorisointi ja rajattu systemd-oomd.</value>
   </data>
   <data name="Click any row for specs, boundaries &amp; source" xml:space="preserve">
     <value>Napsauta mitä tahansa riviä nähdäksesi eritelmät, rajat ja lähdekoodi</value>
@@ -189,11 +183,11 @@
   <data name="Declarative GTK4 Installer" xml:space="preserve">
     <value>Deklaratiivinen GTK4-asennusohjelma</value>
   </data>
-  <data name="Declarative installer tests" xml:space="preserve">
-    <value>Deklaratiiviset asennustestit</value>
-  </data>
   <data name="Declarative Packaging (Apkg)" xml:space="preserve">
     <value>Deklaratiivinen pakkaaminen (Apkg)</value>
+  </data>
+  <data name="Declarative installer tests" xml:space="preserve">
+    <value>Deklaratiiviset asennustestit</value>
   </data>
   <data name="Declarative packaging &amp; public first-party ISO build pipeline" xml:space="preserve">
     <value>Deklaratiivinen pakkaus &amp; julkinen ensisijaisen osapuolen ISO-käännösputki</value>
@@ -201,11 +195,11 @@
   <data name="Default Btrfs" xml:space="preserve">
     <value>Oletus-Btrfs</value>
   </data>
-  <data name="Default cgroups v2 MemoryMin reservation" xml:space="preserve">
-    <value>Oletus cgroups v2 MemoryMin-varaus</value>
-  </data>
   <data name="Default I/O cap (10–500)" xml:space="preserve">
     <value>Oletus-I/O-raja (10–500)</value>
+  </data>
+  <data name="Default cgroups v2 MemoryMin reservation" xml:space="preserve">
+    <value>Oletus cgroups v2 MemoryMin-varaus</value>
   </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Viestintä ja resuming checkpoint</value>
@@ -282,14 +276,14 @@
   <data name="GPLv3 first-party code + full production ISO package &amp; SPDX license manifests." xml:space="preserve">
     <value>GPLv3-ensimmäisen osapuolen koodi + täysi tuotantoympäristön ISO-paketti &amp; SPDX-lisenssimanifestit.</value>
   </data>
+  <data name="GTK4 Driver Center for NVIDIA &amp; hardware drivers with Secure Boot &amp; DKMS checks." xml:space="preserve">
+    <value>GTK4-ajurikeskus NVIDIAn ja laitteistojen ajureille, varmistettu käynnistyksen ja DKMS-tarkistusten kanssa.</value>
+  </data>
   <data name="Graphical Driver Center &amp; NVIDIA" xml:space="preserve">
     <value>Graafinen ajurikeskus &amp; NVIDIA</value>
   </data>
   <data name="Graphical Driver Center with NVIDIA Wayland &amp; DKMS verification" xml:space="preserve">
     <value>Graafinen ajurikeskus NVIDIA Waylandin ja DKMS:n vahvistuksella</value>
-  </data>
-  <data name="GTK4 Driver Center for NVIDIA &amp; hardware drivers with Secure Boot &amp; DKMS checks." xml:space="preserve">
-    <value>GTK4-ajurikeskus NVIDIAn ja laitteistojen ajureille, varmistettu käynnistyksen ja DKMS-tarkistusten kanssa.</value>
   </data>
   <data name="Guided Btrfs (Zstd level 3, separated subvolumes) or ext4—plus manual XFS and F2FS." xml:space="preserve">
     <value>Ohjattu Btrfs (Zstd-taso 3, erilliset alinimikkeet) tai ext4 — lisäksi manuaalinen XFS ja F2FS.</value>
@@ -303,11 +297,11 @@
   <data name="Guided storage setup with clear Btrfs/ext4 selection and zero surprise writes." xml:space="preserve">
     <value>Ohjeellinen tallennustilan asennus, jossa selkeä Btrfs/ext4-valinta ja yllättämättömät kirjoitukset.</value>
   </data>
-  <data name="Honest engineering boundaries." xml:space="preserve">
-    <value>Rehelliset insinöörintekniset rajat.</value>
-  </data>
   <data name="Honest Engineering Limits" xml:space="preserve">
     <value>Rehelliset insinöörintekniset rajat</value>
+  </data>
+  <data name="Honest engineering boundaries." xml:space="preserve">
+    <value>Rehelliset insinöörintekniset rajat.</value>
   </data>
   <data name="Important engineering boundaries" xml:space="preserve">
     <value>Tärkeät insinöörisuunnittelu- ja toteutusrajat</value>
@@ -426,9 +420,6 @@
   <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
     <value>Päivitystä edeltävät snapshotit &amp; @home-erottelu</value>
   </data>
-  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
-    <value>preempt=full, 524 288 inotify-rajat, TCP BBR + fq, dirty-writeback-viritys &amp; 10 s työpöydän sammutus.</value>
-  </data>
   <data name="Preinstalled Snap or first-party OS telemetry" xml:space="preserve">
     <value>Ei esiasennettuja Snap-paketteja tai ensisijaisen osapuolen käyttöjärjestelmän telemetriaa</value>
   </data>
@@ -477,11 +468,11 @@
   <data name="Roll back updates on reboot &amp; browse file history live" xml:space="preserve">
     <value>Kumoa päivitykset uudelleenkäynnistyksellä &amp; selaa tiedostohistoriaa reaaliajassa</value>
   </data>
-  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
-    <value>Ajastetut varmuuskopiot älykkään aikavälien säilytyspolitiikan ja vapaan tilan suojauksen kanssa.</value>
-  </data>
   <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
     <value>Säännellyt järjestelmä- ja kotikansio-asetukset ovat itsenäisiä (1–24 tunnin tuoreus) ja järjestävät historian erillisiin aikaväleihin (viimeaikaiset, päivittäiset, viikoittaiset, kuukausittaiset, vuosittaiset).</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>Ajastetut varmuuskopiot älykkään aikavälien säilytyspolitiikan ja vapaan tilan suojauksen kanssa.</value>
   </data>
   <data name="Secure Boot &amp; LUKS2" xml:space="preserve">
     <value>Turva Käynnistys &amp; LUKS2</value>
@@ -503,9 +494,6 @@
   </data>
   <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
     <value>Älykäs aikavälien säilytys &amp; 40 GiB alaraja</value>
-  </data>
-  <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
-    <value>snapd estetty APT:n Pin-Priority -10:n avulla; natiivi APT järjestelmälle, hiekkalaatikkotettu Flatpak (Flathub) sovelluksille.</value>
   </data>
   <data name="Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3." xml:space="preserve">
     <value>Tiettyjä grafiikkaominaisuuksia (kuten HDR, VRR tai Wayland-kiihdytys) määrittävät tarkka GPU-malli ja ajurisarja. Valinnaiset NVIDIA:n omistamat ajurit ja laitteistolaitteiston firmware ovat kolmannen osapuolen ohjelmistoja, joita koskevat niiden kunkin toimittajan lisenssiehdot, eivät GPLv3-lisenssiä.</value>
@@ -546,11 +534,11 @@
   <data name="Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port." xml:space="preserve">
     <value>Ajantasoiset Ubuntu-turvapäivitykset ja laaja laitteisto- ja ohjelmistoyhteensopivuus ilman odottamista räätälöityä ydinkäännöstä.</value>
   </data>
-  <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
-    <value>Ubuntu 26.04 LTS · Linux 7.0</value>
-  </data>
   <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu&apos;s kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
     <value>Ubuntu 26.04 LTS -pohja: perimme Ubuntun ydinkoodeja, ydinkirjastoja ja tietoturvapäivityksiä sen sijaan, että ylläpitäisimme itsenäistä 50 000 paketin varastoa.</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
+    <value>Ubuntu 26.04 LTS · Linux 7.0</value>
   </data>
   <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO." xml:space="preserve">
     <value>Ubuntu 26.04 LTS, Linux 7.0 ja GNOME 50 — natiivit AMD64 &amp; ARM64, puhdas Wayland HDR- ja VRR-tuella, 100 % Dracut, deklaratiivinen GTK4-asennusohjelma, Btrfs-kumaus ja nolla Snappia noin 2,4 Gt:n ISO-tiedostossa.</value>
@@ -591,11 +579,11 @@
   <data name="Upstream shim &amp; Ubuntu kernels; local MOK signs GRUB &amp; DKMS; Pro LUKS2 (in dev)." xml:space="preserve">
     <value>Alkuperäinen shim &amp; Ubuntu-ytimet; paikallinen MOK allekirjoittaa GRUB:n &amp; DKMS:n; Pro LUKS2 (kehitysvaiheessa).</value>
   </data>
-  <data name="Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral." xml:space="preserve">
-    <value>Virtuaalikoneiden hyväksyntätestaus paljastaa integrointiregressiot luotettavasti, mutta se ei voi korvata jokaisen fyysisen kannettavan tietokoneen tai lisälaitteen testaamista.</value>
-  </data>
   <data name="VM OOM stress rounds keeping GNOME Shell responsive" xml:space="preserve">
     <value>VM OOM-stressikierrokset, joissa GNOME Shell säilyi reaktiivisena</value>
+  </data>
+  <data name="Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral." xml:space="preserve">
+    <value>Virtuaalikoneiden hyväksyntätestaus paljastaa integrointiregressiot luotettavasti, mutta se ei voi korvata jokaisen fyysisen kannettavan tietokoneen tai lisälaitteen testaamista.</value>
   </data>
   <data name="Wayland-only desktop session: GNOME runs on Wayland without a legacy Xorg session. Most X11 apps work via XWayland, but niche Xorg-only tools may not be supported." xml:space="preserve">
     <value>Vain Wayland-pohjainen työpistoesitys: GNOME toimii Waylandilla ilman perinteistä Xorg-esitystä. Useimmat X11-sovellukset toimivat XWaylandin kautta, mutta erikoisemmat, vain Xorgia käyttävät työkalut eivät välttämättä tueta.</value>
@@ -603,23 +591,35 @@
   <data name="Your desktop stays smooth when builds run wild." xml:space="preserve">
     <value>Työpöytäsi pysyy sujuvana, vaikka käännökset riehuivat.</value>
   </data>
-  <data name="Zero built-in first-party OS telemetry; reporting packages blocked in CI; no account for free OS." xml:space="preserve">
-    <value>Ei sisäänrakennettua ensisijaisen osapuolen käyttöjärjestelmän telemetriaa; raportointipaketit estetty CI:ssä; ei tiliä vaadita ilmaiseen käyttöjärjestelmään.</value>
-  </data>
-  <data name="Zero first-party OS telemetry &amp; transparent activation" xml:space="preserve">
-    <value>Ei omia käyttöjärjestelmän telemetria-antureita &amp; läpinäkyvä aktivointi</value>
-  </data>
   <data name="Zero OS Telemetry &amp; Honest Activation" xml:space="preserve">
     <value>Nolla käyttöjärjestelmän telemetriaa &amp; rehellinen aktivointi</value>
-  </data>
-  <data name="Zero shortcuts." xml:space="preserve">
-    <value>Ei pikaratkaisuja.</value>
   </data>
   <data name="Zero Snap + Flatpak Ready" xml:space="preserve">
     <value>Nolla Snap + Flatpak-valmis</value>
   </data>
   <data name="Zero Snap by design, Flatpak out of the box" xml:space="preserve">
     <value>Ei Snap-paketteja suunnitelmallisesti, Flatpak heti käytössä</value>
+  </data>
+  <data name="Zero built-in first-party OS telemetry; reporting packages blocked in CI; no account for free OS." xml:space="preserve">
+    <value>Ei sisäänrakennettua ensisijaisen osapuolen käyttöjärjestelmän telemetriaa; raportointipaketit estetty CI:ssä; ei tiliä vaadita ilmaiseen käyttöjärjestelmään.</value>
+  </data>
+  <data name="Zero first-party OS telemetry &amp; transparent activation" xml:space="preserve">
+    <value>Ei omia käyttöjärjestelmän telemetria-antureita &amp; läpinäkyvä aktivointi</value>
+  </data>
+  <data name="Zero shortcuts." xml:space="preserve">
+    <value>Ei pikaratkaisuja.</value>
+  </data>
+  <data name="anduinos-why-ai is optional and not preinstalled; local LLM speed requires adequate RAM/CPU/GPU. Its CLI code is GPL-3.0-or-later while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE). KVM and Docker require compatible hardware virtualization and separate installation." xml:space="preserve">
+    <value>anduinos-why-ai on valinnainen eikä sitä asenneta valmiiksi; paikallisen LLM:n nopeus edellyttää riittävän tehokkaita RAM/CPU/GPU-laitteistoja. Sen CLI-koodi on lisenssoitu GPL-3.0-or-later-lisenssillä, kun taas mukana toimitettu Gemma 4 E2B -malli on erikseen lisenssoitu Apache-2.0-lisenssillä (ks. MODEL-NOTICE). KVM ja Docker vaativat yhteensopivan laitteistovirtualisoinnin ja erillisen asennuksen.</value>
+  </data>
+  <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
+    <value>cgroups v2 MemoryMin (250 MiB), fokusoitujen ikkunoiden priorisointi ja rajattu systemd-oomd.</value>
+  </data>
+  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
+    <value>preempt=full, 524 288 inotify-rajat, TCP BBR + fq, dirty-writeback-viritys &amp; 10 s työpöydän sammutus.</value>
+  </data>
+  <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
+    <value>snapd estetty APT:n Pin-Priority -10:n avulla; natiivi APT järjestelmälle, hiekkalaatikkotettu Flatpak (Flathub) sovelluksille.</value>
   </data>
 
 </root>
