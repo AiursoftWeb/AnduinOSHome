@@ -102,6 +102,54 @@
         });
     });
 
+    // Public Preview modal for Buy CTA during preview
+    const buyModal = root.querySelector('[data-pro-modal]');
+    const buyBackdrop = root.querySelector('[data-pro-modal-backdrop]');
+    if (buyModal && buyBackdrop) {
+        const buyCloseBtn = buyModal.querySelector('[data-pro-modal-close]');
+        const buyJumpLink = buyModal.querySelector('[data-pro-modal-jump]');
+        let lastBuyOpener = null;
+
+        function openBuyModal(opener) {
+            lastBuyOpener = opener || null;
+            buyModal.setAttribute('aria-hidden', 'false');
+            buyModal.classList.add('is-open');
+            buyBackdrop.classList.add('is-open');
+            document.body.classList.add('pro-modal-open');
+            buyCloseBtn?.focus({ preventScroll: true });
+        }
+
+        function closeBuyModal(restoreFocus = true) {
+            if (!buyModal.classList.contains('is-open')) return;
+            buyModal.classList.remove('is-open');
+            buyBackdrop.classList.remove('is-open');
+            buyModal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('pro-modal-open');
+            if (restoreFocus && lastBuyOpener && typeof lastBuyOpener.focus === 'function') {
+                lastBuyOpener.focus({ preventScroll: true });
+            }
+        }
+
+        root.querySelectorAll('[data-pro-buy-trigger]').forEach(btn => {
+            btn.addEventListener('click', () => openBuyModal(btn));
+        });
+        buyCloseBtn?.addEventListener('click', () => closeBuyModal(true));
+        buyBackdrop.addEventListener('click', () => closeBuyModal(true));
+        buyModal.addEventListener('click', event => {
+            if (event.target === buyModal) closeBuyModal(true);
+        });
+        buyJumpLink?.addEventListener('click', () => {
+            closeBuyModal(false);
+            root.querySelector('#pro-preview')?.classList.remove('pro-awaiting-reveal');
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && buyModal.classList.contains('is-open')) {
+                event.preventDefault();
+                closeBuyModal(true);
+            }
+        });
+    }
+
     // Right-side flyout detail drawer for recovery & rollback architecture
     const drawer = root.querySelector('[data-pro-drawer]');
     const backdrop = root.querySelector('[data-pro-backdrop]');

@@ -88,11 +88,12 @@ The Offline Updater verifies package signatures and compatibility before install
 
 The `/pro` page supports a gated **Public Preview Pass** section controlled by the `ProPreview` configuration section (disabled by default):
 
-- `ProPreview__Enabled` (`false` by default): toggles the Public Preview hero pill, comparison link, FAQ entry, and `#pro-preview` Preview Pass card without altering approved `$29 USD` pricing or legal links.
+- `ProPreview__Enabled` (`false` by default): toggles the Public Preview hero pill, `#pro-buy-modal` intercept on the **Buy AnduinOS 2 Pro** CTA, FAQ entry, and `#pro-preview` Preview Pass card without altering approved `$29 USD` pricing or legal links. When `false`, the **Buy AnduinOS 2 Pro** CTA links directly to `ProPreview__BuyUrl`.
 - `ProPreview__ActivationCode` (default `11111-11111-11111-11111`): public preview activation code displayed with one-click copy.
 - `ProPreview__DurationDays` (default `30`): preview duration shown across the page.
 - `ProPreview__EndsOn` (optional `yyyy-MM-dd`, e.g. `2027-02-01`): date when new preview activations close; devices activated before this date still keep their full preview duration.
 - `ProPreview__FeedbackUrl` (default `https://github.com/Anduin2017/AnduinOS/discussions`): community feedback link.
+- `ProPreview__BuyUrl` (default `https://licenses.anduinos.com/Buy`): checkout URL used by the **Buy AnduinOS 2 Pro** CTA when `ProPreview__Enabled` is `false`.
 
 ### Automatic hardware content translation
 

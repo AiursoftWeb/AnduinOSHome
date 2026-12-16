@@ -60,6 +60,7 @@ public class HomeController : Controller
             PreviewDurationDays = _proPreview.DurationDays,
             PreviewEndsOn = _proPreview.ParsedEndsOn,
             PreviewFeedbackUrl = _proPreview.FeedbackUrl,
+            BuyUrl = _proPreview.BuyUrl,
             Seo = new UiStackSeoViewModel
             {
                 JsonLdScripts = SeoStructuredDataBuilder.BuildProScripts()

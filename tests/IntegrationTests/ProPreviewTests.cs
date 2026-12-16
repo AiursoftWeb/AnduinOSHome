@@ -25,10 +25,13 @@ public class ProPreviewTests : TestBase
         var html = await response.Content.ReadAsStringAsync();
         var decoded = WebUtility.HtmlDecode(html);
 
-        // Preview UI rendered
+        // Preview UI and Buy -> Public Preview modal rendered
         Assert.Contains("id=\"pro-preview\"", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"pro-buy-modal\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-pro-buy-trigger", html, StringComparison.Ordinal);
+        Assert.Contains("Buy AnduinOS 2 Pro", decoded, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2 Pro is in Public Preview", decoded, StringComparison.Ordinal);
         Assert.Contains("class=\"pro-status-pill\"", html, StringComparison.Ordinal);
-        Assert.Contains("class=\"pro-compare-preview-pill\"", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-copy-code=\"11111-11111-11111-11111\"", html, StringComparison.Ordinal);
         Assert.Contains("11111-11111-11111-11111", html, StringComparison.Ordinal);
         Assert.Contains("30-day Public Preview", decoded, StringComparison.Ordinal);
@@ -36,10 +39,12 @@ public class ProPreviewTests : TestBase
         Assert.Contains("Activate before Feb 1, 2027", decoded, StringComparison.Ordinal);
         Assert.Contains("New install", decoded, StringComparison.Ordinal);
         Assert.Contains("Already on AnduinOS 2?", decoded, StringComparison.Ordinal);
-        Assert.Contains("Keep what you install", decoded, StringComparison.Ordinal);
-        Assert.Contains("Community feedback only", decoded, StringComparison.Ordinal);
         Assert.Contains(CustomFeedbackUrl, html, StringComparison.Ordinal);
         Assert.Contains("How does the 30-day Public Preview work?", decoded, StringComparison.Ordinal);
+
+        // No draft / in-development wording remaining
+        Assert.DoesNotContain("In development", decoded, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("not yet available", decoded, StringComparison.OrdinalIgnoreCase);
 
         // Existing approved pricing, official support, and legal links stay intact (Paddle compliance)
         Assert.Contains("USD + applicable taxes", html, StringComparison.Ordinal);
@@ -58,7 +63,9 @@ public class ProPreviewTests : TestBase
     [TestMethod]
     public void ProPreviewOptionsValidationChecksEnabledConfiguration()
     {
-        Assert.IsTrue(new ProPreviewOptions { Enabled = false, ActivationCode = "", DurationDays = 0, FeedbackUrl = "" }.IsValid());
+        Assert.IsTrue(new ProPreviewOptions { Enabled = false, ActivationCode = "", DurationDays = 0, FeedbackUrl = "", BuyUrl = "https://licenses.anduinos.com/Buy" }.IsValid());
+        Assert.IsFalse(new ProPreviewOptions { Enabled = false, BuyUrl = "not-a-url" }.IsValid());
+        Assert.IsFalse(new ProPreviewOptions { Enabled = false, BuyUrl = "javascript:alert(1)" }.IsValid());
         Assert.IsTrue(new ProPreviewOptions { Enabled = true }.IsValid());
         Assert.IsTrue(new ProPreviewOptions { Enabled = true, EndsOn = "2027-02-01" }.IsValid());
         Assert.IsFalse(new ProPreviewOptions { Enabled = true, EndsOn = "not-a-date" }.IsValid());

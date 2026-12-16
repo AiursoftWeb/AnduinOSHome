@@ -20,6 +20,8 @@ public class ProViewModel : UiStackLayoutViewModel
 
     public string PreviewFeedbackUrl { get; init; } = string.Empty;
 
+    public string BuyUrl { get; init; } = "https://licenses.anduinos.com/Buy";
+
     public string? FormattedPreviewEndsOn =>
         PreviewEndsOn is { } endsOn
             ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("zh", StringComparison.OrdinalIgnoreCase)
