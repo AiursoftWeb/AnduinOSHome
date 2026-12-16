@@ -639,6 +639,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/pro\">", html, StringComparison.Ordinal);
         Assert.Contains("/images/pro/wallpaper-nz-night.webp", html, StringComparison.Ordinal);
         Assert.Contains("/images/pro/wallpaper-cyber-core.webp", html, StringComparison.Ordinal);
+        Assert.Contains("NOT licensed under the GNU GPL", decoded, StringComparison.Ordinal);
+        Assert.Contains("aimeeking", decoded, StringComparison.Ordinal);
+        Assert.Contains("/usr/share/doc/anduinos-wallpapers-pro/copyright", decoded, StringComparison.Ordinal);
+        Assert.Contains("#4-intellectual-property", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-drawer", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-detail-id=\"pro-env\"", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-detail-id=\"pro-sig\"", html, StringComparison.Ordinal);
