@@ -24,13 +24,14 @@ public class RatingController(
         {
             Stars = model.Stars,
             Comment = string.IsNullOrWhiteSpace(model.Comment) ? null : model.Comment.Trim(),
+            IsPro = model.IsPro,
             SubmitTime = DateTime.UtcNow
         };
 
         dbContext.OobeRatings.Add(rating);
         await dbContext.SaveChangesAsync();
 
-        logger.LogInformation("Received anonymous OOBE rating: {Stars} stars", model.Stars);
+        logger.LogInformation("Received anonymous OOBE rating: {Stars} stars (IsPro={IsPro})", model.Stars, model.IsPro);
 
         return Ok(new
         {

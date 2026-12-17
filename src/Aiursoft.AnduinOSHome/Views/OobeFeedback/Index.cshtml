@@ -55,7 +55,16 @@
                         }
                     </select>
                 </div>
-                <div class="col-12 col-lg-4">
+                <div class="col-6 col-lg-2">
+                    <label for="edition" class="form-label">@Localizer["Edition"]</label>
+                    <select id="edition" name="edition" class="form-select">
+                        <option value="">@Localizer["All editions"]</option>
+                        <option value="pro" selected="@(Model.Edition == "pro")">@Localizer["Pro"]</option>
+                        <option value="free" selected="@(Model.Edition == "free")">@Localizer["Free"]</option>
+                        <option value="unknown" selected="@(Model.Edition == "unknown")">@Localizer["Unknown"]</option>
+                    </select>
+                </div>
+                <div class="col-12 col-lg-2">
                     <label for="search" class="form-label">@Localizer["Search feedback"]</label>
                     <input id="search" name="search" class="form-control" value="@Model.Search" maxlength="200" placeholder="@Localizer["Find a word or phrase"]" />
                 </div>
@@ -215,19 +224,20 @@
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0 feedback-table">
-                <thead><tr><th scope="col">@Localizer["Submitted (UTC)"]</th><th scope="col">@Localizer["Rating"]</th><th scope="col">@Localizer["Feedback"]</th></tr></thead>
+                <thead><tr><th scope="col">@Localizer["Submitted (UTC)"]</th><th scope="col">@Localizer["Edition"]</th><th scope="col">@Localizer["Rating"]</th><th scope="col">@Localizer["Feedback"]</th></tr></thead>
                 <tbody>
                 @foreach (var item in Model.Feedback)
                 {
                     <tr>
                         <td class="text-nowrap"><time datetime="@item.SubmitTime.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture)">@item.SubmitTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)</time></td>
+                        <td class="text-nowrap">@if (item.IsPro == true) { <span class="badge bg-warning-subtle text-warning">@Localizer["Pro"]</span> } else if (item.IsPro == false) { <span class="badge bg-secondary-subtle text-secondary">@Localizer["Free"]</span> } else { <span class="text-muted">—</span> }</td>
                         <td class="text-nowrap"><span class="badge @(item.Stars >= 4 ? "bg-success-subtle text-success" : item.Stars == 3 ? "bg-warning-subtle text-warning" : "bg-danger-subtle text-danger")">@item.Stars / 5 <span aria-hidden="true">★</span></span></td>
                         <td class="feedback-comment">@if (string.IsNullOrWhiteSpace(item.Comment)) { <span class="text-muted">@Localizer["No comment"]</span> } else { @item.Comment }</td>
                     </tr>
                 }
                 @if (Model.Feedback.Count == 0)
                 {
-                    <tr><td colspan="3" class="text-center text-muted py-5">@Localizer["No ratings match these filters."]</td></tr>
+                    <tr><td colspan="4" class="text-center text-muted py-5">@Localizer["No ratings match these filters."]</td></tr>
                 }
                 </tbody>
             </table>
@@ -237,11 +247,11 @@
             <nav aria-label="@Localizer["Feedback pages"]" class="d-flex gap-2">
                 @if (Model.Page > 1)
                 {
-                    <a class="btn btn-sm btn-outline-secondary" asp-action="Index" asp-route-from="@Model.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-to="@Model.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-interval="@Model.Interval" asp-route-stars="@Model.Stars" asp-route-search="@Model.Search" asp-route-commentsOnly="@Model.CommentsOnly" asp-route-page="@(Model.Page - 1)">@Localizer["Previous"]</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Index" asp-route-from="@Model.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-to="@Model.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-interval="@Model.Interval" asp-route-stars="@Model.Stars" asp-route-edition="@Model.Edition" asp-route-search="@Model.Search" asp-route-commentsOnly="@Model.CommentsOnly" asp-route-page="@(Model.Page - 1)">@Localizer["Previous"]</a>
                 }
                 @if (Model.Page < Model.TotalPages)
                 {
-                    <a class="btn btn-sm btn-outline-secondary" asp-action="Index" asp-route-from="@Model.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-to="@Model.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-interval="@Model.Interval" asp-route-stars="@Model.Stars" asp-route-search="@Model.Search" asp-route-commentsOnly="@Model.CommentsOnly" asp-route-page="@(Model.Page + 1)">@Localizer["Next"]</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Index" asp-route-from="@Model.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-to="@Model.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-interval="@Model.Interval" asp-route-stars="@Model.Stars" asp-route-edition="@Model.Edition" asp-route-search="@Model.Search" asp-route-commentsOnly="@Model.CommentsOnly" asp-route-page="@(Model.Page + 1)">@Localizer["Next"]</a>
                 }
             </nav>
         </div>

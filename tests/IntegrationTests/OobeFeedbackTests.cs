@@ -124,11 +124,56 @@ public class OobeFeedbackTests : TestBase
         foreach (var query in new[]
                  {
                      "from=not-a-date", "from=2026-11-15&to=2026-11-01", "stars=6", "stars=0",
+                     "edition=enterprise",
                      "interval=year", "page=-1", "page=1000001", "from=2000-01-01&to=2026-11-15",
                      "search=" + new string('x', 201)
                  })
         {
             Assert.AreEqual(HttpStatusCode.BadRequest, (await Http.GetAsync("/OobeFeedback?" + query)).StatusCode, query);
+        }
+    }
+
+    [TestMethod]
+    public async Task FiltersByEditionProFreeAndUnknown()
+    {
+        await LoginAsAdmin();
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var proItem = new OobeRating { Stars = 5, Comment = "PRO_ONLY_MARKER", IsPro = true };
+        var freeItem = new OobeRating { Stars = 4, Comment = "FREE_ONLY_MARKER", IsPro = false };
+        var legacyItem = new OobeRating { Stars = 3, Comment = "LEGACY_ONLY_MARKER", IsPro = null };
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AnduinOSHomeDbContext>();
+            db.OobeRatings.AddRange(proItem, freeItem, legacyItem);
+            await db.SaveChangesAsync();
+        }
+
+        try
+        {
+            var dateQuery = $"from={today:yyyy-MM-dd}&to={today:yyyy-MM-dd}";
+            var proHtml = await Http.GetStringAsync($"/OobeFeedback?{dateQuery}&edition=pro");
+            Assert.Contains("PRO_ONLY_MARKER", proHtml);
+            Assert.DoesNotContain("FREE_ONLY_MARKER", proHtml);
+            Assert.DoesNotContain("LEGACY_ONLY_MARKER", proHtml);
+
+            var freeHtml = await Http.GetStringAsync($"/OobeFeedback?{dateQuery}&edition=free");
+            Assert.Contains("FREE_ONLY_MARKER", freeHtml);
+            Assert.DoesNotContain("PRO_ONLY_MARKER", freeHtml);
+            Assert.DoesNotContain("LEGACY_ONLY_MARKER", freeHtml);
+
+            var unknownHtml = await Http.GetStringAsync($"/OobeFeedback?{dateQuery}&edition=unknown");
+            Assert.Contains("LEGACY_ONLY_MARKER", unknownHtml);
+            Assert.DoesNotContain("PRO_ONLY_MARKER", unknownHtml);
+            Assert.DoesNotContain("FREE_ONLY_MARKER", unknownHtml);
+        }
+        finally
+        {
+            using var scope = Server!.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<AnduinOSHomeDbContext>();
+            var ids = new[] { proItem.Id, freeItem.Id, legacyItem.Id };
+            var rows = await db.OobeRatings.Where(x => ids.Contains(x.Id)).ToListAsync();
+            db.OobeRatings.RemoveRange(rows);
+            await db.SaveChangesAsync();
         }
     }
 }

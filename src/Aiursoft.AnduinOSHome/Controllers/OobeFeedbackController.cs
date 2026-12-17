@@ -20,15 +20,17 @@ public class OobeFeedbackController(AnduinOSHomeDbContext db) : Controller
         CascadedLinksOrder = 30, LinkText = "OOBE Feedback", LinkOrder = 1)]
     [HttpGet]
     public async Task<IActionResult> Index(DateOnly? from = null, DateOnly? to = null,
-        string interval = "day", int? stars = null, string? search = null,
+        string interval = "day", int? stars = null, string? edition = null, string? search = null,
         bool commentsOnly = false, int page = 1, CancellationToken cancellationToken = default)
     {
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var start = from ?? today.AddDays(-29);
         var end = to ?? today;
+        edition = string.IsNullOrWhiteSpace(edition) ? null : edition.Trim().ToLowerInvariant();
         if (!ModelState.IsValid || start > end || end.DayNumber - start.DayNumber > 3660 ||
             start.Year < 2000 || end.Year > 9998 || page < 1 || page > 1000000 ||
             (stars.HasValue && stars is not (>= 1 and <= 5)) ||
+            (edition != null && edition is not ("pro" or "free" or "unknown")) ||
             interval is not ("day" or "week" or "month") || search?.Length > 200)
         {
             return BadRequest();
@@ -39,6 +41,9 @@ public class OobeFeedbackController(AnduinOSHomeDbContext db) : Controller
         var query = db.OobeRatings.AsNoTracking()
             .Where(x => x.SubmitTime >= startUtc && x.SubmitTime < endExclusiveUtc);
         if (stars.HasValue) query = query.Where(x => x.Stars == stars.Value);
+        if (edition == "pro") query = query.Where(x => x.IsPro == true);
+        else if (edition == "free") query = query.Where(x => x.IsPro == false);
+        else if (edition == "unknown") query = query.Where(x => x.IsPro == null);
         if (commentsOnly) query = query.Where(x => x.Comment != null && x.Comment.Trim() != "");
         search = search?.Trim();
         if (!string.IsNullOrEmpty(search))
@@ -57,7 +62,7 @@ public class OobeFeedbackController(AnduinOSHomeDbContext db) : Controller
             .ToListAsync(cancellationToken);
         return this.StackView(new IndexViewModel
         {
-            From = start, To = end, Interval = interval, Stars = stars, Search = search,
+            From = start, To = end, Interval = interval, Stars = stars, Edition = edition, Search = search,
             CommentsOnly = commentsOnly, Page = page, Summary = summary, Feedback = feedback,
             CommentCount = await query.LongCountAsync(x => x.Comment != null && x.Comment.Trim() != "", cancellationToken),
             Trend = OobeFeedbackStatistics.BuildTrend(daily, start, end, interval)
