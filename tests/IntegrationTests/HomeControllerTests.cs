@@ -6,8 +6,8 @@ namespace Aiursoft.AnduinOSHome.Tests.IntegrationTests;
 [TestClass]
 public class HomeControllerTests : TestBase
 {
-    private const string Amd64ChecksumUrl = "https://cf.anduinos.com/AnduinOS-2.0.6-amd64.sha256";
-    private const string Arm64ChecksumUrl = "https://cf.anduinos.com/AnduinOS-2.0.6-arm64.sha256";
+    private const string Amd64ChecksumUrl = "https://cf.anduinos.com/AnduinOS-2.0.7-amd64.sha256";
+    private const string Arm64ChecksumUrl = "https://cf.anduinos.com/AnduinOS-2.0.7-arm64.sha256";
     private const string SocialPreviewImageUrl = "https://www.anduinos.com/sc.webp";
     private const string SocialPreviewTitle = "Familiar &amp; Easy-to-Use Linux Desktop";
     private const string SocialPreviewDescription = "AnduinOS is a custom Ubuntu-based Linux distribution that offers a familiar and easy-to-use experience for anyone moving to Linux — open-source, clean, and ready out of the box.";
@@ -31,8 +31,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("System Requirements", html, StringComparison.Ordinal);
         Assert.Contains("Btrfs", html, StringComparison.Ordinal);
         Assert.Contains(ReadyToUseText, html, StringComparison.Ordinal);
-        Assert.Contains("v2.0.6", html, StringComparison.Ordinal);
-        Assert.Contains("data-latest=\"2.0.6\"", html, StringComparison.Ordinal);
+        Assert.Contains("v2.0.7", html, StringComparison.Ordinal);
+        Assert.Contains("data-latest=\"2.0.7\"", html, StringComparison.Ordinal);
         Assert.Contains("data-size=\"2.42 GB\"", html, StringComparison.Ordinal);
         Assert.Contains("2026-11-18", html, StringComparison.Ordinal);
         Assert.Contains(FriendlyInterfaceText, html, StringComparison.Ordinal);
@@ -181,8 +181,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("data-key=\"checksum\"", html, StringComparison.Ordinal);
         Assert.IsTrue(html.Contains("2.0"));
         Assert.IsTrue(html.Contains("Resolute Raccoon"));
-        Assert.Contains("AnduinOS 2.0.6", html, StringComparison.Ordinal);
-        Assert.Contains("AnduinOS 2.1.0", html, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2.0.7", html, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2.1.1", html, StringComparison.Ordinal);
         Assert.Contains("Stonking Stingray", html, StringComparison.Ordinal);
         Assert.Contains("2026-11-18", html, StringComparison.Ordinal);
         Assert.Contains("Jul 2027", html, StringComparison.Ordinal);
@@ -193,22 +193,22 @@ public class HomeControllerTests : TestBase
     }
 
     [TestMethod]
-    [DataRow("amd64", "https://cf.anduinos.com/AnduinOS-2.0.6-amd64.iso", Amd64ChecksumUrl,
-        "AnduinOS-2.0.6-amd64.iso", false)]
-    [DataRow("amd64-torrent", "https://cf.anduinos.com/AnduinOS-2.0.6-amd64.torrent", Amd64ChecksumUrl,
-        "AnduinOS-2.0.6-amd64.iso", true)]
-    [DataRow("arm64", "https://cf.anduinos.com/AnduinOS-2.0.6-arm64.iso", Arm64ChecksumUrl,
-        "AnduinOS-2.0.6-arm64.iso", false)]
-    [DataRow("arm64-torrent", "https://cf.anduinos.com/AnduinOS-2.0.6-arm64.torrent", Arm64ChecksumUrl,
-        "AnduinOS-2.0.6-arm64.iso", true)]
-    [DataRow("amd64&channel=fast-track", "https://cf.anduinos.com/AnduinOS-2.1.0-amd64.iso",
-        "https://cf.anduinos.com/AnduinOS-2.1.0-amd64.sha256", "AnduinOS-2.1.0-amd64.iso", false)]
-    [DataRow("amd64-torrent&channel=fast-track", "https://cf.anduinos.com/AnduinOS-2.1.0-amd64.torrent",
-        "https://cf.anduinos.com/AnduinOS-2.1.0-amd64.sha256", "AnduinOS-2.1.0-amd64.iso", true)]
-    [DataRow("arm64&channel=fast-track", "https://cf.anduinos.com/AnduinOS-2.1.0-arm64.iso",
-        "https://cf.anduinos.com/AnduinOS-2.1.0-arm64.sha256", "AnduinOS-2.1.0-arm64.iso", false)]
-    [DataRow("arm64-torrent&channel=fast-track", "https://cf.anduinos.com/AnduinOS-2.1.0-arm64.torrent",
-        "https://cf.anduinos.com/AnduinOS-2.1.0-arm64.sha256", "AnduinOS-2.1.0-arm64.iso", true)]
+    [DataRow("amd64", "https://cf.anduinos.com/AnduinOS-2.0.7-amd64.iso", Amd64ChecksumUrl,
+        "AnduinOS-2.0.7-amd64.iso", false)]
+    [DataRow("amd64-torrent", "https://cf.anduinos.com/AnduinOS-2.0.7-amd64.torrent", Amd64ChecksumUrl,
+        "AnduinOS-2.0.7-amd64.iso", true)]
+    [DataRow("arm64", "https://cf.anduinos.com/AnduinOS-2.0.7-arm64.iso", Arm64ChecksumUrl,
+        "AnduinOS-2.0.7-arm64.iso", false)]
+    [DataRow("arm64-torrent", "https://cf.anduinos.com/AnduinOS-2.0.7-arm64.torrent", Arm64ChecksumUrl,
+        "AnduinOS-2.0.7-arm64.iso", true)]
+    [DataRow("amd64&channel=fast-track", "https://cf.anduinos.com/AnduinOS-2.1.1-amd64.iso",
+        "https://cf.anduinos.com/AnduinOS-2.1.1-amd64.sha256", "AnduinOS-2.1.1-amd64.iso", false)]
+    [DataRow("amd64-torrent&channel=fast-track", "https://cf.anduinos.com/AnduinOS-2.1.1-amd64.torrent",
+        "https://cf.anduinos.com/AnduinOS-2.1.1-amd64.sha256", "AnduinOS-2.1.1-amd64.iso", true)]
+    [DataRow("arm64&channel=fast-track", "https://cf.anduinos.com/AnduinOS-2.1.1-arm64.iso",
+        "https://cf.anduinos.com/AnduinOS-2.1.1-arm64.sha256", "AnduinOS-2.1.1-arm64.iso", false)]
+    [DataRow("arm64-torrent&channel=fast-track", "https://cf.anduinos.com/AnduinOS-2.1.1-arm64.torrent",
+        "https://cf.anduinos.com/AnduinOS-2.1.1-arm64.sha256", "AnduinOS-2.1.1-arm64.iso", true)]
     [DataRow("amd64&version=2.0.5", "https://cf.anduinos.com/AnduinOS-2.0.5-amd64.iso",
         "https://cf.anduinos.com/AnduinOS-2.0.5-amd64.sha256", "AnduinOS-2.0.5-amd64.iso", false)]
     [DataRow("arm64-torrent&version=2.0.5", "https://cf.anduinos.com/AnduinOS-2.0.5-arm64.torrent",
@@ -281,7 +281,7 @@ public class HomeControllerTests : TestBase
 
         Assert.AreEqual(Amd64ChecksumUrl, GetAnchorHrefById(html, "official-checksum-link"));
         Assert.AreEqual("/#download-links", GetAnchorHrefById(html, "thankyou-download-cta"));
-        Assert.Contains("sha256sum ./AnduinOS-2.0.6-amd64.iso", html, StringComparison.Ordinal);
+        Assert.Contains("sha256sum ./AnduinOS-2.0.7-amd64.iso", html, StringComparison.Ordinal);
         Assert.Contains("Installation Guide", html, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"thankyou-download-data\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"torrent-guide\"", html, StringComparison.Ordinal);
