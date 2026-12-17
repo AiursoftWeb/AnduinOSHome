@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text;
 using Aiursoft.AnduinOSHome.Attributes;
 using Aiursoft.AnduinOSHome.Entities;
 using Aiursoft.AnduinOSHome.Models.RatingViewModels;
@@ -27,7 +28,59 @@ public class RatingControllerTests : TestBase
         var rating = await db.OobeRatings.FirstOrDefaultAsync(r => r.Stars == 5);
         Assert.IsNotNull(rating);
         Assert.IsNull(rating.Comment);
+        Assert.IsNull(rating.IsPro);
         Assert.IsTrue(rating.SubmitTime > DateTime.UtcNow.AddMinutes(-5));
+    }
+
+    [TestMethod]
+    public async Task TestSubmitRatingLegacy206PayloadWithoutIsProRemainsCompatible()
+    {
+        using var content = new StringContent(
+            """{"stars":5,"comment":null}""",
+            Encoding.UTF8,
+            "application/json");
+        var response = await Http.PostAsync("/api/rating", content);
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AnduinOSHomeDbContext>();
+        var rating = await db.OobeRatings
+            .OrderByDescending(r => r.SubmitTime)
+            .FirstOrDefaultAsync(r => r.Stars == 5 && r.Comment == null);
+        Assert.IsNotNull(rating);
+        Assert.IsNull(rating.IsPro);
+    }
+
+    [TestMethod]
+    public async Task TestSubmitRatingWithIsProTrueAndFalse()
+    {
+        var proResponse = await Http.PostAsJsonAsync("/api/rating", new RatingAddressModel
+        {
+            Stars = 5,
+            Comment = "Love Pro encryption",
+            IsPro = true
+        });
+        Assert.AreEqual(HttpStatusCode.OK, proResponse.StatusCode);
+
+        var freeResponse = await Http.PostAsJsonAsync("/api/rating", new RatingAddressModel
+        {
+            Stars = 4,
+            Comment = "Great free desktop",
+            IsPro = false
+        });
+        Assert.AreEqual(HttpStatusCode.OK, freeResponse.StatusCode);
+
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AnduinOSHomeDbContext>();
+        var proRating = await db.OobeRatings.FirstOrDefaultAsync(r => r.Comment == "Love Pro encryption");
+        var freeRating = await db.OobeRatings.FirstOrDefaultAsync(r => r.Comment == "Great free desktop");
+        Assert.IsNotNull(proRating);
+        Assert.AreEqual(true, proRating.IsPro);
+        Assert.IsNotNull(freeRating);
+        Assert.AreEqual(false, freeRating.IsPro);
+        db.OobeRatings.RemoveRange(proRating, freeRating);
+        await db.SaveChangesAsync();
     }
 
     [TestMethod]

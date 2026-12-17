@@ -9,4 +9,6 @@ public class RatingAddressModel
 
     [MaxLength(2000, ErrorMessage = "Comment cannot exceed 2000 characters.")]
     public string? Comment { get; set; }
+
+    public bool? IsPro { get; set; }
 }

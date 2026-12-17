@@ -15,6 +15,7 @@ public class IndexViewModel : UiStackLayoutViewModel
     public DateOnly To { get; init; }
     public string Interval { get; init; } = "day";
     public int? Stars { get; init; }
+    public string? Edition { get; init; }
     public string? Search { get; init; }
     public bool CommentsOnly { get; init; }
     public int Page { get; init; }

@@ -12,5 +12,7 @@ public class OobeRating
     [MaxLength(2000)]
     public string? Comment { get; set; }
 
+    public bool? IsPro { get; set; }
+
     public DateTime SubmitTime { get; set; } = DateTime.UtcNow;
 }
