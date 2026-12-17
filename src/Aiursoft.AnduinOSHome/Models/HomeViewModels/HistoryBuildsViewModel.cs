@@ -48,7 +48,7 @@ public static class VersionData
 
     public static readonly VersionInfo Resolute = new(
         Version:       "2.0",
-        LatestPatch:   "2.0.6",
+        LatestPatch:   "2.0.7",
         Codename:      "Resolute Raccoon",
         Released:      new DateOnly(2026, 6, 30),
         EndsSupport:   new DateOnly(2031, 4, 1),
@@ -63,7 +63,7 @@ public static class VersionData
 
     public static readonly VersionInfo Stonking = new(
         Version:       "2.1",
-        LatestPatch:   "2.1.0",
+        LatestPatch:   "2.1.1",
         Codename:      "Stonking Stingray",
         Released:      new DateOnly(2026, 11, 18),
         EndsSupport:   null,
