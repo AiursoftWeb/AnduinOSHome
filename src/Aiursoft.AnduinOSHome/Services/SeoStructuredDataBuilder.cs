@@ -341,6 +341,35 @@ public static class SeoStructuredDataBuilder
         return [Serialize(graph)];
     }
 
+    public static List<string> BuildPressScripts()
+    {
+        var graph = Obj(
+            ("@context", SchemaContext),
+            ("@graph", new object[]
+            {
+                BuildOrganization(),
+                Obj(
+                    ("@type", "WebPage"),
+                    ("name", "AnduinOS Press Kit"),
+                    ("description", "Official AnduinOS Press Kit: verified project facts, boilerplate descriptions, vector and PNG logos, high-resolution screenshots, and reviewer resources."),
+                    ("url", $"{PublicBaseUrl}/press"),
+                    ("publisher", IdRef(OrganizationId)),
+                    ("about", Obj(
+                        ("@type", "SoftwareApplication"),
+                        ("@id", SoftwareId),
+                        ("name", "AnduinOS"),
+                        ("url", $"{PublicBaseUrl}/"),
+                        ("softwareVersion", VersionData.Resolute.LatestPatch)))),
+                BuildBreadcrumbList(
+                [
+                    ("Home", $"{PublicBaseUrl}/"),
+                    ("Press Kit", $"{PublicBaseUrl}/press")
+                ])
+            }));
+
+        return [Serialize(graph)];
+    }
+
     public static List<string> BuildHardwareIndexScripts()
     {
         var graph = Obj(
