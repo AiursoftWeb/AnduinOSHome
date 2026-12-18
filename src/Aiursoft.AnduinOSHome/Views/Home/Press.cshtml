@@ -10,208 +10,83 @@
 <vc:marketing-navbar></vc:marketing-navbar>
 
 <div class="press-page">
-    @* ── Editorial Hero ── *@
+    @* ── Minimal Hero ── *@
     <section class="press-hero">
         <div class="container text-center">
-            <span class="press-kicker">@Localizer["Press & Media Kit"]</span>
+            <span class="press-kicker">@Localizer["Press & Media"]</span>
             <h1 class="press-hero-title">@Localizer["AnduinOS Press Kit"]</h1>
             <p class="press-hero-lead">
-                @Localizer["Verified project facts, ready-to-quote descriptions, brand marks, high-resolution screenshots, and reviewer resources for journalists, editors, and video creators."]
+                @Localizer["Official logos, screenshots, and facts for editorial use."]
             </p>
-            <nav class="press-nav-pills" aria-label="@Localizer["Press kit sections"]">
-                <a class="press-nav-pill" href="#fact-sheet">@Localizer["Fact Sheet"]</a>
-                <a class="press-nav-pill" href="#boilerplate">@Localizer["Boilerplate"]</a>
-                <a class="press-nav-pill" href="#brand-assets">@Localizer["Brand Assets"]</a>
-                <a class="press-nav-pill" href="#screenshots">@Localizer["Screenshots"]</a>
-                <a class="press-nav-pill" href="#reviewer-guide">@Localizer["Reviewer Guide"]</a>
-                <a class="press-nav-pill" href="#media-contact">@Localizer["Media Contact"]</a>
-            </nav>
-        </div>
-    </section>
-
-    @* ── 1. Fact Sheet ── *@
-    <section class="press-section" id="fact-sheet">
-        <div class="container">
-            <div class="press-section-head">
-                <h2 class="press-section-title">@Localizer["Fact Sheet"]</h2>
-                <p class="press-section-sub">@Localizer["Key technical and release details for quick editorial verification."]</p>
-            </div>
-
-            <div class="press-card">
-                <div class="press-fact-grid">
-                    <div class="press-fact-row">
-                        <span class="press-fact-label">@Localizer["Project Name & Spelling"]</span>
-                        <span class="press-fact-value">AnduinOS</span>
-                        <span class="press-fact-meta">@Localizer["Capital A, O, and S — one word, no space."]</span>
-                    </div>
-                    <div class="press-fact-row">
-                        <span class="press-fact-label">@Localizer["Operator"]</span>
-                        <span class="press-fact-value">AIURSOFT LIMITED</span>
-                        <span class="press-fact-meta">@Localizer["Registered in Hong Kong. Independent open-source project."]</span>
-                    </div>
-                    <div class="press-fact-row">
-                        <span class="press-fact-label">@Localizer["Long-Term Support Release"]</span>
-                        <span class="press-fact-value">AnduinOS @lts.LatestPatch LTS (@lts.Codename)</span>
-                        <span class="press-fact-meta">Ubuntu @lts.UbuntuBase · Linux @lts.Kernel · GNOME @lts.Gnome · @Localizer["Supported until {0}", lts.SupportEndLabel]</span>
-                    </div>
-                    <div class="press-fact-row">
-                        <span class="press-fact-label">@Localizer["Current Interim Release"]</span>
-                        <span class="press-fact-value">AnduinOS @latest.LatestPatch (@latest.Codename)</span>
-                        <span class="press-fact-meta">Ubuntu @latest.UbuntuBase · Linux @latest.Kernel · GNOME @latest.Gnome · @Localizer["Supported until {0}", latest.SupportEndLabel]</span>
-                    </div>
-                    <div class="press-fact-row">
-                        <span class="press-fact-label">@Localizer["Supported Architectures"]</span>
-                        <span class="press-fact-value">AMD64 (x86_64) &amp; ARM64 (aarch64)</span>
-                        <span class="press-fact-meta">@Localizer["Native UEFI installation with Secure Boot support."]</span>
-                    </div>
-                    <div class="press-fact-row">
-                        <span class="press-fact-label">@Localizer["Desktop & Packaging"]</span>
-                        <span class="press-fact-value">@Localizer["Customized GNOME · Flatpak (Flathub) · No Snap"]</span>
-                        <span class="press-fact-meta">@Localizer["Declarative build pipeline, signed APT repository, Btrfs snapshots by default."]</span>
-                    </div>
-                    <div class="press-fact-row">
-                        <span class="press-fact-label">@Localizer["Licensing & Editions"]</span>
-                        <span class="press-fact-value">@Localizer["Free open-source edition (GPLv3) · Optional AnduinOS 2 Pro"]</span>
-                        <span class="press-fact-meta">@Localizer["Pro is a one-time $29 USD (+ applicable taxes) upgrade for encryption, recovery environment, and offline updates."]</span>
-                    </div>
-                    <div class="press-fact-row">
-                        <span class="press-fact-label">@Localizer["Privacy & Telemetry"]</span>
-                        <span class="press-fact-value">@Localizer["Zero built-in OS telemetry · No account required"]</span>
-                        <span class="press-fact-meta">
-                            @Localizer["Direct ISO downloads:"]
-                            <a href="@amd64Lts.IsoUrl" target="_blank" rel="noopener noreferrer">AMD64 (@lts.LatestPatch)</a> ·
-                            <a href="@arm64Lts.IsoUrl" target="_blank" rel="noopener noreferrer">ARM64 (@lts.LatestPatch)</a> ·
-                            <a asp-controller="Home" asp-action="HistoryBuilds">@Localizer["Release Lifecycle"]</a>
-                        </span>
-                    </div>
-                </div>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="~/logo.svg" download="anduinos-logo.svg" class="btn btn-primary btn-sm px-3">
+                    <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["SVG Logo"]
+                </a>
+                <a href="~/images/press/anduinos-logo-1024.png" download="anduinos-logo-1024.png" class="btn btn-outline-primary btn-sm px-3">
+                    <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["PNG 1024px"]
+                </a>
+                <a href="mailto:leadership@aiursoft.com" class="btn btn-outline-secondary btn-sm px-3">
+                    <i class="fa-regular fa-envelope me-1" aria-hidden="true"></i>leadership@aiursoft.com
+                </a>
             </div>
         </div>
     </section>
 
-    @* ── 2. Ready-to-Use Boilerplates ── *@
-    <section class="press-section press-section--alt" id="boilerplate">
-        <div class="container">
-            <div class="press-section-head">
-                <h2 class="press-section-title">@Localizer["Official Descriptions"]</h2>
-                <p class="press-section-sub">@Localizer["Ready-to-use summaries cleared for news articles, directory listings, and video descriptions."]</p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-lg-5">
-                    <div class="press-boilerplate-card">
-                        <div class="press-boilerplate-head">
-                            <h3 class="press-boilerplate-label">@Localizer["Short Description (~45 words)"]</h3>
-                            <button type="button" class="press-copy-btn" data-press-copy-target="press-short-bio">
-                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                                <span data-press-copy-label>@Localizer["Copy"]</span>
-                            </button>
-                        </div>
-                        <p class="press-boilerplate-text" id="press-short-bio">
-                            @Localizer["AnduinOS is an open-source, Ubuntu-based Linux desktop distribution focused on a clean, low-friction workflow. Built with a declarative packaging pipeline and signed APT repositories, AnduinOS removes Snap in favor of Flatpak and ships native GTK4 system tools, Btrfs snapshots, and AMD64/ARM64 support."]
-                        </p>
-                    </div>
-                </div>
-                <div class="col-lg-7">
-                    <div class="press-boilerplate-card">
-                        <div class="press-boilerplate-head">
-                            <h3 class="press-boilerplate-label">@Localizer["Full Background (~95 words)"]</h3>
-                            <button type="button" class="press-copy-btn" data-press-copy-target="press-full-bio">
-                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                                <span data-press-copy-label>@Localizer["Copy"]</span>
-                            </button>
-                        </div>
-                        <p class="press-boilerplate-text" id="press-full-bio">
-                            @Localizer["AnduinOS 2 is a ground-up declarative rebuild of the Ubuntu-based desktop distribution operated by AIURSOFT LIMITED. Available in a 5-year Long-Term Support track (2.0 LTS) and a current release track (2.1), AnduinOS ships a native GTK4 installer, Disk Snapshots Manager, Control Panel, Driver Center, and Desktop Resource Protection—with zero built-in OS telemetry and all core packages, build scripts, and documentation published openly on GitHub. An optional one-time AnduinOS 2 Pro upgrade adds LUKS2 full-disk encryption with Secure Boot, an independent Recovery Environment, signed Offline Updater, and exclusive wallpapers."]
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="press-editorial-note">
-                <i class="fa-solid fa-circle-info text-primary mt-1" aria-hidden="true"></i>
-                <div>
-                    <strong>@Localizer["Editorial Independence Note:"]</strong>
-                    @Localizer["AnduinOS is an independent open-source project operated by AIURSOFT LIMITED. It is not affiliated with, endorsed by, or sponsored by Microsoft Corporation or Canonical Ltd."]
-                </div>
-            </div>
-        </div>
-    </section>
-
-    @* ── 3. Brand Assets ── *@
+    @* ── 1. Brand Marks ── *@
     <section class="press-section" id="brand-assets">
         <div class="container">
-            <div class="press-section-head">
-                <h2 class="press-section-title">@Localizer["Brand Assets"]</h2>
-                <p class="press-section-sub">@Localizer["Official vector and high-resolution transparent logo marks for articles, thumbnails, and event slides."]</p>
+            <div class="press-section-bar">
+                <h2 class="press-section-title">@Localizer["Brand Mark"]</h2>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="~/logo.svg" download="anduinos-logo.svg" class="press-chip-link">SVG</a>
+                    <a href="~/images/press/anduinos-logo-1024.png" download="anduinos-logo-1024.png" class="press-chip-link">PNG 1024×1024</a>
+                    <a href="~/apple-touch-icon.png" download="anduinos-icon-180.png" class="press-chip-link">PNG 180×180</a>
+                </div>
             </div>
 
-            <div class="row g-4 align-items-stretch">
+            <div class="row g-3">
                 <div class="col-md-6">
                     <div class="press-logo-stage press-logo-stage--light">
                         <div class="press-logo-lockup">
-                            <img src="~/logo.svg" alt="@Localizer["AnduinOS logo on light background"]" width="60" height="60" />
+                            <img src="~/logo.svg" alt="@Localizer["AnduinOS logo on light background"]" width="56" height="56" />
                             <span>AnduinOS</span>
                         </div>
-                        <span class="press-logo-caption">@Localizer["Light surface"]</span>
+                        <span class="press-logo-caption">@Localizer["Light"]</span>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="press-logo-stage press-logo-stage--dark">
                         <div class="press-logo-lockup">
-                            <img src="~/logo.svg" alt="@Localizer["AnduinOS logo on dark background"]" width="60" height="60" />
+                            <img src="~/logo.svg" alt="@Localizer["AnduinOS logo on dark background"]" width="56" height="56" />
                             <span>AnduinOS</span>
                         </div>
-                        <span class="press-logo-caption">@Localizer["Dark surface"]</span>
+                        <span class="press-logo-caption">@Localizer["Dark"]</span>
                     </div>
                 </div>
             </div>
-
-            <div class="press-card mt-4 p-4">
-                <div class="row g-4 align-items-center">
-                    <div class="col-lg-6">
-                        <h3 class="h6 fw-bold mb-2">@Localizer["Download Logo Files"]</h3>
-                        <p class="text-muted small mb-0">
-                            @Localizer["Please preserve the original aspect ratio and leave clean breathing room around the mark. Free editorial use in reviews, news coverage, and video thumbnails is permitted without prior written approval."]
-                        </p>
-                    </div>
-                    <div class="col-lg-6 d-flex flex-wrap gap-2 justify-content-lg-end">
-                        <a href="~/logo.svg" download="anduinos-logo.svg" class="btn btn-primary btn-sm">
-                            <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["Logo SVG (Vector)"]
-                        </a>
-                        <a href="~/images/press/anduinos-logo-1024.png" download="anduinos-logo-1024.png" class="btn btn-outline-primary btn-sm">
-                            <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["Logo PNG (1024×1024)"]
-                        </a>
-                        <a href="~/apple-touch-icon.png" download="anduinos-icon-180.png" class="btn btn-outline-secondary btn-sm">
-                            <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["Icon PNG (180×180)"]
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <p class="press-micro-note mt-2 mb-0">
+                @Localizer["Spell “AnduinOS” (capital A, O, S). Free for news, reviews, and thumbnails."]
+            </p>
         </div>
     </section>
 
-    @* ── 4. High-Resolution Screenshots ── *@
+    @* ── 2. Screenshots Gallery (Visual-first, zero clutter) ── *@
     <section class="press-section press-section--alt" id="screenshots">
         <div class="container">
-            <div class="press-section-head">
-                <h2 class="press-section-title">@Localizer["Editorial Screenshots"]</h2>
-                <p class="press-section-sub">@Localizer["Unwatermarked real-machine and VM captures cleared for news coverage, reviews, and YouTube thumbnails."]</p>
+            <div class="press-section-bar">
+                <h2 class="press-section-title">@Localizer["Screenshots"]</h2>
+                <span class="press-micro-note">@Localizer["Unwatermarked · Free for editorial use"]</span>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-3">
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
                         <div class="press-shot-frame">
-                            <img src="~/sc.webp" alt="@Localizer["AnduinOS 2 desktop environment"]" loading="lazy" />
+                            <img src="~/sc.webp" alt="@Localizer["AnduinOS 2 desktop"]" loading="lazy" />
                         </div>
-                        <div class="press-shot-body">
-                            <h3 class="press-shot-title">@Localizer["AnduinOS 2 Desktop"]</h3>
-                            <p class="press-shot-desc">@Localizer["Clean customized GNOME desktop with streamlined bottom taskbar and quick settings."]</p>
-                            <div class="press-shot-foot">
-                                <span>WebP · 2192×1233</span>
-                                <a href="~/sc.webp" target="_blank" rel="noopener noreferrer" download="anduinos-desktop.webp">@Localizer["Download"]</a>
-                            </div>
+                        <div class="press-shot-foot">
+                            <span class="press-shot-title">@Localizer["Desktop"]</span>
+                            <a href="~/sc.webp" target="_blank" rel="noopener noreferrer" download="anduinos-desktop.webp">2192×1233</a>
                         </div>
                     </article>
                 </div>
@@ -219,15 +94,11 @@
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
                         <div class="press-shot-frame press-shot-frame--contain">
-                            <img src="~/images/press/installer-6grid.webp" alt="@Localizer["AnduinOS 2 native GTK4 installer six-step walkthrough"]" loading="lazy" />
+                            <img src="~/images/press/installer-6grid.webp" alt="@Localizer["GTK4 Installer"]" loading="lazy" />
                         </div>
-                        <div class="press-shot-body">
-                            <h3 class="press-shot-title">@Localizer["Native GTK4 Installer (6-Step Collage)"]</h3>
-                            <p class="press-shot-desc">@Localizer["Ground-up GTK4 installer featuring BitLocker-friendly UEFI BootNext dual-boot and Pro activation."]</p>
-                            <div class="press-shot-foot">
-                                <span>WebP · 2528×1100</span>
-                                <a href="~/images/press/installer-6grid.webp" target="_blank" rel="noopener noreferrer" download="anduinos-installer-6grid.webp">@Localizer["Download"]</a>
-                            </div>
+                        <div class="press-shot-foot">
+                            <span class="press-shot-title">@Localizer["GTK4 Installer"]</span>
+                            <a href="~/images/press/installer-6grid.webp" target="_blank" rel="noopener noreferrer" download="anduinos-installer-6grid.webp">2528×1100</a>
                         </div>
                     </article>
                 </div>
@@ -235,15 +106,11 @@
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
                         <div class="press-shot-frame">
-                            <img src="~/images/showcase/snapshots-overview.png" alt="@Localizer["AnduinOS Disk Snapshots Manager"]" loading="lazy" />
+                            <img src="~/images/showcase/snapshots-overview.png" alt="@Localizer["Disk Snapshots Manager"]" loading="lazy" />
                         </div>
-                        <div class="press-shot-body">
-                            <h3 class="press-shot-title">@Localizer["Disk Snapshots Manager"]</h3>
-                            <p class="press-shot-desc">@Localizer["Native Btrfs snapshot tool for instant system restore points and GRUB boot rollback."]</p>
-                            <div class="press-shot-foot">
-                                <span>PNG · 1280×720</span>
-                                <a href="~/images/showcase/snapshots-overview.png" target="_blank" rel="noopener noreferrer" download="anduinos-snapshots.png">@Localizer["Download"]</a>
-                            </div>
+                        <div class="press-shot-foot">
+                            <span class="press-shot-title">@Localizer["Disk Snapshots"]</span>
+                            <a href="~/images/showcase/snapshots-overview.png" target="_blank" rel="noopener noreferrer" download="anduinos-snapshots.png">1280×720</a>
                         </div>
                     </article>
                 </div>
@@ -251,15 +118,11 @@
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
                         <div class="press-shot-frame press-shot-frame--contain">
-                            <img src="~/images/press/offline-updater-pro.png" alt="@Localizer["AnduinOS 2 Pro Offline Updater"]" loading="lazy" />
+                            <img src="~/images/press/offline-updater-pro.png" alt="@Localizer["Pro Offline Updater"]" loading="lazy" />
                         </div>
-                        <div class="press-shot-body">
-                            <h3 class="press-shot-title">@Localizer["Pro · Offline Updater"]</h3>
-                            <p class="press-shot-desc">@Localizer["Glass Card Obsidian UI verifying a signed .atgz offline update package for air-gapped machines."]</p>
-                            <div class="press-shot-foot">
-                                <span>PNG · 740×790</span>
-                                <a href="~/images/press/offline-updater-pro.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-offline-updater.png">@Localizer["Download"]</a>
-                            </div>
+                        <div class="press-shot-foot">
+                            <span class="press-shot-title">@Localizer["Pro · Offline Updater"]</span>
+                            <a href="~/images/press/offline-updater-pro.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-offline-updater.png">740×790</a>
                         </div>
                     </article>
                 </div>
@@ -267,15 +130,11 @@
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
                         <div class="press-shot-frame">
-                            <img src="~/images/pro/encryption-preview.png" alt="@Localizer["AnduinOS 2 Pro LUKS2 full-disk encryption boot prompt"]" loading="lazy" />
+                            <img src="~/images/pro/encryption-preview.png" alt="@Localizer["Pro Full-Disk Encryption"]" loading="lazy" />
                         </div>
-                        <div class="press-shot-body">
-                            <h3 class="press-shot-title">@Localizer["Pro · Full-Disk Encryption"]</h3>
-                            <p class="press-shot-desc">@Localizer["LUKS2 full-disk encryption integrated with Secure Boot and Btrfs snapshot rollback."]</p>
-                            <div class="press-shot-foot">
-                                <span>PNG · 1280×800</span>
-                                <a href="~/images/pro/encryption-preview.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-encryption.png">@Localizer["Download"]</a>
-                            </div>
+                        <div class="press-shot-foot">
+                            <span class="press-shot-title">@Localizer["Pro · Disk Encryption"]</span>
+                            <a href="~/images/pro/encryption-preview.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-encryption.png">1280×800</a>
                         </div>
                     </article>
                 </div>
@@ -283,15 +142,11 @@
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
                         <div class="press-shot-frame">
-                            <img src="~/images/pro/recovery-preview.png" alt="@Localizer["AnduinOS 2 Pro independent Recovery Environment"]" loading="lazy" />
+                            <img src="~/images/pro/recovery-preview.png" alt="@Localizer["Pro Recovery Environment"]" loading="lazy" />
                         </div>
-                        <div class="press-shot-body">
-                            <h3 class="press-shot-title">@Localizer["Pro · Independent Recovery Environment"]</h3>
-                            <p class="press-shot-desc">@Localizer["Standalone pre-boot Recovery Environment for Btrfs rollback, diagnostics, and repair without a USB stick."]</p>
-                            <div class="press-shot-foot">
-                                <span>PNG · 1280×800</span>
-                                <a href="~/images/pro/recovery-preview.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-recovery.png">@Localizer["Download"]</a>
-                            </div>
+                        <div class="press-shot-foot">
+                            <span class="press-shot-title">@Localizer["Pro · Recovery"]</span>
+                            <a href="~/images/pro/recovery-preview.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-recovery.png">1280×800</a>
                         </div>
                     </article>
                 </div>
@@ -299,174 +154,147 @@
         </div>
     </section>
 
-    @* ── 5. Reviewer & Creator Guide ── *@
-    <section class="press-section" id="reviewer-guide">
+    @* ── 3. Quick Facts & One-Click Bio ── *@
+    <section class="press-section" id="fact-sheet">
         <div class="container">
-            <div class="press-section-head">
-                <h2 class="press-section-title">@Localizer["Reviewer & Creator Guide"]</h2>
-                <p class="press-section-sub">@Localizer["Everything needed to benchmark, record, or review both Free and Pro editions."]</p>
+            <div class="press-section-bar">
+                <h2 class="press-section-title">@Localizer["At a Glance"]</h2>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="@amd64Lts.IsoUrl" target="_blank" rel="noopener noreferrer" class="press-chip-link">AMD64 ISO (@lts.LatestPatch)</a>
+                    <a href="@arm64Lts.IsoUrl" target="_blank" rel="noopener noreferrer" class="press-chip-link">ARM64 ISO (@lts.LatestPatch)</a>
+                </div>
             </div>
 
-            <div class="row g-4 align-items-stretch">
-                <div class="col-lg-7">
-                    <div class="press-reviewer-card h-100 d-flex flex-column justify-content-between gap-3">
-                        <div>
-                            <span class="press-pro-badge mb-3">
-                                <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
-                                @if (Model.PreviewEnabled)
-                                {
-                                    @Localizer["AnduinOS 2 Pro · Public Preview Open"]
-                                }
-                                else
-                                {
-                                    @Localizer["AnduinOS 2 Pro · Press Review Access"]
-                                }
-                            </span>
+            <div class="row g-3 mb-3">
+                <div class="col-6 col-lg-4">
+                    <div class="press-stat-card">
+                        <span class="press-stat-label">@Localizer["LTS Release"]</span>
+                        <strong class="press-stat-value">AnduinOS @lts.LatestPatch LTS</strong>
+                        <span class="press-stat-sub">Ubuntu @lts.UbuntuBase · @lts.SupportEndLabel</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <div class="press-stat-card">
+                        <span class="press-stat-label">@Localizer["Current Release"]</span>
+                        <strong class="press-stat-value">AnduinOS @latest.LatestPatch</strong>
+                        <span class="press-stat-sub">Ubuntu @latest.UbuntuBase · @latest.SupportEndLabel</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <div class="press-stat-card">
+                        <span class="press-stat-label">@Localizer["Architectures"]</span>
+                        <strong class="press-stat-value">AMD64 &amp; ARM64</strong>
+                        <span class="press-stat-sub">UEFI · Secure Boot</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <div class="press-stat-card">
+                        <span class="press-stat-label">@Localizer["Stack"]</span>
+                        <strong class="press-stat-value">GNOME · Flatpak · Btrfs</strong>
+                        <span class="press-stat-sub">@Localizer["No Snap · Zero Telemetry"]</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <div class="press-stat-card">
+                        <span class="press-stat-label">@Localizer["Pricing"]</span>
+                        <strong class="press-stat-value">@Localizer["Free (GPLv3)"]</strong>
+                        <span class="press-stat-sub">@Localizer["Pro: $29 USD one-time"]</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <div class="press-stat-card">
+                        <span class="press-stat-label">@Localizer["Operator"]</span>
+                        <strong class="press-stat-value">AIURSOFT LIMITED</strong>
+                        <span class="press-stat-sub">@Localizer["Hong Kong · Independent"]</span>
+                    </div>
+                </div>
+            </div>
 
+            <div class="press-bio-strip">
+                <div class="press-bio-content">
+                    <p class="mb-1" id="press-short-bio">
+                        @Localizer["AnduinOS is an open-source, Ubuntu-based Linux desktop distribution focused on a clean, low-friction workflow — replacing Snap with Flatpak and shipping native GTK4 tools, Btrfs snapshots, and zero built-in telemetry."]
+                    </p>
+                    <span class="press-micro-note">
+                        @Localizer["Independent project by AIURSOFT LIMITED; not affiliated with Microsoft or Canonical."]
+                    </span>
+                </div>
+                <button type="button" class="press-copy-btn" data-press-copy-target="press-short-bio">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                    <span data-press-copy-label>@Localizer["Copy Bio"]</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    @* ── 4. Reviewer Access & Contact (2 compact cards side-by-side) ── *@
+    <section class="press-section press-section--alt" id="media-contact">
+        <div class="container">
+            <div class="row g-3 align-items-stretch">
+                <div class="col-lg-6">
+                    <div class="press-reviewer-card h-100">
+                        <span class="press-pro-badge mb-2">
                             @if (Model.PreviewEnabled)
                             {
-                                <h3 class="h4 fw-bold text-white mb-2">@Localizer["Test AnduinOS 2 Pro immediately — no key request required"]</h3>
-                                <p class="text-white-50 small mb-3">
-                                    @if (Model.FormattedPreviewEndsOn is not null)
-                                    {
-                                        @Localizer["During the Public Preview (open through {0}), journalists and creators can activate a full {1}-day Pro pass on any test machine or VM using the public code below:", Model.FormattedPreviewEndsOn, Model.PreviewDurationDays]
-                                    }
-                                    else
-                                    {
-                                        @Localizer["During the Public Preview, journalists and creators can activate a full {0}-day Pro pass on any test machine or VM using the public code below:", Model.PreviewDurationDays]
-                                    }
-                                </p>
-
-                                <div class="press-code-box mb-3">
-                                    <span class="press-code-value" id="press-preview-code">@Model.PreviewActivationCode</span>
-                                    <button type="button" class="press-code-copy" data-press-copy-target="press-preview-code">
-                                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                                        <span data-press-copy-label>@Localizer["Copy Code"]</span>
-                                    </button>
-                                </div>
-
-                                <ul class="press-reviewer-list">
-                                    <li>@Localizer["Works both during a fresh ISO installation (unlocking LUKS2 encryption & Recovery Environment) and in-place via About AnduinOS."]</li>
-                                    <li>@Localizer["Requires internet access once during activation; no account or payment method is required."]</li>
-                                    <li>@Localizer["When the preview expires, encrypted disks are never locked and all installed files and Pro wallpapers stay intact."]</li>
-                                </ul>
+                                @Localizer["Pro Public Preview"]
                             }
                             else
                             {
-                                <h3 class="h4 fw-bold text-white mb-2">@Localizer["Complimentary Pro licenses for media & creators"]</h3>
-                                <p class="text-white-50 mb-3">
-                                    @Localizer["Journalists, Linux reviewers, and YouTube creators evaluating AnduinOS 2 Pro can request a complimentary permanent review license directly from our team."]
-                                </p>
-                                <ul class="press-reviewer-list">
-                                    <li>@Localizer["Email leadership@aiursoft.com with a link to your publication, blog, or channel."]</li>
-                                    <li>@Localizer["We can also provide batch Pro keys for community giveaways and interviews."]</li>
-                                    <li>@Localizer["The free edition of AnduinOS requires no license and includes the full desktop experience."]</li>
-                                </ul>
+                                @Localizer["Pro Review License"]
                             }
-                        </div>
+                        </span>
 
-                        <div class="d-flex flex-wrap gap-2 pt-2">
-                            <a asp-controller="Home" asp-action="Pro" class="btn btn-light btn-sm fw-semibold">
-                                @Localizer["Explore AnduinOS 2 Pro"]
-                            </a>
-                            <a href="/#download-links" class="btn btn-outline-light btn-sm">
-                                @Localizer["Download Latest ISO"]
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-5">
-                    <div class="press-card h-100 p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <h3 class="h5 fw-bold mb-3">@Localizer["Technical Verification Links"]</h3>
-                            <p class="text-muted small mb-3">
-                                @Localizer["Deep-dive engineering pages useful for fact-checking architecture, security, and Ubuntu differences:"]
+                        @if (Model.PreviewEnabled)
+                        {
+                            <div class="press-code-box my-2">
+                                <span class="press-code-value" id="press-preview-code">@Model.PreviewActivationCode</span>
+                                <button type="button" class="press-code-copy" data-press-copy-target="press-preview-code">
+                                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                    <span data-press-copy-label>@Localizer["Copy"]</span>
+                                </button>
+                            </div>
+                            <p class="text-white-50 small mb-0">
+                                @if (Model.FormattedPreviewEndsOn is not null)
+                                {
+                                    @Localizer["{0}-day Pro pass (open through {1}). No account required; disks never lock on expiry.", Model.PreviewDurationDays, Model.FormattedPreviewEndsOn]
+                                }
+                                else
+                                {
+                                    @Localizer["{0}-day Pro pass. No account required; disks never lock on expiry.", Model.PreviewDurationDays]
+                                }
                             </p>
-                            <ul class="list-unstyled d-grid gap-2 mb-0">
-                                <li>
-                                    <a asp-controller="Home" asp-action="UnderTheHood" class="text-decoration-none fw-semibold">
-                                        <i class="fa-solid fa-microchip me-2 text-primary" aria-hidden="true"></i>@Localizer["Under the Hood — Architecture & Native Tools"]
-                                    </a>
-                                </li>
-                                <li>
-                                    <a asp-controller="Home" asp-action="Trust" class="text-decoration-none fw-semibold">
-                                        <i class="fa-solid fa-shield-halved me-2 text-primary" aria-hidden="true"></i>@Localizer["Security, Signing & Zero-Telemetry Policy"]
-                                    </a>
-                                </li>
-                                <li>
-                                    <a asp-controller="Home" asp-action="HistoryBuilds" class="text-decoration-none fw-semibold">
-                                        <i class="fa-solid fa-timeline me-2 text-primary" aria-hidden="true"></i>@Localizer["Release Lifecycle & Historical Builds"]
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://docs.anduinos.com/index.html" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold">
-                                        <i class="fa-solid fa-book-open me-2 text-primary" aria-hidden="true"></i>@Localizer["Official Documentation (docs.anduinos.com)"]
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://github.com/AiursoftWeb/AnduinOS-2" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold">
-                                        <i class="fa-brands fa-github me-2 text-primary" aria-hidden="true"></i>@Localizer["Public ISO Builder Source (GitHub)"]
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://github.com/AiursoftWeb/AnduinOS-Packages" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold">
-                                        <i class="fa-brands fa-github me-2 text-primary" aria-hidden="true"></i>@Localizer["Native .deb Packages Source (GitHub)"]
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
+                        }
+                        else
+                        {
+                            <p class="text-white-50 small mb-0 mt-2">
+                                @Localizer["Reviewing AnduinOS 2 Pro? Email leadership@aiursoft.com with your publication or channel for a complimentary key."]
+                            </p>
+                        }
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    @* ── 6. Media Contact ── *@
-    <section class="press-section press-section--alt" id="media-contact">
-        <div class="container">
-            <div class="press-contact-card">
-                <div class="row g-4 align-items-center">
-                    <div class="col-lg-7">
-                        <h2 class="h4 fw-bold mb-2">@Localizer["Press & Media Contact"]</h2>
-                        <p class="text-muted mb-3">
-                            @Localizer["For interviews with Anduin Xue, high-resolution custom captures, review licenses, or fact-checking requests, reach our team directly by email."]
-                        </p>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <a href="mailto:leadership@aiursoft.com" class="btn btn-primary">
-                                <i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>leadership@aiursoft.com
-                            </a>
-                            <button type="button" class="press-copy-btn py-2 px-3" data-press-copy-text="leadership@aiursoft.com">
-                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                                <span data-press-copy-label>@Localizer["Copy Email"]</span>
-                            </button>
+                <div class="col-lg-6">
+                    <div class="press-contact-card h-100 d-flex flex-column justify-content-between gap-3">
+                        <div>
+                            <h2 class="h6 fw-bold mb-2">@Localizer["Media Contact"]</h2>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <a href="mailto:leadership@aiursoft.com" class="btn btn-primary btn-sm">
+                                    <i class="fa-regular fa-envelope me-1" aria-hidden="true"></i>leadership@aiursoft.com
+                                </a>
+                                <button type="button" class="press-copy-btn" data-press-copy-text="leadership@aiursoft.com">
+                                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                    <span data-press-copy-label>@Localizer["Copy"]</span>
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-lg-5">
-                        <div class="border rounded-3 p-3 bg-body-tertiary">
-                            <div class="small fw-bold text-uppercase text-muted mb-2">@Localizer["Official Channels"]</div>
-                            <ul class="list-unstyled small mb-0 d-grid gap-1">
-                                <li>
-                                    <a href="https://news.aiursoft.com" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
-                                        <i class="fa-solid fa-newspaper me-2 text-muted" aria-hidden="true"></i>news.aiursoft.com — @Localizer["Official Release Announcements"]
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://github.com/Anduin2017/AnduinOS/discussions" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
-                                        <i class="fa-brands fa-github me-2 text-muted" aria-hidden="true"></i>GitHub Discussions — @Localizer["Community & Feedback"]
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://www.linkedin.com/company/aiursoft-limited/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
-                                        <i class="fa-brands fa-linkedin me-2 text-muted" aria-hidden="true"></i>LinkedIn — AIURSOFT LIMITED
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://reddit.com/r/AnduinOS/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
-                                        <i class="fa-brands fa-reddit me-2 text-muted" aria-hidden="true"></i>r/AnduinOS — @Localizer["Community Subreddit"]
-                                    </a>
-                                </li>
-                            </ul>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Home" asp-action="UnderTheHood" class="press-chip-link">@Localizer["Under the Hood"]</a>
+                            <a asp-controller="Home" asp-action="Trust" class="press-chip-link">@Localizer["Security"]</a>
+                            <a asp-controller="Home" asp-action="HistoryBuilds" class="press-chip-link">@Localizer["Release Lifecycle"]</a>
+                            <a href="https://docs.anduinos.com/index.html" target="_blank" rel="noopener noreferrer" class="press-chip-link">@Localizer["Docs"]</a>
+                            <a href="https://github.com/AiursoftWeb/AnduinOS-2" target="_blank" rel="noopener noreferrer" class="press-chip-link">GitHub</a>
+                            <a href="https://news.aiursoft.com" target="_blank" rel="noopener noreferrer" class="press-chip-link">@Localizer["News"]</a>
                         </div>
                     </div>
                 </div>
@@ -489,7 +317,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <meta name="description" content="@Localizer["Official AnduinOS Press Kit: verified project facts, boilerplate descriptions, vector and PNG logos, high-resolution screenshots, and reviewer resources."]">
+    <meta name="description" content="@Localizer["Official AnduinOS Press Kit: logos, screenshots, quick facts, and media contact."]">
     <link rel="canonical" href="https://www.anduinos.com/press">
     <link rel="stylesheet" href="~/css/press.css" asp-append-version="true">
 }
