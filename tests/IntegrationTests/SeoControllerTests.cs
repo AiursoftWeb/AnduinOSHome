@@ -85,6 +85,25 @@ public class SeoControllerTests : TestBase
     }
 
     [TestMethod]
+    public async Task GetLlmsTxtProvidesAuthoritativeIndexForAiAndSearchCrawlers()
+    {
+        var response = await Http.GetAsync("/llms.txt");
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.AreEqual("text/plain", response.Content.Headers.ContentType?.MediaType);
+
+        var body = await response.Content.ReadAsStringAsync();
+        Assert.Contains("# AnduinOS", body, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2.0.7 LTS", body, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2.1.1", body, StringComparison.Ordinal);
+        Assert.Contains("/press", body, StringComparison.Ordinal);
+        Assert.Contains("/HistoryBuilds.html", body, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Differences-From-Ubuntu.html", body, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Install/Dual-Boot-With-Windows.html", body, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Skills/System-Management/Btrfs-Backup-and-Recovery.html", body, StringComparison.Ordinal);
+        Assert.Contains("leadership@aiursoft.com", body, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
     public async Task GetTrustPageRendersTransparencyCommitmentsAndNavigationLinks()
     {
         var indexHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
