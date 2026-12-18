@@ -2,17 +2,17 @@
 @using Microsoft.AspNetCore.Localization
 
 @* Footer *@
-<footer class="py-5 bg-dark">
+<footer class="py-4 bg-dark">
     <div class="container">
-        <div class="row mb-4">
+        <div class="row g-3 mb-3">
             <div class="col-12 col-lg-4">
-                <div class="mb-3">
+                <div class="mb-2">
                     <img src="@Model.LogoUrl" alt="@Localizer["AnduinOS logo"]" style="width: 24px; height: 24px;" loading="lazy" />
                 </div>
-                <p class="text-white-50">
+                <p class="text-white-50 small mb-2">
                     @Localizer["AnduinOS - a custom Ubuntu-based Linux distribution that offers a familiar and easy-to-use experience for anyone moving to Linux."]
                 </p>
-                <div class="dropdown mt-3 mb-3">
+                <div class="dropdown mt-2">
                     @{
                         var currentCulture = ViewContext.HttpContext.Features
                             .Get<IRequestCultureFeature>()?
@@ -31,142 +31,121 @@
                     </form>
                 </div>
             </div>
-            <div class="col-12 col-md-4 col-lg-2 mb-3 mb-md-0">
-                <h4 class="text-light fs-5">@Localizer["Resources"]</h4>
-                <ul class="list-unstyled ps-0 mb-0 mt-3">
-                    <li class="mt-2">
+            <div class="col-6 col-md-3 col-lg-2">
+                <h4 class="text-light fs-6 fw-semibold mb-2">@Localizer["Resources"]</h4>
+                <ul class="list-unstyled ps-0 mb-0 small">
+                    <li class="mt-1">
                         <a asp-controller="Home" asp-action="UnderTheHood" class="text-white-50">@Localizer["Under the Hood"]</a>
                     </li>
-                    <li class="mt-2">
+                    <li class="mt-1">
                         <a asp-controller="Home" asp-action="Compare" class="text-white-50">@Localizer["Compare"]</a>
                     </li>
-                    <li class="mt-2">
+                    <li class="mt-1">
                         <a asp-controller="Hardware" asp-action="Index" class="text-white-50">@Localizer["Hardware"]</a>
                     </li>
-                    <li class="mt-2">
+                    <li class="mt-1">
                         <a href="https://news.aiursoft.com" class="text-white-50">@Localizer["News"]</a>
                     </li>
-                    <li class="mt-2">
+                    <li class="mt-1">
                         <a asp-controller="Home" asp-action="Press" class="text-white-50">@Localizer["Press Kit"]</a>
                     </li>
-                    <li class="mt-2">
-                        <a href="https://github.com/aiursoftweb/anduinos-2"
-                           class="text-white-50">@Localizer["Source Code"]</a>
-                    </li>
-                    <li class="mt-2">
-                        <a href="https://github.com/Anduin2017/AnduinOS/discussions"
-                           class="text-white-50">@Localizer["Community"]</a>
-                    </li>
-                    <li class="mt-2">
+                    <li class="mt-1">
                         <a href="https://docs.anduinos.com/index.html" class="text-white-50">@Localizer["Docs"]</a>
                     </li>
-                    <li class="mt-2">
+                </ul>
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+                <h4 class="text-light fs-6 fw-semibold mb-2">@Localizer["Reference"]</h4>
+                <ul class="list-unstyled ps-0 mb-0 small">
+                    <li class="mt-1">
+                        <a href="https://github.com/aiursoftweb/anduinos-2" class="text-white-50">@Localizer["Source Code"]</a>
+                    </li>
+                    <li class="mt-1">
+                        <a href="https://github.com/Anduin2017/AnduinOS/discussions" class="text-white-50">@Localizer["Community"]</a>
+                    </li>
+                    <li class="mt-1">
                         <a href="https://uptime.aiursoft.com/status/anduinos" class="text-white-50">@Localizer["Service Status"]</a>
                     </li>
-                </ul>
-            </div>
-            <div class="col-12 col-md-4 col-lg-2 mb-3 mb-md-0">
-                <h4 class="text-light fs-5">@Localizer["Reference"]</h4>
-                <ul class="list-unstyled ps-0 mb-0 mt-3">
-                    <li class="mt-2">
+                    <li class="mt-1">
                         <a href="https://flathub.org/home" class="text-white-50">Flathub</a>
                     </li>
-                    <li class="mt-2">
+                    <li class="mt-1">
                         <a href="https://kernel.org/" class="text-white-50">Linux</a>
                     </li>
-                    <li class="mt-2">
-                        <a href="https://ubuntu.com/desktop" class="text-white-50">Ubuntu</a>
-                    </li>
-                    <li class="mt-2">
-                        <a href="https://www.debian.org/devel/debian-desktop/"
-                           class="text-white-50">@Localizer["Debian Desktop"]</a>
+                    <li class="mt-1">
+                        <a href="https://ubuntu.com/desktop" class="text-white-50">Ubuntu</a> ·
+                        <a href="https://www.debian.org/devel/debian-desktop/" class="text-white-50">@Localizer["Debian Desktop"]</a>
                     </li>
                 </ul>
             </div>
-            <div class="col-12 col-md-4 col-lg-2 mb-3 mb-md-0">
-                <h4 class="text-light fs-5">@Localizer["Legals"]</h4>
-                <ul class="list-unstyled ps-0 mb-0 mt-3">
-                    <li class="mt-2">
-                        <a asp-controller="Home" asp-action="Trust"
-                           class="text-white-50">@Localizer["Trust & Security"]</a>
+            <div class="col-6 col-md-3 col-lg-2">
+                <h4 class="text-light fs-6 fw-semibold mb-2">@Localizer["Legals"]</h4>
+                <ul class="list-unstyled ps-0 mb-0 small">
+                    <li class="mt-1">
+                        <a asp-controller="Home" asp-action="Trust" class="text-white-50">@Localizer["Trust & Security"]</a>
                     </li>
-                    <li class="mt-2">
-                        <a href="https://github.com/aiursoftweb/anduinos-2/blob/master/LICENSE"
-                           class="text-white-50">@Localizer["License"]</a>
+                    <li class="mt-1">
+                        <a href="https://github.com/aiursoftweb/anduinos-2/blob/master/LICENSE" class="text-white-50">@Localizer["License"]</a>
                     </li>
-                    <li class="mt-2">
-                        <a href="https://github.com/aiursoftweb/anduinos-2/blob/master/OSS.md"
-                           class="text-white-50">@Localizer["Open Source"]</a>
+                    <li class="mt-1">
+                        <a href="https://github.com/aiursoftweb/anduinos-2/blob/master/OSS.md" class="text-white-50">@Localizer["Open Source"]</a>
                     </li>
-                    <li class="mt-2">
-                        <a asp-controller="Home" asp-action="Privacy"
-                           class="text-white-50">@Localizer["Privacy Policy"]</a>
+                    <li class="mt-1">
+                        <a asp-controller="Home" asp-action="Privacy" class="text-white-50">@Localizer["Privacy Policy"]</a>
                     </li>
-                    <li class="mt-2">
-                        <a asp-controller="Home" asp-action="Terms"
-                           class="text-white-50">@Localizer["Terms of Service"]</a>
+                    <li class="mt-1">
+                        <a asp-controller="Home" asp-action="Terms" class="text-white-50">@Localizer["Terms of Service"]</a>
                     </li>
-                    <li class="mt-2">
-                        <a asp-controller="Home" asp-action="Refund"
-                           class="text-white-50">@Localizer["Refund Policy"]</a>
+                    <li class="mt-1">
+                        <a asp-controller="Home" asp-action="Refund" class="text-white-50">@Localizer["Refund Policy"]</a>
                     </li>
                 </ul>
             </div>
-            <div class="col-12 col-md-4 col-lg-2 mb-3 mb-md-0">
-                <h4 class="text-light fs-5">@Localizer["Social"]</h4>
-                <ul class="list-unstyled ps-0 mb-0 mt-3">
-                    <li class="mt-2">
-                        <i class="fa-brands fa-discord"></i>
-                        <a href="https://discord.gg/YGBzvmyBrR" class="text-white-50" rel="me"
-                           target="_blank">Discord</a>
+            <div class="col-6 col-md-3 col-lg-2">
+                <h4 class="text-light fs-6 fw-semibold mb-2">@Localizer["Social"]</h4>
+                <ul class="list-unstyled ps-0 mb-0 small">
+                    <li class="mt-1">
+                        <i class="fa-brands fa-discord fa-fw"></i>
+                        <a href="https://discord.gg/YGBzvmyBrR" class="text-white-50" rel="me" target="_blank">Discord</a>
                     </li>
-                    <li class="mt-2">
-                        <i class="fa-brands fa-github"></i>
-                        <a href="https://github.com/aiursoftweb/anduinos-2/" class="text-white-50"
-                           target="_blank">GitHub</a>
+                    <li class="mt-1">
+                        <i class="fa-brands fa-github fa-fw"></i>
+                        <a href="https://github.com/aiursoftweb/anduinos-2/" class="text-white-50" target="_blank">GitHub</a>
                     </li>
-                    <li class="mt-2">
-                        <i class="fa-brands fa-x-twitter"></i>
-                        <a href="https://x.com/anduin17" class="text-white-50" rel="me noopener noreferrer"
-                           target="_blank">X (Twitter)</a>
+                    <li class="mt-1">
+                        <i class="fa-brands fa-x-twitter fa-fw"></i>
+                        <a href="https://x.com/anduin17" class="text-white-50" rel="me noopener noreferrer" target="_blank">X (Twitter)</a>
                     </li>
-                    <li class="mt-2">
-                        <i class="fa-brands fa-linkedin"></i>
-                        <a href="https://www.linkedin.com/company/aiursoft-limited/" class="text-white-50" rel="me noopener noreferrer"
-                           target="_blank">LinkedIn</a>
+                    <li class="mt-1">
+                        <i class="fa-brands fa-linkedin fa-fw"></i>
+                        <a href="https://www.linkedin.com/company/aiursoft-limited/" class="text-white-50" rel="me noopener noreferrer" target="_blank">LinkedIn</a>
                     </li>
-                    <li class="mt-2">
-                        <i class="fa-solid fa-comments"></i>
-                        <a href="https://stt.gg/dPwPs8e6" class="text-white-50"
-                           target="_blank">Stoat</a>
+                    <li class="mt-1">
+                        <i class="fa-solid fa-comments fa-fw"></i>
+                        <a href="https://stt.gg/dPwPs8e6" class="text-white-50" target="_blank">Stoat</a>
                     </li>
-                    <li class="mt-2">
-                        <i class="fa-brands fa-mastodon"></i>
-                        <a href="https://mastodon.social/@@AnduinOS" class="text-white-50" rel="me"
-                           target="_blank">Mastodon @Localizer["(Community-run)"]</a>
-                    </li>
-                    <li class="mt-2">
-                        <i class="fa-brands fa-reddit"></i>
-                        <a href="https://reddit.com/r/AnduinOS/" class="text-white-50" rel="me"
-                           target="_blank">Reddit @Localizer["(Community-run)"]</a>
+                    <li class="mt-1">
+                        <i class="fa-brands fa-mastodon fa-fw"></i>
+                        <a href="https://mastodon.social/@@AnduinOS" class="text-white-50" rel="me" target="_blank">Mastodon</a> ·
+                        <i class="fa-brands fa-reddit fa-fw"></i>
+                        <a href="https://reddit.com/r/AnduinOS/" class="text-white-50" rel="me" target="_blank">Reddit</a>
+                        <span class="text-white-50 d-block ps-3">@Localizer["(Community-run)"]</span>
                     </li>
                 </ul>
             </div>
         </div>
-        <div class="row">
-            <div class="col-lg-12">
-                <p class="text-white-50 mt-4 text-center mb-0">
+        <div class="row border-top border-secondary border-opacity-25 pt-3">
+            <div class="col-lg-12 text-center small text-white-50">
+                <p class="mb-1">
                     © @DateTime.Now.Year <a href="@Model.BrandHomeUrl" target="_blank">@Model.BrandName</a>
                     @if (!string.IsNullOrWhiteSpace(Model.Icp) && System.Globalization.CultureInfo.CurrentCulture.Name == "zh-CN")
                     {
                         <span> | </span>
                         <a href="https://beian.miit.gov.cn/" target="_blank">@Model.Icp</a>
                     }
+                    · @Localizer["AnduinOS is operated by AIURSOFT LIMITED, a company registered in Hong Kong."]
                 </p>
-                <p class="text-white-50 text-center mb-0 small">
-                    @Localizer["AnduinOS is operated by AIURSOFT LIMITED, a company registered in Hong Kong."]
-                </p>
-                <p class="text-white-50 text-center mb-0 small">
+                <p class="mb-0 opacity-75">
                     @Localizer["Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries."]
                 </p>
             </div>
