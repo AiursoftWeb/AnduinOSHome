@@ -92,6 +92,28 @@ public class HomeController : Controller
         });
     }
 
+    [Route("/press")]
+    public IActionResult Press()
+    {
+        return this.SimpleView(new PressViewModel
+        {
+            ResoluteArtifacts = _releaseArtifacts.Versions[VersionData.Resolute.LatestPatch],
+            StonkingArtifacts = _releaseArtifacts.Versions[VersionData.Stonking.LatestPatch],
+            PreviewEnabled = _proPreview.Enabled,
+            PreviewActivationCode = _proPreview.ActivationCode,
+            PreviewDurationDays = _proPreview.DurationDays,
+            PreviewEndsOn = _proPreview.ParsedEndsOn,
+            PreviewFeedbackUrl = _proPreview.FeedbackUrl,
+            Seo = new UiStackSeoViewModel
+            {
+                JsonLdScripts = SeoStructuredDataBuilder.BuildPressScripts()
+            }
+        });
+    }
+
+    [Route("/press.html")]
+    public IActionResult PressRedirect() => RedirectPermanent("/press");
+
     [Route("/privacy.html")]
     public IActionResult Privacy()
     {

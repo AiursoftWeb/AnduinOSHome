@@ -91,6 +91,7 @@ public class SeoStructuredDataTests : TestBase
             ("/Compare.html", "WebPage"),
             ("/Container.html", "SoftwareApplication"),
             ("/HistoryBuilds.html", "WebPage"),
+            ("/press", "WebPage"),
             ("/MigrateFrom1x.html", "TechArticle"),
             ("/Hardware", "CollectionPage")
         };

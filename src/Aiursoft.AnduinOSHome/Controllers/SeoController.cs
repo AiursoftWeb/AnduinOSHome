@@ -25,6 +25,7 @@ public class SeoController(AnduinOSHomeDbContext db) : Controller
         ("/Container.html", "monthly", "0.8"),
         ("/MigrateFrom1x.html", "monthly", "0.8"),
         ("/HistoryBuilds.html", "monthly", "0.7"),
+        ("/press", "monthly", "0.7"),
         ("/privacy.html", "yearly", "0.4"),
         ("/terms.html", "yearly", "0.4"),
         ("/refund.html", "yearly", "0.4")

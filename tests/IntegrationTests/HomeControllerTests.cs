@@ -199,6 +199,28 @@ public class HomeControllerTests : TestBase
     }
 
     [TestMethod]
+    public async Task GetPressKitRendersFactsAssetsAndContact()
+    {
+        var response = await Http.GetAsync("/press");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        Assert.Contains("AnduinOS Press Kit", html, StringComparison.Ordinal);
+        Assert.Contains("press.css", html, StringComparison.Ordinal);
+        Assert.Contains("press.js", html, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/press\">", html, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2.0.7 LTS", html, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS 2.1.1", html, StringComparison.Ordinal);
+        Assert.Contains("anduinos-logo-1024.png", html, StringComparison.Ordinal);
+        Assert.Contains("installer-6grid.webp", html, StringComparison.Ordinal);
+        Assert.Contains("offline-updater-pro.png", html, StringComparison.Ordinal);
+        Assert.Contains("leadership@aiursoft.com", html, StringComparison.Ordinal);
+
+        var sitemap = await Http.GetStringAsync("/sitemap.xml");
+        Assert.Contains("/press</loc>", sitemap, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
     [DataRow("amd64", "https://cf.anduinos.com/AnduinOS-2.0.7-amd64.iso", Amd64ChecksumUrl,
         "AnduinOS-2.0.7-amd64.iso", false)]
     [DataRow("amd64-torrent", "https://cf.anduinos.com/AnduinOS-2.0.7-amd64.torrent", Amd64ChecksumUrl,
