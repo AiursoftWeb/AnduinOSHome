@@ -256,11 +256,11 @@
                             <p class="text-white-50 small mb-0">
                                 @if (Model.FormattedPreviewEndsOn is not null)
                                 {
-                                    @Localizer["{0}-day Pro pass (open through {1}). No account required; disks never lock on expiry.", Model.PreviewDurationDays, Model.FormattedPreviewEndsOn]
+                                    @string.Format(@Localizer["{0}-day Pro pass (open through {1}). No account required; disks never lock on expiry."].Value, Model.PreviewDurationDays, Model.FormattedPreviewEndsOn)
                                 }
                                 else
                                 {
-                                    @Localizer["{0}-day Pro pass. No account required; disks never lock on expiry.", Model.PreviewDurationDays]
+                                    @string.Format(@Localizer["{0}-day Pro pass. No account required; disks never lock on expiry."].Value, Model.PreviewDurationDays)
                                 }
                             </p>
                         }
