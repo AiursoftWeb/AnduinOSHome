@@ -108,6 +108,8 @@ public class ViewModelArgsInjector(
         _ = localizer["Security & Transparency"];
         _ = localizer["Hardware compatibility"];
         _ = localizer["Under the Hood"];
+    
+        _ = localizer["Press Kit"];
     }
 
     public void InjectSimple(
