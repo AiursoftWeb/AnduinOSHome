@@ -176,6 +176,12 @@ public class HomeControllerTests : TestBase
         Assert.IsTrue(html.Contains("Historical Builds"));
         Assert.IsTrue(html.Contains("historyAccordion"));
         Assert.IsTrue(html.Contains("history.js"));
+        Assert.Contains("history-gantt.css", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"release-lifecycle-gantt\"", html, StringComparison.Ordinal);
+        Assert.Contains("Support Lifecycle Timeline", html, StringComparison.Ordinal);
+        Assert.Contains("data-gantt-bar", html, StringComparison.Ordinal);
+        Assert.Contains("data-gantt-today-marker", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"version-card-2-0\"", html, StringComparison.Ordinal);
         Assert.Contains("id=\"history-loc-data\"", html, StringComparison.Ordinal);
         Assert.Contains("data-key=\"torrent\"", html, StringComparison.Ordinal);
         Assert.Contains("data-key=\"checksum\"", html, StringComparison.Ordinal);

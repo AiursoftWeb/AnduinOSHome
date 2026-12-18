@@ -21,8 +21,149 @@
         </div>
 
         @* ── Version Release Schedule ── *@
+        @{
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var todayPct = HistoryBuildsViewModel.GetTimelinePercent(today);
+            var timelineYears = HistoryBuildsViewModel.TimelineYears;
+            var timelineStartIso = HistoryBuildsViewModel.TimelineStartDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            var timelineEndIso = HistoryBuildsViewModel.TimelineEndDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
         <div class="mb-5">
             <h2 class="h4 mb-3">@Localizer["Release Schedule"]</h2>
+
+            @* ── Interactive Release Lifecycle Gantt Chart ── *@
+            <div class="lifecycle-gantt mb-4"
+                 id="release-lifecycle-gantt"
+                 style="--gantt-year-count: @timelineYears.Count;"
+                 data-timeline-start="@timelineStartIso"
+                 data-timeline-end="@timelineEndIso">
+                <div class="gantt-header">
+                    <div class="gantt-heading">
+                        <h3 class="gantt-title">@Localizer["Support Lifecycle Timeline"]</h3>
+                        <p class="gantt-subtitle">@Localizer["Standard security and maintenance window for each AnduinOS release."]</p>
+                    </div>
+                    <div class="gantt-legend" aria-label="@Localizer["Timeline legend"]">
+                        <span class="gantt-legend-item">
+                            <span class="gantt-swatch gantt-swatch--lts" aria-hidden="true"></span>
+                            <span>@Localizer["Active LTS"]</span>
+                        </span>
+                        <span class="gantt-legend-item">
+                            <span class="gantt-swatch gantt-swatch--active" aria-hidden="true"></span>
+                            <span>@Localizer["Active"]</span>
+                        </span>
+                        <span class="gantt-legend-item">
+                            <span class="gantt-swatch gantt-swatch--eol" aria-hidden="true"></span>
+                            <span>@Localizer["EOL"]</span>
+                        </span>
+                        <span class="gantt-legend-item">
+                            <span class="gantt-swatch gantt-swatch--today" aria-hidden="true"></span>
+                            <span>@Localizer["Today"]</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="gantt-scroll">
+                    <div class="gantt-canvas">
+                        <div class="gantt-axis-row">
+                            <div class="gantt-axis-corner">@Localizer["Version"]</div>
+                            <div class="gantt-axis-track">
+                                @foreach (var year in timelineYears)
+                                {
+                                    <div class="gantt-year-cell @(year == today.Year ? "is-current-year" : "")" data-gantt-year="@year">@year</div>
+                                }
+                                <div class="gantt-today-badge"
+                                     data-gantt-today-marker
+                                     style="left: @(todayPct.ToString("0.###", CultureInfo.InvariantCulture))%;">
+                                    @Localizer["Today"]
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gantt-body">
+                            @foreach (var v in HistoryBuildsViewModel.AllVersions)
+                            {
+                                var leftPct = HistoryBuildsViewModel.GetTimelinePercent(v.Released);
+                                var widthPct = HistoryBuildsViewModel.GetTimelineWidthPercent(v.Released, v.TimelineEnd);
+                                var rightPct = Math.Min(leftPct + widthPct, 100.0);
+                                var barClass = v.Status == VersionStatus.EOL
+                                    ? "gantt-bar--eol"
+                                    : (v.IsLts ? "gantt-bar--lts" : "gantt-bar--active");
+                                var rangeText = $"{v.Released.ToString("yyyy-MM", CultureInfo.InvariantCulture)} – {v.TimelineEnd.ToString("yyyy-MM", CultureInfo.InvariantCulture)}";
+                                var labelInside = widthPct >= 18.0;
+                                var cardId = $"version-card-{v.Version.Replace(".", "-")}";
+                                var statusText = v.Status == VersionStatus.Active
+                                    ? (v.IsLts ? Localizer["Active LTS"].Value : Localizer["Active"].Value)
+                                    : Localizer["EOL"].Value;
+
+                                <div class="gantt-row">
+                                    <div class="gantt-label">
+                                        <div class="gantt-label-top">
+                                            <span class="gantt-version">AnduinOS @v.Version</span>
+                                            @if (v.Status == VersionStatus.EOL)
+                                            {
+                                                <span class="gantt-pill gantt-pill--eol">@Localizer["EOL"]</span>
+                                            }
+                                            else if (v.IsLts)
+                                            {
+                                                <span class="gantt-pill gantt-pill--lts">LTS</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="gantt-pill gantt-pill--latest">@Localizer["Latest"]</span>
+                                            }
+                                        </div>
+                                        <span class="gantt-codename">@v.Codename</span>
+                                    </div>
+                                    <div class="gantt-track">
+                                        <div class="gantt-grid-columns" aria-hidden="true">
+                                            @foreach (var year in timelineYears)
+                                            {
+                                                <div class="gantt-grid-col @(year == today.Year ? "is-current-year" : "")" data-gantt-year-col="@year"></div>
+                                            }
+                                        </div>
+                                        <div class="gantt-today-line"
+                                             data-gantt-today-marker
+                                             aria-hidden="true"
+                                             style="left: @(todayPct.ToString("0.###", CultureInfo.InvariantCulture))%;"></div>
+                                        <button type="button"
+                                                class="gantt-bar @barClass"
+                                                style="left: @(leftPct.ToString("0.###", CultureInfo.InvariantCulture))%; width: @(widthPct.ToString("0.###", CultureInfo.InvariantCulture))%;"
+                                                data-gantt-bar
+                                                data-target-card="@cardId"
+                                                data-collapse-id="@(v.DownloadAnchor is null ? $"collapse{v.Version.Replace(".", "")}" : "")"
+                                                data-version="@v.Version"
+                                                data-latest="@v.LatestPatch"
+                                                data-codename="@v.Codename"
+                                                data-status="@statusText"
+                                                data-released="@v.Released.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                                                data-support-end="@v.SupportEndLabel"
+                                                data-ubuntu="@v.UbuntuBase"
+                                                data-kernel="@v.Kernel"
+                                                data-gnome="@v.Gnome"
+                                                aria-label="AnduinOS @v.Version (@v.Codename): @v.Released.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) – @v.SupportEndLabel">
+                                            @if (labelInside)
+                                            {
+                                                <span class="gantt-bar-text">@rangeText</span>
+                                            }
+                                        </button>
+                                        @if (!labelInside)
+                                        {
+                                            <span class="gantt-bar-outside-label"
+                                                  style="left: @(rightPct.ToString("0.###", CultureInfo.InvariantCulture))%;">@rangeText</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gantt-footer">
+                    <span><i class="fas fa-mouse-pointer me-1" aria-hidden="true"></i>@Localizer["Hover a release bar for details, or click to jump to its downloads below."]</span>
+                    <span>@Localizer["LTS releases receive ~5 years of standard security updates."]</span>
+                </div>
+            </div>
+
             <div class="table-responsive">
                 <table class="table table-striped table-hover align-middle mb-0">
                     <thead class="table-dark">
@@ -70,8 +211,9 @@
                 var isCurrent = v.DownloadAnchor is not null;
                 var collapseId = $"collapse{v.Version.Replace(".", "")}";
                 var headingId = $"heading{v.Version.Replace(".", "")}";
+                var cardId = $"version-card-{v.Version.Replace(".", "-")}";
 
-                <div class="card border mb-3">
+                <div class="card border mb-3" id="@cardId">
                     @if (isCurrent)
                     {
                         <a href="/#@v.DownloadAnchor"
@@ -247,6 +389,12 @@
             <span data-key="iso">@Localizer["ISO"]</span>
             <span data-key="torrent">@Localizer["Torrent"]</span>
             <span data-key="checksum">@Localizer["Checksum"]</span>
+            <span data-key="released">@Localizer["Release Date"]</span>
+            <span data-key="support-until">@Localizer["End of Standard Support"]</span>
+            <span data-key="ubuntu-base">@Localizer["Ubuntu Base"]</span>
+            <span data-key="kernel">@Localizer["Kernel"]</span>
+            <span data-key="gnome">@Localizer["GNOME"]</span>
+            <span data-key="click-to-jump">@Localizer["Click to jump to downloads"]</span>
         </div>
 
     </main>
@@ -264,4 +412,5 @@
     <meta name="description" content="@Localizer["Browse all AnduinOS release versions, Ubuntu base mappings, support lifecycles, and archived ISO/Torrent/SHA-256 downloads."]">
     <link rel="canonical" href="https://www.anduinos.com/HistoryBuilds.html">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/history-gantt.css" asp-append-version="true">
 }

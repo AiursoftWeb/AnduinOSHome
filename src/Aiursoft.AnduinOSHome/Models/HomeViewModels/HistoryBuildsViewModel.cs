@@ -12,6 +12,28 @@ public class HistoryBuildsViewModel : UiStackLayoutViewModel
 
     public static IReadOnlyList<VersionInfo> AllVersions => VersionData.All;
     public static IReadOnlyDictionary<string, string> AllLanguages => LanguageData.All;
+
+    public static int TimelineStartYear => AllVersions.Min(v => v.Released.Year);
+    public static int TimelineEndYear => AllVersions.Max(v => v.TimelineEnd.Year);
+    public static DateOnly TimelineStartDate => new(TimelineStartYear, 1, 1);
+    public static DateOnly TimelineEndDate => new(TimelineEndYear + 1, 1, 1);
+
+    public static IReadOnlyList<int> TimelineYears =>
+        Enumerable.Range(TimelineStartYear, TimelineEndYear - TimelineStartYear + 1).ToList();
+
+    public static double GetTimelinePercent(DateOnly date)
+    {
+        var totalDays = (double)(TimelineEndDate.DayNumber - TimelineStartDate.DayNumber);
+        var elapsedDays = (double)(date.DayNumber - TimelineStartDate.DayNumber);
+        return Math.Clamp(elapsedDays / totalDays * 100.0, 0.0, 100.0);
+    }
+
+    public static double GetTimelineWidthPercent(DateOnly start, DateOnly end)
+    {
+        var left = GetTimelinePercent(start);
+        var right = GetTimelinePercent(end);
+        return Math.Max(right - left, 1.2);
+    }
 }
 
 public enum VersionStatus { Active, EOL }
@@ -30,9 +52,12 @@ public record VersionInfo(
     string? SpecialNote,
     bool ProvidesIso = false,
     string? DownloadAnchor = null,
-    string? SupportEndMonth = null
+    string? SupportEndMonth = null,
+    bool IsLts = false
 )
 {
+    public DateOnly TimelineEnd => EndsSupport ?? Released.AddMonths(9);
+
     public string SupportEndLabel => SupportEndMonth ??
         EndsSupport?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "—";
 }
@@ -58,7 +83,8 @@ public static class VersionData
         Gnome:         "50",
         UbuntuBase:    "26.04",
         SpecialNote:   null,
-        DownloadAnchor: "release-2-0"
+        DownloadAnchor: "release-2-0",
+        IsLts:         true
     );
 
     public static readonly VersionInfo Stonking = new(
@@ -66,7 +92,7 @@ public static class VersionData
         LatestPatch:   "2.1.1",
         Codename:      "Stonking Stingray",
         Released:      new DateOnly(2026, 11, 18),
-        EndsSupport:   null,
+        EndsSupport:   new DateOnly(2027, 7, 1),
         Status:        VersionStatus.Active,
         LanguageCodes: "",
         Kernel:        "7.3",
@@ -136,7 +162,8 @@ public static class VersionData
             Gnome:           "46",
             UbuntuBase:      "24.04",
             SpecialNote:     null,
-            ProvidesIso:     true
+            ProvidesIso:     true,
+            IsLts:           true
         ),
         new(
             Version:         "1.0",
@@ -150,7 +177,8 @@ public static class VersionData
             Kernel:          "6.8",
             Gnome:           "46",
             UbuntuBase:      "24.04",
-            SpecialNote:     null
+            SpecialNote:     null,
+            IsLts:           true
         ),
     };
 }
