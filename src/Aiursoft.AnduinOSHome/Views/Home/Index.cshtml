@@ -209,9 +209,9 @@
     var ran = new Random();
     appWallIcons = appWallIcons.OrderBy(_ => ran.Next()).ToDictionary(t => t.Key, t => t.Value);
 
-    // Select a random slogan
+    // Select a random slogan (already localized above)
     var random = new Random().Next(0, slogans.Length);
-    var randomSlogan = Localizer[slogans[random]].Value;
+    var randomSlogan = slogans[random];
 }
 
 
