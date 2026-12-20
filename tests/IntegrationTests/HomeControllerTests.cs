@@ -595,6 +595,15 @@ public class HomeControllerTests : TestBase
         Assert.Contains("preempt=full", decoded, StringComparison.Ordinal);
         Assert.Contains("60-anduinos-tweaks.conf", decoded, StringComparison.Ordinal);
         Assert.Contains("524,288", decoded, StringComparison.Ordinal);
+        Assert.Contains("64 MiB / 256 MiB", decoded, StringComparison.Ordinal);
+        Assert.Contains("vm.dirty_bytes", decoded, StringComparison.Ordinal);
+        Assert.Contains("vm.max_map_count=2147483642", decoded, StringComparison.Ordinal);
+        Assert.Contains("60-anduinos-io-scheduler.rules", decoded, StringComparison.Ordinal);
+        Assert.Contains("apt-daily", decoded, StringComparison.Ordinal);
+        Assert.Contains("anduinos-ntsync.conf", decoded, StringComparison.Ordinal);
+        Assert.Contains("SystemMaxUse=1000M", decoded, StringComparison.Ordinal);
+        Assert.Contains("switcheroo-control", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("lower dirty-writeback ratios (5%/10%)", decoded, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/System-Tweaks-and-Sysctl.html", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-system-tweaks", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-kernel-parameters", html, StringComparison.Ordinal);

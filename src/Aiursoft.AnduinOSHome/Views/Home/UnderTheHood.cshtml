@@ -453,7 +453,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="kernel-sysctl" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Kernel Preemption & Layered Sysctl Tuning"]</span>
-                    <span class="sc-row-brief">@Localizer["preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning & 10s desktop shutdown."]</span>
+                    <span class="sc-row-brief">@Localizer["preempt=full, 524,288 inotify, fixed 64/256 MiB writeback, per-medium I/O schedulers, ntsync & 1G journal cap."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -461,9 +461,10 @@
                 </button>
                 <div class="sc-drawer-payload" data-payload-id="kernel-sysctl" data-category="@Localizer["Memory, Drivers & Edge AI"]" data-scope="@Localizer["On by default"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Interactive kernel preemption & layered sysctl.d defaults"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win."]</p>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, fixed 64 MiB / 256 MiB dirty-writeback ceilings (vm.dirty_background_bytes and vm.dirty_bytes) to eliminate large-RAM USB copy stalls, smoother memory reclaim (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 for modern games and containers, AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win."]</p>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot."]</li>
+                        <li>@Localizer["Companion non-daemon defaults in anduinos-system-tweaks match block I/O schedulers to each medium via /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (none on NVMe, mq-deadline on SATA SSD/eMMC/SD, bfq on rotational HDDs), deprioritize apt-daily, apt-daily-upgrade, dpkg-db-backup, and man-db (CPUWeight=20, IOWeight=20), auto-load mainline ntsync (/dev/ntsync) via /usr/lib/modules-load.d/anduinos-ntsync.conf on Linux 6.14+ for Wine/Proton and Windows EXE Runner, and cap persistent systemd-journald logs at SystemMaxUse=1000M in /usr/lib/systemd/journald.conf.d/20-anduinos.conf."]</li>
                         <li>@Localizer["A dedicated anduinos-system-tweaks-server profile (60-anduinos-tweaks-server.conf) is available for headless workloads with strict AppArmor enforcement, higher file/AIO descriptors (2,097,152), and somaxconn=4096."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
@@ -489,7 +490,7 @@
                     <h2 class="sc-drawer-title">@Localizer["Graphical Driver Center with System Health Spotlight & DKMS verification"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Replacing legacy software-properties dialogs, AnduinOS ships a native GTK4 + libadwaita Driver Center styled with the thin Glass Card design baseline. Its System Health Spotlight prioritizes actionable hardware and trust issues across NVIDIA and Intel graphics, audio, printing, Xbox controllers, LVFS device firmware (fwupd), and Secure Boot / MOK / DKMS signing—all through restricted, auditable polkit helpers with standard CLI equivalents."]</p>
                     <ul class="sc-drawer-points">
-                        <li>@Localizer["One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset."]</li>
+                        <li>@Localizer["One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset."]</li>
                         <li>@Localizer["Unified Secure Boot trust checks (MOK certificate, enrollment, automatic DKMS signing, and AnduinOS bootloader) plus direct fwupd firmware updates and a privacy-safe About This Computer hardware overview."]</li>
                         <li>@Localizer["Strict zero-lock-in engineering: every setting writes to standard documented files (such as /etc/default/grub.d/99-anduinos-intel-graphics.cfg and /etc/dkms/framework.conf.d/) and can be managed independently from the terminal."]</li>
                     </ul>
