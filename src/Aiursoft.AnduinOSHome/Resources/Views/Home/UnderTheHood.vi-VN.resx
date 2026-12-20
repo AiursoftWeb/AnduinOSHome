@@ -33,6 +33,9 @@
   <data name="23 Engineering Decisions" xml:space="preserve">
     <value>23 Quyết định kỹ thuật</value>
   </data>
+  <data name="25 Engineering Decisions" xml:space="preserve">
+    <value>25 Quyết định kỹ thuật</value>
+  </data>
   <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
     <value>Kiểm tra checksum 30 ngày (giới hạn 50 MiB/s, tạm dừng khi dùng pin), sức khỏe ổ đĩa &amp; giới hạn sao lưu.</value>
   </data>
@@ -44,6 +47,12 @@
   </data>
   <data name="A ground-up GTK4 native installer." xml:space="preserve">
     <value>Trình cài đặt GTK4 bản địa được xây dựng từ đầu.</value>
+  </data>
+  <data name="ARM64 desktop support does not guarantee every ARM device can boot the image; device-specific UEFI firmware, ACPI/Device Tree support, and upstream kernel drivers still apply." xml:space="preserve">
+    <value>Hỗ trợ desktop ARM64 không đảm bảo mọi thiết bị ARM đều có thể khởi động hình ảnh; firmware UEFI riêng cho từng thiết bị, hỗ trợ ACPI/Device Tree và trình điều khiển kernel upstream vẫn áp dụng.</value>
+  </data>
+  <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
+    <value>Sự khác biệt phần cứng ARM64: việc phát hành các hình ảnh UEFI ARM64 bản địa không đảm bảo khả năng khởi động hoặc hỗ trợ thiết bị ngoại vi trên mọi bo mạch ARM hoặc laptop mà không có sự hỗ trợ firmware/kernel từ nhà cung cấp.</value>
   </data>
   <data name="Active window latency in GNOME VM stress tests (20.2→15.3 ms, 4/4 pairs)" xml:space="preserve">
     <value>Độ trễ cửa sổ hoạt động trong các bài kiểm tra áp lực VM GNOME (20.2→15.3 ms, 4/4 cặp)</value>
@@ -72,17 +81,23 @@
   <data name="AnduinOS 2.0.7 ARM64 ISO" xml:space="preserve">
     <value>AnduinOS 2.0.7 ARM64 ISO</value>
   </data>
-  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
-    <value>AnduinOS không phát hành hạt nhân fork riêng; mức 524.288 inotify watches cân bằng giữa nhu cầu lập trình và bộ nhớ Slab không thể swap của hạt nhân trên máy 4–16 GB RAM (máy trạm 32 GB+ có thể nâng giới hạn an toàn trong tệp 95-*.conf rồi chạy sudo sysctl --system).</value>
-  </data>
-  <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
-    <value>AnduinOS tập trung hoàn toàn vào Wayland với GNOME 50—mang đến hỗ trợ hiển thị HDR và chia sẻ màn hình HDR, quản lý màu được cập nhật, tốc độ làm mới thay đổi (VRR) cho các màn hình tần số quét cao mượt mà, và thu phóng phân số được tối ưu cho các màn hình HiDPI. Các ứng dụng X11 cũ vẫn tiếp tục chạy liền mạch thông qua XWayland.</value>
-  </data>
   <data name="AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen" xml:space="preserve">
     <value>Màn hình lưu trữ và phân vùng Btrfs/ext4 của trình cài đặt GTK4 native AnduinOS</value>
   </data>
   <data name="AnduinOS GTK4 native installer welcome screen" xml:space="preserve">
     <value>Màn hình chào của trình cài đặt GTK4 bản địa AnduinOS</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
+    <value>Tổng quan Trình quản lý Snapshot AnduinOS hiển thị các snapshot tệp hệ thống và cá nhân</value>
+  </data>
+  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
+    <value>Cài đặt lưu giữ ảnh chụp nhanh theo lịch trình của Trình quản lý Ảnh chụp nhanh AnduinOS</value>
+  </data>
+  <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
+    <value>AnduinOS không phát hành hạt nhân fork riêng; mức 524.288 inotify watches cân bằng giữa nhu cầu lập trình và bộ nhớ Slab không thể swap của hạt nhân trên máy 4–16 GB RAM (máy trạm 32 GB+ có thể nâng giới hạn an toàn trong tệp 95-*.conf rồi chạy sudo sysctl --system).</value>
+  </data>
+  <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
+    <value>AnduinOS tập trung hoàn toàn vào Wayland với GNOME 50—mang đến hỗ trợ hiển thị HDR và chia sẻ màn hình HDR, quản lý màu được cập nhật, tốc độ làm mới thay đổi (VRR) cho các màn hình tần số quét cao mượt mà, và thu phóng phân số được tối ưu cho các màn hình HiDPI. Các ứng dụng X11 cũ vẫn tiếp tục chạy liền mạch thông qua XWayland.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS là một dự án mã nguồn mở độc lập do AIURSOFT LIMITED (Đặc khu Hành chính Hồng Kông) duy trì và không có mối quan hệ liên kết, tài trợ hay được bảo trợ bởi Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google hay bất kỳ bên thứ ba nào khác được nêu tên. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak và tất cả các tên gọi và nhãn hiệu của bên thứ ba khác đều là nhãn hiệu của các chủ sở hữu tương ứng.</value>
@@ -102,23 +117,8 @@
   <data name="AnduinOS ships zero preinstalled Snap packages and installs anduinos-no-snapd—enforcing APT Pin-Priority: -10 alongside Conflicts/Replaces: snapd so Snap is not pulled back in automatically during upgrades. Core system packages remain native .deb packages via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS không đi kèm bất kỳ gói Snap cài sẵn nào và cài đặt anduinos-no-snapd—thi hành APT Pin-Priority: -10 cùng với Conflicts/Replaces: snapd để Snap không bị kéo vào lại một cách tự động trong quá trình nâng cấp. Các gói hệ thống cốt lõi vẫn là các gói .deb gốc thông qua APT đã ký, trong khi các ứng dụng máy tính để bàn đồ họa được cài đặt trong môi trường cách ly từ Flatpak &amp; Flathub với các quyền kiểm soát.</value>
   </data>
-  <data name="AnduinOS Snapshot Manager overview showing system and personal file snapshots" xml:space="preserve">
-    <value>Tổng quan Trình quản lý Snapshot AnduinOS hiển thị các snapshot tệp hệ thống và cá nhân</value>
-  </data>
-  <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
-    <value>Cài đặt lưu giữ ảnh chụp nhanh theo lịch trình của Trình quản lý Ảnh chụp nhanh AnduinOS</value>
-  </data>
-  <data name="anduinos-why-ai is optional and not preinstalled; local LLM speed requires adequate RAM/CPU/GPU. Its CLI code is GPL-3.0-or-later while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE). KVM and Docker require compatible hardware virtualization and separate installation." xml:space="preserve">
-    <value>anduinos-why-ai là tùy chọn và không được cài đặt sẵn; tốc độ LLM cục bộ yêu cầu RAM/CPU/GPU đầy đủ. Mã CLI của nó được cấp phép theo GPL-3.0-or-later trong khi mô hình Gemma 4 E2B được tích hợp có giấy phép riêng theo Apache-2.0 (xem MODEL-NOTICE). KVM và Docker yêu cầu ảo hóa phần cứng tương thích và phải cài đặt riêng.</value>
-  </data>
   <data name="Architecture sections" xml:space="preserve">
     <value>Các phần kiến trúc</value>
-  </data>
-  <data name="ARM64 desktop support does not guarantee every ARM device can boot the image; device-specific UEFI firmware, ACPI/Device Tree support, and upstream kernel drivers still apply." xml:space="preserve">
-    <value>Hỗ trợ desktop ARM64 không đảm bảo mọi thiết bị ARM đều có thể khởi động hình ảnh; firmware UEFI riêng cho từng thiết bị, hỗ trợ ACPI/Device Tree và trình điều khiển kernel upstream vẫn áp dụng.</value>
-  </data>
-  <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
-    <value>Sự khác biệt phần cứng ARM64: việc phát hành các hình ảnh UEFI ARM64 bản địa không đảm bảo khả năng khởi động hoặc hỗ trợ thiết bị ngoại vi trên mọi bo mạch ARM hoặc laptop mà không có sự hỗ trợ firmware/kernel từ nhà cung cấp.</value>
   </data>
   <data name="Auditable" xml:space="preserve">
     <value>Có thể kiểm toán</value>
@@ -126,20 +126,23 @@
   <data name="Auto Btrfs snapshot before DPKG updates; @root rollback leaves @home intact." xml:space="preserve">
     <value>Tự động tạo bản chụp Btrfs trước khi cập nhật DPKG; hoàn tác @root giữ nguyên @home.</value>
   </data>
-  <data name="Auto pre-APT Btrfs snapshots, Nautilus file-version browsing, 40 GiB floor &amp; online scrub." xml:space="preserve">
-    <value>Chụp nhanh Btrfs tự động trước APT, duyệt phiên bản tệp trong Nautilus, ngưỡng 40 GiB &amp; quét trực tuyến.</value>
-  </data>
   <data name="Auto Swap, ZRAM &amp; Swap Control" xml:space="preserve">
     <value>Tự động Swap, ZRAM &amp; Kiểm soát Swap</value>
   </data>
-  <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
-    <value>Các bài kiểm tra chấp nhận tự động khởi động các ISO phát hành thực tế trong các máy ảo QEMU, điều khiển trình cài đặt GTK4 thông qua các điều khiển truy cập AT-SPI và QMP, khởi động lại vào màn hình desktop đã cài đặt và xác minh các luồng công việc cốt lõi—công bố công khai các ảnh chụp màn hình và nhật ký.</value>
+  <data name="Auto pre-APT Btrfs snapshots, Nautilus file-version browsing, 40 GiB floor &amp; online scrub." xml:space="preserve">
+    <value>Chụp nhanh Btrfs tự động trước APT, duyệt phiên bản tệp trong Nautilus, ngưỡng 40 GiB &amp; quét trực tuyến.</value>
   </data>
   <data name="Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical&apos;s terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
     <value>Các kiểm tra CI tự động chặn các gói báo cáo được chọn (chẳng hạn như ubuntu-report, popularity-contest, apport, whoopsie, snapd và các thành phần của Ubuntu Pro) cùng tin tức terminal của Canonical, và AnduinOS không có bất kỳ hệ thống đo lường OS do bên thứ nhất tích hợp sẵn nào, ID quảng cáo hay các quy trình nền kích hoạt. AnduinOS 2 miễn phí không yêu cầu tài khoản và không cần kích hoạt. Nếu bạn tự nguyện chọn AnduinOS 2 Pro tùy chọn (đang phát triển), quá trình kích hoạt là một lần kích hoạt trực tuyến do người dùng khởi xướng với licenses.anduinos.com, chỉ truyền đi các định danh thiết bị và bản băm dấu vết phần cứng mật mã một chiều được mô tả trong Chính sách Quyền riêng tư của chúng tôi để cấp một giấy phép ngoại tuyến được ký cục bộ.</value>
   </data>
+  <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
+    <value>Các bài kiểm tra chấp nhận tự động khởi động các ISO phát hành thực tế trong các máy ảo QEMU, điều khiển trình cài đặt GTK4 thông qua các điều khiển truy cập AT-SPI và QMP, khởi động lại vào màn hình desktop đã cài đặt và xác minh các luồng công việc cốt lõi—công bố công khai các ảnh chụp màn hình và nhật ký.</value>
+  </data>
   <data name="Automatic 30-day online Btrfs Scrub (50 MiB/s cap, pauses on battery, heals DUP/RAID1) + built-in S.M.A.R.T. Disk Health." xml:space="preserve">
     <value>Scrub trực tuyến Btrfs tự động 30 ngày (giới hạn 50 MiB/s, tạm dừng khi dùng pin, tự sửa lỗi DUP/RAID1) + tính năng Sức khỏe ổ đĩa S.M.A.R.T. tích hợp.</value>
+  </data>
+  <data name="Automatic Wi-Fi Regulatory Domain" xml:space="preserve">
+    <value>Tự động hóa Vùng quản lý Wi-Fi</value>
   </data>
   <data name="Battery-safe" xml:space="preserve">
     <value>An toàn cho pin</value>
@@ -150,6 +153,12 @@
   <data name="Blank-screen watchdog for encrypted UEFI boot: if older UEFI firmware (such as legacy Intel Haswell laptops) blanks out during graphical LUKS2 unlock, interrupting boot once automatically switches the next startup—including the post-unlock GRUB menu—to pure UEFI text mode via /boot/efi/EFI/AnduinOS/unlock-grubenv, with a one-shot Shift hotkey, European keyboard US-layout fallback hints, commit-on-success switching back to graphics, and unified Control Panel display controls." xml:space="preserve">
     <value>Bộ giám sát màn hình trống cho khởi động UEFI đã mã hóa: nếu phần mềm UEFI cũ (chẳng hạn như laptop Intel Haswell thế hệ trước) bị trống màn hình trong quá trình mở khóa LUKS2 đồ họa, việc ngắt khởi động một lần sẽ tự động chuyển đổi lần khởi động tiếp theo—bao gồm cả menu GRUB sau khi mở khóa—sang chế độ văn bản UEFI thuần túy thông qua /boot/efi/EFI/AnduinOS/unlock-grubenv, với phím nóng Shift dùng một lần, các gợi ý dự phòng bố cục bàn phím US cho bàn phím châu Âu, chuyển đổi quay lại đồ họa khi thành công và các điều khiển hiển thị thống nhất trong Bảng điều khiển.</value>
   </data>
+  <data name="Boot Status Spotlight surfaces missing EFI loaders, GRUB entries, or UEFI NVRAM records above the fold alongside live streamed repair output." xml:space="preserve">
+    <value>Điểm nhấn Trạng thái Khởi động hiển thị các bộ nạp EFI, mục GRUB hoặc bản ghi NVRAM UEFI bị thiếu ngay trên màn hình cùng với đầu ra sửa lỗi được phát trực tiếp.</value>
+  </data>
+  <data name="Boot any AnduinOS Live USB and open Rescue Center to discover installed AnduinOS systems read-only (including unlocking LUKS2 encrypted roots via disk passphrase or emergency recovery key), roll back Btrfs @root snapshots while leaving @home untouched, diagnose and rebuild the signed AnduinOS EFI/GRUB boot path without touching Windows or other EFI vendors, rescue files through a descriptor-confined browser, reset local passwords, or enter an unmounted-on-exit chroot shell." xml:space="preserve">
+    <value>Khởi động bất kỳ USB Live nào của AnduinOS và mở Trung tâm Cứu hộ để khám phá các hệ thống AnduinOS đã cài đặt ở chế độ chỉ đọc (bao gồm việc mở khóa các phân vùng gốc được mã hóa LUKS2 bằng mật khẩu đĩa hoặc khóa khôi phục khẩn cấp), hoàn tác các bản sao lưu Btrfs @root trong khi giữ nguyên @home, chẩn đoán và xây dựng lại đường dẫn khởi động EFI/GRUB có chữ ký của AnduinOS mà không đụng chạm đến Windows hoặc các nhà cung cấp EFI khác, cứu dữ liệu thông qua trình duyệt bị giới hạn bởi bộ mô tả, đặt lại mật khẩu cục bộ, hoặc nhập vào shell chroot không được gắn khi thoát.</value>
+  </data>
   <data name="Boundaries" xml:space="preserve">
     <value>Giới hạn</value>
   </data>
@@ -159,14 +168,14 @@
   <data name="Btrfs &amp; Dual-FS Storage" xml:space="preserve">
     <value>Btrfs &amp; Lưu trữ Dual-FS</value>
   </data>
-  <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
-    <value>Mặc định Btrfs, ext4 là tùy chọn hàng đầu</value>
-  </data>
   <data name="Btrfs Default + ext4 Dual-FS" xml:space="preserve">
     <value>Btrfs Mặc định + ext4 Dual-FS</value>
   </data>
   <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
     <value>Btrfs Scrub, S.M.A.R.T. Sức khỏe ổ đĩa &amp; Giới hạn trung thực</value>
+  </data>
+  <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
+    <value>Mặc định Btrfs, ext4 là tùy chọn hàng đầu</value>
   </data>
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
     <value>Ảnh chụp nhanh Btrfs và đặt lại về mặc định hệ điều hành mới yêu cầu cài đặt Btrfs mặc định (trên các bộ gốc ext4, XFS hoặc F2FS, Môi trường Khôi phục chỉ hiển thị Thông tin Hệ thống chỉ đọc và Khởi động lại mà không có hoàn tác ảnh chụp nhanh). Các ảnh chụp nhanh vẫn nằm trên cùng một ổ đĩa—luôn giữ các bản sao lưu độc lập ngoài thiết bị cho các tệp không thể thay thế.</value>
@@ -179,9 +188,6 @@
   </data>
   <data name="Built-in Factory Reset" xml:space="preserve">
     <value>Khôi phục về mặc định nhà sản xuất tích hợp</value>
-  </data>
-  <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
-    <value>cgroups v2 MemoryMin (250 MiB), tăng tốc cửa sổ đang tập trung và systemd-oomd có phạm vi.</value>
   </data>
   <data name="Click any row for specs, boundaries &amp; source" xml:space="preserve">
     <value>Nhấp vào bất kỳ hàng nào để xem thông số kỹ thuật, giới hạn &amp; nguồn</value>
@@ -198,6 +204,9 @@
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>Thiết kế GTK4 + libadwaita nhất quán được chia sẻ trên Bảng điều khiển, Giao diện, Trung tâm trình điều khiển, Bộ công cụ Khởi động an toàn, Kiểm soát Swap và Trình quản lý Bản sao lưu.</value>
   </data>
+  <data name="Control Panel → Wireless Region surfaces active iw reg get status, time-zone mapping, searchable country override through a restricted Polkit helper (/usr/libexec/anduinos-control-panel/wireless-region-helper), and automatic detection of firmware self-managed radios." xml:space="preserve">
+    <value>Bảng điều khiển → Vùng không dây hiển thị trạng thái iw reg get đang hoạt động, ánh xạ múi giờ, ghi đè quốc gia có thể tìm kiếm thông qua trợ lý Polkit bị hạn chế (/usr/libexec/anduinos-control-panel/wireless-region-helper), và phát hiện tự động các bộ thu phát do firmware tự quản lý.</value>
+  </data>
   <data name="Cycle + 30-day initial grace" xml:space="preserve">
     <value>Chu kỳ + 30 ngày ân hạn ban đầu</value>
   </data>
@@ -207,11 +216,11 @@
   <data name="Declarative GTK4 Installer" xml:space="preserve">
     <value>Trình cài đặt GTK4 khai báo</value>
   </data>
-  <data name="Declarative installer tests" xml:space="preserve">
-    <value>Kiểm thử trình cài đặt khai báo</value>
-  </data>
   <data name="Declarative Packaging (Apkg)" xml:space="preserve">
     <value>Đóng gói khai báo (Apkg)</value>
+  </data>
+  <data name="Declarative installer tests" xml:space="preserve">
+    <value>Kiểm thử trình cài đặt khai báo</value>
   </data>
   <data name="Declarative packaging &amp; public first-party ISO build pipeline" xml:space="preserve">
     <value>Đóng gói theo khai báo &amp; pipeline xây dựng ISO bên thứ nhất công khai</value>
@@ -219,11 +228,11 @@
   <data name="Default Btrfs" xml:space="preserve">
     <value>Btrfs mặc định</value>
   </data>
-  <data name="Default cgroups v2 MemoryMin reservation" xml:space="preserve">
-    <value>Dự trữ MemoryMin mặc định của cgroups v2</value>
-  </data>
   <data name="Default I/O cap (10–500)" xml:space="preserve">
     <value>Giới hạn I/O mặc định (10–500)</value>
+  </data>
+  <data name="Default cgroups v2 MemoryMin reservation" xml:space="preserve">
+    <value>Dự trữ MemoryMin mặc định của cgroups v2</value>
   </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Tạm hoãn &amp; tiếp tục điểm kiểm tra</value>
@@ -239,6 +248,9 @@
   </data>
   <data name="Download AnduinOS 2" xml:space="preserve">
     <value>Tải xuống AnduinOS 2</value>
+  </data>
+  <data name="Driver Center Docs" xml:space="preserve">
+    <value>Tài liệu Trung tâm Driver</value>
   </data>
   <data name="Dual-Arch" xml:space="preserve">
     <value>Kiến trúc kép</value>
@@ -300,17 +312,26 @@
   <data name="GPLv3 first-party code + full production ISO package &amp; SPDX license manifests." xml:space="preserve">
     <value>Mã nguồn bên thứ nhất GPLv3 + gói ISO sản xuất đầy đủ &amp; manifest giấy phép SPDX.</value>
   </data>
+  <data name="GRUB Display Modes" xml:space="preserve">
+    <value>Chế độ hiển thị GRUB</value>
+  </data>
+  <data name="GTK4 Driver Center for NVIDIA &amp; hardware drivers with Secure Boot &amp; DKMS checks." xml:space="preserve">
+    <value>Trung tâm Driver GTK4 cho NVIDIA &amp; driver phần cứng với kiểm tra Secure Boot &amp; DKMS.</value>
+  </data>
+  <data name="GTK4 Driver Center for NVIDIA, Intel, audio, printing, fwupd firmware &amp; Secure Boot checks." xml:space="preserve">
+    <value>Trung tâm Driver GTK4 cho NVIDIA, Intel, âm thanh, in ấn, firmware fwupd &amp; kiểm tra Secure Boot.</value>
+  </data>
+  <data name="Graphical Driver Center &amp; Hardware Health" xml:space="preserve">
+    <value>Trung tâm trình điều khiển đồ họa &amp; Sức khỏe phần cứng</value>
+  </data>
   <data name="Graphical Driver Center &amp; NVIDIA" xml:space="preserve">
     <value>Trung tâm trình điều khiển đồ họa &amp; NVIDIA</value>
   </data>
   <data name="Graphical Driver Center with NVIDIA Wayland &amp; DKMS verification" xml:space="preserve">
     <value>Trung tâm Driver đồ họa với xác minh NVIDIA Wayland &amp; DKMS</value>
   </data>
-  <data name="GRUB Display Modes" xml:space="preserve">
-    <value>Chế độ hiển thị GRUB</value>
-  </data>
-  <data name="GTK4 Driver Center for NVIDIA &amp; hardware drivers with Secure Boot &amp; DKMS checks." xml:space="preserve">
-    <value>Trung tâm Driver GTK4 cho NVIDIA &amp; driver phần cứng với kiểm tra Secure Boot &amp; DKMS.</value>
+  <data name="Graphical Driver Center with System Health Spotlight &amp; DKMS verification" xml:space="preserve">
+    <value>Trung tâm Driver đồ họa với Điểm nhấn Sức khỏe Hệ thống &amp; xác minh DKMS</value>
   </data>
   <data name="Guided Btrfs (Zstd level 3, separated subvolumes) or ext4—plus manual XFS and F2FS." xml:space="preserve">
     <value>Btrfs có hướng dẫn (nén Zstd mức 3, các subvolume tách biệt) hoặc ext4—cùng với XFS và F2FS thủ công.</value>
@@ -324,11 +345,11 @@
   <data name="Guided storage setup with clear Btrfs/ext4 selection and zero surprise writes." xml:space="preserve">
     <value>Cấu hình lưu trữ có hướng dẫn với lựa chọn Btrfs/ext4 rõ ràng và không có ghi bất ngờ.</value>
   </data>
-  <data name="Honest engineering boundaries." xml:space="preserve">
-    <value>Những giới hạn kỹ thuật trung thực.</value>
-  </data>
   <data name="Honest Engineering Limits" xml:space="preserve">
     <value>Giới hạn kỹ thuật trung thực</value>
+  </data>
+  <data name="Honest engineering boundaries." xml:space="preserve">
+    <value>Những giới hạn kỹ thuật trung thực.</value>
   </data>
   <data name="Important engineering boundaries" xml:space="preserve">
     <value>Các ranh giới kỹ thuật quan trọng</value>
@@ -354,20 +375,35 @@
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots." xml:space="preserve">
     <value>Chức năng chụp ảnh nhanh Btrfs tích hợp, lịch sử tệp và đặt lại về trạng thái nhà máy của hệ điều hành mới yêu cầu bố cục Btrfs mặc định và không khả dụng trên các bộ gốc ext4, XFS hoặc F2FS.</value>
   </data>
+  <data name="Intel LAR and other firmware self-managed Wi-Fi adapters (reported as phy#N (self-managed) by iw reg get) enforce country rules directly in firmware from nearby AP beacons and may ignore host-level iw reg set changes. Always ensure your configured regulatory domain complies with local radio regulations." xml:space="preserve">
+    <value>Các bộ điều hợp Wi-Fi tự quản lý bằng firmware như Intel LAR và các loại khác (được báo cáo là phy#N (self-managed) bởi iw reg get) thực thi các quy tắc quốc gia trực tiếp trong firmware từ các beacon AP lân cận và có thể bỏ qua các thay đổi iw reg set ở cấp host. Luôn đảm bảo vùng quản lý bạn cấu hình tuân thủ các quy định phát thanh địa phương.</value>
+  </data>
   <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
     <value>Preemption hạt nhân tương tác &amp; cấu hình sysctl.d phân lớp</value>
   </data>
   <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
     <value>Preemption hạt nhân &amp; Tinh chỉnh Sysctl phân lớp</value>
   </data>
+  <data name="LUKS2 Performance Docs" xml:space="preserve">
+    <value>Tài liệu hiệu năng LUKS2</value>
+  </data>
   <data name="Legal &amp; trademark notices" xml:space="preserve">
     <value>Thông báo pháp lý và nhãn hiệu</value>
+  </data>
+  <data name="Live USB" xml:space="preserve">
+    <value>Live USB</value>
+  </data>
+  <data name="Live USB Rescue Center" xml:space="preserve">
+    <value>Trung tâm Cứu hộ USB Live</value>
   </data>
   <data name="Machine-local MOK signing: signing native GRUB and DKMS modules with a local MOK is a documented trade-off compared to an offline distro signing key." xml:space="preserve">
     <value>Ký MOK cục bộ trên máy: việc ký các module GRUB và DKMS bản địa bằng MOK cục bộ là một sự đánh đổi đã được ghi nhận so với khóa ký phân phối ngoại tuyến.</value>
   </data>
   <data name="Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel &amp; AMD PCs, ~2.40 GB) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines, ~2.42 GB)—covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures." xml:space="preserve">
     <value>Nhiều phân phối bản Linux để bàn chỉ phát hành kiến trúc x86_64. AnduinOS xây dựng các ảnh cài đặt để bàn bản địa cho cả AMD64 (máy PC Intel &amp; AMD 64-bit, ~2,40 GB) và ARM64 (máy PC ARM64 hỗ trợ UEFI, trạm làm việc và máy ảo, ~2,42 GB) — bao gồm trình cài đặt GTK4, các tệp khởi động UEFI đã ký, định nghĩa gói APKG và kiểm thử QEMU tự động trên cả hai kiến trúc.</value>
+  </data>
+  <data name="Maps time zone to ISO country code for 5/6 GHz channels, with Control Panel UI &amp; clean APT removal." xml:space="preserve">
+    <value>Áp ánh vùng thời gian thành mã quốc gia ISO cho các kênh 5/6 GHz, kèm giao diện Bảng điều khiển &amp; gỡ bỏ APT sạch sẽ.</value>
   </data>
   <data name="Memory compression does not replace physical RAM, and sufficient Swap space alone does not enable hibernation without compatible hardware and firmware resume support." xml:space="preserve">
     <value>Nén bộ nhớ không thay thế RAM vật lý, và chỉ có dung lượng Swap đủ lớn không đủ để kích hoạt chế độ ngủ đông nếu không có phần cứng và firmware hỗ trợ chức năng khởi động lại tương thích.</value>
@@ -399,6 +435,12 @@
   <data name="Not an off-device backup: Btrfs snapshots and LUKS2 cannot recover data from sudden SSD hardware failure—always keep independent external or cloud backups." xml:space="preserve">
     <value>Không phải là sao lưu ngoài thiết bị: Bản chụp Btrfs và LUKS2 không thể khôi phục dữ liệu khi xảy ra sự cố phần cứng SSD đột ngột—luôn luôn giữ các bản sao lưu độc lập trên thiết bị bên ngoài hoặc đám mây.</value>
   </data>
+  <data name="Offline @root snapshot rollback, vendor-only signed GRUB repair, LUKS2 unlock, and file rescue." xml:space="preserve">
+    <value>Khôi phục snapshot @root ngoại tuyến, sửa chữa GRUB đã ký chỉ dành cho nhà cung cấp, mở khóa LUKS2 và cứu hộ tệp.</value>
+  </data>
+  <data name="Offline system repair without touching other OSes" xml:space="preserve">
+    <value>Sửa chữa hệ thống ngoại tuyến mà không ảnh hưởng đến các hệ điều hành khác</value>
+  </data>
   <data name="On Btrfs, APT hooks automatically create copy-on-write snapshots before and after package installs, upgrades, and removals. Because @root and @home live on separate subvolumes, rolling back the OS in initramfs on reboot leaves personal documents untouched—while right-clicking any file or folder in Nautilus (&apos;View File History…&apos;) lets you inspect and rescue earlier versions read-only with no reboot." xml:space="preserve">
     <value>Trên Btrfs, các hook APT tự động tạo các bản sao lưu copy-on-write trước và sau khi cài đặt, nâng cấp và gỡ bỏ gói. Vì @root và @home nằm trên các subvolume riêng biệt, việc hoàn tác hệ điều hành trong initramfs khi khởi động lại sẽ giữ nguyên các tài liệu cá nhân—trong khi nhấp chuột phải vào bất kỳ tệp hoặc thư mục nào trong Nautilus (&apos;Xem Lịch sử Tệp…&apos;) cho phép bạn kiểm tra và khôi phục các phiên bản trước đó ở chế độ chỉ đọc mà không cần khởi động lại.</value>
   </data>
@@ -407,6 +449,9 @@
   </data>
   <data name="On by default / Pro" xml:space="preserve">
     <value>Bật theo mặc định / Pro</value>
+  </data>
+  <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
+    <value>Cài đặt, cập nhật trình điều khiển NVIDIA được khuyến nghị và sửa chữa module kernel thiếu chỉ với một lần nhấp, cùng với các gói tăng tốc video/tính toán Intel được tuyển chọn và đặt lại ghi đè GRUB an toàn.</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>LLM cục bộ một lệnh (anduinos-why-ai), KVM + Docker bản địa, và Linux SSH/CLI thực thụ.</value>
@@ -450,9 +495,6 @@
   <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
     <value>Ảnh chụp trước khi cập nhật &amp; Tách @home</value>
   </data>
-  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
-    <value>preempt=full, giới hạn inotify 524.288, TCP BBR + fq, tối ưu dirty writeback &amp; tắt phiên desktop trong 10 giây.</value>
-  </data>
   <data name="Preinstalled Snap or first-party OS telemetry" xml:space="preserve">
     <value>Snap cài sẵn hoặc thông tin đo lường hệ điều hành của bên thứ nhất</value>
   </data>
@@ -480,6 +522,9 @@
   <data name="Pure Wayland with GNOME 50 HDR, VRR &amp; fractional scaling" xml:space="preserve">
     <value>Wayland thuần túy với GNOME 50, HDR, VRR &amp; thu phóng phân số</value>
   </data>
+  <data name="Purely local mapping: derives the country code offline from /usr/share/zoneinfo/zone1970.tab with zero geolocation queries or network calls, falling back safely to 00 (World) for UTC or ambiguous zones." xml:space="preserve">
+    <value>Ánh xạ hoàn toàn cục bộ: suy ra mã quốc gia ngoại tuyến từ /usr/share/zoneinfo/zone1970.tab với số lượng truy vấn định vị và cuộc gọi mạng bằng không, tự động chuyển sang 00 (Thế giới) một cách an toàn cho múi giờ UTC hoặc các vùng không rõ ràng.</value>
+  </data>
   <data name="Read-only disk inspection until your final explicit confirmation; backed by 900+ automated tests." xml:space="preserve">
     <value>Kiểm tra ổ đĩa chỉ đọc cho đến khi bạn xác nhận rõ ràng lần cuối; được hỗ trợ bởi hơn 900 bài kiểm tra tự động.</value>
   </data>
@@ -491,6 +536,15 @@
   </data>
   <data name="Refund Policy" xml:space="preserve">
     <value>Chính sách hoàn tiền</value>
+  </data>
+  <data name="Replacing legacy software-properties dialogs, AnduinOS ships a native GTK4 + libadwaita Driver Center styled with the thin Glass Card design baseline. Its System Health Spotlight prioritizes actionable hardware and trust issues across NVIDIA and Intel graphics, audio, printing, Xbox controllers, LVFS device firmware (fwupd), and Secure Boot / MOK / DKMS signing—all through restricted, auditable polkit helpers with standard CLI equivalents." xml:space="preserve">
+    <value>Thay thế các hộp thoại software-properties cũ, AnduinOS cung cấp Trung tâm Driver GTK4 + libadwaita bản địa, được thiết kế theo tiêu chuẩn Glass Card mỏng. Điểm nổi bật Sức khỏe Hệ thống của nó ưu tiên các vấn đề phần cứng và độ tin cậy có thể xử lý được trên đồ họa NVIDIA và Intel, âm thanh, in ấn, tay cầm Xbox, firmware thiết bị LVFS (fwupd) và chữ ký Secure Boot / MOK / DKMS—tất cả đều thông qua các trợ lý polkit được giới hạn và có thể kiểm toán, kèm theo các tương đương CLI tiêu chuẩn.</value>
+  </data>
+  <data name="Rescue Center Docs" xml:space="preserve">
+    <value>Tài liệu Trung tâm Cứu hộ</value>
+  </data>
+  <data name="Rescue Center never modifies the currently running root filesystem or Windows partitions. Guided boot repair supports standard UEFI single-root layouts; Btrfs snapshot rollback requires the default Btrfs subvolume layout." xml:space="preserve">
+    <value>Rescue Center không bao giờ sửa đổi hệ thống tệp gốc đang chạy hiện tại hoặc các phân vùng Windows. Sửa chữa khởi động có hướng dẫn hỗ trợ các bố cục UEFI đơn gốc tiêu chuẩn; hoàn tác bản chụp Btrfs yêu cầu bố cục subvolume Btrfs mặc định.</value>
   </data>
   <data name="Resource reservation keeps the desktop responsive longer under heavy load, but does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>Dự trữ tài nguyên giúp desktop phản hồi nhanh lâu hơn dưới tải nặng, nhưng không thêm RAM vật lý hay ngăn các tác vụ cực đoan chạm đến giới hạn hết bộ nhớ.</value>
@@ -504,11 +558,14 @@
   <data name="Roll back updates on reboot &amp; browse file history live" xml:space="preserve">
     <value>Hoàn tác bản cập nhật khi khởi động lại &amp; xem lịch sử tệp trực tiếp</value>
   </data>
-  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
-    <value>Ảnh chụp màn hình được lên lịch với chính sách lưu trữ theo cụm thời gian thông minh và bảo vệ dung lượng trống.</value>
+  <data name="SSD/NVMe encryption acceleration: on fresh LUKS2 installations targeting non-rotational drives (queue/rotational == 0), the installer writes luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach in /etc/crypttab—bypassing dm-crypt workqueue threads for higher 4K random IOPS without mutating the LUKS2 header—while leaving rotational HDDs on default workqueues." xml:space="preserve">
+    <value>Tăng tốc mã hóa SSD/NVMe: trên các cài đặt LUKS2 mới nhắm đến ổ đĩa không quay (queue/rotational == 0), trình cài đặt sẽ ghi luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach vào /etc/crypttab—bỏ qua các luồng workqueue của dm-crypt để đạt IOPS ngẫu nhiên 4K cao hơn mà không thay đổi phần header LUKS2—trong khi vẫn giữ các ổ HDD quay ở các workqueue mặc định.</value>
   </data>
   <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
     <value>Chính sách System và Home được lên lịch là độc lập (tần suất mới 1–24 giờ) và tổ chức lịch sử thành các thùng thời gian rõ ràng (gần đây, hàng ngày, hàng tuần, hàng tháng, hàng năm).</value>
+  </data>
+  <data name="Scheduled snapshots with smart time-bucket retention and free-space protection." xml:space="preserve">
+    <value>Ảnh chụp màn hình được lên lịch với chính sách lưu trữ theo cụm thời gian thông minh và bảo vệ dung lượng trống.</value>
   </data>
   <data name="Secure Boot &amp; LUKS2" xml:space="preserve">
     <value>Secure Boot &amp; LUKS2</value>
@@ -534,9 +591,6 @@
   <data name="Smart time-bucket retention + configurable 40 GiB free-space floor skips new scheduled snapshots when space is low while keeping pinned milestones safe." xml:space="preserve">
     <value>Giữ lại thông minh theo bucket thời gian + ngưỡng dung lượng trống 40 GiB có thể cấu hình sẽ bỏ qua các bản chụp mới theo lịch khi dung lượng thấp, đồng thời giữ an toàn cho các mốc được ghim.</value>
   </data>
-  <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
-    <value>snapd bị chặn thông qua APT Pin-Priority -10; APT bản địa cho hệ thống, Flatpak (Flathub) được cô lập cho ứng dụng.</value>
-  </data>
   <data name="Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3." xml:space="preserve">
     <value>Các tính năng đồ họa cụ thể (như HDR, VRR hoặc tăng tốc Wayland) phụ thuộc vào chính xác model GPU và dòng driver của bạn. Các driver NVIDIA độc quyền tùy chọn và firmware thiết bị là phần mềm bên thứ ba được điều chỉnh bởi giấy phép của nhà cung cấp tương ứng, không phải GPLv3.</value>
   </data>
@@ -548,6 +602,12 @@
   </data>
   <data name="Strict privilege boundary: unprivileged UI planner + fixed privileged executor." xml:space="preserve">
     <value>Biên giới đặc quyền nghiêm ngặt: lập kế hoạch UI không đặc quyền + trình thực thi đặc quyền cố định.</value>
+  </data>
+  <data name="Strict zero-lock-in engineering: every setting writes to standard documented files (such as /etc/default/grub.d/99-anduinos-intel-graphics.cfg and /etc/dkms/framework.conf.d/) and can be managed independently from the terminal." xml:space="preserve">
+    <value>Kiến trúc kỹ thuật không ràng buộc nghiêm ngặt: mọi cài đặt đều được ghi vào các tệp tiêu chuẩn có tài liệu (chẳng hạn như /etc/default/grub.d/99-anduinos-intel-graphics.cfg và /etc/dkms/framework.conf.d/) và có thể được quản lý độc lập từ terminal.</value>
+  </data>
+  <data name="Strict zero-lock-in packaging: anduinos-network-tweaks is a standalone package (recommended, not hard-required), so advanced users can inspect /etc/iw-regdomain directly or remove it cleanly via sudo apt remove anduinos-network-tweaks." xml:space="preserve">
+    <value>Đóng gói không ràng buộc chặt chẽ: anduinos-network-tweaks là một gói độc lập (được khuyến nghị, không bắt buộc), nên người dùng nâng cao có thể kiểm tra trực tiếp /etc/iw-regdomain hoặc gỡ bỏ nó một cách sạch sẽ qua lệnh sudo apt remove anduinos-network-tweaks.</value>
   </data>
   <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
     <value>Tài liệu System Tweaks &amp; Sysctl</value>
@@ -576,14 +636,17 @@
   <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
     <value>Dọn dẹp theo nhóm thời gian; bỏ qua các bản sao lưu lịch mới dưới 40 GiB.</value>
   </data>
+  <data name="Time-zone Wi-Fi regulatory domain with Control Panel Wireless Region" xml:space="preserve">
+    <value>Lĩnh vực quản lý Wi-Fi theo múi giờ với Khu vực không dây trong Bảng điều khiển</value>
+  </data>
   <data name="Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port." xml:space="preserve">
     <value>Các bản vá bảo mật Ubuntu kịp thời và khả năng tương thích phần cứng/phần mềm rộng rãi mà không cần chờ đợi bản port kernel tùy chỉnh.</value>
   </data>
-  <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
-    <value>Ubuntu 26.04 LTS · Linux 7.0</value>
-  </data>
   <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu&apos;s kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
     <value>Nền tảng Ubuntu 26.04 LTS: chúng tôi kế thừa các kernel, thư viện cốt lõi và bản vá bảo mật của Ubuntu thay vì duy trì một kho lưu trữ 50.000 gói độc lập.</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
+    <value>Ubuntu 26.04 LTS · Linux 7.0</value>
   </data>
   <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO." xml:space="preserve">
     <value>Ubuntu 26.04 LTS, Linux 7.0 và GNOME 50 — AMD64 &amp; ARM64 bản địa, Wayland thuần túy với HDR &amp; VRR, 100% Dracut, trình cài đặt GTK4 khai báo, hoàn tác Btrfs và không có Snap nào trong ISO ~2,4 GB.</value>
@@ -593,6 +656,9 @@
   </data>
   <data name="Ubuntu LTS base, Wayland-only, local MOK trade-off, ARM64 firmware variance, not a backup." xml:space="preserve">
     <value>Nền Ubuntu LTS, chỉ Wayland, đánh đổi MOK cục bộ, biến động firmware ARM64, không phải bản sao lưu.</value>
+  </data>
+  <data name="Ubuntu ships Linux&apos;s wireless-regdb in the conservative 00 (World) domain by default, which can leave compliant 5 GHz and 6 GHz channels disabled or power-capped. AnduinOS isolates regulatory domain automation in its own standalone anduinos-network-tweaks package: at boot, on Wi-Fi hotplug, and whenever /etc/timezone or /etc/iw-regdomain changes, iw-set-regdomain resolves your time zone (or explicit manual override) to an ISO 3166-1 country code and applies it live via iw reg set—managed graphically from Control Panel → Wireless Region without restarting." xml:space="preserve">
+    <value>Ubuntu phát hành wireless-regdb của Linux ở miền bảo thủ 00 (Thế giới) theo mặc định, điều này có thể khiến các kênh 5 GHz và 6 GHz tuân thủ bị vô hiệu hóa hoặc bị giới hạn công suất. AnduinOS tách biệt tự động hóa miền quản lý vào gói anduinos-network-tweaks độc lập của riêng mình: khi khởi động, khi cắm nóng Wi-Fi, và bất cứ khi nào /etc/timezone hoặc /etc/iw-regdomain thay đổi, iw-set-regdomain sẽ phân giải múi giờ của bạn (hoặc ghi đè thủ công rõ ràng) thành mã quốc gia ISO 3166-1 và áp dụng trực tiếp thông qua iw reg set—được quản lý bằng đồ họa từ Control Panel → Wireless Region mà không cần khởi động lại.</value>
   </data>
   <data name="Under the Hood" xml:space="preserve">
     <value>Bên trong hệ thống</value>
@@ -606,6 +672,9 @@
   <data name="Unified Dracut initramfs across installed OS &amp; Live USB (Ubuntu 26.04 Live images use Casper)." xml:space="preserve">
     <value>Thống nhất initramfs Dracut trên hệ điều hành đã cài đặt &amp; USB Live (ảnh Live Ubuntu 26.04 sử dụng Casper).</value>
   </data>
+  <data name="Unified Secure Boot trust checks (MOK certificate, enrollment, automatic DKMS signing, and AnduinOS bootloader) plus direct fwupd firmware updates and a privacy-safe About This Computer hardware overview." xml:space="preserve">
+    <value>Kiểm tra độ tin cậy Secure Boot thống nhất (chứng chỉ MOK, đăng ký, ký DKMS tự động và trình khởi động AnduinOS) cùng với cập nhật firmware fwupd trực tiếp và tổng quan phần cứng Máy tính này an toàn về quyền riêng tư.</value>
+  </data>
   <data name="Unifying installed and Live boot tooling under Dracut improves reliability, diagnostics, and maintenance; it is not a claim that every USB stick boots faster." xml:space="preserve">
     <value>Việc thống nhất công cụ khởi động đã cài đặt và Live dưới Dracut giúp cải thiện độ tin cậy, chẩn đoán và bảo trì; đây không phải là tuyên bố rằng mọi ổ USB đều khởi động nhanh hơn.</value>
   </data>
@@ -618,23 +687,38 @@
   <data name="Unmodified Mozilla .deb binaries with written Mozilla legal permission—no Snap wrapper." xml:space="preserve">
     <value>Nhị phân .deb của Mozilla không bị chỉnh sửa với sự cho phép pháp lý bằng văn bản từ Mozilla — không có lớp vỏ Snap.</value>
   </data>
+  <data name="Unprivileged GTK4/Libadwaita Glass Card v1.3 interface delegating every disk probe and write to fixed Polkit helpers that re-verify block-device identity before mutating." xml:space="preserve">
+    <value>Giao diện GTK4/Libadwaita Glass Card v1.3 không đặc quyền, ủy quyền mọi thao tác thăm dò và ghi đĩa cho các trợ lý Polkit cố định, những trợ lý này sẽ xác minh lại danh tính thiết bị khối trước khi thay đổi.</value>
+  </data>
   <data name="Unprivileged planner + fixed privileged executor, read-only scan, 900+ automated tests." xml:space="preserve">
     <value>Bộ lập kế hoạch không đặc quyền + bộ thực thi đặc quyền cố định, quét chỉ đọc, hơn 900 bài kiểm tra tự động.</value>
   </data>
   <data name="Upstream shim &amp; Ubuntu kernels; local MOK signs GRUB &amp; DKMS; Pro LUKS2 (in dev)." xml:space="preserve">
     <value>Shim &amp; nhân Ubuntu gốc; MOK cục bộ ký GRUB &amp; DKMS; LUKS2 Pro (đang phát triển).</value>
   </data>
-  <data name="Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral." xml:space="preserve">
-    <value>Kiểm thử chấp nhận máy ảo phát hiện các lỗi hồi quy tích hợp một cách đáng tin cậy, nhưng không thể thay thế cho việc kiểm thử mọi laptop hoặc thiết bị ngoại vi vật lý.</value>
-  </data>
   <data name="VM OOM stress rounds keeping GNOME Shell responsive" xml:space="preserve">
     <value>Vòng kiểm tra OOM trên máy ảo duy trì GNOME Shell phản hồi nhanh</value>
+  </data>
+  <data name="Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral." xml:space="preserve">
+    <value>Kiểm thử chấp nhận máy ảo phát hiện các lỗi hồi quy tích hợp một cách đáng tin cậy, nhưng không thể thay thế cho việc kiểm thử mọi laptop hoặc thiết bị ngoại vi vật lý.</value>
   </data>
   <data name="Wayland-only desktop session: GNOME runs on Wayland without a legacy Xorg session. Most X11 apps work via XWayland, but niche Xorg-only tools may not be supported." xml:space="preserve">
     <value>Phiên làm việc desktop chỉ dùng Wayland: GNOME chạy trên Wayland mà không có phiên Xorg cũ. Phần lớn ứng dụng X11 hoạt động thông qua XWayland, nhưng các công cụ chỉ dành cho Xorg chuyên biệt có thể không được hỗ trợ.</value>
   </data>
+  <data name="Wi-Fi Regulatory Domain Docs" xml:space="preserve">
+    <value>Tài liệu Vùng Quản Lý Wi-Fi</value>
+  </data>
   <data name="Your desktop stays smooth when builds run wild." xml:space="preserve">
     <value>Màn hình desktop của bạn vẫn mượt mà ngay cả khi các tác vụ build chạy mạnh.</value>
+  </data>
+  <data name="Zero OS Telemetry &amp; Honest Activation" xml:space="preserve">
+    <value>Không có Telemetry OS &amp; Kích hoạt Trung thực</value>
+  </data>
+  <data name="Zero Snap + Flatpak Ready" xml:space="preserve">
+    <value>Không có Snap + Sẵn sàng Flatpak</value>
+  </data>
+  <data name="Zero Snap by design, Flatpak out of the box" xml:space="preserve">
+    <value>Không có Snap theo thiết kế, Flatpak sẵn sàng ngay từ đầu</value>
   </data>
   <data name="Zero built-in first-party OS telemetry; reporting packages blocked in CI; no account for free OS." xml:space="preserve">
     <value>Không có hệ thống đo lường OS tích hợp sẵn do bên thứ nhất; các gói báo cáo bị chặn trong CI; không cần tài khoản cho bản OS miễn phí.</value>
@@ -642,17 +726,23 @@
   <data name="Zero first-party OS telemetry &amp; transparent activation" xml:space="preserve">
     <value>Không có telemetry hệ điều hành do bên thứ nhất thu thập &amp; kích hoạt minh bạch</value>
   </data>
-  <data name="Zero OS Telemetry &amp; Honest Activation" xml:space="preserve">
-    <value>Không có Telemetry OS &amp; Kích hoạt Trung thực</value>
-  </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>Không có đường tắt nào.</value>
   </data>
-  <data name="Zero Snap + Flatpak Ready" xml:space="preserve">
-    <value>Không có Snap + Sẵn sàng Flatpak</value>
+  <data name="Zero-CSS Libadwaita resilience and 29 localized languages with strict AT-SPI end-to-end recovery coverage." xml:space="preserve">
+    <value>Khả năng phục hồi của Libadwaita Zero-CSS và 29 ngôn ngữ được địa phương hóa với phạm vi bao phủ phục hồi đầu-cuối nghiêm ngặt của AT-SPI.</value>
   </data>
-  <data name="Zero Snap by design, Flatpak out of the box" xml:space="preserve">
-    <value>Không có Snap theo thiết kế, Flatpak sẵn sàng ngay từ đầu</value>
+  <data name="anduinos-why-ai is optional and not preinstalled; local LLM speed requires adequate RAM/CPU/GPU. Its CLI code is GPL-3.0-or-later while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE). KVM and Docker require compatible hardware virtualization and separate installation." xml:space="preserve">
+    <value>anduinos-why-ai là tùy chọn và không được cài đặt sẵn; tốc độ LLM cục bộ yêu cầu RAM/CPU/GPU đầy đủ. Mã CLI của nó được cấp phép theo GPL-3.0-or-later trong khi mô hình Gemma 4 E2B được tích hợp có giấy phép riêng theo Apache-2.0 (xem MODEL-NOTICE). KVM và Docker yêu cầu ảo hóa phần cứng tương thích và phải cài đặt riêng.</value>
+  </data>
+  <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
+    <value>cgroups v2 MemoryMin (250 MiB), tăng tốc cửa sổ đang tập trung và systemd-oomd có phạm vi.</value>
+  </data>
+  <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
+    <value>preempt=full, giới hạn inotify 524.288, TCP BBR + fq, tối ưu dirty writeback &amp; tắt phiên desktop trong 10 giây.</value>
+  </data>
+  <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
+    <value>snapd bị chặn thông qua APT Pin-Priority -10; APT bản địa cho hệ thống, Flatpak (Flathub) được cô lập cho ứng dụng.</value>
   </data>
 
 </root>
