@@ -603,6 +603,9 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/Wi-Fi-Regulatory-Domain.html", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-network-tweaks", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-control-panel", html, StringComparison.Ordinal);
+        Assert.Contains("no-read-workqueue", decoded, StringComparison.Ordinal);
+        Assert.Contains("no-write-workqueue", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Skills/System-Management/LUKS2-Disk-Encryption-Performance.html", html, StringComparison.Ordinal);
         Assert.Contains("snapshots-overview.png", html, StringComparison.Ordinal);
         Assert.Contains("snapshots-scheduled.png", html, StringComparison.Ordinal);
         Assert.Contains("40 GiB", decoded, StringComparison.Ordinal);
