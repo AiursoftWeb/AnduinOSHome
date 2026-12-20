@@ -452,21 +452,27 @@
                 </div>
 
                 <button type="button" class="sc-ledger-row" data-detail-id="drivers" aria-expanded="false">
-                    <span class="sc-row-title">@Localizer["Graphical Driver Center & NVIDIA"]</span>
-                    <span class="sc-row-brief">@Localizer["GTK4 Driver Center for NVIDIA & hardware drivers with Secure Boot & DKMS checks."]</span>
+                    <span class="sc-row-title">@Localizer["Graphical Driver Center & Hardware Health"]</span>
+                    <span class="sc-row-brief">@Localizer["GTK4 Driver Center for NVIDIA, Intel, audio, printing, fwupd firmware & Secure Boot checks."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
                     </span>
                 </button>
                 <div class="sc-drawer-payload" data-payload-id="drivers" data-category="@Localizer["Memory, Drivers & Edge AI"]" data-scope="@Localizer["On by default"]" hidden>
-                    <h2 class="sc-drawer-title">@Localizer["Graphical Driver Center with NVIDIA Wayland & DKMS verification"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["Combining Ubuntu 26.04 hardware drivers and GNOME 50's Wayland frame-timing improvements, AnduinOS includes a native GTK4 Driver Center to inspect and manage proprietary NVIDIA and kernel drivers alongside Secure Boot status, MOK key enrollment, and DKMS module signature checks—no hunting through terminal flags required."]</p>
+                    <h2 class="sc-drawer-title">@Localizer["Graphical Driver Center with System Health Spotlight & DKMS verification"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Replacing legacy software-properties dialogs, AnduinOS ships a native GTK4 + libadwaita Driver Center styled with the thin Glass Card design baseline. Its System Health Spotlight prioritizes actionable hardware and trust issues across NVIDIA and Intel graphics, audio, printing, Xbox controllers, LVFS device firmware (fwupd), and Secure Boot / MOK / DKMS signing—all through restricted, auditable polkit helpers with standard CLI equivalents."]</p>
+                    <ul class="sc-drawer-points">
+                        <li>@Localizer["One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset."]</li>
+                        <li>@Localizer["Unified Secure Boot trust checks (MOK certificate, enrollment, automatic DKMS signing, and AnduinOS bootloader) plus direct fwupd firmware updates and a privacy-safe About This Computer hardware overview."]</li>
+                        <li>@Localizer["Strict zero-lock-in engineering: every setting writes to standard documented files (such as /etc/default/grub.d/99-anduinos-intel-graphics.cfg and /etc/dkms/framework.conf.d/) and can be managed independently from the terminal."]</li>
+                    </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
                         @Localizer["Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3."]
                     </div>
                     <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Applications/System/Driver-Center/Driver-Center.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["Driver Center Docs"]</a>
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-driver-center" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-driver-center</a>
                     </div>
                 </div>
