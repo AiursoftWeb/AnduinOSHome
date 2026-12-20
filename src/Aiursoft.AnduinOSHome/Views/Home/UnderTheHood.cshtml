@@ -181,7 +181,7 @@
             <section class="sc-ledger-group" id="uth-storage" aria-labelledby="uth-g-storage" data-showcase-reveal>
                 <div class="sc-ledger-head">
                     <h2 id="uth-g-storage">@Localizer["Installer, Storage & Recovery"]</h2>
-                    <span>6</span>
+                    <span>7</span>
                 </div>
 
                 <div class="sc-group-gallery">
@@ -359,6 +359,32 @@
                     </div>
                     <div class="sc-drawer-sources">
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-btrfs-snapshots-manager/docs/RECOVERY-SCOPE.md" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>RECOVERY-SCOPE.md</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="rescue-center" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Live USB Rescue Center"]</span>
+                    <span class="sc-row-brief">@Localizer["Offline @root snapshot rollback, vendor-only signed GRUB repair, LUKS2 unlock, and file rescue."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["Live USB"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="rescue-center" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["Live USB"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Offline system repair without touching other OSes"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Boot any AnduinOS Live USB and open Rescue Center to discover installed AnduinOS systems read-only (including unlocking LUKS2 encrypted roots via disk passphrase or emergency recovery key), roll back Btrfs @root snapshots while leaving @home untouched, diagnose and rebuild the signed AnduinOS EFI/GRUB boot path without touching Windows or other EFI vendors, rescue files through a descriptor-confined browser, reset local passwords, or enter an unmounted-on-exit chroot shell."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Unprivileged GTK4/Libadwaita Glass Card v1.3 interface delegating every disk probe and write to fixed Polkit helpers that re-verify block-device identity before mutating."]</li>
+                        <li>@Localizer["Boot Status Spotlight surfaces missing EFI loaders, GRUB entries, or UEFI NVRAM records above the fold alongside live streamed repair output."]</li>
+                        <li>@Localizer["Zero-CSS Libadwaita resilience and 29 localized languages with strict AT-SPI end-to-end recovery coverage."]</li>
+                    </ul>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Rescue Center never modifies the currently running root filesystem or Windows partitions. Guided boot repair supports standard UEFI single-root layouts; Btrfs snapshot rollback requires the default Btrfs subvolume layout."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-rescue-center" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-rescue-center</a>
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Applications/System/Rescue-Center/Rescue-Center.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["Rescue Center Docs"]</a>
                     </div>
                 </div>
             </section>
