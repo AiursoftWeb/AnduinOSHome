@@ -67,7 +67,7 @@
 
     <main class="sc-container">
         <div class="sc-ledger-hint">
-            <span><strong>@Localizer["23 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
+            <span><strong>@Localizer["25 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
             <span>@Localizer["Details open on the right →"]</span>
         </div>
 
@@ -393,7 +393,7 @@
             <section class="sc-ledger-group" id="uth-perf" aria-labelledby="uth-g-perf" data-showcase-reveal>
                 <div class="sc-ledger-head">
                     <h2 id="uth-g-perf">@Localizer["Memory, Drivers & Edge AI"]</h2>
-                    <span>5</span>
+                    <span>6</span>
                 </div>
 
                 <button type="button" class="sc-ledger-row" data-detail-id="uresourced" aria-expanded="false">
@@ -500,6 +500,33 @@
                     <div class="sc-drawer-sources">
                         <a class="sc-source-pill" href="https://docs.anduinos.com/Applications/System/Driver-Center/Driver-Center.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["Driver Center Docs"]</a>
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-driver-center" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-driver-center</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="wifi-regdomain" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Automatic Wi-Fi Regulatory Domain"]</span>
+                    <span class="sc-row-brief">@Localizer["Maps time zone to ISO country code for 5/6 GHz channels, with Control Panel UI & clean APT removal."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="wifi-regdomain" data-category="@Localizer["Memory, Drivers & Edge AI"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Time-zone Wi-Fi regulatory domain with Control Panel Wireless Region"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Ubuntu ships Linux's wireless-regdb in the conservative 00 (World) domain by default, which can leave compliant 5 GHz and 6 GHz channels disabled or power-capped. AnduinOS isolates regulatory domain automation in its own standalone anduinos-network-tweaks package: at boot, on Wi-Fi hotplug, and whenever /etc/timezone or /etc/iw-regdomain changes, iw-set-regdomain resolves your time zone (or explicit manual override) to an ISO 3166-1 country code and applies it live via iw reg set—managed graphically from Control Panel → Wireless Region without restarting."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Strict zero-lock-in packaging: anduinos-network-tweaks is a standalone package (recommended, not hard-required), so advanced users can inspect /etc/iw-regdomain directly or remove it cleanly via sudo apt remove anduinos-network-tweaks."]</li>
+                        <li>@Localizer["Control Panel → Wireless Region surfaces active iw reg get status, time-zone mapping, searchable country override through a restricted Polkit helper (/usr/libexec/anduinos-control-panel/wireless-region-helper), and automatic detection of firmware self-managed radios."]</li>
+                        <li>@Localizer["Purely local mapping: derives the country code offline from /usr/share/zoneinfo/zone1970.tab with zero geolocation queries or network calls, falling back safely to 00 (World) for UTC or ambiguous zones."]</li>
+                    </ul>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Intel LAR and other firmware self-managed Wi-Fi adapters (reported as phy#N (self-managed) by iw reg get) enforce country rules directly in firmware from nearby AP beacons and may ignore host-level iw reg set changes. Always ensure your configured regulatory domain complies with local radio regulations."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Skills/System-Management/Wi-Fi-Regulatory-Domain.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["Wi-Fi Regulatory Domain Docs"]</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-network-tweaks" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-network-tweaks</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-control-panel" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-control-panel</a>
                     </div>
                 </div>
 
