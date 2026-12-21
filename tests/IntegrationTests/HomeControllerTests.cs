@@ -624,7 +624,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("yubikey-security-center.png", html, StringComparison.Ordinal);
         Assert.Contains("40 GiB", decoded, StringComparison.Ordinal);
         Assert.Contains("50 MiB/s", decoded, StringComparison.Ordinal);
-        Assert.Contains("free-space floor", decoded, StringComparison.Ordinal);
+        Assert.Contains("free space", decoded, StringComparison.Ordinal);
         Assert.Contains("independent off-device backups", decoded, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager", html, StringComparison.Ordinal);
         Assert.Contains("ARM64", decoded, StringComparison.Ordinal);
@@ -637,7 +637,11 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Why AI", decoded, StringComparison.Ordinal);
         Assert.Contains("GTK4", decoded, StringComparison.Ordinal);
         Assert.Contains("Zero Snap", decoded, StringComparison.Ordinal);
-        Assert.Contains("Dracut", decoded, StringComparison.Ordinal);
+        Assert.Contains("Unified Appearance, Layouts & Theme Sync", decoded, StringComparison.Ordinal);
+        Assert.Contains("4 Layouts · 9 Accents", decoded, StringComparison.Ordinal);
+        Assert.Contains("29 Languages", decoded, StringComparison.Ordinal);
+        Assert.Contains("Btrfs Rollback", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Declarative installer tests", decoded, StringComparison.Ordinal);
         Assert.Contains("-24.3%", decoded, StringComparison.Ordinal);
         Assert.Contains("LUKS2", decoded, StringComparison.Ordinal);
         Assert.Contains("Secure Boot", decoded, StringComparison.Ordinal);
@@ -658,14 +662,16 @@ public class HomeControllerTests : TestBase
         Assert.Contains("leadership@aiursoft.com", decoded, StringComparison.Ordinal);
         Assert.Contains("Honest engineering boundaries.", decoded, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-no-snapd", html, StringComparison.Ordinal);
-        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-live-layers", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-appearance", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-theme-sync", html, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Applications/System/AnduinOS-Appearance/AnduinOS-Appearance.html", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-installer-beta", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-uresourced/ARCHITECTURE.md", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/firefox-anduinos", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/Apkg", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-swapcontrol-gtk/ARCHITECTURE.md", html, StringComparison.Ordinal);
-        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-dracut-migration", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("100% Dracut", decoded, StringComparison.Ordinal);
         // Keep Under the Hood accurate and readable for normal users — no stale FS options, CLI flags, or config paths.
         Assert.DoesNotContain("XFS", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("F2FS", decoded, StringComparison.Ordinal);
@@ -709,7 +715,8 @@ public class HomeControllerTests : TestBase
                 ["Private voice dictation & optional local AI—100% on your PC"] = "私密离线语音听写与可选本地 AI——全程跑在你自己电脑上",
                 ["Hardware-key desktop security & firewall without terminal guesswork"] = "硬件密钥安全与原生防火墙，告别繁琐终端配置",
                 ["Stock Ubuntu kernel, tuned for real-world desktop work"] = "原版 Ubuntu 内核，面向真实桌面体验的克制调优",
-                ["One native Driver Center for hardware & system health"] = "一站式原生驱动中心与硬件健康体检"
+                ["One native Driver Center for hardware & system health"] = "一站式原生驱动中心与硬件健康体检",
+                ["One coherent desktop across GTK, Qt, and Firefox"] = "跨越 GTK、Qt 与 Firefox 的统一桌面视觉"
             };
             foreach (var (key, expectedValue) in expectedZh)
             {
