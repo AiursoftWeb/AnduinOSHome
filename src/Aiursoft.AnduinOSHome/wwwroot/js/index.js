@@ -74,7 +74,7 @@ async function mountTogoLaptop3d(stageEl, sectionEl) {
     }
 
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DURATION = 4800;
+    const DURATION = 5200;
     let progress = reducedMotion ? 1 : 0;
     let playing = false;
     let startTime = 0;
