@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="100% Dracut" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="100% Dracut" xml:space="preserve">
     <value>100% Dracut</value>
   </data>
   <data name="100% Dracut (Installed + Live)" xml:space="preserve">
@@ -91,7 +90,7 @@
     <value>Налаштування збереження запланованих миттєвих знімків у Snapshot Manager AnduinOS</value>
   </data>
   <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
-    <value>AnduinOS не постачає форк ядра; 524 288 inotify watches збалансовують потреби розробників і невивантажувану Slab-пам&apos;ять ядра на системах із 4–16 ГБ ОЗП (робочі станції 32 ГБ+ можуть безпечно підвищити ліміт у 95-*.conf і виконати sudo sysctl --system).</value>
+    <value>AnduinOS не постачає форк ядра; 524 288 inotify watches збалансовують потреби розробників і невивантажувану Slab-пам'ять ядра на системах із 4–16 ГБ ОЗП (робочі станції 32 ГБ+ можуть безпечно підвищити ліміт у 95-*.conf і виконати sudo sysctl --system).</value>
   </data>
   <data name="AnduinOS goes all-in on Wayland with GNOME 50—bringing HDR display support and HDR screen sharing, updated color management, variable refresh rate (VRR) for smooth high-refresh monitors, and optimized fractional scaling for HiDPI displays. Legacy X11 applications continue to run seamlessly through XWayland." xml:space="preserve">
     <value>AnduinOS повністю переходить на Wayland із GNOME 50 — пропонуючи підтримку HDR-дисплеїв та HDR-спільного використання екрана, оновлене керування кольорами, змінну частоту оновлення (VRR) для плавної роботи з моніторами високої частоти та оптимізоване дробове масштабування для дисплеїв HiDPI. Легасі-застосунки X11 продовжують безперебійно працювати через XWayland.</value>
@@ -100,7 +99,7 @@
     <value>AnduinOS — це незалежний проєкт із відкритим вихідним кодом, підтримуваний компанією AIURSOFT LIMITED (САРГ, Китай), і не має жодного стосунку до Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google чи інших зазначених третіх сторін, не фінансується ними та не має їхньої підтримки. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak та всі інші назви й торгові марки третіх сторін є торговими марками відповідних власників.</value>
   </data>
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, fixed 64 MiB / 256 MiB dirty-writeback ceilings (vm.dirty_background_bytes and vm.dirty_bytes) to eliminate large-RAM USB copy stalls, smoother memory reclaim (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 for modern games and containers, AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
-    <value>AnduinOS зберігає недоторканим upstream-ядро Ubuntu generic/HWE та поєднує /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) із шаровими drop-in файлами /etc/sysctl.d/: 60-anduinos-tweaks.conf встановлює ліміти inotify 524 288, TCP BBR із тактуванням fq, TCP Fast Open, фіксовані пороги брудного запису 64 МБ / 256 МБ (vm.dirty_background_bytes та vm.dirty_bytes) для усунення зависань при копіюванні на USB-носії з великим обсягом RAM, плавніше звільнення пам&apos;яті (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 для сучасних ігор та контейнерів, сумісність AppArmor із просторами імен користувача для Electron/AppImage, а також 10-секундний тайм-аут зупинки сесії користувача, тоді як 70-anduinos-swap.conf зберігає Zram swappiness=100, а користувацькі перевизначення 90-anduinos-swapcontrol.conf / 95-* завжди мають пріоритет.</value>
+    <value>AnduinOS зберігає недоторканим upstream-ядро Ubuntu generic/HWE та поєднує /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) із шаровими drop-in файлами /etc/sysctl.d/: 60-anduinos-tweaks.conf встановлює ліміти inotify 524 288, TCP BBR із тактуванням fq, TCP Fast Open, фіксовані пороги брудного запису 64 МБ / 256 МБ (vm.dirty_background_bytes та vm.dirty_bytes) для усунення зависань при копіюванні на USB-носії з великим обсягом RAM, плавніше звільнення пам'яті (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 для сучасних ігор та контейнерів, сумісність AppArmor із просторами імен користувача для Electron/AppImage, а також 10-секундний тайм-аут зупинки сесії користувача, тоді як 70-anduinos-swap.conf зберігає Zram swappiness=100, а користувацькі перевизначення 90-anduinos-swapcontrol.conf / 95-* завжди мають пріоритет.</value>
   </data>
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
     <value>AnduinOS зберігає оригінальне ядро Ubuntu generic/HWE і поєднує /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) із пошаровими файлами /etc/sysctl.d/: 60-anduinos-tweaks.conf задає ліміти inotify 524 288, TCP BBR із планувальником fq, TCP Fast Open, нижчі пороги dirty writeback (5%/10%), сумісність просторів імен користувача AppArmor для Electron/AppImage і 10-секундний таймаут завершення сеансу, тоді як 70-anduinos-swap.conf зберігає swappiness=100 для Zram, а 90-anduinos-swapcontrol.conf і користувацькі файли 95-* завжди мають вищий пріоритет.</value>
@@ -109,7 +108,7 @@
     <value>AnduinOS періодично перевіряє контрольні суми даних і метаданих Btrfs в режимі онлайн, щоб рано виявляти непомітну пошкодженість, — і автоматично відновлює пошкоджені блоки на надлишкових (Metadata DUP / RAID1) профілях. Вбудований S.M.A.R.T. Стан диска (на основі smartmontools) відображає зношувальність диска, температуру та лічильники надійності NVMe/SATA, не підміняючи не підтримувані поля «здоровими» нулями.</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation settings (capacity, resume target, and swapfile offsets)." xml:space="preserve">
-    <value>AnduinOS попередньо налаштовує LZ4 ZRAM на 50% оперативної пам&apos;яті для стиснення сторінок пам&apos;яті в RAM на першому етапі, з підтримкою відокремленої розділу Swap на диску нижчого пріоритету, розмір якого автоматично визначається під час встановлення. Вбудований застосунок GTK4 Swap Control керує ZRAM та необов&apos;язковим Zswap, налаштовує захист пам&apos;яті uresourced, запускає стрес-тести пам&apos;яті та перевіряє налаштування гібернації (місткість, ціль відновлення та зміщення swapfile).</value>
+    <value>AnduinOS попередньо налаштовує LZ4 ZRAM на 50% оперативної пам'яті для стиснення сторінок пам'яті в RAM на першому етапі, з підтримкою відокремленої розділу Swap на диску нижчого пріоритету, розмір якого автоматично визначається під час встановлення. Вбудований застосунок GTK4 Swap Control керує ZRAM та необов'язковим Zswap, налаштовує захист пам'яті uresourced, запускає стрес-тести пам'яті та перевіряє налаштування гібернації (місткість, ціль відновлення та зміщення swapfile).</value>
   </data>
   <data name="AnduinOS ships unmodified upstream uresourced (0.5.5) wired into Linux cgroups v2—reserving 250 MiB of protected MemoryMin plus higher CPU and I/O priority for the active desktop session while boosting the focused window over background workloads. Scoped systemd-oomd drop-ins (80% PSI / 20s) target user app.slice and background.slice instead of tearing down your entire session, with GUI tuning inside Swap Control." xml:space="preserve">
     <value>AnduinOS постачає незмінний upstream-пакет uresourced (0.5.5), інтегрований у cgroups v2 Linux, — із виділенням 250 МБ захищеної пам’яті MemoryMin, а також підвищеним пріоритетом CPU та I/O для активної сесії робочого столу, одночасно підвищуючи пріоритет активного вікна над фоновими навантаженнями. Обмежені drop-in-конфігурації systemd-oomd (80% PSI / 20 с) цільовано на user app.slice та background.slice замість закриття всієї вашої сесії, з налаштуванням через графічний інтерфейс у Swap Control.</value>
@@ -129,8 +128,8 @@
   <data name="Auto Swap, ZRAM &amp; Swap Control" xml:space="preserve">
     <value>Авто-Своп, ZRAM та керування Свопом</value>
   </data>
-  <data name="Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical&apos;s terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
-    <value>Автоматичні перевірки CI блокують обрані пакети звітування (такі як ubuntu-report, popularity-contest, apport, whoopsie, snapd та компоненти Ubuntu Pro) і новини Canonical у терміналі, а AnduinOS постачається без жодної вбудованої телеметрії ОС від першопочаткового розробника, рекламних ідентифікаторів або фонових демонів активації. Безкоштовна AnduinOS 2 не потребує облікового запису та активації. Якщо ви добровільно обираєте необов&apos;язкову AnduinOS 2 Pro (у розробці), активація є ініційованим користувачем одноразовим онлайн-активаційним процесом через licenses.anduinos.com, під час якого передаються лише ідентифікатори пристрою та односторонній криптографічний хеш апаратного відбитка, задокументований у нашій Політиці конфіденційності, для видачі локально підписаної офлайн-ліцензії.</value>
+  <data name="Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical's terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
+    <value>Автоматичні перевірки CI блокують обрані пакети звітування (такі як ubuntu-report, popularity-contest, apport, whoopsie, snapd та компоненти Ubuntu Pro) і новини Canonical у терміналі, а AnduinOS постачається без жодної вбудованої телеметрії ОС від першопочаткового розробника, рекламних ідентифікаторів або фонових демонів активації. Безкоштовна AnduinOS 2 не потребує облікового запису та активації. Якщо ви добровільно обираєте необов'язкову AnduinOS 2 Pro (у розробці), активація є ініційованим користувачем одноразовим онлайн-активаційним процесом через licenses.anduinos.com, під час якого передаються лише ідентифікатори пристрою та односторонній криптографічний хеш апаратного відбитка, задокументований у нашій Політиці конфіденційності, для видачі локально підписаної офлайн-ліцензії.</value>
   </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
     <value>Автоматизовані тести приймання запускають реальні релізні ISO-образи у віртуальних машинах QEMU, керують інсталятором GTK4 через елементи доступності AT-SPI та QMP, перезавантажуються до встановленого робочого столу та перевіряють основні робочі процеси — публікуючи скріншоти та журнали відкрито.</value>
@@ -174,7 +173,7 @@
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
     <value>Сніпшоти Btrfs та заводський скид нової ОС вимагають встановлення Btrfs за замовчуванням (на коренях ext4, XFS або F2FS середовище відновлення відображає лише системну інформацію в режимі лише читання та перезавантаження без відкату сніпшотів). Сніпшоти досі зберігаються на тому ж диску — завжди тримайте незалежні резервні копії на іншому пристрої для незамінних файлів.</value>
   </data>
-  <data name="Btrfs snapshots, online integrity scrub, and Pro&apos;s independent Recovery Environment." xml:space="preserve">
+  <data name="Btrfs snapshots, online integrity scrub, and Pro's independent Recovery Environment." xml:space="preserve">
     <value>Сніпшоти Btrfs, онлайн-перевірка цілісності та незалежне середовище відновлення Pro.</value>
   </data>
   <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
@@ -189,7 +188,7 @@
   <data name="Close details" xml:space="preserve">
     <value>Закрити деталі</value>
   </data>
-  <data name="Combining Ubuntu 26.04 hardware drivers and GNOME 50&apos;s Wayland frame-timing improvements, AnduinOS includes a native GTK4 Driver Center to inspect and manage proprietary NVIDIA and kernel drivers alongside Secure Boot status, MOK key enrollment, and DKMS module signature checks—no hunting through terminal flags required." xml:space="preserve">
+  <data name="Combining Ubuntu 26.04 hardware drivers and GNOME 50's Wayland frame-timing improvements, AnduinOS includes a native GTK4 Driver Center to inspect and manage proprietary NVIDIA and kernel drivers alongside Secure Boot status, MOK key enrollment, and DKMS module signature checks—no hunting through terminal flags required." xml:space="preserve">
     <value>Поєднуючи драйвери апаратного забезпечення Ubuntu 26.04 та покращення таймінгу кадрів Wayland у GNOME 50, AnduinOS містить вбудований центр керування драйверами на GTK4 для огляду та керування пропрієтарними драйверами NVIDIA та драйверами ядра, а також статусом Secure Boot, реєстрацією ключів MOK і перевіркою підписів модулів DKMS — без необхідності шукати потрібні прапорці в терміналі.</value>
   </data>
   <data name="Compact ~2.4 GB ISO with instant Live USB try-before-you-install support." xml:space="preserve">
@@ -199,7 +198,7 @@
     <value>Додаткові параметри за замовчуванням без демонів у anduinos-system-tweaks відповідають блоковим планувальникам вводу-виводу для кожного носія через /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (жодного для NVMe, mq-deadline для SATA SSD/eMMC/SD, bfq для обертових жорстких дисків), знижують пріоритет apt-daily, apt-daily-upgrade, dpkg-db-backup та man-db (CPUWeight=20, IOWeight=20), автоматично завантажують основний модуль ntsync (/dev/ntsync) через /usr/lib/modules-load.d/anduinos-ntsync.conf у Linux 6.14+ для Wine/Proton та Windows EXE Runner, а також обмежують обсяг постійних журналів systemd-journald значенням SystemMaxUse=1000M у /usr/lib/systemd/journald.conf.d/20-anduinos.conf.</value>
   </data>
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
-    <value>Узгоджений дизайн GTK4 + libadwaita, спільний для Панелі керування, Зовнішнього вигляду, Центру драйверів, Інструментарію безпечного завантаження, Керування резервною пам&apos;яттю та Менеджера знімків.</value>
+    <value>Узгоджений дизайн GTK4 + libadwaita, спільний для Панелі керування, Зовнішнього вигляду, Центру драйверів, Інструментарію безпечного завантаження, Керування резервною пам'яттю та Менеджера знімків.</value>
   </data>
   <data name="Control Panel → Wireless Region surfaces active iw reg get status, time-zone mapping, searchable country override through a restricted Polkit helper (/usr/libexec/anduinos-control-panel/wireless-region-helper), and automatic detection of firmware self-managed radios." xml:space="preserve">
     <value>Панель керування → Бездротова область відображає активний стан iw reg get, мапування часових поясів, пошукове перевизначення країни через обмеженого допоміжного засіб Polkit (/usr/libexec/anduinos-control-panel/wireless-region-helper) та автоматичне виявлення радіомодулів із самостійним керуванням прошивкою.</value>
@@ -270,7 +269,7 @@
   <data name="Engineering Transparency" xml:space="preserve">
     <value>Інженерна прозорість</value>
   </data>
-  <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu&apos;s officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
+  <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu's officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
     <value>Кожна ISO-образ публікує контрольні суми SHA-256, а кожен пакет AnduinOS підписується та верифікується через APT. У нових інсталяціях Resolute 2.0.5+ (поки Live USB завантажується через офіційно підписані завантажувачі Ubuntu), Secure Boot утворює ланцюжок: вихідний Ubuntu shim, підписаний Microsoft → локально підписаний через MOK GRUB AnduinOS (sbsign, після покрокової одноразової реєстрації MOK) → офіційно підписані ядра Ubuntu (з локальними модулями DKMS, підписаними через той самий MOK), що підтримується нашим інструментарієм Secure Boot на GTK4 для AMD64 та ARM64. Для опційного AnduinOS 2 Pro (розробляється, ще не доступне для придбання) GRUB також розроблений так, щоб верифікувати середовище відновлення за допомогою OpenPGP (SHA256SUMS.sig) перед його завантаженням.</value>
   </data>
   <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
@@ -297,7 +296,7 @@
   <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box." xml:space="preserve">
     <value>Безкоштовна AnduinOS 2 включає повну підтримку Secure Boot та оновлення безпеки без додаткових налаштувань.</value>
   </data>
-  <data name="Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS&apos;s standard maintenance window and AnduinOS 2.0 LTS&apos;s target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11." xml:space="preserve">
+  <data name="Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS's standard maintenance window and AnduinOS 2.0 LTS's target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11." xml:space="preserve">
     <value>Безкоштовне програмне забезпечення AnduinOS надається «як є» відповідно до відповідних ліцензій з відкритим кодом; квітень 2031 року відображає стандартний період підтримки Ubuntu 26.04 LTS та цільовий життєвий цикл AnduinOS 2.0 LTS, а не безумовну гарантію підтримки. Офіційна підтримка клієнтів надається окремо згідно з розділом 11 Умов обслуговування.</value>
   </data>
   <data name="Full Dracut migration—including the Live USB" xml:space="preserve">
@@ -351,7 +350,7 @@
   <data name="Important engineering boundaries" xml:space="preserve">
     <value>Важливі інженерні обмеження</value>
   </data>
-  <data name="In Ubuntu 26.04, installed systems default to Dracut while the upstream Live installation image uses initramfs-tools and Casper. AnduinOS uses Dracut across both environments: Dracut&apos;s dmsquash-live plus our custom anduinos-live-layers module handles Live boot, temporary or persistent writable USB layers, and USB layout repair, while anduinos-dracut-migration blocks incompatible initramfs-tools, casper, and finalrd packages." xml:space="preserve">
+  <data name="In Ubuntu 26.04, installed systems default to Dracut while the upstream Live installation image uses initramfs-tools and Casper. AnduinOS uses Dracut across both environments: Dracut's dmsquash-live plus our custom anduinos-live-layers module handles Live boot, temporary or persistent writable USB layers, and USB layout repair, while anduinos-dracut-migration blocks incompatible initramfs-tools, casper, and finalrd packages." xml:space="preserve">
     <value>У Ubuntu 26.04 встановлені системи за замовчуванням використовують Dracut, тоді як оригінальний Live-образ для встановлення використовує initramfs-tools та Casper. AnduinOS використовує Dracut в обох середовищах: dmsquash-live від Dracut разом із нашою власною модулем anduinos-live-layers забезпечує завантаження в Live-режимі, тимчасові або постійні записні USB-шари та відновлення розкладки USB, а anduinos-dracut-migration блокує несумісні пакети initramfs-tools, casper та finalrd.</value>
   </data>
   <data name="Inspect" xml:space="preserve">
@@ -366,7 +365,7 @@
   <data name="Installer, Storage &amp; Recovery" xml:space="preserve">
     <value>Інсталятор, сховище та відновлення</value>
   </data>
-  <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla&apos;s IP &amp; Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla&apos;s own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
+  <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla's IP &amp; Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla's own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
     <value>Замість того, щоб постачати несанкціонований репак або примушувати до використання обгортки Snap, AnduinOS розповсюджує незмінні вихідні .deb-бінарні файли Mozilla Firefox (firefox-anduinos) за письмовим дозволом юридичної служби Mozilla з питань інтелектуальної власності та товарних знаків, що охоплює безкоштовне розповсюдження та заплановані офлайн-пакети оновлень Pro (при збереженні безкоштовних онлайн-оновлень для всіх користувачів). Цей дозвіл не означає офіційного перегляду, сертифікації чи підтримки з боку Mozilla; Firefox зберігає власні налаштування конфіденційності Mozilla, а корпоративні аудитори можуть запросити підтвердження дозволу через leadership@aiursoft.com.</value>
   </data>
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots." xml:space="preserve">
@@ -403,13 +402,13 @@
     <value>Визначає часовий пояс для отримання країни за кодом ISO для каналів 5/6 ГГц, з інтерфейсом Панелі керування та чистим видаленням через APT.</value>
   </data>
   <data name="Memory compression does not replace physical RAM, and sufficient Swap space alone does not enable hibernation without compatible hardware and firmware resume support." xml:space="preserve">
-    <value>Стиснення пам&apos;яті не замінює фізичну RAM, і лише достатній обсяг Swap-простору не дозволяє увімкнути режим сну без сумісного апаратного забезпечення та підтримки відновлення в прошивці.</value>
+    <value>Стиснення пам'яті не замінює фізичну RAM, і лише достатній обсяг Swap-простору не дозволяє увімкнути режим сну без сумісного апаратного забезпечення та підтримки відновлення в прошивці.</value>
   </data>
   <data name="Memory, Drivers &amp; AI" xml:space="preserve">
-    <value>Пам&apos;ять, драйвери та ШІ</value>
+    <value>Пам'ять, драйвери та ШІ</value>
   </data>
   <data name="Memory, Drivers &amp; Edge AI" xml:space="preserve">
-    <value>Пам&apos;ять, драйвери та Edge AI</value>
+    <value>Пам'ять, драйвери та Edge AI</value>
   </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Нативний ARM64 + AMD64</value>
@@ -424,7 +423,7 @@
     <value>Нативні ISO-образи UEFI (~2,4 ГБ)</value>
   </data>
   <data name="Need local offline AI inference without cloud lock-in? Install the optional anduinos-why-ai package in a single command (sudo apt install anduinos-why-ai), powered by llama.cpp and a bundled Google DeepMind Gemma 4 E2B (Q4_K_M) model. For developers and AI workflows, AnduinOS also supports standard Linux KVM virtualization, Docker containers, and native SSH/APT/filesystem tooling." xml:space="preserve">
-    <value>Потрібне локальне офлайн-введення ШІ без прив&apos;язки до хмари? Встановіть необов&apos;язковий пакет anduinos-why-ai однією командою (sudo apt install anduinos-why-ai), що працює на базі llama.cpp та вбудованої моделі Google DeepMind Gemma 4 E2B (Q4_K_M). Для розробників та робочих процесів ШІ AnduinOS також підтримує стандартну віртуалізацію Linux KVM, контейнери Docker та нативні інструменти SSH/APT/файлової системи.</value>
+    <value>Потрібне локальне офлайн-введення ШІ без прив'язки до хмари? Встановіть необов'язковий пакет anduinos-why-ai однією командою (sudo apt install anduinos-why-ai), що працює на базі llama.cpp та вбудованої моделі Google DeepMind Gemma 4 E2B (Q4_K_M). Для розробників та робочих процесів ШІ AnduinOS також підтримує стандартну віртуалізацію Linux KVM, контейнери Docker та нативні інструменти SSH/APT/файлової системи.</value>
   </data>
   <data name="Next item" xml:space="preserve">
     <value>Наступний елемент</value>
@@ -457,16 +456,16 @@
     <value>Відкрита конвеєрна лінія</value>
   </data>
   <data name="Optional" xml:space="preserve">
-    <value>Необов&apos;язковий</value>
+    <value>Необов'язковий</value>
   </data>
   <data name="Optional AnduinOS 2 Pro (currently in development and not yet available for purchase) is designed to add guided LUKS2 full-disk encryption covering system files, personal files, and disk swap while keeping Secure Boot enabled." xml:space="preserve">
-    <value>Необов&apos;язковий AnduinOS 2 Pro (наразі розробляється і ще не доступний для придбання) призначений для додавання керованого повного шифрування диска LUKS2, що охоплює системні файли, особисті файли та диск підкачки, зберігаючи при цьому Secure Boot увімкненим.</value>
+    <value>Необов'язковий AnduinOS 2 Pro (наразі розробляється і ще не доступний для придбання) призначений для додавання керованого повного шифрування диска LUKS2, що охоплює системні файли, особисті файли та диск підкачки, зберігаючи при цьому Secure Boot увімкненим.</value>
   </data>
-  <data name="Optional AnduinOS 2 Pro (in development) adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
-    <value>Необов&apos;язковий AnduinOS 2 Pro (у розробці) додає підписане незалежне середовище відновлення на етапі завантаження, якщо робочий стіл не запускається.</value>
+  <data name="Optional AnduinOS 2 Pro (in development) adds a signed independent boot-time Recovery Environment when the desktop won't start." xml:space="preserve">
+    <value>Необов'язковий AnduinOS 2 Pro (у розробці) додає підписане незалежне середовище відновлення на етапі завантаження, якщо робочий стіл не запускається.</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
-    <value>Наш власний код ліцензовано за GPLv3, якщо не зазначено інше, тоді як сторонні компоненти зберігають свої відповідні вихідні ліцензії. Файл OSS.md публікує повідомлення про сторонні ліцензії SPDX разом із повними манифестами пакетів продукційного ISO, пов&apos;язаними з тегами релізів нашого AnduinOS-Packages та закріпленнями джерела .aosproj. Юридичні, безпекові та комплаєнс-команди можуть зв&apos;язатися з AIURSOFT LIMITED за адресою leadership@aiursoft.com.</value>
+    <value>Наш власний код ліцензовано за GPLv3, якщо не зазначено інше, тоді як сторонні компоненти зберігають свої відповідні вихідні ліцензії. Файл OSS.md публікує повідомлення про сторонні ліцензії SPDX разом із повними манифестами пакетів продукційного ISO, пов'язаними з тегами релізів нашого AnduinOS-Packages та закріпленнями джерела .aosproj. Юридичні, безпекові та комплаєнс-команди можуть зв'язатися з AIURSOFT LIMITED за адресою leadership@aiursoft.com.</value>
   </data>
   <data name="Packages &amp; Build" xml:space="preserve">
     <value>Пакети та збірка</value>
@@ -522,7 +521,7 @@
   <data name="Read-only disk inspection until your final explicit confirmation; backed by 900+ automated tests." xml:space="preserve">
     <value>Перевірка дисків лише для читання до вашого остаточного явного підтвердження; підтримується 900+ автоматизованих тестів.</value>
   </data>
-  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
     <value>Рятунок окремого файла лише для читання: клацніть правою кнопкою миші на будь-який файл або папку в Nautilus («Переглянути історію файлів…») або відкрийте Диспетчер знімків диска, щоб переглянути та відновити попередні версії @home без перезавантаження.</value>
   </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via AT-SPI/QMP, with public reports." xml:space="preserve">
@@ -541,7 +540,7 @@
     <value>Центр порятунку ніколи не змінює поточну працюючу кореневу файлову систему або розділи Windows. Керівне відновлення завантаження підтримує стандартні конфігурації UEFI з одним коренем; відкатування знімків Btrfs вимагає типової конфігурації субтомів Btrfs.</value>
   </data>
   <data name="Resource reservation keeps the desktop responsive longer under heavy load, but does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
-    <value>Резервування ресурсів тримає робоче середовище відгукним довше під навантаженням, але не додає фізичну оперативну пам&apos;ять і не запобігає тому, щоб екстремальні навантаження досягали межі вичерпання пам&apos;яті.</value>
+    <value>Резервування ресурсів тримає робоче середовище відгукним довше під навантаженням, але не додає фізичну оперативну пам'ять і не запобігає тому, щоб екстремальні навантаження досягали межі вичерпання пам'яті.</value>
   </data>
   <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
     <value>Тривалість зберігання та мінімум 40 ГіБ</value>
@@ -580,10 +579,10 @@
     <value>Розумне зберігання за часовими інтервалами та мінімум 40 ГіБ</value>
   </data>
   <data name="Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3." xml:space="preserve">
-    <value>Конкретні графічні можливості (наприклад HDR, VRR або прискорення Wayland) залежать від вашої точної моделі GPU та серії драйверів. Необов&apos;язкові пропрієтарні драйвери NVIDIA та мікропрограми пристроїв є стороннім програмним забезпеченням, що регулюється відповідними ліцензіями постачальників, а не GPLv3.</value>
+    <value>Конкретні графічні можливості (наприклад HDR, VRR або прискорення Wayland) залежать від вашої точної моделі GPU та серії драйверів. Необов'язкові пропрієтарні драйвери NVIDIA та мікропрограми пристроїв є стороннім програмним забезпеченням, що регулюється відповідними ліцензіями постачальників, а не GPLv3.</value>
   </data>
   <data name="Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy." xml:space="preserve">
-    <value>Стандартні оновлення системи та встановлення застосунків з&apos;єднуються через HTTPS з архівами Ubuntu, packages.anduinos.com або Flathub. Програми від виробника або третіх сторін (включно з попередньо встановленим Mozilla Firefox) мають власні налаштування та політики конфіденційності, як зазначено в нашій Політиці конфіденційності.</value>
+    <value>Стандартні оновлення системи та встановлення застосунків з'єднуються через HTTPS з архівами Ubuntu, packages.anduinos.com або Flathub. Програми від виробника або третіх сторін (включно з попередньо встановленим Mozilla Firefox) мають власні налаштування та політики конфіденційності, як зазначено в нашій Політиці конфіденційності.</value>
   </data>
   <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
     <value>Розміщення drop-in файлів AnduinOS від 60- запобігає непомітному скиданню max_user_watches до 65 536 або default_qdisc до fq_codel файлами з /usr/lib/sysctl.d/ (наприклад, 30-localsearch.conf чи 55-bufferbloat.conf) під час завантаження.</value>
@@ -592,10 +591,10 @@
     <value>Строгий межовий розподіл привілеїв: непривілейований планувальник UI + фіксований привілейований виконавець.</value>
   </data>
   <data name="Strict zero-lock-in engineering: every setting writes to standard documented files (such as /etc/default/grub.d/99-anduinos-intel-graphics.cfg and /etc/dkms/framework.conf.d/) and can be managed independently from the terminal." xml:space="preserve">
-    <value>Суворий принцип нульової прив&apos;язки: кожен параметр записується у стандартні задокументовані файли (наприклад, /etc/default/grub.d/99-anduinos-intel-graphics.cfg та /etc/dkms/framework.conf.d/) і може керуватися незалежно з термінала.</value>
+    <value>Суворий принцип нульової прив'язки: кожен параметр записується у стандартні задокументовані файли (наприклад, /etc/default/grub.d/99-anduinos-intel-graphics.cfg та /etc/dkms/framework.conf.d/) і може керуватися незалежно з термінала.</value>
   </data>
   <data name="Strict zero-lock-in packaging: anduinos-network-tweaks is a standalone package (recommended, not hard-required), so advanced users can inspect /etc/iw-regdomain directly or remove it cleanly via sudo apt remove anduinos-network-tweaks." xml:space="preserve">
-    <value>Суворе пакування без прив&apos;язки: anduinos-network-tweaks — це незалежний пакет (рекомендований, але не обов&apos;язковий), тому досвідчені користувачі можуть безпосередньо оглянути /etc/iw-regdomain або чисто видалити його за допомогою sudo apt remove anduinos-network-tweaks.</value>
+    <value>Суворе пакування без прив'язки: anduinos-network-tweaks — це незалежний пакет (рекомендований, але не обов'язковий), тому досвідчені користувачі можуть безпосередньо оглянути /etc/iw-regdomain або чисто видалити його за допомогою sudo apt remove anduinos-network-tweaks.</value>
   </data>
   <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
     <value>Документація System Tweaks і Sysctl</value>
@@ -619,7 +618,7 @@
     <value>Це свідомо обрана програмна поліза за замовчуванням, а не твердження, що кожна програма упакована на Flathub.</value>
   </data>
   <data name="Tiered memory compression, auto-sized Swap &amp; GUI diagnostics" xml:space="preserve">
-    <value>Багаторівнева стиснення пам&apos;яті, автоматичне розмірування Swap та GUI-діагностика</value>
+    <value>Багаторівнева стиснення пам'яті, автоматичне розмірування Swap та GUI-діагностика</value>
   </data>
   <data name="Time-bucket cleanup; skips new scheduled snapshots below 40 GiB." xml:space="preserve">
     <value>Очищення за часовими інтервалами; пропуск нових запланованих знімків нижче 40 ГіБ.</value>
@@ -630,7 +629,7 @@
   <data name="Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port." xml:space="preserve">
     <value>Оперативні виправлення безпеки Ubuntu та широка сумісність із апаратним і програмним забезпеченням без потреби чекати на портування власного ядра.</value>
   </data>
-  <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu&apos;s kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
+  <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu's kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
     <value>Базова система Ubuntu 26.04 LTS: ми використовуємо ядра, основні бібліотеки та патчі безпеки Ubuntu, замість того щоб підтримувати незалежний репозиторій з 50 000 пакетів.</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
@@ -645,7 +644,7 @@
   <data name="Ubuntu LTS base, Wayland-only, local MOK trade-off, ARM64 firmware variance, not a backup." xml:space="preserve">
     <value>Базова система Ubuntu LTS, лише Wayland, компроміс із локальним MOK, варіативність прошивок ARM64, не є резервною копією.</value>
   </data>
-  <data name="Ubuntu ships Linux&apos;s wireless-regdb in the conservative 00 (World) domain by default, which can leave compliant 5 GHz and 6 GHz channels disabled or power-capped. AnduinOS isolates regulatory domain automation in its own standalone anduinos-network-tweaks package: at boot, on Wi-Fi hotplug, and whenever /etc/timezone or /etc/iw-regdomain changes, iw-set-regdomain resolves your time zone (or explicit manual override) to an ISO 3166-1 country code and applies it live via iw reg set—managed graphically from Control Panel → Wireless Region without restarting." xml:space="preserve">
+  <data name="Ubuntu ships Linux's wireless-regdb in the conservative 00 (World) domain by default, which can leave compliant 5 GHz and 6 GHz channels disabled or power-capped. AnduinOS isolates regulatory domain automation in its own standalone anduinos-network-tweaks package: at boot, on Wi-Fi hotplug, and whenever /etc/timezone or /etc/iw-regdomain changes, iw-set-regdomain resolves your time zone (or explicit manual override) to an ISO 3166-1 country code and applies it live via iw reg set—managed graphically from Control Panel → Wireless Region without restarting." xml:space="preserve">
     <value>Ubuntu постачає wireless-regdb Linux у консервативній домені 00 (World) за замовчуванням, що може призвести до вимкнення або обмеження потужності сумісних каналів 5 ГГц і 6 ГГц. AnduinOS ізолює автоматизацію регуляторних доменів у власному автономному пакеті anduinos-network-tweaks: під час завантаження, при підключенні Wi-Fi та щоразу, коли змінюються /etc/timezone або /etc/iw-regdomain, iw-set-regdomain визначає ваш часовий пояс (або явний ручний перевизначення) у код країни ISO 3166-1 і застосовує його в режимі реального часу за допомогою iw reg set — керування виконується графічно через Панель керування → Бездротова регіон без перезавантаження.</value>
   </data>
   <data name="Under the Hood" xml:space="preserve">
@@ -661,13 +660,13 @@
     <value>Єдиний Dracut initramfs для встановленої ОС та Live USB (Live-образи Ubuntu 26.04 використовують Casper).</value>
   </data>
   <data name="Unified Secure Boot trust checks (MOK certificate, enrollment, automatic DKMS signing, and AnduinOS bootloader) plus direct fwupd firmware updates and a privacy-safe About This Computer hardware overview." xml:space="preserve">
-    <value>Однорідні перевірки довіри Secure Boot (сертифікат MOK, реєстрація, автоматичне підписування DKMS та завантажувач AnduinOS), а також безпосереднє оновлення прошивок через fwupd та конфіденційний огляд апаратного забезпечення у розділі «Про цей комп&apos;ютер».</value>
+    <value>Однорідні перевірки довіри Secure Boot (сертифікат MOK, реєстрація, автоматичне підписування DKMS та завантажувач AnduinOS), а також безпосереднє оновлення прошивок через fwupd та конфіденційний огляд апаратного забезпечення у розділі «Про цей комп'ютер».</value>
   </data>
   <data name="Unifying installed and Live boot tooling under Dracut improves reliability, diagnostics, and maintenance; it is not a claim that every USB stick boots faster." xml:space="preserve">
-    <value>Об&apos;єднання інструментів завантаження для встановленої системи та Live-середовища під Dracut підвищує надійність, діагностику та обслуговування; це не твердження про те, що кожен USB-накопичувач завантажується швидше.</value>
+    <value>Об'єднання інструментів завантаження для встановленої системи та Live-середовища під Dracut підвищує надійність, діагностику та обслуговування; це не твердження про те, що кожен USB-накопичувач завантажується швидше.</value>
   </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its first-party build chain openly: each native package is declared in an .aosproj file (target releases, AMD64/ARM64 architectures, dependencies, conflicts, services, AppStream metadata, and build checks), built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 AnduinOS-2 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
-    <value>На відміну від десктопних дистрибутивів, які публікують окремі пакети, зберігаючи при цьому свій конвеєр збірки ISO у таємниці, AnduinOS відкрито публікує свій першорядний ланцюжок збірки: кожен нативний пакет декларується у файлі .aosproj (цільові релізи, архітектури AMD64/ARM64, залежності, конфлікти, сервіси, метадані AppStream та перевірки збірки), збирається за допомогою нашої інструментарію Apkg з ліцензією MIT і збирається нашим відкритим збирачем ISO AnduinOS-2 з ліцензією GPLv3. Пакети третіх сторін, прошивка апаратного забезпечення, необов&apos;язкові драйвери та окремі веб-сервіси/графіка Pro залишаються підпорядкованими власним умовам та ліцензіям.</value>
+    <value>На відміну від десктопних дистрибутивів, які публікують окремі пакети, зберігаючи при цьому свій конвеєр збірки ISO у таємниці, AnduinOS відкрито публікує свій першорядний ланцюжок збірки: кожен нативний пакет декларується у файлі .aosproj (цільові релізи, архітектури AMD64/ARM64, залежності, конфлікти, сервіси, метадані AppStream та перевірки збірки), збирається за допомогою нашої інструментарію Apkg з ліцензією MIT і збирається нашим відкритим збирачем ISO AnduinOS-2 з ліцензією GPLv3. Пакети третіх сторін, прошивка апаратного забезпечення, необов'язкові драйвери та окремі веб-сервіси/графіка Pro залишаються підпорядкованими власним умовам та ліцензіям.</value>
   </data>
   <data name="Unmodified Firefox .deb with written Mozilla trademark permission" xml:space="preserve">
     <value>Незмінений Firefox .deb з письмовою дозволеною торговою маркою Mozilla</value>
@@ -721,7 +720,7 @@
     <value>Стійкість Libadwaita без CSS та 29 локалізованих мов із суворим покриттям відновлення кінцевої точки AT-SPI.</value>
   </data>
   <data name="anduinos-why-ai is optional and not preinstalled; local LLM speed requires adequate RAM/CPU/GPU. Its CLI code is GPL-3.0-or-later while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE). KVM and Docker require compatible hardware virtualization and separate installation." xml:space="preserve">
-    <value>anduinos-why-ai є необов&apos;язковим і не встановлюється за замовчуванням; швидкість локальної LLM потребує достатньої кількості RAM/CPU/GPU. Його CLI-код ліцензовано за GPL-3.0-or-later, тоді як вбудована модель Gemma 4 E2B має окрему ліцензію Apache-2.0 (див. MODEL-NOTICE). KVM і Docker потребують сумісної апаратної віртуалізації та окремого встановлення.</value>
+    <value>anduinos-why-ai є необов'язковим і не встановлюється за замовчуванням; швидкість локальної LLM потребує достатньої кількості RAM/CPU/GPU. Його CLI-код ліцензовано за GPL-3.0-or-later, тоді як вбудована модель Gemma 4 E2B має окрему ліцензію Apache-2.0 (див. MODEL-NOTICE). KVM і Docker потребують сумісної апаратної віртуалізації та окремого встановлення.</value>
   </data>
   <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
     <value>cgroups v2 MemoryMin (250 МБ), прискорення фокусного вікна та обмежений systemd-oomd.</value>
@@ -735,5 +734,16 @@
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>snapd заблоковано через APT Pin-Priority -10; нативний APT для системи, ізольований Flatpak (Flathub) для додатків.</value>
   </data>
-
+  <data name="Guided Install alongside Windows with BitLocker &amp; Fast Startup gates, direct UEFI handoff &amp; aligned clock." xml:space="preserve">
+    <value>Покрокове встановлення поруч із Windows із перевірками BitLocker та Швидкого запуску, прямим переходом UEFI й синхронізованим годинником.</value>
+  </data>
+  <data name="Dual-booting Linux alongside Windows often triggers BitLocker recovery screens or throws the Windows clock off by hours. When AnduinOS detects Windows on a UEFI PC, it offers a dedicated Install alongside Windows path, hands off directly to Windows through firmware (UEFI BootNext) instead of chainloading through GRUB, and automatically aligns the hardware clock so both systems stay in sync." xml:space="preserve">
+    <value>Подвійне завантаження поруч із Windows часто викликає екран відновлення BitLocker або збиває годинник. Виявивши Windows на ПК з UEFI, AnduinOS пропонує окремий шлях «Встановити поруч із Windows», передає завантаження напряму через прошивку (UEFI BootNext) та автоматично вирівнює апаратний годинник.</value>
+  </data>
+  <data name="Safety-gated guided coexistence: uses existing unallocated space without touching Windows—or, when shrinking NTFS, verifies BitLocker, Fast Startup, volume cleanliness, and MFT safety before unlocking a single-slider split with explicit backup confirmation." xml:space="preserve">
+    <value>Безпечне співіснування: використовує вільний нерозподілений простір без зміни розділів Windows, а перед стисненням NTFS перевіряє BitLocker, Швидкий запуск, чистоту тому та безпеку MFT, перш ніж відкрити один повзунок із підтвердженням резервної копії.</value>
+  </data>
+  <data name="Clean boot separation: reuses the EFI System Partition without overwriting Windows Boot Manager or WinRE, keeping AnduinOS as your default while letting you reboot straight into Windows without tripping Secure Boot or TPM measurements." xml:space="preserve">
+    <value>Чисте розділення завантаження: повторно використовує системний розділ EFI без перезапису Windows Boot Manager чи WinRE, залишаючи AnduinOS типовим без порушення Secure Boot або TPM.</value>
+  </data>
 </root>

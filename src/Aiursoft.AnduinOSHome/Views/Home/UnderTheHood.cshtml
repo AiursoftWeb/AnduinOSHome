@@ -254,7 +254,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="windows-dual-boot" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["BitLocker-Safe Windows Dual-Boot"]</span>
-                    <span class="sc-row-brief">@Localizer["Direct UEFI handoff avoids BitLocker prompts, auto-aligns Windows clock & never auto-shrinks partitions."]</span>
+                    <span class="sc-row-brief">@Localizer["Guided Install alongside Windows with BitLocker & Fast Startup gates, direct UEFI handoff & aligned clock."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Dual-Boot"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -262,10 +262,10 @@
                 </button>
                 <div class="sc-drawer-payload" data-payload-id="windows-dual-boot" data-category="@Localizer["Installer, Storage & Recovery"]" data-scope="@Localizer["Dual-Boot"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Dual-boot alongside Windows without BitLocker surprises"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["Dual-booting Linux alongside Windows often triggers BitLocker recovery screens or throws the Windows clock off by hours. When AnduinOS detects Windows on a UEFI PC, it hands off directly to Windows through firmware (UEFI BootNext) instead of chainloading through GRUB, and automatically aligns the hardware clock so both systems stay in sync."]</p>
+                    <p class="sc-drawer-lead">@Localizer["Dual-booting Linux alongside Windows often triggers BitLocker recovery screens or throws the Windows clock off by hours. When AnduinOS detects Windows on a UEFI PC, it offers a dedicated Install alongside Windows path, hands off directly to Windows through firmware (UEFI BootNext) instead of chainloading through GRUB, and automatically aligns the hardware clock so both systems stay in sync."]</p>
                     <ul class="sc-drawer-list">
-                        <li>@Localizer["Non-destructive guided coexistence: installs into existing free space or a dedicated second drive—never silently shrinking your Windows partitions."]</li>
-                        <li>@Localizer["Clean boot separation: keeps AnduinOS as your default while letting you reboot straight into Windows without tripping Secure Boot or TPM measurements."]</li>
+                        <li>@Localizer["Safety-gated guided coexistence: uses existing unallocated space without touching Windows—or, when shrinking NTFS, verifies BitLocker, Fast Startup, volume cleanliness, and MFT safety before unlocking a single-slider split with explicit backup confirmation."]</li>
+                        <li>@Localizer["Clean boot separation: reuses the EFI System Partition without overwriting Windows Boot Manager or WinRE, keeping AnduinOS as your default while letting you reboot straight into Windows without tripping Secure Boot or TPM measurements."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
