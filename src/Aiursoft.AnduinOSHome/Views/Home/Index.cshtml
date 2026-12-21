@@ -390,7 +390,7 @@
 
                                     <h6 class="mt-3">@Localizer["Includes:"]</h6>
                                     <ul class="list-unstyled">
-                                        <li class="mb-2">@Localizer["Support till"] @(resolute.EndsSupport?.ToString("MMM yyyy", CultureInfo.InvariantCulture))</li>
+                                        <li class="mb-2">@Localizer["Support till"] @(resolute.EndsSupport?.ToString("MMM yyyy", CultureInfo.CurrentUICulture))</li>
 									<li class="mb-2">GNOME @resolute.Gnome</li>
                                         <li class="mb-2">Ubuntu @resolute.UbuntuBase @Localizer["packages"]</li>
                                         <li class="mb-2">Linux kernel @resolute.Kernel</li>
@@ -454,6 +454,30 @@
                             </div>
                         </div>
                 </div>
+                @if (Model.PreviewEnabled)
+                {
+                    <div id="home-pro-preview-banner" class="mt-3 rounded-4 border bg-light p-3 p-md-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                        <div class="d-flex flex-column gap-1">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <span class="badge bg-success">@Localizer["Public Preview"]</span>
+                                <span class="fw-semibold text-dark">@string.Format(@Localizer["Try AnduinOS 2 Pro free for {0} days using the same ISO"].Value, Model.PreviewDurationDays)</span>
+                            </div>
+                            <p class="text-muted small mb-0">
+                                @if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn))
+                                {
+                                    @string.Format(@Localizer["Enter {0} during installation or in About AnduinOS before {1} — no account required."].Value, Model.PreviewActivationCode, Model.FormattedPreviewEndsOn)
+                                }
+                                else
+                                {
+                                    @string.Format(@Localizer["Enter {0} during installation or in About AnduinOS — no account required."].Value, Model.PreviewActivationCode)
+                                }
+                            </p>
+                        </div>
+                        <a href="/pro#pro-preview" class="btn btn-outline-primary btn-sm btn-pill flex-shrink-0">
+                            @Localizer["Explore Pro Preview"] <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                }
             </div>
         </div>
     </div>
@@ -518,7 +542,7 @@
 @* Image modal for gallery *@
 <div id="iglmodal" class="iglmodal">
     <span class="close">&times;</span>
-    <img class="iglmodal-content" id="iglmodal-img" alt="@Localizer["Image preview"]" src="#"/>
+    <img class="iglmodal-content" id="iglmodal-img" alt="@Localizer["Image preview"]" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/>
 </div>
 
 @* ═══════════════════════════════════════════════════════════════════════════════

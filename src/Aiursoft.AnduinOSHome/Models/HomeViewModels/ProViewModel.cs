@@ -1,4 +1,4 @@
-using System.Globalization;
+using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.UiStack.Layout;
 
 namespace Aiursoft.AnduinOSHome.Models.HomeViewModels;
@@ -22,10 +22,5 @@ public class ProViewModel : UiStackLayoutViewModel
 
     public string BuyUrl { get; init; } = "https://licenses.anduinos.com/Buy";
 
-    public string? FormattedPreviewEndsOn =>
-        PreviewEndsOn is { } endsOn
-            ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("zh", StringComparison.OrdinalIgnoreCase)
-                ? endsOn.ToString("yyyy年M月d日", CultureInfo.CurrentUICulture)
-                : endsOn.ToString("MMM d, yyyy", CultureInfo.CurrentUICulture)
-            : null;
+    public string? FormattedPreviewEndsOn => ProPreviewOptions.FormatEndsOn(PreviewEndsOn);
 }

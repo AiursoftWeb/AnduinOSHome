@@ -1,4 +1,3 @@
-using System.Globalization;
 using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.UiStack.Layout;
 
@@ -20,10 +19,5 @@ public class PressViewModel : UiStackLayoutViewModel
     public DateOnly? PreviewEndsOn { get; init; }
     public string PreviewFeedbackUrl { get; init; } = string.Empty;
 
-    public string? FormattedPreviewEndsOn =>
-        PreviewEndsOn is { } endsOn
-            ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("zh", StringComparison.OrdinalIgnoreCase)
-                ? endsOn.ToString("yyyy年M月d日", CultureInfo.CurrentUICulture)
-                : endsOn.ToString("MMM d, yyyy", CultureInfo.CurrentUICulture)
-            : null;
+    public string? FormattedPreviewEndsOn => ProPreviewOptions.FormatEndsOn(PreviewEndsOn);
 }

@@ -31,6 +31,10 @@ public class HomeController : Controller
         {
             ResoluteArtifacts = resoluteArtifacts,
             StonkingArtifacts = _releaseArtifacts.Versions[VersionData.Stonking.LatestPatch],
+            PreviewEnabled = _proPreview.Enabled,
+            PreviewActivationCode = _proPreview.ActivationCode,
+            PreviewDurationDays = _proPreview.DurationDays,
+            PreviewEndsOn = _proPreview.ParsedEndsOn,
             Seo = new UiStackSeoViewModel
             {
                 JsonLdScripts = SeoStructuredDataBuilder.BuildHomeScripts(resoluteArtifacts)
@@ -157,7 +161,11 @@ public class HomeController : Controller
                 IsoUrl = fallbackArtifact.IsoUrl,
                 ChecksumUrl = fallbackArtifact.ChecksumUrl,
                 IsoFileName = fallbackArtifact.IsoFileName,
-                IsoSize = fallbackArtifact.IsoSize
+                IsoSize = fallbackArtifact.IsoSize,
+                PreviewEnabled = _proPreview.Enabled,
+                PreviewActivationCode = _proPreview.ActivationCode,
+                PreviewDurationDays = _proPreview.DurationDays,
+                PreviewEndsOn = _proPreview.ParsedEndsOn
             });
         }
 
@@ -188,7 +196,11 @@ public class HomeController : Controller
             IsoFileName = artifact.IsoFileName,
             IsoSize = artifact.IsoSize,
             ReleaseVersion = version,
-            IsTorrent = isTorrent
+            IsTorrent = isTorrent,
+            PreviewEnabled = _proPreview.Enabled,
+            PreviewActivationCode = _proPreview.ActivationCode,
+            PreviewDurationDays = _proPreview.DurationDays,
+            PreviewEndsOn = _proPreview.ParsedEndsOn
         };
         return this.SimpleView(model);
     }

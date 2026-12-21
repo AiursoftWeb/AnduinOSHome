@@ -84,6 +84,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    document.querySelectorAll('[data-thankyou-copy-code]').forEach(button => {
+        button.addEventListener('click', () => {
+            const code = button.dataset.thankyouCopyCode || '';
+            const copied = button.dataset.labelCopied || 'Copied!';
+            const copy = button.dataset.labelCopy || 'Copy';
+            if (navigator.clipboard && code) {
+                navigator.clipboard.writeText(code).then(() => {
+                    button.textContent = copied;
+                    setTimeout(() => { button.textContent = copy; }, 2000);
+                });
+            }
+        });
+    });
+
     const downloadUrl = document.getElementById('thankyou-download-data')?.dataset.url;
     if (downloadUrl) setTimeout(() => { window.location.href = downloadUrl; }, 1000);
 });

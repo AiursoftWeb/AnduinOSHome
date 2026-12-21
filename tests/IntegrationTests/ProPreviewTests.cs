@@ -25,10 +25,11 @@ public class ProPreviewTests : TestBase
         var html = await response.Content.ReadAsStringAsync();
         var decoded = WebUtility.HtmlDecode(html);
 
-        // Preview UI and Buy -> Public Preview modal rendered
+        // Preview UI and Try Pro Free -> Public Preview modal rendered
         Assert.Contains("id=\"pro-preview\"", html, StringComparison.Ordinal);
         Assert.Contains("id=\"pro-buy-modal\"", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-buy-trigger", html, StringComparison.Ordinal);
+        Assert.Contains("Try Pro Free", decoded, StringComparison.Ordinal);
         Assert.Contains("Buy AnduinOS 2 Pro", decoded, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2 Pro is in Public Preview", decoded, StringComparison.Ordinal);
         Assert.Contains("class=\"pro-status-pill\"", html, StringComparison.Ordinal);
@@ -58,6 +59,32 @@ public class ProPreviewTests : TestBase
         Assert.DoesNotContain("AnduinOS Community", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Community Edition", html, StringComparison.Ordinal);
         Assert.DoesNotContain("free community edition", decoded, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [TestMethod]
+    public async Task HomeAndThankYouRenderProPreviewEntryWhenEnabled()
+    {
+        var homeResponse = await Http.GetAsync("/");
+        homeResponse.EnsureSuccessStatusCode();
+        var homeHtml = await homeResponse.Content.ReadAsStringAsync();
+        Assert.Contains("id=\"home-pro-preview-banner\"", homeHtml, StringComparison.Ordinal);
+        Assert.Contains("11111-11111-11111-11111", homeHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("src=\"#\"", homeHtml, StringComparison.Ordinal);
+
+        var tyResponse = await Http.GetAsync("/thankyou.html");
+        tyResponse.EnsureSuccessStatusCode();
+        var tyHtml = await tyResponse.Content.ReadAsStringAsync();
+        Assert.Contains("id=\"thankyou-pro-preview\"", tyHtml, StringComparison.Ordinal);
+        Assert.Contains("11111-11111-11111-11111", tyHtml, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public void ProPreviewDateFormattingMatchesCultureConventions()
+    {
+        var date = new DateOnly(2027, 2, 1);
+        Assert.AreEqual("Feb 1, 2027", ProPreviewOptions.FormatEndsOn(date, new System.Globalization.CultureInfo("en-US")));
+        Assert.AreEqual("2027年2月1日", ProPreviewOptions.FormatEndsOn(date, new System.Globalization.CultureInfo("zh-CN")));
+        Assert.AreEqual("1 de fev. de 2027", ProPreviewOptions.FormatEndsOn(date, new System.Globalization.CultureInfo("pt-BR")));
     }
 
     [TestMethod]
