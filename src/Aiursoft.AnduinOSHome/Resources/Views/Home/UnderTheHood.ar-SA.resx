@@ -99,6 +99,9 @@
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS هو مشروع مستقل مفتوح المصدر تديره AIURSOFT LIMITED (المنطقة الإدارية الخاصة بهونغ كونغ) وليس تابعًا لأي من Canonical أو Mozilla أو Microsoft أو NVIDIA أو GNOME أو Docker أو Google أو أي أطراف ثالثة أخرى مذكورة بالاسم. وUbuntu وFirefox وLinux وGNOME وNVIDIA وDocker وIntel وAMD وMicrosoft وFlatpak وجميع أسماء وعلامات الأطراف الثالثة الأخرى هي علامات تجارية مملوكة لأصحابها.</value>
   </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, fixed 64 MiB / 256 MiB dirty-writeback ceilings (vm.dirty_background_bytes and vm.dirty_bytes) to eliminate large-RAM USB copy stalls, smoother memory reclaim (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 for modern games and containers, AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>يحافظ AnduinOS على نواة Ubuntu العامة/HWE الأصلية كما هي، ويجمع بين /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) وملفات drop-ins متعددة الطبقات في /etc/sysctl.d/: حيث يحدد 60-anduinos-tweaks.conf حدود inotify بقيمة 524,288، وTCP BBR مع إيقاع fq، وTCP Fast Open، وحدود كتابة متسخة ثابتة عند 64 ميغابايت / 256 ميغابايت (vm.dirty_background_bytes وvm.dirty_bytes) للقضاء على توقفات نسخ USB على الأنظمة ذات ذاكرة RAM الكبيرة، واسترداد ذاكرة أكثر سلاسة (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125)، وvm.max_map_count=2147483642 للألعاب الحديثة والحاويات، وتوافق AppArmor مع فضاءات أسماء المستخدم (user-namespace) لـ Electron/AppImage، ومهلة إيقاف جلسة المستخدم مدتها 10 ثوانٍ، بينما يحافظ 70-anduinos-swap.conf على قيمة Zram swappiness=100، وتظل تجاوزات المستخدم عبر 90-anduinos-swapcontrol.conf / 95-* هي الغالبة دائماً.</value>
+  </data>
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
     <value>يحافظ AnduinOS على نواة Ubuntu generic/HWE الأصلية دون تعديل، ويجمع بين /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) وملفات /etc/sysctl.d/ متعددة الطبقات: يضبط 60-anduinos-tweaks.conf حدود inotify عند 524,288 وTCP BBR مع fq وTCP Fast Open ونسب كتابة متسخة أقل (5%/10%) وتوافق AppArmor لتطبيقات Electron/AppImage ومهلة إيقاف 10 ثوانٍ لجلسة المستخدم، بينما يحفظ 70-anduinos-swap.conf قيمة Zram swappiness=100 وتظل ملفات 90-anduinos-swapcontrol.conf و95-* ذات أولوية قصوى دائمًا.</value>
   </data>
@@ -191,6 +194,9 @@
   </data>
   <data name="Compact ~2.4 GB ISO with instant Live USB try-before-you-install support." xml:space="preserve">
     <value>ملف ISO مضغوط بحجم ~2.4 جيجابايت مع دعم فوري لتجربة نظام Live USB قبل التثبيت.</value>
+  </data>
+  <data name="Companion non-daemon defaults in anduinos-system-tweaks match block I/O schedulers to each medium via /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (none on NVMe, mq-deadline on SATA SSD/eMMC/SD, bfq on rotational HDDs), deprioritize apt-daily, apt-daily-upgrade, dpkg-db-backup, and man-db (CPUWeight=20, IOWeight=20), auto-load mainline ntsync (/dev/ntsync) via /usr/lib/modules-load.d/anduinos-ntsync.conf on Linux 6.14+ for Wine/Proton and Windows EXE Runner, and cap persistent systemd-journald logs at SystemMaxUse=1000M in /usr/lib/systemd/journald.conf.d/20-anduinos.conf." xml:space="preserve">
+    <value>تطابق الإعدادات الافتراضية المرافقة غير الخادمة في anduinos-system-tweaks مجدولات الإدخال/الإخراج على مستوى الكتلة مع كل وسيط عبر /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (بدون مجدول على NVMe، وmq-deadline على أقراص SATA SSD/eMMC/SD، وbfq على أقراص HDD الدوارة)، وتقليل أولوية apt-daily وapt-daily-upgrade وdpkg-db-backup وman-db (CPUWeight=20، IOWeight=20)، وتحميل وحدة ntsync الرئيسية (/dev/ntsync) تلقائيًا عبر /usr/lib/modules-load.d/anduinos-ntsync.conf على Linux 6.14+ لدعم Wine/Proton وشغّل ملفات EXE من Windows، وتحديد حدًا أقصى لسجلات systemd-journald الدائمة عند SystemMaxUse=1000M في /usr/lib/systemd/journald.conf.d/20-anduinos.conf.</value>
   </data>
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>تصميم GTK4 + libadwaita متسق ومشارَك عبر لوحة التحكم والمظهر ومركز برامج التشغيل وأدوات الإقلاع الآمن وتحكم بالتبديل ومدير اللقطات.</value>
@@ -440,6 +446,9 @@
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>تثبيت وتحديث وإصلاح وحدات النواة المفقودة الموصى بها من NVIDIA بنقرة واحدة، إلى جانب حزم تسريع الفيديو/الحوسبة من Intel المُنتقاة وإعادة تعيين GRUB الآمنة.</value>
+  </data>
+  <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset." xml:space="preserve">
+    <value>تثبيت مُوصى به بنقرة واحدة لسائق NVIDIA، وتحديثه، وإصلاح وحدات النواة المفقودة، إلى جانب حزم تسريع الفيديو/الحوسبة المختارة من Intel، وإطلاق منفصل للبطاقة المزدوجة عند الطلب عبر switcheroo-control (يُخفى تلقائيًا على الأجهزة ذات بطاقة واحدة)، وإعادة تعيين آمنة لتجاوز GRUB.</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>نموذج LLM محلي بأمر واحد (anduinos-why-ai)، KVM أصلي + Docker، ونظام Linux حقيقي عبر SSH/CLI.</value>
@@ -722,6 +731,9 @@
   </data>
   <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
     <value>preempt=full، حدود inotify بمقدار 524,288، وTCP BBR + fq، وضبط dirty writeback وإيقاف جلسة سطح المكتب خلال 10 ثوانٍ.</value>
+  </data>
+  <data name="preempt=full, 524,288 inotify, fixed 64/256 MiB writeback, per-medium I/O schedulers, ntsync &amp; 1G journal cap." xml:space="preserve">
+    <value>preempt=full، 524,288 inotify، حد ثابت للكتابة 64/256 ميغابايت، مجدولو إدخال/إخراج حسب الوسيط، ntsync وحد سجل 1 غيغابايت.</value>
   </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>تم حظر snapd عبر APT Pin-Priority -10؛ APT أصلي للنظام، وFlatpak معزول (Flathub) للتطبيقات.</value>
