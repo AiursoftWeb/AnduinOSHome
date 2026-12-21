@@ -63,8 +63,20 @@
   <data name="All-in Wayland, HDR &amp; VRR" xml:space="preserve">
     <value>全面支援 Wayland、HDR 與 VRR</value>
   </data>
+  <data name="Always back up your BitLocker recovery key before installing any second operating system. A separate physical SSD remains the safest dual-boot layout, and firmware or TPM changes can still prompt Windows for recovery." xml:space="preserve">
+    <value>安裝任何第二個作業系統之前，請務必備份您的 BitLocker 復原金鑰。使用獨立的實體 SSD 仍是雙重開機最安全的佈局，且韌體或 TPM 的變更仍可能導致 Windows 要求進行復原。</value>
+  </data>
   <data name="AnduinOS 2 replaces generic wrappers with a declarative, native GTK4 + libadwaita installer. The unprivileged UI validates hardware and emits a strongly typed installation plan; a separate privileged executor re-validates that plan and constructs fixed commands—never accepting arbitrary shell strings or raw paths from the UI." xml:space="preserve">
     <value>AnduinOS 2 以聲明式、原生 GTK4 + libadwaita 安裝程式取代通用的包裝器。非特權介面會驗證硬體並輸出具有強型別的安装計畫；另一個獨立的特權執行器會重新驗證該計畫並構建固定的命令——絕不接受來自介面的任意 Shell 字串或原始路徑。</value>
+  </data>
+  <data name="AnduinOS 2 replaces generic wrappers with a native GTK4 installer built from the ground up. It inspects your hardware read-only, builds a clear installation plan, and runs all disk writes through a strict, separate privileged step—never touching your drives until your final confirmation." xml:space="preserve">
+    <value>AnduinOS 2 以從頭打造的原生 GTK4 安裝程式取代通用包裝器。它以唯讀方式檢查您的硬體，建立清晰的安裝計畫，並透過嚴格且獨立的特權步驟執行所有磁碟寫入操作——在您的最終確認之前，絕不觸碰您的磁碟。</value>
+  </data>
+  <data name="AnduinOS 2.0 LTS AMD64 ISO" xml:space="preserve">
+    <value>AnduinOS 2.0 LTS AMD64 ISO</value>
+  </data>
+  <data name="AnduinOS 2.0 LTS ARM64 ISO" xml:space="preserve">
+    <value>AnduinOS 2.0 LTS ARM64 ISO</value>
   </data>
   <data name="AnduinOS 2.0 LTS builds a clean, familiar desktop experience on top of Ubuntu 26.04 LTS and its upstream Linux 7.0 kernel—keeping that foundation intact through installation and normal updates, tracking Ubuntu 26.04 LTS standard maintenance through April 2031 rather than maintaining an isolated kernel fork." xml:space="preserve">
     <value>AnduinOS 2.0 LTS 在 Ubuntu 26.04 LTS 及其上游 Linux 7.0 核心之上，打造乾淨且熟悉的桌面體驗——在安裝與日常更新過程中保持該基礎完整無缺，並追蹤 Ubuntu 26.04 LTS 的標準維護至 2031 年 4 月，而非維護一個孤立的內核分支。</value>
@@ -81,6 +93,12 @@
   <data name="AnduinOS 2.0.7 ARM64 ISO" xml:space="preserve">
     <value>AnduinOS 2.0.7 ARM64 ISO</value>
   </data>
+  <data name="AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status" xml:space="preserve">
+    <value>AnduinOS 驅動程式中心，顯示 GPU 驅動程式、音訊、列印、安全啟動及裝置韌體狀態</value>
+  </data>
+  <data name="AnduinOS Driver Center: graphics drivers, audio, printing, controllers, Secure Boot trust, and device firmware in one glance." xml:space="preserve">
+    <value>AnduinOS 驅動程式中心：圖形驅動程式、音訊、列印、控制器、Secure Boot 信任與裝置韌體，一覽無遺。</value>
+  </data>
   <data name="AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen" xml:space="preserve">
     <value>AnduinOS GTK4 原生安裝程式儲存與 Btrfs/ext4 分割畫面</value>
   </data>
@@ -92,6 +110,12 @@
   </data>
   <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
     <value>AnduinOS 快照管理員排程快照保留設定</value>
+  </data>
+  <data name="AnduinOS Virtual Memory Control dashboard showing RAM, ZRAM, and Swap overview" xml:space="preserve">
+    <value>AnduinOS 虛擬記憶體控制儀表板，顯示 RAM、ZRAM 與 Swap 概覽</value>
+  </data>
+  <data name="AnduinOS YubiKey Security Center showing sign-in, sudo, SSH keys, and Git commit signing status" xml:space="preserve">
+    <value>AnduinOS YubiKey Security Center 顯示登入、sudo、SSH 金鑰及 Git 提交簽章狀態</value>
   </data>
   <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
     <value>AnduinOS 不維護魔改核心分支；524,288 inotify watches 是在開發者工作流程與 4–16 GB 裝置不可交換核心 Slab 記憶體之間的平衡（32 GB 以上工作站可在 95-*.conf 中安全調高並執行 sudo sysctl --system）。</value>
@@ -108,14 +132,32 @@
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
     <value>AnduinOS 完整保留上游 Ubuntu generic/HWE 核心，並將 /etc/default/grub.d/99-anduinos-desktop.cfg（preempt=full）與分層 /etc/sysctl.d/ 設定搭配使用：60-anduinos-tweaks.conf 設定 524,288 inotify 上限、TCP BBR 搭配 fq 排程、TCP Fast Open、較低髒頁回寫門檻（5%/10%）、Electron/AppImage 所需的 AppArmor 使用者命名空間相容性及 10 秒使用者工作階段停止逾時；70-anduinos-swap.conf 保留 Zram swappiness=100，且 90-anduinos-swapcontrol.conf 與 95-* 自訂設定永遠優先。</value>
   </data>
+  <data name="AnduinOS keeps the upstream Ubuntu kernel untouched and layers clean, standard system defaults on top to smooth out everyday Linux rough edges—so the desktop stays responsive under load, large copies to slow USB drives never stall at 99%, faster 5/6 GHz Wi-Fi channels work out of the box, and heavy developer or gaming workloads run smoothly." xml:space="preserve">
+    <value>AnduinOS 保留上游 Ubuntu 核心不做任何更動，並在其上疊加乾淨、標準的系統預設值，以消除日常 Linux 使用中的各種小問題——讓桌面在負載下依然保持流暢回應、向慢速 USB 隨身碟複製大量檔案時不會卡在 99%、更快的 5/6 GHz Wi-Fi 頻道開箱即用，以及繁重的開發或遊戲工作負載都能平穩運行。</value>
+  </data>
+  <data name="AnduinOS never ships a forked kernel. Every tweak lives in standard, documented config files that power users can inspect, override, or remove; some Wi-Fi adapters with firmware self-management enforce country rules directly in hardware. Always follow local radio regulations." xml:space="preserve">
+    <value>AnduinOS 從不發布分叉的核心。所有調整都位於標準且附有文件的設定檔中，進階使用者可以檢視、覆寫或移除；部分具有韌體自我管理功能的 Wi-Fi 網卡會直接在硬體層面執行國家規定。請務必遵守當地的無線電法規。</value>
+  </data>
   <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
     <value>AnduinOS 會定期線上驗證 Btrfs 資料與中繼資料的檢查碼，以及早發現靜默損壞——並在冗餘（Metadata DUP / RAID1）配置上自動修復受損區塊。內建的 S.M.A.R.T. 磁碟健康監控（由 smartmontools 驅動）會顯示磁碟磨損、溫度以及 NVMe/SATA 可靠性計數器，而不會為不支援的欄位偽裝出健康的零值。</value>
+  </data>
+  <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation readiness." xml:space="preserve">
+    <value>AnduinOS 預先設定 LZ4 ZRAM 佔用 50% 的 RAM，優先在 RAM 內壓縮記憶體頁面，並由安裝過程中自動調整大小的低優先級專用磁碟 Swap 分區作為後備。內建的 GTK4 Swap Control 應用程式可管理 ZRAM 與選用的 Zswap、調整 uresourced 記憶體保護、執行記憶體壓力測試，並驗證休眠就緒狀態。</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation settings (capacity, resume target, and swapfile offsets)." xml:space="preserve">
     <value>AnduinOS 預先設定 50% RAM 容量的 LZ4 ZRAM，以優先壓縮 RAM 中的記憶體頁面，並由安裝期間自動調整大小的低優先級專用磁碟 Swap 分區作為後備。內建的 GTK4 Swap Control 應用程式可管理 ZRAM 與選用的 Zswap、調整 uresourced 記憶體保護、執行記憶體壓力測試，並驗證休眠設定（容量、復原目標及 swapfile 偏移量）。</value>
   </data>
+  <data name="AnduinOS replaces scattered legacy tools with a single native GTK4 Driver Center. It surfaces actionable hardware issues across graphics, audio, printing, controllers, device firmware, and Secure Boot—so you can fix them in one click without hunting through terminal commands." xml:space="preserve">
+    <value>AnduinOS 以單一原生 GTK4 驅動程式中心取代分散的傳統工具。它呈現圖形、音訊、列印、控制器、裝置韌體及 Secure Boot 等各項可處理的硬體問題——讓您只需按一下即可修復，無需再翻找終端機指令。</value>
+  </data>
   <data name="AnduinOS ships unmodified upstream uresourced (0.5.5) wired into Linux cgroups v2—reserving 250 MiB of protected MemoryMin plus higher CPU and I/O priority for the active desktop session while boosting the focused window over background workloads. Scoped systemd-oomd drop-ins (80% PSI / 20s) target user app.slice and background.slice instead of tearing down your entire session, with GUI tuning inside Swap Control." xml:space="preserve">
     <value>AnduinOS 預設內建未經修改的上游 uresourced（0.5.5），並整合至 Linux cgroups v2——為活躍的桌面工作階段保留 250 MiB 的受保護 MemoryMin，並賦予其更高的 CPU 與 I/O 優先級，同時提升獲焦視窗相對於背景工作負載的優先級。作用域限定的 systemd-oomd 插入配置（80% PSI / 20 秒）針對 user app.slice 與 background.slice，而非終止您的整個工作階段，並可在 Swap Control 中進行圖形介面調校。</value>
+  </data>
+  <data name="AnduinOS ships upstream uresourced wired into Linux cgroups to protect 250 MiB of desktop memory and give your active window higher CPU and I/O priority over heavy background tasks. When memory runs out, targeted out-of-memory handling stops only the runaway app instead of freezing your whole desktop—tunable anytime in Swap Control." xml:space="preserve">
+    <value>AnduinOS 內建上游 uresourced，並整合至 Linux cgroups，以保護 250 MiB 的桌面記憶體，並讓您的活躍視窗相較於高負載背景任務擁有更高的 CPU 與 I/O 優先權。當記憶體耗盡時，針對性的記憶體不足處理機制僅停止失控的應用程式，而非凍結整個桌面——您可以隨時在 Swap Control 中進行調整。</value>
+  </data>
+  <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
+    <value>AnduinOS 預設不安裝任何 Snap 套件，並透過標準 APT 策略封鎖 Snap，確保系統升級時不會在不知不覺中將其重新拉回。核心系統套件透過已簽章的 APT 維持原生 .deb 格式，而圖形化桌面應用程式則以沙箱方式從 Flatpak 與 Flathub 安裝，並具備權限控制功能。</value>
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and installs anduinos-no-snapd—enforcing APT Pin-Priority: -10 alongside Conflicts/Replaces: snapd so Snap is not pulled back in automatically during upgrades. Core system packages remain native .deb packages via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS 預先安裝零個 Snap 套件，並安裝 anduinos-no-snapd——透過強制執行 APT Pin-Priority: -10 以及 Conflicts/Replaces: snapd，確保在升級過程中不會自動重新引入 Snap。核心系統套件仍透過簽章的 APT 維持為原生 .deb 套件，而圖形化桌面應用程式則從 Flatpak 與 Flathub 以沙箱方式安裝，並具備權限控制。</value>
@@ -135,11 +177,20 @@
   <data name="Auto pre-APT Btrfs snapshots, Nautilus file-version browsing, 40 GiB floor &amp; online scrub." xml:space="preserve">
     <value>自動 APT 前 Btrfs 快照、Nautilus 檔案版本瀏覽、40 GiB 下限與線上 scrub。</value>
   </data>
+  <data name="Auto pre-update snapshots, @home file history, smart time-bucket cleanup &amp; 40 GiB free-space floor." xml:space="preserve">
+    <value>自動更新前快照、@home 檔案歷史、智慧時間桶清理及 40 GiB 可用空間下限。</value>
+  </data>
   <data name="Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical&apos;s terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
     <value>自動化的 CI 檢查會封鎖特定的報告套件（例如 ubuntu-report、popularity-contest、apport、whoopsie、snapd 以及 Ubuntu Pro 元件）以及 Canonical 的終端機新聞，且 AnduinOS 完全內建零第一方 OS 遙測、廣告 ID 或背景啟動守護程序。免費版 AnduinOS 2 不需要帳號，也不需要啟動。若您自願選擇可選的 AnduinOS 2 Pro（開發中），啟動過程為由使用者發起的一次性線上啟動，會向 licenses.anduinos.com 傳送僅限於我們隱私政策中記載的裝置識別碼與單向加密硬體指紋雜湊值，以簽發一份本地簽署的離線授權。</value>
   </data>
+  <data name="Automated CI checks block upstream crash-reporting, usage-statistics, Snap, and Ubuntu Pro promotional packages along with terminal ads—and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online step against licenses.anduinos.com transmitting only the device identifiers and one-way hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
+    <value>自動化的 CI 檢查會阻擋上游的崩潰報告、使用統計、Snap 及 Ubuntu Pro 推廣套件，以及終端機廣告——而 AnduinOS 不內建任何第一方 OS 遙測、廣告識別碼或背景啟動守護程序。免費版 AnduinOS 2 無需帳號，也無需啟動。若您自願選擇可選的 AnduinOS 2 Pro（開發中），啟動過程為由使用者發起的一次性線上步驟，會向 licenses.anduinos.com 傳輸僅限於我們的隱私權政策中記載的裝置識別碼與單向硬體指紋雜湊值，以簽發本地簽章的離線授權。</value>
+  </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
     <value>自動化驗收測試會在 QEMU 虛擬機器中啟動實際的發行版 ISO，透過 AT-SPI 無障礙控制與 QMP 驅動 GTK4 安裝程式，重新開機進入已安裝的桌面環境，並驗證核心工作流程——公開發布截圖與日誌。</value>
+  </data>
+  <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
+    <value>自動化驗收測試會在 QEMU 虛擬機器中啟動正式的發行版 ISO，透過自動化的滑鼠點擊與鍵盤輸入操作 GTK4 安裝程式，重新啟動進入已安裝的桌面環境，並驗證核心工作流程——同時公開發布截圖與日誌。</value>
   </data>
   <data name="Automatic 30-day online Btrfs Scrub (50 MiB/s cap, pauses on battery, heals DUP/RAID1) + built-in S.M.A.R.T. Disk Health." xml:space="preserve">
     <value>自動 30 天線上 Btrfs Scrub（50 MiB/s 上限、使用電池時暫停、修復 DUP/RAID1）+ 內建 S.M.A.R.T. 磁碟健康狀態。</value>
@@ -152,6 +203,15 @@
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
     <value>在 APT 安裝或升級系統套件之前——以及依您所選擇的排程——AnduinOS 會立即執行低開銷的 Btrfs 複製時寫入（copy-on-write）快照。您的作業系統位於 @root，而個人檔案則位於 @home，因此桌面回滾（會先進行安全快照）會在重新啟動後還原作業系統，且不會影響文件、照片或桌面檔案。</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>在 APT 安裝或升級系統套件之前，以及根據您選擇的排程，AnduinOS 會立即執行低負載的 Btrfs 快照。您的作業系統位於 @root，而個人檔案則位於 @home，因此桌面回滾（會先進行一次安全快照）可在重新啟動後還原作業系統，而不會影響文件、照片或桌面檔案。</value>
+  </data>
+  <data name="BitLocker-Safe Windows Dual-Boot" xml:space="preserve">
+    <value>BitLocker 相容的 Windows 雙系統</value>
+  </data>
+  <data name="Blank-screen protection recovers from graphical bootloader failures on older UEFI laptops, but cannot fix hardware that fails before the bootloader loads. See the docs below for full signing, encryption, and display-mode architecture." xml:space="preserve">
+    <value>黑屏保護可從舊型 UEFI 筆記型電腦的圖形開機載入器失敗中恢復，但無法修復在開機載入器載入前就已故障的硬體。請參閱下方文件以了解完整的簽章、加密及顯示模式架構。</value>
   </data>
   <data name="Blank-screen watchdog for encrypted UEFI boot: if older UEFI firmware (such as legacy Intel Haswell laptops) blanks out during graphical LUKS2 unlock, interrupting boot once automatically switches the next startup—including the post-unlock GRUB menu—to pure UEFI text mode via /boot/efi/EFI/AnduinOS/unlock-grubenv, with a one-shot Shift hotkey, European keyboard US-layout fallback hints, commit-on-success switching back to graphics, and unified Control Panel display controls." xml:space="preserve">
     <value>加密 UEFI 啟動的空白螢幕看門狗：若舊版 UEFI 韌體（例如傳統 Intel Haswell 筆記型電腦）在圖形化 LUKS2 解鎖期間出現黑屏，中斷啟動一次將自動將下次開機（包括解鎖後的 GRUB 選單）切換為純 UEFI 文字模式，透過 /boot/efi/EFI/AnduinOS/unlock-grubenv 實現，並提供一次性 Shift 熱鍵、歐洲鍵盤 US 佈局回退提示、成功後切換回圖形模式的提交機制，以及統一的控制中心顯示設定。</value>
@@ -180,6 +240,9 @@
   <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
     <value>預設使用 Btrfs，ext4 為一級選項</value>
   </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4 roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>Btrfs 快照與新 OS 原廠重設需要預設的 Btrfs 安裝（在 ext4 根目錄上，復原環境僅顯示唯讀的系統資訊與重新啟動，無法進行快照回滾）。快照仍存放於同一顆硬碟上——請務必為不可替代的檔案保留獨立的離機備份。</value>
+  </data>
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
     <value>Btrfs 快照與新作業系統原廠重設需要預設的 Btrfs 安裝（若根目錄為 ext4、XFS 或 F2FS，恢復環境僅顯示唯讀的系統資訊與重新啟動，且無快照回滾功能）。快照仍位於同一顆磁碟上——請務必為無法取代的檔案保留獨立的離機備份。</value>
   </data>
@@ -191,6 +254,27 @@
   </data>
   <data name="Built-in Factory Reset" xml:space="preserve">
     <value>內建恢復出廠設定</value>
+  </data>
+  <data name="Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out." xml:space="preserve">
+    <value>內建加密開機白屏保護：若舊款筆電韌體在圖形化密碼提示時出現白屏，重新開機一次將自動切換至純文字模式，確保您不會被鎖在系統外。</value>
+  </data>
+  <data name="Built-in device firmware updates, unified Secure Boot trust verification, and a clean hardware overview—all written to standard system files with full CLI equivalents in the docs." xml:space="preserve">
+    <value>內建裝置韌體更新、統一的 Secure Boot 信任驗證，以及清晰的硬體總覽——全部寫入標準系統檔案，並附帶完整的 CLI 等效指令說明。</value>
+  </data>
+  <data name="Built-in file browser, password reset, and clean maintenance shell—available in 29 languages." xml:space="preserve">
+    <value>內建檔案瀏覽器、密碼重設與乾淨的維護 Shell——支援 29 種語言。</value>
+  </data>
+  <data name="Built-in offline Voice Typing: local speech recognition with guided microphone setup, customizable shortcut, and zero cloud uploads." xml:space="preserve">
+    <value>內建離線語音輸入：本地語音辨識，附帶引導式麥克風設定、可自訂捷徑，且完全不上傳至雲端。</value>
+  </data>
+  <data name="Built-in on-device speech dictation in Control Panel plus optional offline Gemma local AI—zero cloud lock-in." xml:space="preserve">
+    <value>控制面板內建裝置端語音聽寫，並可選離線 Gemma 本機 AI——零雲端綁定。</value>
+  </data>
+  <data name="Calm automatic updates: background unattended updates only install Ubuntu security patches and current AnduinOS channels—never surprise major jumps." xml:space="preserve">
+    <value>平穩自動更新：背景無人值守更新僅安裝 Ubuntu 安全補丁與目前的 AnduinOS 通道——絕不會出現令人意外的大幅版本跳升。</value>
+  </data>
+  <data name="Clean boot separation: keeps AnduinOS as your default while letting you reboot straight into Windows without tripping Secure Boot or TPM measurements." xml:space="preserve">
+    <value>乾淨的啟動分離：保留 AnduinOS 為您的預設系統，同時讓您可以直接重啟進入 Windows，而不會觸發 Secure Boot 或 TPM 量測。</value>
   </data>
   <data name="Click any row for specs, boundaries &amp; source" xml:space="preserve">
     <value>點擊任何列以查看規格、範圍與來源</value>
@@ -210,6 +294,9 @@
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>在控制面板、外觀、驅動程式中心、安全開機工具組、交換空間控制與快照管理器之間共用一致的 GTK4 + libadwaita 設計。</value>
   </data>
+  <data name="Control Panel &amp; Voice Typing" xml:space="preserve">
+    <value>控制台與語音打字</value>
+  </data>
   <data name="Control Panel → Wireless Region surfaces active iw reg get status, time-zone mapping, searchable country override through a restricted Polkit helper (/usr/libexec/anduinos-control-panel/wireless-region-helper), and automatic detection of firmware self-managed radios." xml:space="preserve">
     <value>控制項面板 → 無線區域網顯示目前 iw reg get 狀態、時區對應、透過受限 Polkit 輔助程式（/usr/libexec/anduinos-control-panel/wireless-region-helper）搜尋國家覆寫，以及自動偵測韌體自管理無線電。</value>
   </data>
@@ -228,6 +315,9 @@
   <data name="Declarative installer tests" xml:space="preserve">
     <value>宣告式安裝程式測試</value>
   </data>
+  <data name="Declarative package specs + MIT-licensed Apkg toolchain + public GPLv3 ISO builder." xml:space="preserve">
+    <value>宣告式套件規格 + MIT 授權的 Apkg 工具鏈 + 公開的 GPLv3 ISO 建置器。</value>
+  </data>
   <data name="Declarative packaging &amp; public first-party ISO build pipeline" xml:space="preserve">
     <value>宣告式打包與公開的第一方 ISO 建置管線</value>
   </data>
@@ -243,11 +333,20 @@
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>延遲並恢復檢查點</value>
   </data>
+  <data name="Desktop Kernel, I/O &amp; Wi-Fi Tuning" xml:space="preserve">
+    <value>桌面核心、I/O 與 Wi-Fi 調校</value>
+  </data>
   <data name="Desktop Responsiveness (uresourced)" xml:space="preserve">
     <value>桌面響應性（uresourced）</value>
   </data>
   <data name="Details open on the right →" xml:space="preserve">
     <value>詳細資訊將於右側開啟 →</value>
+  </data>
+  <data name="Dictate into any app without sending audio to the cloud: Control Panel includes built-in offline Voice Typing with a floating Wayland microphone bar that never steals window focus. Want a local AI assistant too? Install the optional Why AI package to run Google DeepMind&apos;s Gemma 4 E2B model completely offline via llama.cpp." xml:space="preserve">
+    <value>在應用程式中進行語音輸入，無需將音訊傳送至雲端：控制介面內建離線語音輸入功能，並附有不會搶走視窗焦點的 Wayland 懸浮麥克風列。想要本機 AI 助理嗎？安裝選配的 Why AI 套件，即可透過 llama.cpp 完全離線執行 Google DeepMind 的 Gemma 4 E2B 模型。</value>
+  </data>
+  <data name="Direct UEFI handoff avoids BitLocker prompts, auto-aligns Windows clock &amp; never auto-shrinks partitions." xml:space="preserve">
+    <value>直接 UEFI 交接可避免 BitLocker 提示，自動同步 Windows 時鐘，且絕不會自動縮小分割區。</value>
   </data>
   <data name="Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side." xml:space="preserve">
     <value>磁碟快照管理器：系統還原（@root）與個人檔案（@home）並列顯示。</value>
@@ -260,6 +359,18 @@
   </data>
   <data name="Dual-Arch" xml:space="preserve">
     <value>雙架構</value>
+  </data>
+  <data name="Dual-Boot" xml:space="preserve">
+    <value>雙系統</value>
+  </data>
+  <data name="Dual-Boot Guide" xml:space="preserve">
+    <value>雙重啟動指南</value>
+  </data>
+  <data name="Dual-boot alongside Windows without BitLocker surprises" xml:space="preserve">
+    <value>與 Windows 雙重開機，不再遇到 BitLocker 意外狀況</value>
+  </data>
+  <data name="Dual-booting Linux alongside Windows often triggers BitLocker recovery screens or throws the Windows clock off by hours. When AnduinOS detects Windows on a UEFI PC, it hands off directly to Windows through firmware (UEFI BootNext) instead of chainloading through GRUB, and automatically aligns the hardware clock so both systems stay in sync." xml:space="preserve">
+    <value>Linux 與 Windows 雙重啟動常會觸發 BitLocker 復原畫面，或導致 Windows 時鐘出現數小時的誤差。當 AnduinOS 偵測到 UEFI 電腦上的 Windows 時，會透過韌體（UEFI BootNext）直接交接給 Windows，而非透過 GRUB 進行鏈式載入，並自動對齊硬體時鐘，以確保兩套系統的時間保持同步。</value>
   </data>
   <data name="Edge AI &amp; Native Linux CLI" xml:space="preserve">
     <value>邊緣 AI 與原生 Linux CLI</value>
@@ -282,6 +393,9 @@
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu&apos;s officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
     <value>每個 ISO 映像檔皆發布 SHA-256 校驗和，且每個 AnduinOS 套件皆經 APT 簽署並驗證。在新的 2.0.5+ Resolute 安裝環境中（Live USB 透過 Ubuntu 官方簽署的開機載入器啟動），Secure Boot 鏈結為：上游 Microsoft 簽署的 Ubuntu shim → 本地 MOK 簽署的 AnduinOS GRUB（sbsign，於引導式一次性 MOK 註冊後）→ 官方簽署的 Ubuntu 核心（本地 DKMS 模組透過同一個 MOK 簽署），並由我們在 AMD64 和 ARM64 上的 GTK4 Secure Boot Toolkit 支援。對於選配的 AnduinOS 2 Pro（開發中，尚未可供購買），GRUB 亦設計為在啟動恢復環境前，使用 OpenPGP（SHA256SUMS.sig）驗證該環境。</value>
   </data>
+  <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules." xml:space="preserve">
+    <value>每個 ISO 都會發布 SHA-256 檢查和，每個 AnduinOS 套件都會透過已簽章的 APT 進行驗證。Secure Boot 會保持 Microsoft 簽章的 Ubuntu shim 與官方簽章的 Ubuntu 核心完整無缺，並使用一次性引導式機器金鑰來簽署 AnduinOS 開機載入器與本機驅動程式模組。</value>
+  </data>
   <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
     <value>.Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal. 還原出廠設定與刪除快照歷史屬於復原功能，並非用於裝置報廢的加密資料抹除。</value>
   </data>
@@ -297,11 +411,17 @@
   <data name="Familiar desktop, upstream LTS foundation" xml:space="preserve">
     <value>熟悉的桌面，上游 LTS 基礎</value>
   </data>
+  <data name="Firewall Guide" xml:space="preserve">
+    <value>防火牆指南</value>
+  </data>
   <data name="First-class AMD64 &amp; ARM64 UEFI ISOs (~2.4 GB), signed boot chain &amp; automated tests." xml:space="preserve">
     <value>一級支援的 AMD64 與 ARM64 UEFI ISO（約 2.4 GB），含簽名啟動鏈與自動化測試。</value>
   </data>
   <data name="First-class AMD64 and ARM64 desktop builds" xml:space="preserve">
     <value>AMD64 與 ARM64 桌面版完整支援</value>
+  </data>
+  <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64." xml:space="preserve">
+    <value>免費版 AnduinOS 2 在 AMD64 和 ARM64 平台上均預設包含完整的 Secure Boot 支援與安全性更新。</value>
   </data>
   <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box." xml:space="preserve">
     <value>免費版 AnduinOS 2 預設即支援完整的 Secure Boot 與安全性更新。</value>
@@ -327,6 +447,9 @@
   <data name="GTK4 Driver Center for NVIDIA, Intel, audio, printing, fwupd firmware &amp; Secure Boot checks." xml:space="preserve">
     <value>GTK4 驅動程式中心，支援 NVIDIA、Intel、音訊、列印、fwupd 韌體及 Secure Boot 檢查。</value>
   </data>
+  <data name="Graphical Driver Center" xml:space="preserve">
+    <value>圖形化驅動程式中心</value>
+  </data>
   <data name="Graphical Driver Center &amp; Hardware Health" xml:space="preserve">
     <value>圖形驅動程式中心與硬體健康狀態</value>
   </data>
@@ -339,8 +462,14 @@
   <data name="Graphical Driver Center with System Health Spotlight &amp; DKMS verification" xml:space="preserve">
     <value>圖形化驅動程式中心，含系統健康焦點與 DKMS 驗證</value>
   </data>
+  <data name="Guided Btrfs (Zstd compression, separated system &amp; home) or classic ext4—your choice upfront." xml:space="preserve">
+    <value>引導式 Btrfs（Zstd 壓縮、系統與主目錄分離）或傳統 ext4——由您先行選擇。</value>
+  </data>
   <data name="Guided Btrfs (Zstd level 3, separated subvolumes) or ext4—plus manual XFS and F2FS." xml:space="preserve">
     <value>引導式 Btrfs（Zstd 等級 3，獨立子卷）或 ext4——另可手動設定 XFS 與 F2FS。</value>
+  </data>
+  <data name="Guided boot diagnosis highlights missing EFI loaders or boot entries right up front with live repair output." xml:space="preserve">
+    <value>引導式開機診斷會優先標示遺失的 EFI 載入器或開機項目，並即時顯示修復輸出。</value>
   </data>
   <data name="Guided choice" xml:space="preserve">
     <value>引導式選擇</value>
@@ -348,14 +477,23 @@
   <data name="Guided installation defaults to Btrfs with Zstd level 3 transparent compression and isolated subvolumes (@root for the OS, @home for personal files, plus dedicated subvolumes for logs, containers, and virtual machines). On fresh Btrfs installations, @libvirt (/var/lib/libvirt/images) and /var/tmp are automatically marked NoCOW (+C) to avoid copy-on-write write amplification—with non-creating tmpfiles.d guardrails for common database directories—while @containers keeps Zstd level 3 CoW compression. Prefer classic simplicity? Select ext4 right in the guided installer, or configure XFS / F2FS in manual partitioning." xml:space="preserve">
     <value>引導式安裝預設使用 Btrfs，搭配 Zstd 等級 3 透明壓縮與獨立子卷（@root 用於作業系統，@home 用於個人檔案，另設有專門的子卷用於日誌、容器與虛擬機器）。在全新的 Btrfs 安裝中，@libvirt (/var/lib/libvirt/images) 和 /var/tmp 會自動標記為 NoCOW (+C)，以避免複寫時複製（Copy-on-Write）造成的寫入放大——並透過 tmpfiles.d 為常見資料庫目錄提供非建立式的保護機制——而 @containers 則保留 Zstd 等級 3 的 CoW 壓縮。偏好經典的簡潔性嗎？可直接在引導式安裝程式中選擇 ext4，或在手動分割區設定中配置 XFS / F2FS。</value>
   </data>
+  <data name="Guided installation defaults to Btrfs with Zstd transparent compression and separate subvolumes for your system and personal files. Virtual machine images and temporary scratch space automatically bypass copy-on-write to stay fast under heavy random writes. Prefer classic simplicity? Pick ext4 right in the guided installer or manual partitioning." xml:space="preserve">
+    <value>引導式安裝預設使用 Btrfs，並啟用 Zstd 透明壓縮，同時為系統與個人檔案建立獨立的子卷。虛擬機器映像檔與暫存空間會自動略過複製時寫入（copy-on-write），以確保在高負載隨機寫入時仍能維持高速。偏好傳統簡單的方式？可直接在引導式安裝程式或手動分割磁碟區中選擇 ext4。</value>
+  </data>
   <data name="Guided storage setup with clear Btrfs/ext4 selection and zero surprise writes." xml:space="preserve">
     <value>引導式儲存空間設定，提供清晰的 Btrfs/ext4 選擇，且無意外寫入。</value>
+  </data>
+  <data name="Hardware-key desktop security &amp; firewall without terminal guesswork" xml:space="preserve">
+    <value>硬體金鑰桌面安全與防火牆，無需終端機猜測</value>
   </data>
   <data name="Honest Engineering Limits" xml:space="preserve">
     <value>誠實的工程限制</value>
   </data>
   <data name="Honest engineering boundaries." xml:space="preserve">
     <value>誠實的工程界線。</value>
+  </data>
+  <data name="If your desktop ever refuses to start, boot any AnduinOS Live USB and open Rescue Center. It discovers installed AnduinOS systems read-only—including LUKS2 encrypted drives with your passphrase or recovery key—so you can roll back the OS without touching personal files, rebuild AnduinOS boot files without disturbing Windows, rescue files, or reset a forgotten password." xml:space="preserve">
+    <value>如果您的桌面電腦無法啟動，請從任何 AnduinOS Live USB 開機並開啟「救援中心」。它會以唯讀模式偵測已安裝的 AnduinOS 系統——包括使用您的密碼或復原金鑰加密的 LUKS2 磁碟——讓您可以回退作業系統而不影響個人檔案、重建 AnduinOS 開機檔案而不干擾 Windows、搶救檔案，或重設遺忘的密碼。</value>
   </data>
   <data name="Important engineering boundaries" xml:space="preserve">
     <value>重要工程限制</value>
@@ -377,6 +515,9 @@
   </data>
   <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla&apos;s IP &amp; Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla&apos;s own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
     <value>AnduinOS 並未提供未經授權的重新打包版本，也未強制使用 Snap 包裝器，而是根據 Mozilla 智慧財產權與商標法律顧問的書面許可，分發未經修改的上游 Mozilla Firefox .deb 二進位檔案（firefox-anduinos），該許可涵蓋免費分發及計畫中的 Pro 版離線更新套件（同時保留所有使用者的免費線上更新）。此許可並不表示 Mozilla 的官方審查、認證或背書；Firefox 保留 Mozilla 自身的隱私設定，企業稽核人員可透過 leadership@aiursoft.com 要求驗證許可。</value>
+  </data>
+  <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4 roots." xml:space="preserve">
+    <value>整合的 Btrfs 快照、檔案歷史記錄以及 New OS 原廠重置功能需要預設的 Btrfs 佈局，在 ext4 根檔案系統上無法使用。</value>
   </data>
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots." xml:space="preserve">
     <value>整合的 Btrfs 快照、檔案歷史記錄與新 OS 原廠重設功能，需要預設的 Btrfs 佈局，在 ext4、XFS 或 F2FS 根檔案系統上無法使用。</value>
@@ -402,8 +543,14 @@
   <data name="Live USB Rescue Center" xml:space="preserve">
     <value>Live USB 救援中心</value>
   </data>
+  <data name="Low-latency kernel, stall-free USB copies, media-matched I/O, auto Wi-Fi region, ntsync &amp; 1 GB log cap." xml:space="preserve">
+    <value>低延遲核心、無卡頓 USB 複製、依媒體調整 I/O、自動 Wi-Fi 地區、ntsync 與 1 GB 日誌上限。</value>
+  </data>
   <data name="Machine-local MOK signing: signing native GRUB and DKMS modules with a local MOK is a documented trade-off compared to an offline distro signing key." xml:space="preserve">
     <value>本機 MOK 簽章：使用本機 MOK 對原生 GRUB 和 DKMS 模組進行簽章，是相對於離線發行版簽章金鑰的已記錄權衡。</value>
+  </data>
+  <data name="Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel &amp; AMD PCs) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines)—each around 2.4 GB, covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures." xml:space="preserve">
+    <value>許多桌面 Linux 發行版僅提供 x86_64 版本。AnduinOS 為 AMD64（64 位元 Intel 與 AMD 電腦）和 ARM64（支援 UEFI 的 ARM64 電腦、工作站及虛擬機器）皆建置原生桌面安裝映像檔——每個大小約 2.4 GB，涵蓋 GTK4 安裝程式、已簽署的 UEFI 啟動檔案、APKG 套件定義，以及跨兩種架構的自動化 QEMU 測試。</value>
   </data>
   <data name="Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel &amp; AMD PCs, ~2.40 GB) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines, ~2.42 GB)—covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures." xml:space="preserve">
     <value>許多桌面 Linux 發行版僅提供 x86_64 版本。AnduinOS 為 AMD64（64 位元 Intel 與 AMD 個人電腦，約 2.40 GB）和 ARM64（支援 UEFI 的 ARM64 個人電腦、工作站及虛擬機器，約 2.42 GB）皆建置原生桌面安裝映像檔，涵蓋 GTK4 安裝程式、已簽章的 UEFI 啟動檔案、APKG 套件定義，以及跨這兩種架構的自動化 QEMU 測試。</value>
@@ -420,6 +567,9 @@
   <data name="Memory, Drivers &amp; Edge AI" xml:space="preserve">
     <value>記憶體、驅動程式與邊緣 AI</value>
   </data>
+  <data name="Memory, Drivers &amp; Local AI" xml:space="preserve">
+    <value>記憶體、驅動程式與本機 AI</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>原生 ARM64 + AMD64</value>
   </data>
@@ -432,17 +582,29 @@
   <data name="Native UEFI ISOs (~2.4 GB)" xml:space="preserve">
     <value>原生 UEFI ISO（約 2.4 GB）</value>
   </data>
+  <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
+    <value>原生圖形化防火牆：輕鬆切換網路保護並管理規則，無需記憶防火牆語法。</value>
+  </data>
   <data name="Need local offline AI inference without cloud lock-in? Install the optional anduinos-why-ai package in a single command (sudo apt install anduinos-why-ai), powered by llama.cpp and a bundled Google DeepMind Gemma 4 E2B (Q4_K_M) model. For developers and AI workflows, AnduinOS also supports standard Linux KVM virtualization, Docker containers, and native SSH/APT/filesystem tooling." xml:space="preserve">
     <value>需要本地離線 AI 推論，且不受雲端綁定限制嗎？只需一條指令即可安裝選用的 anduinos-why-ai 套件（sudo apt install anduinos-why-ai），該套件由 llama.cpp 驅動，並內含 Google DeepMind Gemma 4 E2B (Q4_K_M) 模型。針對開發人員與 AI 工作流程，AnduinOS 也支援標準 Linux KVM 虛擬化、Docker 容器，以及原生 SSH/APT/檔案系統工具。</value>
   </data>
   <data name="Next item" xml:space="preserve">
     <value>下一項</value>
   </data>
+  <data name="Non-destructive guided coexistence: installs into existing free space or a dedicated second drive—never silently shrinking your Windows partitions." xml:space="preserve">
+    <value>非破壞性引導共存：安裝至現有的可用空間或專用的第二顆硬碟——絕不會在未經通知的情況下縮小您的 Windows 分割區。</value>
+  </data>
   <data name="Not an off-device backup: Btrfs snapshots and LUKS2 cannot recover data from sudden SSD hardware failure—always keep independent external or cloud backups." xml:space="preserve">
     <value>非離線備份：Btrfs 快照與 LUKS2 無法從突發的 SSD 硬體故障中恢復資料——請務必保留獨立的外部或雲端備份。</value>
   </data>
   <data name="Offline @root snapshot rollback, vendor-only signed GRUB repair, LUKS2 unlock, and file rescue." xml:space="preserve">
     <value>離線 @root 快照還原、僅限廠商的簽章 GRUB 修復、LUKS2 解鎖及檔案救援。</value>
+  </data>
+  <data name="Offline Voice Typing &amp; Local AI" xml:space="preserve">
+    <value>離線語音輸入與本機 AI</value>
+  </data>
+  <data name="Offline snapshot rollback, safe boot repair, encrypted disk unlock, and file rescue from any Live USB." xml:space="preserve">
+    <value>離線快照還原、安全啟動修復、加密磁碟解鎖，以及從任何 Live USB 進行檔案救援。</value>
   </data>
   <data name="Offline system repair without touching other OSes" xml:space="preserve">
     <value>離線系統修復，不影響其他作業系統</value>
@@ -456,11 +618,26 @@
   <data name="On by default / Pro" xml:space="preserve">
     <value>預設啟用 / Pro</value>
   </data>
+  <data name="On-Device" xml:space="preserve">
+    <value>裝置端</value>
+  </data>
+  <data name="One native Driver Center for hardware &amp; system health" xml:space="preserve">
+    <value>單一原生驅動程式中心，關注硬體與系統健康</value>
+  </data>
+  <data name="One native app for NVIDIA, Intel, dual-GPU launch, audio, printing, firmware &amp; Secure Boot health." xml:space="preserve">
+    <value>單一原生應用程式，支援 NVIDIA、Intel、雙 GPU 啟動、音訊、列印、韌體及 Secure Boot 健康狀態。</value>
+  </data>
+  <data name="One unified Dracut boot pipeline for both the installed system and the Live USB." xml:space="preserve">
+    <value>一套統一的 Dracut 啟動管線，同時適用於已安裝系統與 Live USB。</value>
+  </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>一鍵安裝、更新建議的 NVIDIA 驅動程式，並修復缺失的核心模組，同時提供精選的 Intel 影像/運算加速套件及安全 GRUB 覆寫重設。</value>
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset." xml:space="preserve">
     <value>一鍵安裝、更新建議的 NVIDIA 驅動程式，並修復缺失的內核模組，同時提供精選的 Intel 影像/運算加速套件、透過 switcheroo-control 按需啟動雙 GPU 獨立顯卡（在單 GPU 機器上自動隱藏），以及安全的 GRUB 覆蓋重設。</value>
+  </data>
+  <data name="One-click recommended NVIDIA driver setup and repair, curated Intel media acceleration, and automatic right-click discrete-GPU launch on dual-GPU laptops." xml:space="preserve">
+    <value>一鍵推薦 NVIDIA 驅動程式設定與修復、精選 Intel 媒體加速，以及在雙 GPU 筆電上自動右鍵啟動獨立 GPU。</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>一條指令安裝的本地 LLM（anduinos-why-ai）、原生 KVM + Docker，以及真正的 SSH/CLI Linux。</value>
@@ -479,6 +656,12 @@
   </data>
   <data name="Optional AnduinOS 2 Pro (in development) adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>選配的 AnduinOS 2 Pro（開發中）新增了一個已簽名的獨立開機時復原環境，以應付桌面無法啟動的情況。</value>
+  </data>
+  <data name="Optional AnduinOS 2 Pro (in development) adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security." xml:space="preserve">
+    <value>選配的 AnduinOS 2 Pro（開發中）新增引導式 LUKS2 全磁碟加密，並具備自動 SSD/NVMe 效能調校與 TRIM 功能——讓加密磁碟保持高速，同時不削弱安全性。</value>
+  </data>
+  <data name="Optional Why AI assistant: not preinstalled by default, keeping the base ISO lean (~2.4 GB) until you choose to install it." xml:space="preserve">
+    <value>選用的 Why AI 助理：預設不隨系統預先安裝，可讓基礎 ISO 保持精簡（約 2.4 GB），直到您選擇安裝為止。</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
     <value>我們的自有程式碼授權採用 GPLv3，除非另有說明；第三方元件則保留其各自的原始授權。OSS.md 會發布第三方 SPDX 授權聲明，並附上完整的生產環境 ISO 套件清單，這些清單連結至我們的 AnduinOS-Packages 發行標籤及 .aosproj 來源固定版本。法務、資安與合規團隊可透過 leadership@aiursoft.com 聯繫 AIURSOFT LIMITED。</value>
@@ -504,6 +687,9 @@
   <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
     <value>更新前快照與 @home 分割</value>
   </data>
+  <data name="Preinstalled GTK4 YubiKey sign-in modes (keyring-safe default), SSH/Git signing &amp; graphical firewall." xml:space="preserve">
+    <value>內建 GTK4 YubiKey 登入模式（預設為金鑰圈安全模式）、SSH/Git 簽章與圖形化防火牆。</value>
+  </data>
   <data name="Preinstalled Snap or first-party OS telemetry" xml:space="preserve">
     <value>預先安裝的 Snap 或第一方 OS 遙測</value>
   </data>
@@ -513,8 +699,14 @@
   <data name="Privacy Policy" xml:space="preserve">
     <value>隱私權政策</value>
   </data>
+  <data name="Private voice dictation &amp; optional local AI—100% on your PC" xml:space="preserve">
+    <value>私人語音聽寫與選配本地 AI——100% 在您自己的電腦上</value>
+  </data>
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro 與安全復原</value>
+  </data>
+  <data name="Protects active desktop memory (250 MiB), prioritizes the focused window, and keeps OOM kills scoped." xml:space="preserve">
+    <value>保護活動中的桌面記憶體（250 MiB），優先處理聚焦視窗，並確保 OOM 終止範圍明確。</value>
   </data>
   <data name="Public CI" xml:space="preserve">
     <value>公開 CI</value>
@@ -534,14 +726,29 @@
   <data name="Purely local mapping: derives the country code offline from /usr/share/zoneinfo/zone1970.tab with zero geolocation queries or network calls, falling back safely to 00 (World) for UTC or ambiguous zones." xml:space="preserve">
     <value>純本地映射：從 /usr/share/zoneinfo/zone1970.tab 離線推導國家代碼，無需任何地理位置查詢或網路呼叫，對於 UTC 或不明確的時區，會安全地回退至 00（全球）。</value>
   </data>
+  <data name="Quiet background maintenance &amp; SSD protection: automatic package updates and manual-page indexing step aside when you are active, and system logs are capped at 1 GB so they never bloat your drive or snapshots." xml:space="preserve">
+    <value>安靜的背景維護與 SSD 保護：當您使用系統時，自動套件更新與手冊頁索引會自動暫停，且系統日誌上限為 1 GB，以免佔滿您的磁碟空間或快照。</value>
+  </data>
+  <data name="Read-only disk inspection until final confirmation, backed by 900+ automated tests." xml:space="preserve">
+    <value>唯讀磁碟檢查，直至最終確認為止，並由 900 多項自動化測試支援。</value>
+  </data>
   <data name="Read-only disk inspection until your final explicit confirmation; backed by 900+ automated tests." xml:space="preserve">
     <value>唯讀磁碟檢查，直到您最終明確確認為止；由 900 多項自動化測試支援。</value>
+  </data>
+  <data name="Read-only hardware check before you confirm, clean privilege separation, 900+ automated tests." xml:space="preserve">
+    <value>確認前進行唯讀硬體檢查、乾淨的特權分離、900+ 自動化測試。</value>
+  </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Files (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier versions with no reboot." xml:space="preserve">
+    <value>唯讀單一檔案救援：在檔案總管中對任何檔案或資料夾按右鍵（「檢視檔案歷史記錄…」），或開啟磁碟快照管理器，即可檢視並還原早期版本，無需重新啟動。</value>
   </data>
   <data name="Read-only single-file rescue: right-click any file or folder in Nautilus (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
     <value>唯讀單檔救援：可直接從磁碟快照管理員或 Nautilus（「檢視檔案歷史…」）瀏覽 @home 的过往快照，無需重新啟動。</value>
   </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via AT-SPI/QMP, with public reports." xml:space="preserve">
     <value>在 QEMU 中啟動真實的 AMD64 與 ARM64 ISO，透過 AT-SPI/QMP 進行安裝，並提供公開報告。</value>
+  </data>
+  <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via real UI clicks, with public reports." xml:space="preserve">
+    <value>在 QEMU 中啟動真實的 AMD64 與 ARM64 ISO，透過實際的 UI 點擊完成安裝，並提供公開報告。</value>
   </data>
   <data name="Refund Policy" xml:space="preserve">
     <value>退款政策</value>
@@ -567,8 +774,17 @@
   <data name="Roll back updates on reboot &amp; browse file history live" xml:space="preserve">
     <value>重新啟動時還原更新並即時瀏覽檔案歷史</value>
   </data>
+  <data name="Roll back updates on reboot, rescue files &amp; guard disk space" xml:space="preserve">
+    <value>重啟後還原更新、搶救檔案並監控磁碟空間</value>
+  </data>
   <data name="SSD/NVMe encryption acceleration: on fresh LUKS2 installations targeting non-rotational drives (queue/rotational == 0), the installer writes luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach in /etc/crypttab—bypassing dm-crypt workqueue threads for higher 4K random IOPS without mutating the LUKS2 header—while leaving rotational HDDs on default workqueues." xml:space="preserve">
     <value>SSD/NVMe 加密加速：在針對非旋轉式磁碟（queue/rotational == 0）的全新 LUKS2 安裝中，安裝程式會在 /etc/crypttab 中寫入 luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach——透過繞過 dm-crypt 工作佇列執行緒，在不修改 LUKS2 標頭的情況下獲得更高的 4K 隨機 IOPS——同時讓旋轉式 HDD 維持預設工作佇列。</value>
+  </data>
+  <data name="Safer desktop upgrades: graphical system updates in Software apply cleanly on reboot (Offline Updates) so live apps stay stable." xml:space="preserve">
+    <value>更安全的桌面升級：軟體中的圖形化系統更新會在重新啟動時乾淨地套用（離線更新），確保正在執行的應用程式保持穩定。</value>
+  </data>
+  <data name="Scheduled Retention &amp; 40 GiB Guard" xml:space="preserve">
+    <value>排程保留與 40 GiB 防護</value>
   </data>
   <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
     <value>排程的系統與主目錄策略彼此獨立（1–24 小時新穎度），並將歷史記錄整理為明確的時間區間（近期、每日、每週、每月、每年）。</value>
@@ -594,20 +810,41 @@
   <data name="See how updates stay reversible." xml:space="preserve">
     <value>看看更新如何保持可逆。</value>
   </data>
+  <data name="Setting up a hardware security key on Linux often breaks your desktop keyring or requires hand-editing auth files. AnduinOS preinstalls YubiKey Security Center alongside a native GTK4 Firewall—making FIDO2 sign-in, administrator approval, SSH keys, Git commit signing, and network protection straightforward out of the box." xml:space="preserve">
+    <value>在 Linux 上設定硬體安全金鑰，往往會導致桌面金鑰環（keyring）損毀，或需要手動編輯驗證檔案。AnduinOS 預先安裝了 YubiKey Security Center 以及原生 GTK4 防火牆，讓 FIDO2 登入、管理員核准、SSH 金鑰、Git 提交簽章與網路防護都能開箱即用，輕鬆搞定。</value>
+  </data>
+  <data name="Smart retention &amp; 40 GiB floor: independent System and Home schedules organize history into recent, daily, weekly, monthly, and yearly buckets—automatically pausing scheduled snapshots below 40 GiB free space (configurable) while never blocking manual, pre-update, or pinned New OS baselines." xml:space="preserve">
+    <value>智慧保留與 40 GiB 下限：獨立的系統與主目錄排程將歷史記錄整理為近期、每日、每週、每月及每年分區——當可用空間低於 40 GiB（可設定）時自動暫停排程快照，但絕不阻擋手動、更新前或已釘選的新作業系統基準。</value>
+  </data>
   <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
     <value>智慧時間分桶保留策略與 40 GiB 下限</value>
   </data>
   <data name="Smart time-bucket retention + configurable 40 GiB free-space floor skips new scheduled snapshots when space is low while keeping pinned milestones safe." xml:space="preserve">
     <value>智慧時間桶保留策略＋可配置的 40 GiB 剩餘空間下限，當空間不足時會跳過新的排程快照，同時確保已固定的里程碑安全無虞。</value>
   </data>
+  <data name="Snap permanently blocked; native APT + Flathub apps, calm security patches &amp; offline reboot upgrades." xml:space="preserve">
+    <value>永久封鎖 Snap；原生 APT + Flathub 應用程式、平穩的安全修補與離線重啟升級。</value>
+  </data>
+  <data name="Snappier everyday responsiveness: low-latency kernel preemption, fixed writeback limits (64 / 256 MiB) to prevent USB copy freezes, per-drive I/O scheduling (NVMe, SSD, and HDD), and faster 10-second session shutdown." xml:space="preserve">
+    <value>更流暢的日常反應：低延遲核心搶佔、固定寫回上限（64 / 256 MiB）以防止 USB 複製凍結、依磁碟優化的 I/O 排程（NVMe、SSD 與 HDD），以及更快的 10 秒工作階段關閉。</value>
+  </data>
+  <data name="Snapshots, File History &amp; Space Guard" xml:space="preserve">
+    <value>快照、檔案歷史與空間守護</value>
+  </data>
   <data name="Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3." xml:space="preserve">
     <value>特定的圖形功能（例如 HDR、VRR 或 Wayland 加速）取決於您的 GPU 型號與驅動程式系列。選擇性的專有 NVIDIA 驅動程式與裝置韌體為第三方軟體，受其各自供應商授權條款規範，而非 GPLv3。</value>
+  </data>
+  <data name="Speech models and the optional Why AI package download only when you opt in; local speed depends on your CPU, GPU, and RAM. First-party code is GPL-3.0-or-later, while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE)." xml:space="preserve">
+    <value>語音模型與選擇性的 Why AI 套件僅在您選擇加入時才會下載；本機速度取決於您的 CPU、GPU 與 RAM。第一方程式碼採用 GPL-3.0-or-later 授權，而隨附的 Gemma 4 E2B 模型則依 Apache-2.0 授權條款獨立授權（請參閱 MODEL-NOTICE）。</value>
   </data>
   <data name="Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy." xml:space="preserve">
     <value>標準系統更新與應用程式安裝會透過 HTTPS 連線至 Ubuntu 軟體庫、packages.anduinos.com 或 Flathub。上游或第三方應用程式（包括預先安裝的 Mozilla Firefox）擁有各自的隱私權設定與政策，詳見我們的隱私權政策。</value>
   </data>
   <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
     <value>將 AnduinOS 的 drop-in 編號自 60- 起排，可避免上游 /usr/lib/sysctl.d/ 檔案（例如 30-localsearch.conf 或 55-bufferbloat.conf）在開機時靜默將 max_user_watches 覆寫回 65,536 或將 default_qdisc 重設為 fq_codel。</value>
+  </data>
+  <data name="Stock Ubuntu kernel, tuned for real-world desktop work" xml:space="preserve">
+    <value>原生 Ubuntu 核心，針對實際桌面工作負載進行最佳化</value>
   </data>
   <data name="Strict privilege boundary: unprivileged UI planner + fixed privileged executor." xml:space="preserve">
     <value>嚴格的權限邊界：非特權 UI 規劃器 + 固定特權執行器。</value>
@@ -618,8 +855,14 @@
   <data name="Strict zero-lock-in packaging: anduinos-network-tweaks is a standalone package (recommended, not hard-required), so advanced users can inspect /etc/iw-regdomain directly or remove it cleanly via sudo apt remove anduinos-network-tweaks." xml:space="preserve">
     <value>嚴格的零鎖定封裝：anduinos-network-tweaks 是一個獨立套件（建議安裝，但非硬性必要），因此進階使用者可以直接檢視 /etc/iw-regdomain，或透過 sudo apt remove anduinos-network-tweaks 乾淨地移除它。</value>
   </data>
+  <data name="System &amp; File Snapshots" xml:space="preserve">
+    <value>系統與檔案快照</value>
+  </data>
   <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
     <value>系統調校與 Sysctl 文件</value>
+  </data>
+  <data name="System Updates Docs" xml:space="preserve">
+    <value>系統更新文件</value>
   </data>
   <data name="Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; optional AnduinOS 2 Pro features remain in development and are not yet available for purchase." xml:space="preserve">
     <value>本頁上的技術說明反映我們公開儲存庫中記載的 AnduinOS 2.0 LTS 內容，不構成明示保證。免費的 AnduinOS 軟體依據其適用的開源授權條款，以「現狀」提供；選用的 AnduinOS 2 Pro 功能仍在開發中，目前尚未開放購買。</value>
@@ -638,6 +881,12 @@
   </data>
   <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub." xml:space="preserve">
     <value>這是一項預設的軟體政策，而非宣稱所有應用程式都已包裝在 Flathub 上。</value>
+  </data>
+  <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub; power users who need Snap can still opt out cleanly." xml:space="preserve">
+    <value>這是預設的軟體政策設計，並非宣稱所有應用程式都已在 Flathub 上打包；需要 Snap 的進階使用者仍可乾淨地選擇退出。</value>
+  </data>
+  <data name="Three thoughtful YubiKey sign-in modes: defaults to Lock screen only (so your desktop login keyring still unlocks automatically), plus two-factor (password + key) and passwordless everywhere." xml:space="preserve">
+    <value>三種貼心的 YubiKey 登入模式：預設僅鎖定畫面（因此您的桌面登入金鑰圈仍會自動解鎖），另提供雙重驗證（密碼 + 金鑰）與全面無密碼登入。</value>
   </data>
   <data name="Tiered memory compression, auto-sized Swap &amp; GUI diagnostics" xml:space="preserve">
     <value>分層記憶體壓縮、自動調整大小的 Swap 與 GUI 診斷</value>
@@ -672,6 +921,9 @@
   <data name="Under the Hood" xml:space="preserve">
     <value>深入解析</value>
   </data>
+  <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
+    <value>AnduinOS 2 的內部架構：原生支援 AMD64 與 ARM64、純 Wayland 搭配 HDR 與 VRR、100% 採用 Dracut 的 Live 與安裝啟動、宣告式 GTK4 安裝程式、與 BitLocker 相容的 Windows 雙系統、Btrfs 還原與檔案歷史、uresourced 與 Swap 控制、圖形化驅動程式中心、離線語音輸入、零預裝 Snap 與 Flatpak、Apkg 宣告式建置、Secure Boot、YubiKey 安全中心、零第一方 OS 遙測、經 Mozilla 商標授權的未修改 Firefox .deb，以及公開的 OSS.md 清單。</value>
+  </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
     <value>AnduinOS 2 的內部機制：原生 AMD64 與 ARM64 支援、純 Wayland 搭配 HDR 與 VRR、100% Dracut 即時與安裝啟動、宣告式 GTK4 安裝程式、Btrfs 還原與檔案歷史、uresourced 與 Swap 控制、圖形化驅動程式中心、零預裝 Snap 與 Flatpak、Apkg 宣告式建置、安全啟動（Secure Boot）、零第一方 OS 遙測、未經修改且獲 Mozilla 商標授權的 Firefox .deb，以及公開的 OSS.md 清單。</value>
   </data>
@@ -681,11 +933,17 @@
   <data name="Unified Dracut initramfs across installed OS &amp; Live USB (Ubuntu 26.04 Live images use Casper)." xml:space="preserve">
     <value>已統一安裝系統與 Live USB 的 Dracut initramfs（Ubuntu 26.04 Live 映像使用 Casper）。</value>
   </data>
+  <data name="Unified GTK4 design across Control Panel, Appearance, Driver Center, Swap Control, and Snapshot Manager." xml:space="preserve">
+    <value>控制項面板、外觀、驅動程式中心、交換空間控制與快照管理員皆採用統一的 GTK4 設計。</value>
+  </data>
   <data name="Unified Secure Boot trust checks (MOK certificate, enrollment, automatic DKMS signing, and AnduinOS bootloader) plus direct fwupd firmware updates and a privacy-safe About This Computer hardware overview." xml:space="preserve">
     <value>統一的 Secure Boot 信任檢查（MOK 憑證、註冊、自動 DKMS 簽章，以及 AnduinOS 開機載入器），加上直接的 fwupd 韌體更新，以及注重隱私的「關於此電腦」硬體概覽。</value>
   </data>
   <data name="Unifying installed and Live boot tooling under Dracut improves reliability, diagnostics, and maintenance; it is not a claim that every USB stick boots faster." xml:space="preserve">
     <value>將已安裝系統與 Live 啟動工具整合於 Dracut 之下，可提升可靠性、診斷與維護能力；這並非宣稱所有 USB 隨身碟的啟動速度都會更快。</value>
+  </data>
+  <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its entire first-party build chain openly: every native package is defined declaratively across releases and AMD64/ARM64 architectures, built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
+    <value>與那些發布個別套件卻將 ISO 組裝流程保密的桌面發行版不同，AnduinOS 公開了其完整的第一方建置鏈：所有原生套件皆以宣告式方式跨版本及 AMD64/ARM64 架構定義，使用我們採用 MIT 授權的 Apkg 工具鏈進行建置，並由我們的公開 GPLv3 ISO 建置器進行組裝。第三方套件、硬體韌體、選用驅動程式，以及獨立的 Pro 網頁服務/美術資源，仍各自受其專屬條款與授權規範。</value>
   </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its first-party build chain openly: each native package is declared in an .aosproj file (target releases, AMD64/ARM64 architectures, dependencies, conflicts, services, AppStream metadata, and build checks), built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 AnduinOS-2 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
     <value>與那些發布個別套件卻將 ISO 組裝流程保持為私有的桌面發行版不同，AnduinOS 公開了其第一方建置鏈：每個原生套件都在 .aosproj 檔案中宣告（目標發行版、AMD64/ARM64 架構、相依性、衝突、服務、AppStream 中繼資料以及建置檢查），使用我們的 MIT 授權 Apkg 工具鏈進行建置，並由我們的公開 GPLv3 AnduinOS-2 ISO 建置器進行組裝。第三方套件、硬體韌體、選用驅動程式，以及獨立的 Pro 網頁服務/美術資產，仍各自受其專屬條款與授權規範。</value>
@@ -702,11 +960,23 @@
   <data name="Unprivileged planner + fixed privileged executor, read-only scan, 900+ automated tests." xml:space="preserve">
     <value>非特權規劃器 + 固定特權執行器、唯讀掃描、900 多項自動測試。</value>
   </data>
+  <data name="Upstream Ubuntu 26.04 uses Dracut on installed systems, but still relies on legacy Casper tooling for the Live USB. AnduinOS unifies both under Dracut—handling live startup, optional persistent USB storage, and boot recovery through one clean, consistent boot stack." xml:space="preserve">
+    <value>上游 Ubuntu 26.04 在已安裝系統上使用 Dracut，但仍依賴舊有的 Casper 工具來處理 Live USB。AnduinOS 將兩者統一於 Dracut 之下——透過一套乾淨且一致的啟動架構，處理 Live 啟動、選用的持久化 USB 儲存空間以及啟動恢復。</value>
+  </data>
+  <data name="Upstream shim &amp; Ubuntu kernels, guided Secure Boot, SSD-tuned LUKS2 encryption &amp; blank-screen protection." xml:space="preserve">
+    <value>上游 shim 與 Ubuntu 核心、引導式安全啟動、SSD 最佳化 LUKS2 加密與黑屏保護。</value>
+  </data>
   <data name="Upstream shim &amp; Ubuntu kernels; local MOK signs GRUB &amp; DKMS; Pro LUKS2 (in dev)." xml:space="preserve">
     <value>上游 shim 與 Ubuntu 核心；本地 MOK 簽署 GRUB 與 DKMS；Pro 版 LUKS2（開發中）。</value>
   </data>
   <data name="VM OOM stress rounds keeping GNOME Shell responsive" xml:space="preserve">
     <value>VM OOM 壓力測試輪次，保持 GNOME Shell 響應</value>
+  </data>
+  <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
+    <value>虛擬記憶體與交換空間控制</value>
+  </data>
+  <data name="Virtual Memory Control: live RAM, ZRAM, Swap, hibernation readiness, and stress testing in one native app." xml:space="preserve">
+    <value>虛擬記憶體控制：即時 RAM、ZRAM、Swap、休眠就緒狀態與壓力測試，盡在一款原生應用程式中。</value>
   </data>
   <data name="Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral." xml:space="preserve">
     <value>虛擬機器驗收測試能可靠地捕捉整合回歸問題，但無法取代對每一台實體筆記型電腦或週邊設備的測試。</value>
@@ -717,8 +987,23 @@
   <data name="Wi-Fi Regulatory Domain Docs" xml:space="preserve">
     <value>Wi-Fi 法規管轄區文件</value>
   </data>
+  <data name="Wi-Fi, gaming &amp; developer ready: offline time-zone Wi-Fi region matching for 5/6 GHz channels (adjustable anytime in Control Panel → Wireless Region), generous file-watch and memory-map limits, BBR networking, AppImage compatibility, and automatic Linux ntsync support for Wine, Proton, and Windows EXE Runner." xml:space="preserve">
+    <value>Wi-Fi、遊戲與開發者就緒：離線時區 Wi-Fi 區域匹配，適用於 5/6 GHz 頻道（可隨時在「控制面板 → 無線區域」中調整）、寬鬆的檔案監視與記憶體映射限制、BBR 網路技術、AppImage 相容性，以及針對 Wine、Proton 和 Windows EXE Runner 的自動 Linux ntsync 支援。</value>
+  </data>
   <data name="Your desktop stays smooth when builds run wild." xml:space="preserve">
     <value>當編譯任務狂飆時，您的桌面依然流暢。</value>
+  </data>
+  <data name="YubiKey Security Center &amp; Firewall" xml:space="preserve">
+    <value>YubiKey 安全中心與防火牆</value>
+  </data>
+  <data name="YubiKey Security Center Docs" xml:space="preserve">
+    <value>YubiKey 安全中心文件</value>
+  </data>
+  <data name="YubiKey Security Center: sign-in modes, administrator access, SSH keys, and Git signing in one native app." xml:space="preserve">
+    <value>YubiKey Security Center：登入模式、管理員存取、SSH 金鑰與 Git 簽章，整合於單一原生應用程式。</value>
+  </data>
+  <data name="YubiKey features require a compatible FIDO2 hardware security key; always register a backup key or keep your recovery passphrase before enabling passwordless sign-in." xml:space="preserve">
+    <value>YubiKey 功能需要相容的 FIDO2 硬體金鑰；啟用無密碼登入前，請務必註冊備用金鑰或保留您的恢復密碼。</value>
   </data>
   <data name="Zero OS Telemetry &amp; Honest Activation" xml:space="preserve">
     <value>零 OS 遙測與誠實啟用</value>
@@ -726,8 +1011,14 @@
   <data name="Zero Snap + Flatpak Ready" xml:space="preserve">
     <value>零 Snap + 支援 Flatpak</value>
   </data>
+  <data name="Zero Snap by design, Flatpak &amp; calm updates" xml:space="preserve">
+    <value>設計上零 Snap、Flatpak 與平穩更新</value>
+  </data>
   <data name="Zero Snap by design, Flatpak out of the box" xml:space="preserve">
     <value>設計上零 Snap，預裝 Flatpak</value>
+  </data>
+  <data name="Zero Snap, Flatpak &amp; Safe Updates" xml:space="preserve">
+    <value>無 Snap、Flatpak 與安全更新</value>
   </data>
   <data name="Zero built-in first-party OS telemetry; reporting packages blocked in CI; no account for free OS." xml:space="preserve">
     <value>無內建第一方 OS 遙測；CI 中封鎖報告套件；免費 OS 無需帳戶。</value>
