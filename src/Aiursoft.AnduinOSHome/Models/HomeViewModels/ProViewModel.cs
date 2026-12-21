@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.UiStack.Layout;
 
@@ -22,5 +23,5 @@ public class ProViewModel : UiStackLayoutViewModel
 
     public string BuyUrl { get; init; } = "https://licenses.anduinos.com/Buy";
 
-    public string? FormattedPreviewEndsOn => ProPreviewOptions.FormatEndsOn(PreviewEndsOn);
+    public string? FormattedPreviewEndsOn => ProPreviewOptions.FormatEndsOn(PreviewEndsOn, CultureInfo.CurrentUICulture);
 }

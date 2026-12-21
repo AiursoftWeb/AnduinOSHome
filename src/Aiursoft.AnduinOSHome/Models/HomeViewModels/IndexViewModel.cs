@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.UiStack.Layout;
 
@@ -18,5 +19,5 @@ public class IndexViewModel : UiStackLayoutViewModel
     public int PreviewDurationDays { get; init; } = 30;
     public DateOnly? PreviewEndsOn { get; init; }
 
-    public string? FormattedPreviewEndsOn => ProPreviewOptions.FormatEndsOn(PreviewEndsOn);
+    public string? FormattedPreviewEndsOn => ProPreviewOptions.FormatEndsOn(PreviewEndsOn, CultureInfo.CurrentUICulture);
 }
