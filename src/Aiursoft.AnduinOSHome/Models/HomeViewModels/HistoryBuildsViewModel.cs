@@ -60,6 +60,23 @@ public record VersionInfo(
 
     public string SupportEndLabel => SupportEndMonth ??
         EndsSupport?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "—";
+
+    public string FormatSupportEndMonth(CultureInfo culture)
+    {
+        if (EndsSupport is not { } date)
+        {
+            return SupportEndLabel;
+        }
+
+        var lang = culture.TwoLetterISOLanguageName.ToLowerInvariant();
+        return lang switch
+        {
+            "zh" or "ja" => date.ToString("yyyy年M月", culture),
+            "ko" => date.ToString("yyyy년 M월", culture),
+            "pt" or "es" => date.ToString("MMM 'de' yyyy", culture),
+            _ => date.ToString("MMM yyyy", culture)
+        };
+    }
 }
 
 public static class VersionData
