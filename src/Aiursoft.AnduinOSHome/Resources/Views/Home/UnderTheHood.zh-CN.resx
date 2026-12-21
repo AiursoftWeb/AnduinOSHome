@@ -102,6 +102,9 @@
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS 是由 AIURSOFT LIMITED（中国香港特别行政区）维护的独立开源项目，与 Canonical、Mozilla、Microsoft、NVIDIA、GNOME、Docker、Google 及文中提及的其他第三方无任何隶属、赞助或背书关系。Ubuntu、Firefox、Linux、GNOME、NVIDIA、Docker、Intel、AMD、Microsoft、Flatpak 及所有其他第三方名称与标识均归其各自权利人所有。</value>
   </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, fixed 64 MiB / 256 MiB dirty-writeback ceilings (vm.dirty_background_bytes and vm.dirty_bytes) to eliminate large-RAM USB copy stalls, smoother memory reclaim (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 for modern games and containers, AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>AnduinOS 完整保留上游 Ubuntu generic/HWE 内核，并将 /etc/default/grub.d/99-anduinos-desktop.cfg（preempt=full）与分层 /etc/sysctl.d/ 覆盖文件配对使用：60-anduinos-tweaks.conf 设置 524,288 个 inotify 限制、启用 fq 调度的 TCP BBR、TCP Fast Open、固定 64 MiB / 256 MiB 的脏回写上限（vm.dirty_background_bytes 和 vm.dirty_bytes）以消除大内存 USB 拷贝卡顿、更平滑的内存回收（vm.watermark_boost_factor=0, vm.watermark_scale_factor=125）、为现代游戏和容器设置 vm.max_map_count=2147483642、为 Electron/AppImage 提供 AppArmor 用户命名空间兼容性，以及 10 秒用户会话停止超时；同时 70-anduinos-swap.conf 保留 Zram swappiness=100，且 90-anduinos-swapcontrol.conf / 95-* 用户覆盖始终优先。</value>
+  </data>
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
     <value>AnduinOS 完整保留上游 Ubuntu generic/HWE 内核，并将 /etc/default/grub.d/99-anduinos-desktop.cfg（preempt=full）与分层 /etc/sysctl.d/ 配置配合使用：60-anduinos-tweaks.conf 设定 524,288 inotify 上限、TCP BBR 搭配 fq 调度、TCP Fast Open、更低脏页回写阈值（5%/10%）、Electron/AppImage 所需的 AppArmor 用户命名空间兼容及 10 秒用户会话停止超时；70-anduinos-swap.conf 保持 Zram swappiness=100，且 90-anduinos-swapcontrol.conf 与 95-* 用户自定义配置始终优先生效。</value>
   </data>
@@ -200,6 +203,9 @@
   </data>
   <data name="Compact ~2.4 GB ISO with instant Live USB try-before-you-install support." xml:space="preserve">
     <value>紧凑的约 2.4 GB 镜像，支持 Live USB 即时启动、先试后装。</value>
+  </data>
+  <data name="Companion non-daemon defaults in anduinos-system-tweaks match block I/O schedulers to each medium via /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (none on NVMe, mq-deadline on SATA SSD/eMMC/SD, bfq on rotational HDDs), deprioritize apt-daily, apt-daily-upgrade, dpkg-db-backup, and man-db (CPUWeight=20, IOWeight=20), auto-load mainline ntsync (/dev/ntsync) via /usr/lib/modules-load.d/anduinos-ntsync.conf on Linux 6.14+ for Wine/Proton and Windows EXE Runner, and cap persistent systemd-journald logs at SystemMaxUse=1000M in /usr/lib/systemd/journald.conf.d/20-anduinos.conf." xml:space="preserve">
+    <value>anduinos-system-tweaks 中的配套非守护进程默认设置通过 /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules 将块 I/O 调度器与每种介质相匹配（NVMe 为 none，SATA SSD/eMMC/SD 为 mq-deadline，旋转 HDD 为 bfq），降低 apt-daily、apt-daily-upgrade、dpkg-db-backup 和 man-db 的优先级（CPUWeight=20, IOWeight=20），在 Linux 6.14+ 上通过 /usr/lib/modules-load.d/anduinos-ntsync.conf 自动加载主线 ntsync (/dev/ntsync) 以支持 Wine/Proton 和 Windows EXE Runner，并在 /usr/lib/systemd/journald.conf.d/20-anduinos.conf 中将持久化 systemd-journald 日志上限设为 SystemMaxUse=1000M。</value>
   </data>
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>控制面板、外观设置、驱动中心、安全启动工具箱、Swap 控制台与快照管理器均采用统一的 GTK4 + libadwaita 原生设计。</value>
@@ -452,6 +458,9 @@
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>一键安装、更新推荐的 NVIDIA 驱动程序并修复缺失的内核模块，同时提供精选的 Intel 视频/计算加速软件包以及安全的 GRUB 覆盖重置。</value>
+  </data>
+  <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset." xml:space="preserve">
+    <value>一键安装、更新推荐的 NVIDIA 驱动并修复缺失的内核模块，同时提供精选的 Intel 视频/计算加速软件包，通过 switcheroo-control 按需启动双 GPU 独立显卡（在单 GPU 机器上自动隐藏），并支持安全的 GRUB 覆盖重置。</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>一行命令部署本地大模型（anduinos-why-ai）、原生 KVM + Docker，以及完整的真实 Linux CLI。</value>
@@ -740,6 +749,9 @@
   </data>
   <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
     <value>preempt=full、524,288 inotify 上限、TCP BBR + fq、脏页回写调优与 10 秒桌面会话关机。</value>
+  </data>
+  <data name="preempt=full, 524,288 inotify, fixed 64/256 MiB writeback, per-medium I/O schedulers, ntsync &amp; 1G journal cap." xml:space="preserve">
+    <value>preempt=full、524,288 个 inotify 监视项、固定 64/256 MiB 写回上限、按介质划分的 I/O 调度器、ntsync 及 1G 日志上限。</value>
   </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>通过 APT Pin-Priority -10 彻底封堵 snapd；系统用原生 APT，桌面应用用沙盒化 Flatpak（Flathub）。</value>

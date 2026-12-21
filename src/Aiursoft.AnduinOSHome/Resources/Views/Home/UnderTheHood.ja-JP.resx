@@ -102,6 +102,9 @@
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOSは、AIURSOFT LIMITED（香港特別行政区）が管理する独立したオープンソースプロジェクトであり、Canonical、Mozilla、Microsoft、NVIDIA、GNOME、Docker、Google、その他記載のある第三者とは提携、後援、または承認関係にはありません。Ubuntu、Firefox、Linux、GNOME、NVIDIA、Docker、Intel、AMD、Microsoft、Flatpak、およびその他のすべての第三者の名称やマークは、それぞれの所有者の商標です。</value>
   </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, fixed 64 MiB / 256 MiB dirty-writeback ceilings (vm.dirty_background_bytes and vm.dirty_bytes) to eliminate large-RAM USB copy stalls, smoother memory reclaim (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 for modern games and containers, AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>AnduinOSは、アップストリームのUbuntu generic/HWEカーネルをそのまま保持し、/etc/default/grub.d/99-anduinos-desktop.cfg（preempt=full）を、階層化された/etc/sysctl.d/ドロップインファイルと組み合わせています。60-anduinos-tweaks.confでは、524,288のinotify制限、fq配分を伴うTCP BBR、TCP Fast Open、および大容量RAM環境でのUSBコピー時の停滞を解消するための固定された64 MiB / 256 MiBのディートライティング上限（vm.dirty_background_bytesおよびvm.dirty_bytes）、よりスムーズなメモリリークレーム（vm.watermark_boost_factor=0、vm.watermark_scale_factor=125）、最新のゲームおよびコンテナ向けにvm.max_map_count=2147483642を設定し、Electron/AppImage向けのAppArmorユーザーネームスペース互換性、および10秒間のユーザーセッション停止タイムアウトを設定しています。一方、70-anduinos-swap.confではZramのswappiness=100を維持し、90-anduinos-swapcontrol.confおよび95-*のユーザーオーバーライドが常に優先されます。</value>
+  </data>
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
     <value>AnduinOS は上流 Ubuntu generic/HWE カーネルをそのまま維持しつつ、/etc/default/grub.d/99-anduinos-desktop.cfg（preempt=full）と階層型 /etc/sysctl.d/ 設定を組み合わせています。60-anduinos-tweaks.conf は 524,288 の inotify 上限、fq ペーシング付き TCP BBR、TCP Fast Open、低めのダーティライトバック比率（5%/10%）、Electron/AppImage 向けの AppArmor ユーザー名前空間互換性、10秒のユーザーセッション終了タイムアウトを設定し、70-anduinos-swap.conf が Zram の swappiness=100 を維持し、90-anduinos-swapcontrol.conf と 95-* のユーザー上書きが常に優先されます。</value>
   </data>
@@ -200,6 +203,9 @@
   </data>
   <data name="Compact ~2.4 GB ISO with instant Live USB try-before-you-install support." xml:space="preserve">
     <value>約2.4 GBのコンパクトなISOイメージ、インストール前に試せる即時Live USB対応。</value>
+  </data>
+  <data name="Companion non-daemon defaults in anduinos-system-tweaks match block I/O schedulers to each medium via /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (none on NVMe, mq-deadline on SATA SSD/eMMC/SD, bfq on rotational HDDs), deprioritize apt-daily, apt-daily-upgrade, dpkg-db-backup, and man-db (CPUWeight=20, IOWeight=20), auto-load mainline ntsync (/dev/ntsync) via /usr/lib/modules-load.d/anduinos-ntsync.conf on Linux 6.14+ for Wine/Proton and Windows EXE Runner, and cap persistent systemd-journald logs at SystemMaxUse=1000M in /usr/lib/systemd/journald.conf.d/20-anduinos.conf." xml:space="preserve">
+    <value>anduinos-system-tweaks 内の伴走型デーモン非依存デフォルト設定により、/usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules を介してブロック I/O スケジューラを各ストレージ媒体にマッチングします（NVMe は none、SATA SSD/eMMC/SD は mq-deadline、回転式 HDD は bfq）。また、apt-daily、apt-daily-upgrade、dpkg-db-backup、man-db を低優先度に設定し（CPUWeight=20, IOWeight=20）、Linux 6.14 以降では Wine/Proton および Windows EXE Runner 向けに /usr/lib/modules-load.d/anduinos-ntsync.conf を介してメインラインの ntsync (/dev/ntsync) を自動ロードし、/usr/lib/systemd/journald.conf.d/20-anduinos.conf 内で SystemMaxUse=1000M により systemd-journald の永続ログの上限を設定します。</value>
   </data>
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>コントロールパネル、外観、ドライバーセンター、セキュアブートツールキット、スワップコントロール、スナップショットマネージャー全体で共有される一貫した GTK4 + libadwaita デザイン。</value>
@@ -452,6 +458,9 @@
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>ワンクリックで推奨NVIDIAドライバのインストール、更新、および不足しているカーネルモジュールの修復を行い、厳選されたIntelビデオ/コンピュートアクセラレーションパッケージと安全なGRUBオーバーライドリセットを同時に行います。</value>
+  </data>
+  <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset." xml:space="preserve">
+    <value>ワンクリックで推奨されるNVIDIAドライバーのインストール、更新、および不足しているカーネルモジュールの修復、厳選されたIntelビデオ/コンピュートアクセラレーションパッケージ、switcheroo-controlによるオンデマンドのデュアルGPU離散型GPU起動（シングルGPUの機器では自動的に非表示）、そして安全なGRUBオーバーライドリセット。</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>ワンコマンドでローカルLLM（anduinos-why-ai）、ネイティブKVM + Docker、そして本格的なSSH/CLI Linux。</value>
@@ -740,6 +749,9 @@
   </data>
   <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
     <value>preempt=full、524,288 inotify 上限、TCP BBR + fq、ダーティライトバック調整、10秒デスクトップ終了。</value>
+  </data>
+  <data name="preempt=full, 524,288 inotify, fixed 64/256 MiB writeback, per-medium I/O schedulers, ntsync &amp; 1G journal cap." xml:space="preserve">
+    <value>preempt=full、inotify 524,288、固定 64/256 MiB ウィートバック、メディア別 I/O スケジューラ、ntsync および 1G ジャーナル上限。</value>
   </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>snapdをAPT Pin-Priority -10でブロック; システムにはネイティブAPT、アプリにはサンドボックス化されたFlatpak (Flathub)を使用。</value>

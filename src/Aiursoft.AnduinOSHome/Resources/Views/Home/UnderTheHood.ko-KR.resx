@@ -102,6 +102,9 @@
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
     <value>AnduinOS는 AIURSOFT LIMITED(홍콩 특별행정구)가 관리하는 독립적인 오픈소스 프로젝트이며, Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google 또는 기타 명시된 제3자와 제휴, 후원, 승인을 받지 않았습니다. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak 및 기타 모든 제3자 명칭과 상표는 각 소유자의 상표입니다.</value>
   </data>
+  <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, fixed 64 MiB / 256 MiB dirty-writeback ceilings (vm.dirty_background_bytes and vm.dirty_bytes) to eliminate large-RAM USB copy stalls, smoother memory reclaim (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 for modern games and containers, AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
+    <value>AnduinOS는 상류 Ubuntu generic/HWE 커널을 그대로 유지하면서 /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full)를 계층화된 /etc/sysctl.d/ 드롭인 파일과 함께 사용합니다: 60-anduinos-tweaks.conf는 524,288 inotify 한도, fq 페이싱이 적용된 TCP BBR, TCP Fast Open, 대용량 RAM 시스템에서 USB 복사 시 멈춤 현상을 제거하기 위한 고정 64 MiB / 256 MiB 더티-라이트백 상한선(vm.dirty_background_bytes 및 vm.dirty_bytes), 더 매끄러운 메모리 회수(vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), 최신 게임 및 컨테이너를 위한 vm.max_map_count=2147483642, Electron/AppImage를 위한 AppArmor 사용자 네임스페이스 호환성, 그리고 10초 사용자 세션 중지 타임아웃을 설정하며, 70-anduinos-swap.conf는 Zram swappiness=100을 유지하고 90-anduinos-swapcontrol.conf / 95-* 사용자 오버라이드가 항상 우선합니다.</value>
+  </data>
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
     <value>AnduinOS는 업스트림 Ubuntu generic/HWE 커널을 그대로 유지하면서 /etc/default/grub.d/99-anduinos-desktop.cfg(preempt=full)와 계층형 /etc/sysctl.d/ 설정을 결합합니다. 60-anduinos-tweaks.conf는 524,288 inotify 한도, fq 페이싱 기반 TCP BBR, TCP Fast Open, 낮은 더티 라이트백 비율(5%/10%), Electron/AppImage용 AppArmor 사용자 네임스페이스 호환성, 10초 사용자 세션 종료 타임아웃을 설정하며, 70-anduinos-swap.conf는 Zram swappiness=100을 유지하고 90-anduinos-swapcontrol.conf 및 95-* 사용자 재정의가 항상 우선합니다.</value>
   </data>
@@ -200,6 +203,9 @@
   </data>
   <data name="Compact ~2.4 GB ISO with instant Live USB try-before-you-install support." xml:space="preserve">
     <value>약 2.4GB의 컴팩트한 ISO와 설치 전 바로 체험할 수 있는 Live USB 지원.</value>
+  </data>
+  <data name="Companion non-daemon defaults in anduinos-system-tweaks match block I/O schedulers to each medium via /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (none on NVMe, mq-deadline on SATA SSD/eMMC/SD, bfq on rotational HDDs), deprioritize apt-daily, apt-daily-upgrade, dpkg-db-backup, and man-db (CPUWeight=20, IOWeight=20), auto-load mainline ntsync (/dev/ntsync) via /usr/lib/modules-load.d/anduinos-ntsync.conf on Linux 6.14+ for Wine/Proton and Windows EXE Runner, and cap persistent systemd-journald logs at SystemMaxUse=1000M in /usr/lib/systemd/journald.conf.d/20-anduinos.conf." xml:space="preserve">
+    <value>anduinos-system-tweaks의 보조 데몬이 아닌 기본 설정은 /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules를 통해 각 매체에 맞는 블록 I/O 스케줄러를 설정합니다(NVMe는 없음, SATA SSD/eMMC/SD는 mq-deadline, 회전식 HDD는 bfq), apt-daily, apt-daily-upgrade, dpkg-db-backup, man-db의 우선순위를 낮춥니다(CPUWeight=20, IOWeight=20), Wine/Proton 및 Windows EXE Runner를 위해 Linux 6.14+에서 /usr/lib/modules-load.d/anduinos-ntsync.conf를 통해 메인라인 ntsync(/dev/ntsync)를 자동 로드하며, /usr/lib/systemd/journald.conf.d/20-anduinos.conf에서 SystemMaxUse=1000M으로 영구적인 systemd-journald 로그를 제한합니다.</value>
   </data>
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>컨트롤 패널, 외관, 드라이버 센터, 시큐어 부트 툴킷, 스왑 제어, 스냅샷 관리자에 걸쳐 일관된 GTK4 + libadwaita 디자인을 공유합니다.</value>
@@ -452,6 +458,9 @@
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>원클릭으로 권장되는 NVIDIA 드라이버 설치, 업데이트 및 누락된 커널 모듈 수리, 그리고 큐레이션된 Intel 비디오/컴퓨트 가속 패키지 및 안전한 GRUB 오버라이드 리셋을 함께 제공합니다.</value>
+  </data>
+  <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset." xml:space="preserve">
+    <value>원클릭 권장 NVIDIA 드라이버 설치, 업데이트 및 누락된 커널 모듈 수리, 큐레이션된 Intel 비디오/컴퓨팅 가속 패키지, switcheroo-control을 통한 온디맨드 듀얼 GPU 디스크리트 실행(단일 GPU 머신에서 자동으로 숨김), 그리고 안전한 GRUB 오버라이드 재설정.</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>1-command 로컬 LLM(anduinos-why-ai), 네이티브 KVM + Docker, 그리고 실제 SSH/CLI Linux.</value>
@@ -740,6 +749,9 @@
   </data>
   <data name="preempt=full, 524,288 inotify limits, TCP BBR + fq, dirty writeback tuning &amp; 10s desktop shutdown." xml:space="preserve">
     <value>preempt=full, 524,288 inotify 한도, TCP BBR + fq, 더티 라이트백 튜닝 및 10초 데스크톱 종료.</value>
+  </data>
+  <data name="preempt=full, 524,288 inotify, fixed 64/256 MiB writeback, per-medium I/O schedulers, ntsync &amp; 1G journal cap." xml:space="preserve">
+    <value>preempt=full, 524,288 inotify, 고정 64/256 MiB writeback, 매체별 I/O 스케줄러, ntsync &amp; 1G 저널 제한</value>
   </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>APT Pin-Priority -10을 통해 snapd 차단; 시스템은 네이티브 APT, 앱은 샌드박스 Flatpak(Flathub) 사용.</value>
