@@ -30,7 +30,7 @@
                             <button type="button" class="pro-button pro-buy-btn" data-pro-buy-trigger>
                                 @Localizer["Try Pro Free"] <i data-lucide="key-round" aria-hidden="true"></i>
                             </button>
-                            <a class="pro-text-link" href="#pro-preview">@Localizer["How the preview works"] <span aria-hidden="true">↓</span></a>
+                            <a class="pro-text-link" href="@Model.BuyUrl">@Localizer["Buy permanent Pro"] <span aria-hidden="true">↗</span></a>
                         }
                         else
                         {
@@ -254,16 +254,7 @@
                                 <span class="pro-edition">AnduinOS 2 Pro</span>
                                 <span class="pro-edition-price">$29 <small>USD</small></span>
                                 <span class="pro-table-status">@Localizer["+ applicable taxes · One-time purchase"]<sup class="pro-inline-reference"><a id="pro-note-ref-1-compare" href="#pro-note-1" class="pro-note-link" aria-label="@Localizer["Notes"] 1">1</a></sup></span>
-                                @if (Model.PreviewEnabled)
-                                {
-                                    <button type="button" class="pro-compare-preview-pill pro-compare-buy-btn" data-pro-buy-trigger>
-                                        @Localizer["Buy AnduinOS 2 Pro"]
-                                    </button>
-                                }
-                                else
-                                {
-                                    <a class="pro-compare-preview-pill" href="@Model.BuyUrl">@Localizer["Buy AnduinOS 2 Pro"] <span aria-hidden="true">↗</span></a>
-                                }
+                                <a class="pro-compare-preview-pill" href="@Model.BuyUrl">@Localizer["Buy AnduinOS 2 Pro"] <span aria-hidden="true">↗</span></a>
                             </th>
                         </tr>
                     </thead>
@@ -410,6 +401,19 @@
                                 </ol>
                             </article>
                         </div>
+
+                        <div class="pro-preview-upgrade" id="pro-preview-upgrade">
+                            <div class="pro-preview-upgrade-copy">
+                                <span class="pro-path-icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>@Localizer["Love the preview? Upgrade to permanent Pro"]</h3>
+                                    <p>@Localizer["Enter a permanent code in About AnduinOS anytime — no reinstall needed. Covers up to 7 devices and includes 1 year of official support."]</p>
+                                </div>
+                            </div>
+                            <a class="pro-button pro-upgrade-btn" href="@Model.BuyUrl">
+                                @Localizer["Buy Pro ($29)"] <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -463,7 +467,7 @@
                         </button>
                     </div>
                     <h2 class="pro-modal-title" id="pro-buy-modal-title">@Localizer["AnduinOS 2 Pro is in Public Preview"]</h2>
-                    <p class="pro-modal-lead">@string.Format(@Localizer["Paid US$29 licenses open right after the preview. Try all Pro features free for {0} days right now—no account or payment required."].Value, Model.PreviewDurationDays)</p>
+                    <p class="pro-modal-lead">@string.Format(@Localizer["Try all Pro features free for {0} days right now—no account or payment required. Ready for permanent access and 1 year of official support? You can also buy a US$29 license today and upgrade anytime without reinstalling."].Value, Model.PreviewDurationDays)</p>
 
                     <div class="pro-key-vault pro-modal-vault">
                         <div class="pro-key-vault-copy">
@@ -492,7 +496,8 @@
                     }
 
                     <div class="pro-modal-actions">
-                        <a class="pro-button" href="#pro-preview" data-pro-modal-jump>@Localizer["View preview guide"] <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+                        <a class="pro-button" href="@Model.BuyUrl">@Localizer["Buy Pro ($29)"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+                        <a class="pro-ghost-button" href="#pro-preview" data-pro-modal-jump>@Localizer["View preview guide"] <i data-lucide="arrow-down" aria-hidden="true"></i></a>
                         <a class="pro-ghost-button" href="/#download-links">@Localizer["Download AnduinOS 2"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
