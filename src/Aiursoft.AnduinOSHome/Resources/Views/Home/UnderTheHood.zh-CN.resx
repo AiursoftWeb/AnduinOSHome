@@ -36,8 +36,17 @@
   <data name="25 Engineering Decisions" xml:space="preserve">
     <value>25 项工程决策</value>
   </data>
+  <data name="29 Languages" xml:space="preserve">
+    <value>29 国语言</value>
+  </data>
   <data name="30-day checksum check (50 MiB/s cap, pauses on battery), disk health &amp; backup limits." xml:space="preserve">
     <value>30 天校验自愈（限速 50 MiB/s、电池自动暂停）、S.M.A.R.T. 健康与备份边界。</value>
+  </data>
+  <data name="4 Layouts · 9 Accents" xml:space="preserve">
+    <value>4 套布局 · 9 色主题</value>
+  </data>
+  <data name="4 layouts and 9 accents synced across apps." xml:space="preserve">
+    <value>4 套布局与 9 色强调色，跨应用实时同步。</value>
   </data>
   <data name="50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control &amp; hibernation check." xml:space="preserve">
     <value>50% 内存容量的 LZ4 ZRAM + 安装时自动分配磁盘 Swap + GTK4 Swap 控制台与休眠校验。</value>
@@ -162,6 +171,9 @@
   <data name="AnduinOS ships zero preinstalled Snap packages and installs anduinos-no-snapd—enforcing APT Pin-Priority: -10 alongside Conflicts/Replaces: snapd so Snap is not pulled back in automatically during upgrades. Core system packages remain native .deb packages via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS 不预装任何 Snap 软件包，并通过 anduinos-no-snapd 设置 APT Pin-Priority: -10 以及 Conflicts/Replaces: snapd，防止系统升级时自动拉回 Snap。核心系统组件通过签名 APT 保持原生 .deb 形态，而图形桌面应用通过 Flatpak 与 Flathub 沙盒安装，具备权限控制。</value>
   </data>
+  <data name="Appearance Docs" xml:space="preserve">
+    <value>外观设置文档</value>
+  </data>
   <data name="Architecture sections" xml:space="preserve">
     <value>架构章节导航</value>
   </data>
@@ -186,6 +198,9 @@
   <data name="Automated CI checks block upstream crash-reporting, usage-statistics, Snap, and Ubuntu Pro promotional packages along with terminal ads—and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online step against licenses.anduinos.com transmitting only the device identifiers and one-way hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
     <value>CI 自动化检查会拦截上游崩溃上报、使用统计、Snap、Ubuntu Pro 推广组件及终端广告；AnduinOS 本身零内置第一方遥测、零广告标识符、零后台激活常驻服务。免费版 AnduinOS 2 无需账号、无需激活。如自愿选购开发中的可选 AnduinOS 2 Pro，仅由用户主动发起一次性在线激活（连接 licenses.anduinos.com），仅发送隐私政策中公开列明的设备标识与单向硬件指纹哈希，换取本地签名离线许可证。</value>
   </data>
+  <data name="Automated QEMU tests verify light and dark theme switching across GNOME Shell, GTK, Qt 6, and Firefox before every release." xml:space="preserve">
+    <value>每次发版都由自动化 QEMU 真机测试验证深浅色切换在 GNOME Shell、GTK、Qt 6 与 Firefox 上的真实同步效果。</value>
+  </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
     <value>自动化验收测试在 QEMU 虚拟机中直接引导真实发布版 ISO，通过 AT-SPI 无障碍接口与 QMP 驱动 GTK4 安装器完成安装、重启进入新系统桌面并验证核心工作流——全程截图与日志公开可查。</value>
   </data>
@@ -197,6 +212,12 @@
   </data>
   <data name="Automatic Wi-Fi Regulatory Domain" xml:space="preserve">
     <value>自动 Wi-Fi 监管域</value>
+  </data>
+  <data name="Automatic snapshots, file history, and space guard." xml:space="preserve">
+    <value>更新自动快照、文件历史与磁盘空间保护。</value>
+  </data>
+  <data name="Background integrity checks and drive health." xml:space="preserve">
+    <value>后台静默自愈校验与硬盘健康监控。</value>
   </data>
   <data name="Battery-safe" xml:space="preserve">
     <value>电池友好</value>
@@ -234,6 +255,9 @@
   <data name="Btrfs Default + ext4 Dual-FS" xml:space="preserve">
     <value>默认 Btrfs + 可选 ext4 双文件系统</value>
   </data>
+  <data name="Btrfs Rollback" xml:space="preserve">
+    <value>Btrfs 秒级回滚</value>
+  </data>
   <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
     <value>Btrfs 在线自愈、S.M.A.R.T. 硬盘健康与诚实边界</value>
   </data>
@@ -261,9 +285,6 @@
   <data name="Built-in device firmware updates, unified Secure Boot trust verification, and a clean hardware overview—all written to standard system files with full CLI equivalents in the docs." xml:space="preserve">
     <value>集成设备固件更新、安全启动信任体检与硬件概览；所有变更都写入标准系统配置，不绑架终端，命令行用法详见下方文档。</value>
   </data>
-  <data name="Plug-and-play game controller support for PlayStation, Nintendo Switch, and Flatpak Steam out of the box, alongside one-click installation for the optional Xbox Bluetooth controller driver." xml:space="preserve">
-    <value>开箱即用的 PlayStation、Nintendo Switch 与 Flatpak 版 Steam 游戏手柄支持，并提供可选 Xbox 蓝牙手柄增强驱动的一键安装。</value>
-  </data>
   <data name="Built-in file browser, password reset, and clean maintenance shell—available in 29 languages." xml:space="preserve">
     <value>内置文件抢救浏览、本机密码重置与安全维护终端，支持 29 种语言。</value>
   </data>
@@ -278,6 +299,9 @@
   </data>
   <data name="Clean boot separation: reuses the EFI System Partition without overwriting Windows Boot Manager or WinRE, keeping AnduinOS as your default while letting you reboot straight into Windows without tripping Secure Boot or TPM measurements." xml:space="preserve">
     <value>干净的引导隔离：复用现有 EFI 系统分区而不覆盖 Windows 引导管理器或 WinRE 恢复分区，保持 AnduinOS 为默认系统，同时可直接重启进入 Windows 且不触碰 Secure Boot 或 TPM 度量。</value>
+  </data>
+  <data name="Clear about what AnduinOS is—and isn&apos;t—built for." xml:space="preserve">
+    <value>坦诚说明系统适用范围与已知技术边界。</value>
   </data>
   <data name="Click any row for specs, boundaries &amp; source" xml:space="preserve">
     <value>点击任意条目查看原理、边界与源码</value>
@@ -396,6 +420,9 @@
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules." xml:space="preserve">
     <value>每个镜像均提供 SHA-256 校验，每个软件包均经 APT 签名验证。安全启动完整保留微软签名的 Ubuntu shim 与官方签名内核，仅通过一次向导注册本机密钥来为 AnduinOS 引导器与本地驱动模块签名。</value>
   </data>
+  <data name="Every core decision behind AnduinOS 2, in one place. Click any item to inspect." xml:space="preserve">
+    <value>一页看清 AnduinOS 2 的核心工程取舍。点击任意条目展开详情与源码。</value>
+  </data>
   <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
     <value>出厂重置与删除快照历史属于系统恢复功能，并非面向设备报废/转售的安全数据擦除。</value>
   </data>
@@ -420,6 +447,12 @@
   <data name="First-class AMD64 and ARM64 desktop builds" xml:space="preserve">
     <value>一等公民级 AMD64 与 ARM64 桌面构建</value>
   </data>
+  <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
+    <value>双架构同等一等公民支持。</value>
+  </data>
+  <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
+    <value>四套声明式桌面布局，内置任务栏尺寸、多屏任务栏开关与桌面图标控制，全面支持 29 种语言。</value>
+  </data>
   <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64." xml:space="preserve">
     <value>免费版 AnduinOS 2 在 AMD64 与 ARM64 上均开箱提供完整的安全启动与安全更新支持。</value>
   </data>
@@ -431,6 +464,9 @@
   </data>
   <data name="Full Dracut migration—including the Live USB" xml:space="preserve">
     <value>彻底完成 Dracut 迁移——连 Live USB 也不例外</value>
+  </data>
+  <data name="Full OS, installer &amp; Live Rescue" xml:space="preserve">
+    <value>系统、安装器与救援中心全覆盖</value>
   </data>
   <data name="GNOME 50 on pure Wayland (XWayland for legacy X11), HDR, color management &amp; VRR." xml:space="preserve">
     <value>纯 Wayland 架构的 GNOME 50（兼容 XWayland），原生支持 HDR、色彩管理与可变刷新率。</value>
@@ -462,6 +498,9 @@
   <data name="Graphical Driver Center with System Health Spotlight &amp; DKMS verification" xml:space="preserve">
     <value>图形化驱动中心（含系统健康聚光灯与 DKMS 验证）</value>
   </data>
+  <data name="Graphical YubiKey login and built-in firewall." xml:space="preserve">
+    <value>图形化 YubiKey 硬件密钥登录与原生防火墙。</value>
+  </data>
   <data name="Guided Btrfs (Zstd compression, separated system &amp; home) or classic ext4—your choice upfront." xml:space="preserve">
     <value>向导式 Btrfs（Zstd 压缩、系统与个人文件分离）或经典 ext4——装机时自由选择。</value>
   </data>
@@ -471,11 +510,11 @@
   <data name="Guided Install alongside Windows with BitLocker &amp; Fast Startup gates, direct UEFI handoff &amp; aligned clock." xml:space="preserve">
     <value>引导式「与 Windows 共存安装」，内置 BitLocker 与快速启动门禁、UEFI 直切引导与双系统时钟对齐。</value>
   </data>
+  <data name="Guided Secure Boot and SSD-tuned full-disk encryption." xml:space="preserve">
+    <value>向导式安全启动与面向 SSD 加速的全盘加密。</value>
+  </data>
   <data name="Guided boot diagnosis highlights missing EFI loaders or boot entries right up front with live repair output." xml:space="preserve">
     <value>一键体检直接标出缺失的 EFI 引导或启动项，并提供实时修复日志。</value>
-  </data>
-  <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system's verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
-    <value>换主板或重置 BIOS 后可一键恢复 Secure Boot 信任并补回启动项，全程不写入目标磁盘。</value>
   </data>
   <data name="Guided choice" xml:space="preserve">
     <value>引导自选</value>
@@ -510,6 +549,9 @@
   <data name="Inspect" xml:space="preserve">
     <value>查看详情</value>
   </data>
+  <data name="Install beside Windows without BitLocker surprises." xml:space="preserve">
+    <value>与 Windows 共存，不触发 BitLocker 恢复锁。</value>
+  </data>
   <data name="Installed OS + Live USB" xml:space="preserve">
     <value>已安装系统 + Live USB 全栈统一</value>
   </data>
@@ -534,6 +576,9 @@
   <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
     <value>交互式内核抢占与分层 sysctl.d 默认策略</value>
   </data>
+  <data name="Keeps your desktop smooth under heavy load." xml:space="preserve">
+    <value>重负载下优先保护前台窗口与桌面跟手度。</value>
+  </data>
   <data name="Kernel Preemption &amp; Layered Sysctl Tuning" xml:space="preserve">
     <value>内核抢占与分层 Sysctl 调优</value>
   </data>
@@ -543,11 +588,17 @@
   <data name="Legal &amp; trademark notices" xml:space="preserve">
     <value>法律与商标声明</value>
   </data>
+  <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other&apos;s light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
+    <value>Linux 桌面常见的割裂感来自 GTK 应用、Qt 应用、图标和浏览器各用各的深浅色与强调色。AnduinOS 外观设置让你一键切换四套桌面布局（经典、分离、居中、原生 GNOME）、深浅色模式与 9 种强调色，自动同步桌面外壳、GTK、Qt、图标、壁纸和 Firefox，同时所有自研应用均建立在标准原生 GTK4 与 Libadwaita 之上，简洁耐看且易于长期维护。</value>
+  </data>
   <data name="Live USB" xml:space="preserve">
     <value>Live USB</value>
   </data>
   <data name="Live USB Rescue Center" xml:space="preserve">
     <value>Live USB 救援中心</value>
+  </data>
+  <data name="Long-term Ubuntu LTS security base through 2031." xml:space="preserve">
+    <value>稳健的 Ubuntu LTS 长期维护底座（至 2031 年）。</value>
   </data>
   <data name="Low-latency kernel, stall-free USB copies, media-matched I/O, auto Wi-Fi region, ntsync &amp; 1 GB log cap." xml:space="preserve">
     <value>低延迟桌面内核、拷 U 盘不卡死、按盘匹配调度、自动 Wi-Fi 区域、ntsync 与 1 GB 日志封顶。</value>
@@ -576,6 +627,12 @@
   <data name="Memory, Drivers &amp; Local AI" xml:space="preserve">
     <value>内存、驱动与本地 AI</value>
   </data>
+  <data name="Modern Btrfs by default, or classic ext4." xml:space="preserve">
+    <value>默认现代 Btrfs，也可一键选经典 ext4。</value>
+  </data>
+  <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
+    <value>原生 GNOME 50 Wayland，支持 HDR 与可变刷新率。</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>原生 ARM64 + AMD64 双架构</value>
   </data>
@@ -597,6 +654,12 @@
   <data name="Next item" xml:space="preserve">
     <value>下一项</value>
   </data>
+  <data name="No Snap, Flathub ready, and calm offline updates." xml:space="preserve">
+    <value>彻底去除 Snap，原生 APT + Flathub 与离线重启更新。</value>
+  </data>
+  <data name="No built-in telemetry; no account needed for free OS." xml:space="preserve">
+    <value>零内置系统遥测，免费版无需登录任何账号。</value>
+  </data>
   <data name="Not an off-device backup: Btrfs snapshots and LUKS2 cannot recover data from sudden SSD hardware failure—always keep independent external or cloud backups." xml:space="preserve">
     <value>不替代异地备份：Btrfs 快照与 LUKS2 均无法应对硬盘物理损坏，请始终为重要数据维护独立外置或云端备份。</value>
   </data>
@@ -605,6 +668,9 @@
   </data>
   <data name="Offline Voice Typing &amp; Local AI" xml:space="preserve">
     <value>本地离线语音与端侧 AI</value>
+  </data>
+  <data name="Offline rollback, boot repair, and Secure Boot recovery." xml:space="preserve">
+    <value>离线回滚、引导修复与换主板 Secure Boot 恢复。</value>
   </data>
   <data name="Offline snapshot rollback, safe boot repair, encrypted disk unlock, and file rescue from any Live USB." xml:space="preserve">
     <value>任意启动 U 盘即可离线回滚系统快照、无损修复引导、解锁加密盘与抢救文件。</value>
@@ -624,14 +690,26 @@
   <data name="On-Device" xml:space="preserve">
     <value>纯本地</value>
   </data>
+  <data name="One coherent desktop across GTK, Qt, and Firefox" xml:space="preserve">
+    <value>跨越 GTK、Qt 与 Firefox 的统一桌面视觉</value>
+  </data>
   <data name="One native Driver Center for hardware &amp; system health" xml:space="preserve">
     <value>一站式原生驱动中心与硬件健康体检</value>
   </data>
   <data name="One native app for NVIDIA, Intel, dual-GPU launch, audio, printing, firmware &amp; Secure Boot health." xml:space="preserve">
     <value>一站式管理 NVIDIA/Intel 显卡、双显卡独显运行、音频、打印、固件更新与安全启动体检。</value>
   </data>
+  <data name="One native hub for GPUs, audio, firmware &amp; health." xml:space="preserve">
+    <value>一站式管理显卡、音频、固件与系统健康。</value>
+  </data>
   <data name="One unified Dracut boot pipeline for both the installed system and the Live USB." xml:space="preserve">
     <value>已安装系统与 Live 启动 U 盘统一采用 Dracut 引导，同一套机制更好维护。</value>
+  </data>
+  <data name="One-click Light/Dark and 9 accent colors synced across Shell, GTK, Qt &amp; Firefox, plus 4 desktop layouts." xml:space="preserve">
+    <value>一键深浅色与 9 色强调色实时同步到桌面、GTK、Qt 与 Firefox，内置 4 套桌面布局。</value>
+  </data>
+  <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system&apos;s verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
+    <value>换主板或重置 BIOS 后可一键恢复 Secure Boot 信任并补回启动项，全程不写入目标磁盘。</value>
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>一键安装、更新推荐的 NVIDIA 驱动程序并修复缺失的内核模块，同时提供精选的 Intel 视频/计算加速软件包以及安全的 GRUB 覆盖重置。</value>
@@ -648,8 +726,14 @@
   <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
     <value>在线自愈、硬盘健康与边界</value>
   </data>
+  <data name="Open GPLv3 code and full ISO license manifests." xml:space="preserve">
+    <value>GPLv3 开源代码与完整发版软件包许可清单。</value>
+  </data>
   <data name="Open Pipeline" xml:space="preserve">
     <value>公开构建链</value>
+  </data>
+  <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
+    <value>全开源、可复现的声明式打包与镜像构建链。</value>
   </data>
   <data name="Optional" xml:space="preserve">
     <value>按需安装</value>
@@ -687,6 +771,9 @@
   <data name="Platform &amp; Display" xml:space="preserve">
     <value>平台与显示</value>
   </data>
+  <data name="Plug-and-play game controller support for PlayStation, Nintendo Switch, and Flatpak Steam out of the box, alongside one-click installation for the optional Xbox Bluetooth controller driver." xml:space="preserve">
+    <value>开箱即用的 PlayStation、Nintendo Switch 与 Flatpak 版 Steam 游戏手柄支持，并提供可选 Xbox 蓝牙手柄增强驱动的一键安装。</value>
+  </data>
   <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
     <value>更新前自动快照与 @home 分离</value>
   </data>
@@ -701,6 +788,9 @@
   </data>
   <data name="Privacy Policy" xml:space="preserve">
     <value>隐私政策</value>
+  </data>
+  <data name="Private offline dictation and optional local AI." xml:space="preserve">
+    <value>内置离线语音输入与可选本地大模型，不上云。</value>
   </data>
   <data name="Private voice dictation &amp; optional local AI—100% on your PC" xml:space="preserve">
     <value>私密离线语音听写与可选本地 AI——全程跑在你自己电脑上</value>
@@ -741,6 +831,9 @@
   <data name="Read-only hardware check before you confirm, clean privilege separation, 900+ automated tests." xml:space="preserve">
     <value>最终确认前绝不动硬盘，严格权限隔离，900+ 自动化测试护航。</value>
   </data>
+  <data name="Read-only scan before writing a single byte." xml:space="preserve">
+    <value>写入前全程只读体检，所见即所得。</value>
+  </data>
   <data name="Read-only single-file rescue: right-click any file or folder in Files (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier versions with no reboot." xml:space="preserve">
     <value>免重启单文件找回：在文件管理器中右键任意文件或文件夹选择“查看文件历史…”，或打开磁盘快照管理器，即可只读浏览并还原早期版本。</value>
   </data>
@@ -752,6 +845,12 @@
   </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via real UI clicks, with public reports." xml:space="preserve">
     <value>在 QEMU 中启动真实 AMD64/ARM64 镜像、模拟真实界面点击完成安装，并公开测试报告。</value>
+  </data>
+  <data name="Real ISOs tested via UI clicks on every release." xml:space="preserve">
+    <value>真实镜像在虚拟机内模拟点击完成端到端验收。</value>
+  </data>
+  <data name="Reboot snapshots &amp; Live USB Rescue" xml:space="preserve">
+    <value>重启快照回滚与 Live U 盘离线抢救</value>
   </data>
   <data name="Refund Policy" xml:space="preserve">
     <value>退款政策</value>
@@ -767,6 +866,9 @@
   </data>
   <data name="Resource reservation keeps the desktop responsive longer under heavy load, but does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>资源保护能让桌面在高负载下更持久地保持跟手，但不会凭空增加物理内存，也无法阻止极端工作负载触及内存上限。</value>
+  </data>
+  <data name="Restore a clean OS on reboot—keep your files." xml:space="preserve">
+    <value>无需 U 盘重启恢复纯净系统，保留个人文件。</value>
   </data>
   <data name="Retention &amp; 40 GiB Floor" xml:space="preserve">
     <value>保留策略与 40 GiB 下限</value>
@@ -819,6 +921,9 @@
   <data name="Setting up a hardware security key on Linux often breaks your desktop keyring or requires hand-editing auth files. AnduinOS preinstalls YubiKey Security Center alongside a native GTK4 Firewall—making FIDO2 sign-in, administrator approval, SSH keys, Git commit signing, and network protection straightforward out of the box." xml:space="preserve">
     <value>在 Linux 上配置硬件安全密钥往往容易导致桌面密钥环无法自动解锁，或者得手动改一堆认证配置。AnduinOS 预装了 YubiKey 安全中心与原生 GTK4 防火墙，让 FIDO2 登录、管理员授权、SSH 密钥、Git 提交签名以及网络防护开箱即用。</value>
   </data>
+  <data name="Smart ZRAM + disk swap with visual controls." xml:space="preserve">
+    <value>自动配置 ZRAM 与磁盘交换，带图形化控制台。</value>
+  </data>
   <data name="Smart retention &amp; 40 GiB floor: independent System and Home schedules organize history into recent, daily, weekly, monthly, and yearly buckets—automatically pausing scheduled snapshots below 40 GiB free space (configurable) while never blocking manual, pre-update, or pinned New OS baselines." xml:space="preserve">
     <value>智能分桶与 40 GiB 空间保护：系统与个人文件可独立定时，按近期/每日/每周/每月/每年自动整理历史；可用空间低于 40 GiB（可调）时自动暂停定时快照，但绝不阻断手动快照、更新前快照或已固定的“全新系统”基线。</value>
   </data>
@@ -861,6 +966,9 @@
   <data name="Strict zero-lock-in packaging: anduinos-network-tweaks is a standalone package (recommended, not hard-required), so advanced users can inspect /etc/iw-regdomain directly or remove it cleanly via sudo apt remove anduinos-network-tweaks." xml:space="preserve">
     <value>严格的零锁定封装：anduinos-network-tweaks 是一个独立软件包（推荐安装，但非强制依赖），因此高级用户可以直接检查 /etc/iw-regdomain，或通过 sudo apt remove anduinos-network-tweaks 干净地将其移除。</value>
   </data>
+  <data name="Synced across GTK, Qt &amp; Firefox" xml:space="preserve">
+    <value>跨 GTK、Qt 与 Firefox 统一同步</value>
+  </data>
   <data name="System &amp; File Snapshots" xml:space="preserve">
     <value>系统与个人文件快照</value>
   </data>
@@ -885,6 +993,9 @@
   <data name="There is no legacy Xorg desktop session to switch back to, so niche Xorg-only utilities may not be supported. HDR and VRR availability also depends on compatible monitors, graphics drivers, and applications." xml:space="preserve">
     <value>系统不提供可切回的传统 Xorg 桌面会话，极少数强依赖原生 Xorg 的冷门工具可能不受支持。HDR 与 VRR 的实际可用性同样取决于显示器、显卡驱动与应用程序支持。</value>
   </data>
+  <data name="Third-party apps that bundle custom toolkits or ignore standard desktop color-scheme portals may not follow system theme or accent changes automatically." xml:space="preserve">
+    <value>部分自研界面库或忽略标准系统深浅色接口的第三方应用，可能不会自动跟随系统主题或强调色切换。</value>
+  </data>
   <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub." xml:space="preserve">
     <value>这是一项明确的默认软件分发策略，并非声称所有软件均已上架 Flathub。</value>
   </data>
@@ -906,6 +1017,9 @@
   <data name="Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port." xml:space="preserve">
     <value>第一时间获得 Ubuntu 上游安全补丁与广泛的软硬件兼容性，无需苦等定制内核移植。</value>
   </data>
+  <data name="Tuned for smooth USB copies, NVMe, Wi-Fi &amp; gaming." xml:space="preserve">
+    <value>告别 U 盘卡 99%，自动匹配硬盘、Wi-Fi 与游戏优化。</value>
+  </data>
   <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu&apos;s kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
     <value>Ubuntu 26.04 LTS 底座：我们主动继承 Ubuntu 的内核、核心库与安全更新，不另行维护 50,000 个独立软件包仓库。</value>
   </data>
@@ -917,6 +1031,12 @@
   </data>
   <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO. Click any item to inspect." xml:space="preserve">
     <value>基于 Ubuntu 26.04 LTS、Linux 7.0 与 GNOME 50——原生支持 AMD64 与 ARM64、纯 Wayland（含 HDR 与 VRR）、100% Dracut、声明式 GTK4 安装器、Btrfs 可逆回滚且彻底不含 Snap，全部浓缩在约 2.4 GB 镜像中。点击任意条目查看详情。</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO." xml:space="preserve">
+    <value>基于 Ubuntu 26.04 LTS、Linux 7.0 与 GNOME 50 —— 原生支持 AMD64 与 ARM64、纯 Wayland（HDR 与 VRR）、跨 GTK/Qt/Firefox 统一外观、声明式 GTK4 安装器、Btrfs 回滚与零 Snap，完整镜像约 2.4 GB。</value>
+  </data>
+  <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes, native GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO. Click any item to inspect." xml:space="preserve">
+    <value>基于 Ubuntu 26.04 LTS、Linux 7.0 与 GNOME 50 —— 原生支持 AMD64 与 ARM64、纯 Wayland（支持 HDR 与 VRR）、跨 GTK/Qt/Firefox 统一外观、原生 GTK4 安装器、Btrfs 系统回滚、零 Snap，完整镜像仅约 2.4 GB。点击任意条目查看详情。</value>
   </data>
   <data name="Ubuntu LTS base, Wayland-only, local MOK trade-off, ARM64 firmware variance, not a backup." xml:space="preserve">
     <value>Ubuntu LTS 底座、纯 Wayland、本机 MOK 权衡、ARM64 固件差异、不替代异地备份。</value>
@@ -933,8 +1053,14 @@
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
     <value>深入解析 AnduinOS 2 底层架构：原生 AMD64 与 ARM64、纯 Wayland（HDR 与 VRR）、100% Dracut（已安装与 Live）、声明式 GTK4 安装器、Btrfs 回滚与文件历史、uresourced 与 Swap 控制台、图形化驱动中心、零预装 Snap + Flatpak、Apkg 声明式构建、安全启动、零第一方系统遥测、获 Mozilla 书面商标许可的未修改 Firefox .deb 与公开 OSS.md 清单。</value>
   </data>
+  <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
+    <value>AnduinOS 2 底层技术透明揭秘：原生 AMD64 与 ARM64 双架构、纯 Wayland（HDR 与 VRR）、跨 GTK/Qt/Firefox 统一外观与四套桌面布局、声明式 GTK4 安装器、BitLocker 友好的 Windows 双系统、Btrfs 快照回滚与文件历史、uresourced 与虚拟内存控制、图形化驱动中心、离线语音听写、零预装 Snap + Flatpak、Apkg 声明式构建、Secure Boot、YubiKey 安全中心、零第一方系统遥测、获 Mozilla 书面授权的原生 Firefox .deb 以及公开的 OSS.md 开源清单。</value>
+  </data>
   <data name="Under the hood." xml:space="preserve">
     <value>底层架构。</value>
+  </data>
+  <data name="Unified Appearance, Layouts &amp; Theme Sync" xml:space="preserve">
+    <value>统一外观、四套布局与跨应用主题同步</value>
   </data>
   <data name="Unified Dracut initramfs across installed OS &amp; Live USB (Ubuntu 26.04 Live images use Casper)." xml:space="preserve">
     <value>已安装系统与 Live USB 全面统一至 Dracut（Ubuntu 26.04 Live 镜像使用 Casper）。</value>
@@ -959,6 +1085,9 @@
   </data>
   <data name="Unmodified Mozilla .deb binaries with written Mozilla legal permission—no Snap wrapper." xml:space="preserve">
     <value>获 Mozilla 法务书面许可分发未修改上游 .deb 二进制包——拒绝 Snap 套壳。</value>
+  </data>
+  <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
+    <value>获 Mozilla 书面许可的未修改原生 .deb 版本。</value>
   </data>
   <data name="Unprivileged GTK4/Libadwaita Glass Card v1.3 interface delegating every disk probe and write to fixed Polkit helpers that re-verify block-device identity before mutating." xml:space="preserve">
     <value>非特权 GTK4/Libadwaita 玻璃卡片 v1.3 界面，将所有磁盘探测和写入操作委托给固定的 Polkit 辅助程序，这些辅助程序在修改前会重新验证块设备身份。</value>
@@ -1052,136 +1181,6 @@
   </data>
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>通过 APT Pin-Priority -10 彻底封堵 snapd；系统用原生 APT，桌面应用用沙盒化 Flatpak（Flathub）。</value>
-  </data>
-  <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes, native GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO. Click any item to inspect." xml:space="preserve">
-    <value>基于 Ubuntu 26.04 LTS、Linux 7.0 与 GNOME 50 —— 原生支持 AMD64 与 ARM64、纯 Wayland（支持 HDR 与 VRR）、跨 GTK/Qt/Firefox 统一外观、原生 GTK4 安装器、Btrfs 系统回滚、零 Snap，完整镜像仅约 2.4 GB。点击任意条目查看详情。</value>
-  </data>
-  <data name="4 Layouts · 9 Accents" xml:space="preserve">
-    <value>4 套布局 · 9 色主题</value>
-  </data>
-  <data name="Synced across GTK, Qt &amp; Firefox" xml:space="preserve">
-    <value>跨 GTK、Qt 与 Firefox 统一同步</value>
-  </data>
-  <data name="29 Languages" xml:space="preserve">
-    <value>29 国语言</value>
-  </data>
-  <data name="Full OS, installer &amp; Live Rescue" xml:space="preserve">
-    <value>系统、安装器与救援中心全覆盖</value>
-  </data>
-  <data name="Btrfs Rollback" xml:space="preserve">
-    <value>Btrfs 秒级回滚</value>
-  </data>
-  <data name="Reboot snapshots &amp; Live USB Rescue" xml:space="preserve">
-    <value>重启快照回滚与 Live U 盘离线抢救</value>
-  </data>
-  <data name="Unified Appearance, Layouts &amp; Theme Sync" xml:space="preserve">
-    <value>统一外观、四套布局与跨应用主题同步</value>
-  </data>
-  <data name="One-click Light/Dark and 9 accent colors synced across Shell, GTK, Qt &amp; Firefox, plus 4 desktop layouts." xml:space="preserve">
-    <value>一键深浅色与 9 色强调色实时同步到桌面、GTK、Qt 与 Firefox，内置 4 套桌面布局。</value>
-  </data>
-  <data name="One coherent desktop across GTK, Qt, and Firefox" xml:space="preserve">
-    <value>跨越 GTK、Qt 与 Firefox 的统一桌面视觉</value>
-  </data>
-  <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other&apos;s light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
-    <value>Linux 桌面常见的割裂感来自 GTK 应用、Qt 应用、图标和浏览器各用各的深浅色与强调色。AnduinOS 外观设置让你一键切换四套桌面布局（经典、分离、居中、原生 GNOME）、深浅色模式与 9 种强调色，自动同步桌面外壳、GTK、Qt、图标、壁纸和 Firefox，同时所有自研应用均建立在标准原生 GTK4 与 Libadwaita 之上，简洁耐看且易于长期维护。</value>
-  </data>
-  <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
-    <value>四套声明式桌面布局，内置任务栏尺寸、多屏任务栏开关与桌面图标控制，全面支持 29 种语言。</value>
-  </data>
-  <data name="Automated QEMU tests verify light and dark theme switching across GNOME Shell, GTK, Qt 6, and Firefox before every release." xml:space="preserve">
-    <value>每次发版都由自动化 QEMU 真机测试验证深浅色切换在 GNOME Shell、GTK、Qt 6 与 Firefox 上的真实同步效果。</value>
-  </data>
-  <data name="Third-party apps that bundle custom toolkits or ignore standard desktop color-scheme portals may not follow system theme or accent changes automatically." xml:space="preserve">
-    <value>部分自研界面库或忽略标准系统深浅色接口的第三方应用，可能不会自动跟随系统主题或强调色切换。</value>
-  </data>
-  <data name="Appearance Docs" xml:space="preserve">
-    <value>外观设置文档</value>
-  </data>
-  <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>AnduinOS 2 底层技术透明揭秘：原生 AMD64 与 ARM64 双架构、纯 Wayland（HDR 与 VRR）、跨 GTK/Qt/Firefox 统一外观与四套桌面布局、声明式 GTK4 安装器、BitLocker 友好的 Windows 双系统、Btrfs 快照回滚与文件历史、uresourced 与虚拟内存控制、图形化驱动中心、离线语音听写、零预装 Snap + Flatpak、Apkg 声明式构建、Secure Boot、YubiKey 安全中心、零第一方系统遥测、获 Mozilla 书面授权的原生 Firefox .deb 以及公开的 OSS.md 开源清单。</value>
-  </data>
-  <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO." xml:space="preserve">
-    <value>基于 Ubuntu 26.04 LTS、Linux 7.0 与 GNOME 50 —— 原生支持 AMD64 与 ARM64、纯 Wayland（HDR 与 VRR）、跨 GTK/Qt/Firefox 统一外观、声明式 GTK4 安装器、Btrfs 回滚与零 Snap，完整镜像约 2.4 GB。</value>
-  </data>
-
-  <data name="Every core decision behind AnduinOS 2, in one place. Click any item to inspect." xml:space="preserve">
-    <value>一页看清 AnduinOS 2 的核心工程取舍。点击任意条目展开详情与源码。</value>
-  </data>
-  <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
-    <value>双架构同等一等公民支持。</value>
-  </data>
-  <data name="Long-term Ubuntu LTS security base through 2031." xml:space="preserve">
-    <value>稳健的 Ubuntu LTS 长期维护底座（至 2031 年）。</value>
-  </data>
-  <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
-    <value>原生 GNOME 50 Wayland，支持 HDR 与可变刷新率。</value>
-  </data>
-  <data name="4 layouts and 9 accents synced across apps." xml:space="preserve">
-    <value>4 套布局与 9 色强调色，跨应用实时同步。</value>
-  </data>
-  <data name="Read-only scan before writing a single byte." xml:space="preserve">
-    <value>写入前全程只读体检，所见即所得。</value>
-  </data>
-  <data name="Modern Btrfs by default, or classic ext4." xml:space="preserve">
-    <value>默认现代 Btrfs，也可一键选经典 ext4。</value>
-  </data>
-  <data name="Install beside Windows without BitLocker surprises." xml:space="preserve">
-    <value>与 Windows 共存，不触发 BitLocker 恢复锁。</value>
-  </data>
-  <data name="Automatic snapshots, file history, and space guard." xml:space="preserve">
-    <value>更新自动快照、文件历史与磁盘空间保护。</value>
-  </data>
-  <data name="Background integrity checks and drive health." xml:space="preserve">
-    <value>后台静默自愈校验与硬盘健康监控。</value>
-  </data>
-  <data name="Restore a clean OS on reboot—keep your files." xml:space="preserve">
-    <value>无需 U 盘重启恢复纯净系统，保留个人文件。</value>
-  </data>
-  <data name="Offline rollback, boot repair, and Secure Boot recovery." xml:space="preserve">
-    <value>离线回滚、引导修复与换主板 Secure Boot 恢复。</value>
-  </data>
-  <data name="Keeps your desktop smooth under heavy load." xml:space="preserve">
-    <value>重负载下优先保护前台窗口与桌面跟手度。</value>
-  </data>
-  <data name="Smart ZRAM + disk swap with visual controls." xml:space="preserve">
-    <value>自动配置 ZRAM 与磁盘交换，带图形化控制台。</value>
-  </data>
-  <data name="Tuned for smooth USB copies, NVMe, Wi-Fi &amp; gaming." xml:space="preserve">
-    <value>告别 U 盘卡 99%，自动匹配硬盘、Wi-Fi 与游戏优化。</value>
-  </data>
-  <data name="One native hub for GPUs, audio, firmware &amp; health." xml:space="preserve">
-    <value>一站式管理显卡、音频、固件与系统健康。</value>
-  </data>
-  <data name="Private offline dictation and optional local AI." xml:space="preserve">
-    <value>内置离线语音输入与可选本地大模型，不上云。</value>
-  </data>
-  <data name="No Snap, Flathub ready, and calm offline updates." xml:space="preserve">
-    <value>彻底去除 Snap，原生 APT + Flathub 与离线重启更新。</value>
-  </data>
-  <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
-    <value>全开源、可复现的声明式打包与镜像构建链。</value>
-  </data>
-  <data name="Real ISOs tested via UI clicks on every release." xml:space="preserve">
-    <value>真实镜像在虚拟机内模拟点击完成端到端验收。</value>
-  </data>
-  <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
-    <value>获 Mozilla 书面许可的未修改原生 .deb 版本。</value>
-  </data>
-  <data name="Guided Secure Boot and SSD-tuned full-disk encryption." xml:space="preserve">
-    <value>向导式安全启动与面向 SSD 加速的全盘加密。</value>
-  </data>
-  <data name="Graphical YubiKey login and built-in firewall." xml:space="preserve">
-    <value>图形化 YubiKey 硬件密钥登录与原生防火墙。</value>
-  </data>
-  <data name="No built-in telemetry; no account needed for free OS." xml:space="preserve">
-    <value>零内置系统遥测，免费版无需登录任何账号。</value>
-  </data>
-  <data name="Open GPLv3 code and full ISO license manifests." xml:space="preserve">
-    <value>GPLv3 开源代码与完整发版软件包许可清单。</value>
-  </data>
-  <data name="Clear about what AnduinOS is—and isn&apos;t—built for." xml:space="preserve">
-    <value>坦诚说明系统适用范围与已知技术边界。</value>
   </data>
 
 </root>
