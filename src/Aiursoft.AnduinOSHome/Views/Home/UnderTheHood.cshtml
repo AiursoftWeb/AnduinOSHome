@@ -46,7 +46,7 @@
 
             <div class="sc-gallery" data-showcase-reveal>
                 <button type="button" class="sc-shot-btn" data-detail-id="installer">
-                    <img src="~/images/showcase/installer-welcome.png" width="1280" height="800" fetchpriority="high"
+                    <img src="~/images/showcase/installer-welcome.png" asp-append-version="true" width="1280" height="800" fetchpriority="high"
                          alt="@Localizer["AnduinOS GTK4 native installer welcome screen"]">
                     <div class="sc-shot-meta">
                         <strong>@Localizer["Declarative GTK4 Installer"]</strong>
@@ -54,7 +54,7 @@
                     </div>
                 </button>
                 <button type="button" class="sc-shot-btn" data-detail-id="dual-fs">
-                    <img src="~/images/showcase/installer-storage.png" width="1280" height="800" loading="lazy"
+                    <img src="~/images/showcase/installer-storage.png" asp-append-version="true" width="1280" height="800" loading="lazy"
                          alt="@Localizer["AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen"]">
                     <div class="sc-shot-meta">
                         <strong>@Localizer["Btrfs & Dual-FS Storage"]</strong>
@@ -186,7 +186,7 @@
 
                 <div class="sc-group-gallery">
                     <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="btrfs-rollback">
-                        <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy"
+                        <img src="~/images/showcase/snapshots-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy"
                              alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
                         <div class="sc-shot-meta">
                             <strong>@Localizer["System & File Snapshots"]</strong>
@@ -194,7 +194,7 @@
                         </div>
                     </button>
                     <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="btrfs-rollback">
-                        <img src="~/images/showcase/snapshots-scheduled.png" width="1280" height="720" loading="lazy"
+                        <img src="~/images/showcase/snapshots-scheduled.png" asp-append-version="true" width="1280" height="720" loading="lazy"
                              alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
                         <div class="sc-shot-meta">
                             <strong>@Localizer["Scheduled Retention & 40 GiB Guard"]</strong>
@@ -215,7 +215,7 @@
                     <h2 class="sc-drawer-title">@Localizer["A ground-up GTK4 native installer."]</h2>
                     <p class="sc-drawer-lead">@Localizer["AnduinOS 2 replaces generic wrappers with a native GTK4 installer built from the ground up. It inspects your hardware read-only, builds a clear installation plan, and runs all disk writes through a strict, separate privileged step—never touching your drives until your final confirmation."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/installer-welcome.png" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS GTK4 native installer welcome screen"]">
+                        <img src="~/images/showcase/installer-welcome.png" asp-append-version="true" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS GTK4 native installer welcome screen"]">
                         <figcaption>@Localizer["Native GTK4 + libadwaita installer with clean hardware checks and explicit confirmation."]</figcaption>
                     </figure>
                     <ul class="sc-drawer-list">
@@ -240,7 +240,7 @@
                     <h2 class="sc-drawer-title">@Localizer["Btrfs by default, ext4 as a first-class option"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Guided installation defaults to Btrfs with Zstd transparent compression and separate subvolumes for your system and personal files. Virtual machine images and temporary scratch space automatically bypass copy-on-write to stay fast under heavy random writes. Prefer classic simplicity? Pick ext4 right in the guided installer or manual partitioning."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/installer-storage.png" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen"]">
+                        <img src="~/images/showcase/installer-storage.png" asp-append-version="true" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen"]">
                         <figcaption>@Localizer["Guided storage setup with clear Btrfs/ext4 selection and zero surprise writes."]</figcaption>
                     </figure>
                     <div class="sc-drawer-boundary">
@@ -289,7 +289,7 @@
                     <h2 class="sc-drawer-title">@Localizer["Roll back updates on reboot, rescue files & guard disk space"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/snapshots-overview.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
+                        <img src="~/images/showcase/snapshots-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
                         <figcaption>@Localizer["Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side."]</figcaption>
                     </figure>
                     <ul class="sc-drawer-list">
@@ -397,7 +397,7 @@
 
                 <div class="sc-group-gallery">
                     <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="drivers">
-                        <img src="~/images/showcase/driver-center-overview.png" width="1280" height="720" loading="lazy"
+                        <img src="~/images/showcase/driver-center-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy"
                              alt="@Localizer["AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status"]">
                         <div class="sc-shot-meta">
                             <strong>@Localizer["Graphical Driver Center"]</strong>
@@ -405,7 +405,7 @@
                         </div>
                     </button>
                     <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="swap">
-                        <img src="~/images/showcase/swap-control-overview.png" width="1280" height="720" loading="lazy"
+                        <img src="~/images/showcase/swap-control-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy"
                              alt="@Localizer["AnduinOS Virtual Memory Control dashboard showing RAM, ZRAM, and Swap overview"]">
                         <div class="sc-shot-meta">
                             <strong>@Localizer["Virtual Memory & Swap Control"]</strong>
@@ -461,7 +461,7 @@
                     <h2 class="sc-drawer-title">@Localizer["Tiered memory compression, auto-sized Swap & GUI diagnostics"]</h2>
                     <p class="sc-drawer-lead">@Localizer["AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation readiness."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/swap-control-overview.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Virtual Memory Control dashboard showing RAM, ZRAM, and Swap overview"]">
+                        <img src="~/images/showcase/swap-control-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Virtual Memory Control dashboard showing RAM, ZRAM, and Swap overview"]">
                         <figcaption>@Localizer["Virtual Memory Control: live RAM, ZRAM, Swap, hibernation readiness, and stress testing in one native app."]</figcaption>
                     </figure>
                     <div class="sc-drawer-boundary">
@@ -514,7 +514,7 @@
                     <h2 class="sc-drawer-title">@Localizer["One native Driver Center for hardware & system health"]</h2>
                     <p class="sc-drawer-lead">@Localizer["AnduinOS replaces scattered legacy tools with a single native GTK4 Driver Center. It surfaces actionable hardware issues across graphics, audio, printing, controllers, device firmware, and Secure Boot—so you can fix them in one click without hunting through terminal commands."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/driver-center-overview.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status"]">
+                        <img src="~/images/showcase/driver-center-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status"]">
                         <figcaption>@Localizer["AnduinOS Driver Center: graphics drivers, audio, printing, controllers, Secure Boot trust, and device firmware in one glance."]</figcaption>
                     </figure>
                     <ul class="sc-drawer-list">
@@ -695,7 +695,7 @@
                     <h2 class="sc-drawer-title">@Localizer["Hardware-key desktop security & firewall without terminal guesswork"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Setting up a hardware security key on Linux often breaks your desktop keyring or requires hand-editing auth files. AnduinOS preinstalls YubiKey Security Center alongside a native GTK4 Firewall—making FIDO2 sign-in, administrator approval, SSH keys, Git commit signing, and network protection straightforward out of the box."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/yubikey-security-center.png" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS YubiKey Security Center showing sign-in, sudo, SSH keys, and Git commit signing status"]">
+                        <img src="~/images/showcase/yubikey-security-center.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS YubiKey Security Center showing sign-in, sudo, SSH keys, and Git commit signing status"]">
                         <figcaption>@Localizer["YubiKey Security Center: sign-in modes, administrator access, SSH keys, and Git signing in one native app."]</figcaption>
                     </figure>
                     <ul class="sc-drawer-list">
