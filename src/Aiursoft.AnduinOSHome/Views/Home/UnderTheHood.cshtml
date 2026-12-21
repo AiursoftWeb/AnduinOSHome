@@ -14,7 +14,7 @@
                 <span>@Localizer["Zero shortcuts."]</span>
             </h1>
             <p class="sc-hero-lead">
-                @Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO. Click any item to inspect."]
+                @Localizer["Every core decision behind AnduinOS 2, in one place. Click any item to inspect."]
             </p>
 
             <nav class="sc-jump-nav" aria-label="@Localizer["Architecture sections"]">
@@ -31,16 +31,16 @@
                     <span>@Localizer["Native UEFI ISOs (~2.4 GB)"]</span>
                 </div>
                 <div class="sc-stat-cell">
-                    <strong>@Localizer["100% Dracut"]</strong>
-                    <span>@Localizer["Installed OS + Live USB"]</span>
+                    <strong>@Localizer["4 Layouts · 9 Accents"]</strong>
+                    <span>@Localizer["Synced across GTK, Qt & Firefox"]</span>
                 </div>
                 <div class="sc-stat-cell">
-                    <strong>900+</strong>
-                    <span>@Localizer["Declarative installer tests"]</span>
+                    <strong>@Localizer["29 Languages"]</strong>
+                    <span>@Localizer["Full OS, installer & Live Rescue"]</span>
                 </div>
                 <div class="sc-stat-cell">
-                    <strong>0</strong>
-                    <span>@Localizer["Preinstalled Snap or first-party OS telemetry"]</span>
+                    <strong>@Localizer["Btrfs Rollback"]</strong>
+                    <span>@Localizer["Reboot snapshots & Live USB Rescue"]</span>
                 </div>
             </div>
 
@@ -81,7 +81,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="arm64" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Native ARM64 + AMD64"]</span>
-                    <span class="sc-row-brief">@Localizer["First-class AMD64 & ARM64 UEFI ISOs (~2.4 GB), signed boot chain & automated tests."]</span>
+                    <span class="sc-row-brief">@Localizer["First-class UEFI ISOs for both architectures."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag sc-scope-tag--pro">@Localizer["Dual-Arch"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -112,7 +112,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="lts-base" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Ubuntu 26.04 LTS · Linux 7.0"]</span>
-                    <span class="sc-row-brief">@Localizer["Familiar desktop UX tracking Ubuntu 26.04 LTS & Linux 7.0 maintenance through April 2031."]</span>
+                    <span class="sc-row-brief">@Localizer["Long-term Ubuntu LTS security base through 2031."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -136,7 +136,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="wayland-hdr" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["All-in Wayland, HDR & VRR"]</span>
-                    <span class="sc-row-brief">@Localizer["GNOME 50 on pure Wayland (XWayland for legacy X11), HDR, color management & VRR."]</span>
+                    <span class="sc-row-brief">@Localizer["Modern GNOME 50 graphics with HDR and VRR."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -155,24 +155,29 @@
                     </div>
                 </div>
 
-                <button type="button" class="sc-ledger-row" data-detail-id="dracut" aria-expanded="false">
-                    <span class="sc-row-title">@Localizer["100% Dracut (Installed + Live)"]</span>
-                    <span class="sc-row-brief">@Localizer["One unified Dracut boot pipeline for both the installed system and the Live USB."]</span>
+                <button type="button" class="sc-ledger-row" data-detail-id="appearance" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Unified Appearance, Layouts & Theme Sync"]</span>
+                    <span class="sc-row-brief">@Localizer["4 layouts and 9 accents synced across apps."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
                     </span>
                 </button>
-                <div class="sc-drawer-payload" data-payload-id="dracut" data-category="@Localizer["Platform & Display"]" data-scope="@Localizer["On by default"]" hidden>
-                    <h2 class="sc-drawer-title">@Localizer["Full Dracut migration—including the Live USB"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["Upstream Ubuntu 26.04 uses Dracut on installed systems, but still relies on legacy Casper tooling for the Live USB. AnduinOS unifies both under Dracut—handling live startup, optional persistent USB storage, and boot recovery through one clean, consistent boot stack."]</p>
+                <div class="sc-drawer-payload" data-payload-id="appearance" data-category="@Localizer["Platform & Display"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["One coherent desktop across GTK, Qt, and Firefox"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other's light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages."]</li>
+                        <li>@Localizer["Automated QEMU tests verify light and dark theme switching across GNOME Shell, GTK, Qt 6, and Firefox before every release."]</li>
+                    </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
-                        @Localizer["Unifying installed and Live boot tooling under Dracut improves reliability, diagnostics, and maintenance; it is not a claim that every USB stick boots faster."]
+                        @Localizer["Third-party apps that bundle custom toolkits or ignore standard desktop color-scheme portals may not follow system theme or accent changes automatically."]
                     </div>
                     <div class="sc-drawer-sources">
-                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-live-layers" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-live-layers</a>
-                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-dracut-migration" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-dracut-migration</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-appearance" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-appearance</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-theme-sync" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-theme-sync</a>
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Applications/System/AnduinOS-Appearance/AnduinOS-Appearance.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["Appearance Docs"]</a>
                     </div>
                 </div>
             </section>
@@ -205,7 +210,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="installer" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Declarative GTK4 Installer"]</span>
-                    <span class="sc-row-brief">@Localizer["Read-only hardware check before you confirm, clean privilege separation, 900+ automated tests."]</span>
+                    <span class="sc-row-brief">@Localizer["Read-only scan before writing a single byte."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -230,7 +235,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="dual-fs" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Btrfs Default + ext4 Dual-FS"]</span>
-                    <span class="sc-row-brief">@Localizer["Guided Btrfs (Zstd compression, separated system & home) or classic ext4—your choice upfront."]</span>
+                    <span class="sc-row-brief">@Localizer["Modern Btrfs by default, or classic ext4."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Guided choice"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -254,7 +259,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="windows-dual-boot" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["BitLocker-Safe Windows Dual-Boot"]</span>
-                    <span class="sc-row-brief">@Localizer["Guided Install alongside Windows with BitLocker & Fast Startup gates, direct UEFI handoff & aligned clock."]</span>
+                    <span class="sc-row-brief">@Localizer["Install beside Windows without BitLocker surprises."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Dual-Boot"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -279,7 +284,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="btrfs-rollback" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Snapshots, File History & Space Guard"]</span>
-                    <span class="sc-row-brief">@Localizer["Auto pre-update snapshots, @home file history, smart time-bucket cleanup & 40 GiB free-space floor."]</span>
+                    <span class="sc-row-brief">@Localizer["Automatic snapshots, file history, and space guard."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -309,7 +314,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="btrfs-scrub" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Online Scrub, S.M.A.R.T. & Limits"]</span>
-                    <span class="sc-row-brief">@Localizer["30-day checksum check (50 MiB/s cap, pauses on battery), disk health & backup limits."]</span>
+                    <span class="sc-row-brief">@Localizer["Background integrity checks and drive health."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -344,7 +349,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="factory-reset" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Built-in Factory Reset"]</span>
-                    <span class="sc-row-brief">@Localizer["Pinned New OS baseline restores a clean OS on reboot—no USB stick, personal files kept."]</span>
+                    <span class="sc-row-brief">@Localizer["Restore a clean OS on reboot—keep your files."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Default Btrfs"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -364,7 +369,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="rescue-center" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Live USB Rescue Center"]</span>
-                    <span class="sc-row-brief">@Localizer["Offline snapshot rollback, safe boot repair, encrypted disk unlock, and file rescue from any Live USB."]</span>
+                    <span class="sc-row-brief">@Localizer["Offline rollback, boot repair, and Secure Boot recovery."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Live USB"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -417,7 +422,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="uresourced" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Desktop Responsiveness (uresourced)"]</span>
-                    <span class="sc-row-brief">@Localizer["Protects active desktop memory (250 MiB), prioritizes the focused window, and keeps OOM kills scoped."]</span>
+                    <span class="sc-row-brief">@Localizer["Keeps your desktop smooth under heavy load."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -452,7 +457,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="swap" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Auto Swap, ZRAM & Swap Control"]</span>
-                    <span class="sc-row-brief">@Localizer["50% LZ4 ZRAM + auto-sized disk Swap partition + GTK4 Swap Control & hibernation check."]</span>
+                    <span class="sc-row-brief">@Localizer["Smart ZRAM + disk swap with visual controls."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -476,7 +481,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="kernel-sysctl" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Desktop Kernel, I/O & Wi-Fi Tuning"]</span>
-                    <span class="sc-row-brief">@Localizer["Low-latency kernel, stall-free USB copies, media-matched I/O, auto Wi-Fi region, ntsync & 1 GB log cap."]</span>
+                    <span class="sc-row-brief">@Localizer["Tuned for smooth USB copies, NVMe, Wi-Fi & gaming."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -505,7 +510,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="drivers" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Graphical Driver Center & Hardware Health"]</span>
-                    <span class="sc-row-brief">@Localizer["One native app for NVIDIA, Intel, dual-GPU launch, audio, printing, firmware & Secure Boot health."]</span>
+                    <span class="sc-row-brief">@Localizer["One native hub for GPUs, audio, firmware & health."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -534,7 +539,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="edge-ai" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Offline Voice Typing & Local AI"]</span>
-                    <span class="sc-row-brief">@Localizer["Built-in on-device speech dictation in Control Panel plus optional offline Gemma local AI—zero cloud lock-in."]</span>
+                    <span class="sc-row-brief">@Localizer["Private offline dictation and optional local AI."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On-Device"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -569,7 +574,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="no-snap" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Zero Snap, Flatpak & Safe Updates"]</span>
-                    <span class="sc-row-brief">@Localizer["Snap permanently blocked; native APT + Flathub apps, calm security patches & offline reboot upgrades."]</span>
+                    <span class="sc-row-brief">@Localizer["No Snap, Flathub ready, and calm offline updates."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -594,7 +599,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="apkg" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Declarative Packaging (Apkg)"]</span>
-                    <span class="sc-row-brief">@Localizer["Declarative package specs + MIT-licensed Apkg toolchain + public GPLv3 ISO builder."]</span>
+                    <span class="sc-row-brief">@Localizer["Open, reproducible packaging and ISO builds."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Open Pipeline"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -612,7 +617,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="qa" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Public QEMU Automated Tests"]</span>
-                    <span class="sc-row-brief">@Localizer["Real AMD64 & ARM64 ISOs booted in QEMU, installed via real UI clicks, with public reports."]</span>
+                    <span class="sc-row-brief">@Localizer["Real ISOs tested via UI clicks on every release."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Public CI"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -632,7 +637,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="firefox" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Native Firefox .deb (Mozilla Permission)"]</span>
-                    <span class="sc-row-brief">@Localizer["Unmodified Mozilla .deb binaries with written Mozilla legal permission—no Snap wrapper."]</span>
+                    <span class="sc-row-brief">@Localizer["Unmodified native .deb with Mozilla permission."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -656,7 +661,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="secure-boot" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Secure Boot & LUKS2"]</span>
-                    <span class="sc-row-brief">@Localizer["Upstream shim & Ubuntu kernels, guided Secure Boot, SSD-tuned LUKS2 encryption & blank-screen protection."]</span>
+                    <span class="sc-row-brief">@Localizer["Guided Secure Boot and SSD-tuned full-disk encryption."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default / Pro"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -686,7 +691,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="hardware-security" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["YubiKey Security Center & Firewall"]</span>
-                    <span class="sc-row-brief">@Localizer["Preinstalled GTK4 YubiKey sign-in modes (keyring-safe default), SSH/Git signing & graphical firewall."]</span>
+                    <span class="sc-row-brief">@Localizer["Graphical YubiKey login and built-in firewall."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -717,7 +722,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="telemetry" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Zero OS Telemetry & Honest Activation"]</span>
-                    <span class="sc-row-brief">@Localizer["Zero built-in first-party OS telemetry; reporting packages blocked in CI; no account for free OS."]</span>
+                    <span class="sc-row-brief">@Localizer["No built-in telemetry; no account needed for free OS."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["On by default"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -738,7 +743,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="oss" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Public OSS.md & GPLv3 Source"]</span>
-                    <span class="sc-row-brief">@Localizer["GPLv3 first-party code + full production ISO package & SPDX license manifests."]</span>
+                    <span class="sc-row-brief">@Localizer["Open GPLv3 code and full ISO license manifests."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Auditable"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -755,7 +760,7 @@
 
                 <button type="button" class="sc-ledger-row" data-detail-id="boundaries" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Honest Engineering Limits"]</span>
-                    <span class="sc-row-brief">@Localizer["Ubuntu LTS base, Wayland-only, local MOK trade-off, ARM64 firmware variance, not a backup."]</span>
+                    <span class="sc-row-brief">@Localizer["Clear about what AnduinOS is—and isn't—built for."]</span>
                     <span class="sc-row-end">
                         <span class="sc-scope-tag">@Localizer["Boundaries"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
@@ -831,17 +836,17 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <meta name="description" content="@Localizer["Under the hood of AnduinOS 2: native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut live & installed boot, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback & file history, uresourced & Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests."]">
+    <meta name="description" content="@Localizer["Under the hood of AnduinOS 2: native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback & file history, uresourced & Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests."]">
     <link rel="canonical" href="https://www.anduinos.com/under-the-hood">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AnduinOS">
     <meta property="og:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
-    <meta property="og:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
+    <meta property="og:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
     <meta property="og:url" content="https://www.anduinos.com/under-the-hood">
     <meta property="og:image" content="https://www.anduinos.com/images/showcase/installer-welcome.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
-    <meta name="twitter:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, 100% Dracut, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
+    <meta name="twitter:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
     <meta name="twitter:image" content="https://www.anduinos.com/images/showcase/installer-welcome.png">
     <link rel="stylesheet" href="~/css/showcase.css" asp-append-version="true">
 }
