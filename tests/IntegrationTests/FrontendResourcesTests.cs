@@ -15,4 +15,13 @@ public class FrontendResourcesTests : TestBase
         Assert.AreEqual(contentType, response.Content.Headers.ContentType?.MediaType);
         Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
     }
+
+    [TestMethod]
+    public async Task ServesTogoLaptop3dBundle()
+    {
+        var response = await Http.GetAsync("/js/togo-laptop-3d.bundle.js");
+        response.EnsureSuccessStatusCode();
+        Assert.AreEqual("text/javascript", response.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
+    }
 }
