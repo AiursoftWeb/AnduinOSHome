@@ -583,40 +583,45 @@ public class HomeControllerTests : TestBase
         Assert.Contains("data-detail-id=\"firefox\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"arm64\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"wayland-hdr\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"windows-dual-boot\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"swap\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"kernel-sysctl\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"drivers\"", html, StringComparison.Ordinal);
-        Assert.Contains("data-detail-id=\"wifi-regdomain\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"edge-ai\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"hardware-security\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"factory-reset\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"btrfs-rollback\"", html, StringComparison.Ordinal);
-        Assert.Contains("data-detail-id=\"btrfs-retention\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"btrfs-scrub\"", html, StringComparison.Ordinal);
         Assert.Contains("25 Engineering Decisions", decoded, StringComparison.Ordinal);
-        Assert.Contains("preempt=full", decoded, StringComparison.Ordinal);
-        Assert.Contains("60-anduinos-tweaks.conf", decoded, StringComparison.Ordinal);
-        Assert.Contains("524,288", decoded, StringComparison.Ordinal);
-        Assert.Contains("64 MiB / 256 MiB", decoded, StringComparison.Ordinal);
-        Assert.Contains("vm.dirty_bytes", decoded, StringComparison.Ordinal);
-        Assert.Contains("vm.max_map_count=2147483642", decoded, StringComparison.Ordinal);
-        Assert.Contains("60-anduinos-io-scheduler.rules", decoded, StringComparison.Ordinal);
-        Assert.Contains("apt-daily", decoded, StringComparison.Ordinal);
-        Assert.Contains("anduinos-ntsync.conf", decoded, StringComparison.Ordinal);
-        Assert.Contains("SystemMaxUse=1000M", decoded, StringComparison.Ordinal);
-        Assert.Contains("switcheroo-control", decoded, StringComparison.Ordinal);
-        Assert.DoesNotContain("lower dirty-writeback ratios (5%/10%)", decoded, StringComparison.Ordinal);
+        Assert.Contains("64 / 256 MiB", decoded, StringComparison.Ordinal);
+        Assert.Contains("ntsync", decoded, StringComparison.Ordinal);
+        Assert.Contains("1 GB", decoded, StringComparison.Ordinal);
+        Assert.Contains("discrete-GPU launch", decoded, StringComparison.Ordinal);
+        Assert.Contains("UEFI BootNext", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Install/Dual-Boot-With-Windows.html", html, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/System-Tweaks-and-Sysctl.html", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-system-tweaks", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-kernel-parameters", html, StringComparison.Ordinal);
         Assert.Contains("Wireless Region", decoded, StringComparison.Ordinal);
-        Assert.Contains("/etc/iw-regdomain", decoded, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/Wi-Fi-Regulatory-Domain.html", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-network-tweaks", html, StringComparison.Ordinal);
-        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-control-panel", html, StringComparison.Ordinal);
-        Assert.Contains("no-read-workqueue", decoded, StringComparison.Ordinal);
-        Assert.Contains("no-write-workqueue", decoded, StringComparison.Ordinal);
+        Assert.Contains("Voice Typing", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Applications/System/Control-Panel/Control-Panel.html", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-whisper-gtk", html, StringComparison.Ordinal);
+        Assert.Contains("YubiKey Security Center", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Applications/System/YubiKey-Security-Center/YubiKey-Security-Center.html", html, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Install/Enable-Firewall.html", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-yubikey-manager", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-ufwall-gtk", html, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Install/Update-Your-System.html", html, StringComparison.Ordinal);
+        Assert.Contains("SSD/NVMe performance tuning and TRIM", decoded, StringComparison.Ordinal);
+        Assert.Contains("blank-screen protection", decoded, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/LUKS2-Disk-Encryption-Performance.html", html, StringComparison.Ordinal);
         Assert.Contains("snapshots-overview.png", html, StringComparison.Ordinal);
         Assert.Contains("snapshots-scheduled.png", html, StringComparison.Ordinal);
+        Assert.Contains("driver-center-overview.png", html, StringComparison.Ordinal);
+        Assert.Contains("swap-control-overview.png", html, StringComparison.Ordinal);
+        Assert.Contains("yubikey-security-center.png", html, StringComparison.Ordinal);
         Assert.Contains("40 GiB", decoded, StringComparison.Ordinal);
         Assert.Contains("50 MiB/s", decoded, StringComparison.Ordinal);
         Assert.Contains("free-space floor", decoded, StringComparison.Ordinal);
@@ -629,7 +634,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Driver Center", decoded, StringComparison.Ordinal);
         Assert.Contains("Flatpak", decoded, StringComparison.Ordinal);
         Assert.Contains("Factory Reset", decoded, StringComparison.Ordinal);
-        Assert.Contains("anduinos-why-ai", decoded, StringComparison.Ordinal);
+        Assert.Contains("Why AI", decoded, StringComparison.Ordinal);
         Assert.Contains("GTK4", decoded, StringComparison.Ordinal);
         Assert.Contains("Zero Snap", decoded, StringComparison.Ordinal);
         Assert.Contains("Dracut", decoded, StringComparison.Ordinal);
@@ -638,19 +643,17 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Secure Boot", decoded, StringComparison.Ordinal);
         Assert.Contains("Unmodified Firefox .deb with written Mozilla trademark permission", decoded, StringComparison.Ordinal);
         Assert.Contains("does not imply official Mozilla review, certification, or endorsement", decoded, StringComparison.Ordinal);
-        Assert.Contains("Roll back updates on reboot & browse file history live", decoded, StringComparison.Ordinal);
-        Assert.Contains("NoCOW (+C)", decoded, StringComparison.Ordinal);
-        Assert.Contains("@libvirt", decoded, StringComparison.Ordinal);
+        Assert.Contains("Roll back updates on reboot, rescue files & guard disk space", decoded, StringComparison.Ordinal);
+        Assert.Contains("bypass copy-on-write", decoded, StringComparison.Ordinal);
         Assert.Contains("Gemma 4 E2B", decoded, StringComparison.Ordinal);
         Assert.Contains("Apache-2.0", decoded, StringComparison.Ordinal);
-        Assert.Contains("ubuntu-report", decoded, StringComparison.Ordinal);
         Assert.Contains("AIURSOFT LIMITED (Hong Kong SAR)", decoded, StringComparison.Ordinal);
         Assert.Contains("trademarks of their respective owners", decoded, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-driver-center", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-secureboot-toolkit", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-why-ai/MODEL-NOTICE", html, StringComparison.Ordinal);
-        Assert.Contains("user-initiated, one-time online activation", decoded, StringComparison.Ordinal);
-        Assert.Contains("locally MOK-signed AnduinOS GRUB", decoded, StringComparison.Ordinal);
+        Assert.Contains("user-initiated, one-time online step", decoded, StringComparison.Ordinal);
+        Assert.Contains("one-time guided machine key", decoded, StringComparison.Ordinal);
         Assert.Contains("GNOME VM stress tests", decoded, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", decoded, StringComparison.Ordinal);
         Assert.Contains("Honest engineering boundaries.", decoded, StringComparison.Ordinal);
@@ -663,6 +666,24 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://github.com/AiursoftWeb/Apkg", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-swapcontrol-gtk/ARCHITECTURE.md", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-dracut-migration", html, StringComparison.Ordinal);
+        // Keep Under the Hood accurate and readable for normal users — no stale FS options, CLI flags, or config paths.
+        Assert.DoesNotContain("XFS", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("F2FS", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("AnduinOS 2.0.7", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("sudo apt install", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Pin-Priority", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("AT-SPI", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("lower dirty-writeback ratios (5%/10%)", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("/usr/libexec/", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("zone1970.tab", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("/etc/iw-regdomain", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("60-anduinos-tweaks.conf", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("60-anduinos-io-scheduler.rules", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("queue/rotational", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("unlock-grubenv", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("99-anduinos-intel-graphics.cfg", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Glass Card v1.3", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Zero-CSS", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Official Mozilla Firefox brand authorization", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Mozilla-reviewed", decoded, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Snapdragon", decoded, StringComparison.OrdinalIgnoreCase);
@@ -673,6 +694,36 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("real-hardware", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Community Edition", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("AnduinOS Community", decoded, StringComparison.Ordinal);
+
+        // Verify zh-CN view resources resolve cleanly with human-friendly Simplified Chinese.
+        var localizerFactory = GetService<Microsoft.Extensions.Localization.IStringLocalizerFactory>();
+        var assemblyName = typeof(Startup).Assembly.GetName().Name!;
+        var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("zh-CN");
+            var uthLocalizer = localizerFactory.Create("Views.Home.UnderTheHood", assemblyName);
+            var expectedZh = new Dictionary<string, string>
+            {
+                ["Dual-boot alongside Windows without BitLocker surprises"] = "与 Windows 共存双系统，不触发 BitLocker 惊吓",
+                ["Private voice dictation & optional local AI—100% on your PC"] = "私密离线语音听写与可选本地 AI——全程跑在你自己电脑上",
+                ["Hardware-key desktop security & firewall without terminal guesswork"] = "硬件密钥安全与原生防火墙，告别繁琐终端配置",
+                ["Stock Ubuntu kernel, tuned for real-world desktop work"] = "原版 Ubuntu 内核，面向真实桌面体验的克制调优",
+                ["One native Driver Center for hardware & system health"] = "一站式原生驱动中心与硬件健康体检"
+            };
+            foreach (var (key, expectedValue) in expectedZh)
+            {
+                var localized = uthLocalizer[key];
+                Assert.IsFalse(localized.ResourceNotFound, $"Expected zh-CN resource for {key}");
+                Assert.AreEqual(expectedValue, localized.Value);
+                Assert.DoesNotContain("/usr/libexec/", localized.Value, StringComparison.Ordinal);
+                Assert.DoesNotContain("zone1970.tab", localized.Value, StringComparison.Ordinal);
+            }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = originalUiCulture;
+        }
     }
 
     [TestMethod]
