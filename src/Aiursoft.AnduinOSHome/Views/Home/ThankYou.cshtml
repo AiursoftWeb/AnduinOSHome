@@ -499,6 +499,37 @@
                     <a href="https://docs.anduinos.com/Install/First-Boot-For-Secure-Boot.html">@Localizer["Secure Boot Guide"]</a>
                 </div>
 
+                @if (Model.PreviewEnabled)
+                {
+                    <div id="thankyou-pro-preview" class="bg-white border-start border-4 border-success rounded-2 p-3 small mt-3 shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+                            <h5 class="h6 mb-0">
+                                <span class="badge bg-success me-1">@Localizer["Public Preview"]</span>
+                                @string.Format(@Localizer["Try AnduinOS 2 Pro free for {0} days"].Value, Model.PreviewDurationDays)
+                            </h5>
+                            <a href="/pro#pro-preview" class="small text-decoration-none">@Localizer["Learn more"] &rarr;</a>
+                        </div>
+                        <p class="text-muted mb-2">
+                            @if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn))
+                            {
+                                @string.Format(@Localizer["Select AnduinOS 2 Pro during setup and enter this code online before {0} (no account required):"].Value, Model.FormattedPreviewEndsOn)
+                            }
+                            else
+                            {
+                                @Localizer["Select AnduinOS 2 Pro during setup and enter this code online (no account required):"]
+                            }
+                        </p>
+                        <div class="d-flex align-items-center justify-content-between gap-2 bg-light border rounded-2 px-3 py-2">
+                            <code class="fw-bold text-dark" style="letter-spacing: 0.04em;">@Model.PreviewActivationCode</code>
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-primary py-0 px-2"
+                                    data-thankyou-copy-code="@Model.PreviewActivationCode"
+                                    data-label-copy="@Localizer["Copy"]"
+                                    data-label-copied="@Localizer["Copied!"]">@Localizer["Copy"]</button>
+                        </div>
+                    </div>
+                }
+
                 @* Optional / Advanced Pre-installation Steps *@
                 <details id="optional-preinstall-steps" class="bg-white border-start border-4 border-secondary rounded-2 mt-4 shadow-sm thankyou-disclosure">
                     <summary class="p-3 d-flex align-items-center justify-content-between gap-2">

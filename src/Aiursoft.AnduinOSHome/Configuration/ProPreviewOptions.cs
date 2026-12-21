@@ -24,6 +24,24 @@ public class ProPreviewOptions
             ? date
             : null;
 
+    public static string? FormatEndsOn(DateOnly? endsOn, CultureInfo culture)
+    {
+        if (endsOn is not { } date)
+        {
+            return null;
+        }
+
+        var lang = culture.TwoLetterISOLanguageName.ToLowerInvariant();
+        return lang switch
+        {
+            "zh" or "ja" => date.ToString("yyyy年M月d日", culture),
+            "ko" => date.ToString("yyyy년 M월 d일", culture),
+            "en" => date.ToString("MMM d, yyyy", culture),
+            "pt" or "es" => date.ToString("d 'de' MMM 'de' yyyy", culture),
+            _ => date.ToString("d MMM yyyy", culture)
+        };
+    }
+
     public bool IsValid()
     {
         var buyUrlValid = Uri.TryCreate(BuyUrl, UriKind.Absolute, out var buyUri)

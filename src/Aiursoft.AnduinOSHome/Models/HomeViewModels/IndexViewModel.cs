@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.UiStack.Layout;
 
@@ -12,4 +13,11 @@ public class IndexViewModel : UiStackLayoutViewModel
 
     public required IReadOnlyDictionary<string, ReleaseArtifact> ResoluteArtifacts { get; init; }
     public required IReadOnlyDictionary<string, ReleaseArtifact> StonkingArtifacts { get; init; }
+
+    public bool PreviewEnabled { get; init; }
+    public string PreviewActivationCode { get; init; } = string.Empty;
+    public int PreviewDurationDays { get; init; } = 30;
+    public DateOnly? PreviewEndsOn { get; init; }
+
+    public string? FormattedPreviewEndsOn => ProPreviewOptions.FormatEndsOn(PreviewEndsOn, CultureInfo.CurrentUICulture);
 }
