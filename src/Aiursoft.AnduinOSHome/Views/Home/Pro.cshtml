@@ -329,7 +329,7 @@
                             <p class="pro-preview-lead">@Localizer["No account. No payment. Just enter the code below."]</p>
                         </div>
                         <div class="pro-preview-head-actions">
-                            <a class="pro-button" href="/#download-links">@Localizer["Download AnduinOS 2"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+                            <a class="pro-ghost-button" href="/#download-links">@Localizer["Download AnduinOS 2"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
                             <a class="pro-ghost-button" href="@Model.PreviewFeedbackUrl" target="_blank" rel="noopener noreferrer">@Localizer["Community feedback"] <i data-lucide="message-square" aria-hidden="true"></i></a>
                         </div>
                     </div>
@@ -410,7 +410,7 @@
                                     <p>@Localizer["Enter a permanent code in About AnduinOS anytime — no reinstall needed. Covers up to 7 devices and includes 1 year of official support."]</p>
                                 </div>
                             </div>
-                            <a class="pro-button pro-upgrade-btn" href="@Model.BuyUrl">
+                            <a class="pro-ghost-button pro-upgrade-btn" href="@Model.BuyUrl">
                                 @Localizer["Buy Pro ($29)"] <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                             </a>
                         </div>
@@ -467,7 +467,7 @@
                         </button>
                     </div>
                     <h2 class="pro-modal-title" id="pro-buy-modal-title">@Localizer["AnduinOS 2 Pro is in Public Preview"]</h2>
-                    <p class="pro-modal-lead">@string.Format(@Localizer["Try all Pro features free for {0} days right now—no account or payment required. Ready for permanent access and 1 year of official support? You can also buy a US$29 license today and upgrade anytime without reinstalling."].Value, Model.PreviewDurationDays)</p>
+                    <p class="pro-modal-lead">@string.Format(@Localizer["Try all Pro features free for {0} days right now—no account or payment required."].Value, Model.PreviewDurationDays)</p>
 
                     <div class="pro-key-vault pro-modal-vault">
                         <div class="pro-key-vault-copy">
@@ -496,7 +496,6 @@
                     }
 
                     <div class="pro-modal-actions">
-                        <a class="pro-button" href="@Model.BuyUrl">@Localizer["Buy Pro ($29)"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
                         <a class="pro-ghost-button" href="#pro-preview" data-pro-modal-jump>@Localizer["View preview guide"] <i data-lucide="arrow-down" aria-hidden="true"></i></a>
                         <a class="pro-ghost-button" href="/#download-links">@Localizer["Download AnduinOS 2"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
                     </div>
