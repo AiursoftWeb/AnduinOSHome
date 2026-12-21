@@ -63,8 +63,20 @@
   <data name="All-in Wayland, HDR &amp; VRR" xml:space="preserve">
     <value>Wayland・HDR・VRRを全面対応</value>
   </data>
+  <data name="Always back up your BitLocker recovery key before installing any second operating system. A separate physical SSD remains the safest dual-boot layout, and firmware or TPM changes can still prompt Windows for recovery." xml:space="preserve">
+    <value>第2のオペレーティングシステムをインストールする前に、必ずBitLockerの回復キーをバックアップしてください。独立した物理SSDは、デュアルブート環境において最も安全な構成であり、ファームウェアやTPMの変更により、Windowsで回復プロンプトが表示されることがあります。</value>
+  </data>
   <data name="AnduinOS 2 replaces generic wrappers with a declarative, native GTK4 + libadwaita installer. The unprivileged UI validates hardware and emits a strongly typed installation plan; a separate privileged executor re-validates that plan and constructs fixed commands—never accepting arbitrary shell strings or raw paths from the UI." xml:space="preserve">
     <value>AnduinOS 2 は汎用的なラッパーを排除し、宣言型のネイティブ GTK4 + libadwaita インストーラーに置き換えました。権限のない UI がハードウェアを検証し、強型付けされたインストール計画を出力します。別の権限付き実行者がその計画を再検証し、固定されたコマンドを構築します。UI から任意のシェル文字列や生パスを受け入れることは決してありません。</value>
+  </data>
+  <data name="AnduinOS 2 replaces generic wrappers with a native GTK4 installer built from the ground up. It inspects your hardware read-only, builds a clear installation plan, and runs all disk writes through a strict, separate privileged step—never touching your drives until your final confirmation." xml:space="preserve">
+    <value>AnduinOS 2 は、汎用的なラッパーを廃止し、ゼロから構築されたネイティブ GTK4 インストーラーに置き換えました。ハードウェアを読み取り専用で検査し、明確なインストール計画を作成し、すべてのディスク書き込みを厳格で独立した特権ステップを通じて実行します。最終確認までドライブには一切触れません。</value>
+  </data>
+  <data name="AnduinOS 2.0 LTS AMD64 ISO" xml:space="preserve">
+    <value>AnduinOS 2.0 LTS AMD64 ISO</value>
+  </data>
+  <data name="AnduinOS 2.0 LTS ARM64 ISO" xml:space="preserve">
+    <value>AnduinOS 2.0 LTS ARM64 ISO</value>
   </data>
   <data name="AnduinOS 2.0 LTS builds a clean, familiar desktop experience on top of Ubuntu 26.04 LTS and its upstream Linux 7.0 kernel—keeping that foundation intact through installation and normal updates, tracking Ubuntu 26.04 LTS standard maintenance through April 2031 rather than maintaining an isolated kernel fork." xml:space="preserve">
     <value>AnduinOS 2.0 LTS は、Ubuntu 26.04 LTS とそのアップストリームの Linux 7.0 カーネルを基盤として、クリーンで親しみやすいデスクトップ体験を実現しています。インストールや通常のアップデートを通じてその基盤を維持し、孤立したカーネルフォークを維持するのではなく、2031 年 4 月までの Ubuntu 26.04 LTS の標準的なメンテナンスに追従します。</value>
@@ -81,6 +93,12 @@
   <data name="AnduinOS 2.0.7 ARM64 ISO" xml:space="preserve">
     <value>AnduinOS 2.0.7 ARM64 ISO</value>
   </data>
+  <data name="AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status" xml:space="preserve">
+    <value>AnduinOS Driver CenterでGPUドライバー、オーディオ、印刷、Secure Boot、デバイスファームウェアのステータスを表示</value>
+  </data>
+  <data name="AnduinOS Driver Center: graphics drivers, audio, printing, controllers, Secure Boot trust, and device firmware in one glance." xml:space="preserve">
+    <value>AnduinOS Driver Center：グラフィックスドライバー、オーディオ、印刷、コントローラー、Secure Bootの信頼、デバイスファームウェアを一目で確認。</value>
+  </data>
   <data name="AnduinOS GTK4 native installer storage and Btrfs/ext4 partitioning screen" xml:space="preserve">
     <value>AnduinOS GTK4 ネイティブインストーラーのストレージおよび Btrfs/ext4 パーティション画面</value>
   </data>
@@ -92,6 +110,12 @@
   </data>
   <data name="AnduinOS Snapshot Manager scheduled snapshot retention settings" xml:space="preserve">
     <value>AnduinOS スナップショットマネージャーのスケジュール済みスナップショット保持設定</value>
+  </data>
+  <data name="AnduinOS Virtual Memory Control dashboard showing RAM, ZRAM, and Swap overview" xml:space="preserve">
+    <value>AnduinOS 仮想メモリ制御ダッシュボード（RAM、ZRAM、スワップの概要を表示）</value>
+  </data>
+  <data name="AnduinOS YubiKey Security Center showing sign-in, sudo, SSH keys, and Git commit signing status" xml:space="preserve">
+    <value>AnduinOS YubiKey Security Center のサインイン、sudo、SSH キー、Git コミット署名のステータス表示</value>
   </data>
   <data name="AnduinOS does not ship a forked kernel; 524,288 inotify watches balances developer workflows against unswappable kernel Slab memory on 4–16 GB systems (32 GB+ workstations can safely raise limits in a 95-*.conf drop-in and run sudo sysctl --system)." xml:space="preserve">
     <value>AnduinOS は独自フォークカーネルを配布しません。524,288 の inotify watches は開発ワークフローと 4〜16 GB 環境におけるスワップ不可なカーネル Slab メモリとの均衡点です（32 GB 以上のワークステーションでは 95-*.conf で安全に引き上げ、sudo sysctl --system で反映できます）。</value>
@@ -108,14 +132,32 @@
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
     <value>AnduinOS は上流 Ubuntu generic/HWE カーネルをそのまま維持しつつ、/etc/default/grub.d/99-anduinos-desktop.cfg（preempt=full）と階層型 /etc/sysctl.d/ 設定を組み合わせています。60-anduinos-tweaks.conf は 524,288 の inotify 上限、fq ペーシング付き TCP BBR、TCP Fast Open、低めのダーティライトバック比率（5%/10%）、Electron/AppImage 向けの AppArmor ユーザー名前空間互換性、10秒のユーザーセッション終了タイムアウトを設定し、70-anduinos-swap.conf が Zram の swappiness=100 を維持し、90-anduinos-swapcontrol.conf と 95-* のユーザー上書きが常に優先されます。</value>
   </data>
+  <data name="AnduinOS keeps the upstream Ubuntu kernel untouched and layers clean, standard system defaults on top to smooth out everyday Linux rough edges—so the desktop stays responsive under load, large copies to slow USB drives never stall at 99%, faster 5/6 GHz Wi-Fi channels work out of the box, and heavy developer or gaming workloads run smoothly." xml:space="preserve">
+    <value>AnduinOSは、アップストリームのUbuntuカーネルをそのままに保ち、その上にクリーンで標準的なシステムデフォルトを重ねることで、日常的なLinuxの細かな問題点を解消します。これにより、負荷がかかってもデスクトップが応答性を維持し、低速USBドライブへの大容量コピーが99%で停止することがなくなり、より高速な5/6 GHz Wi-Fiチャネルがそのまま動作し、開発やゲームなど重いワークロードもスムーズに実行されます。</value>
+  </data>
+  <data name="AnduinOS never ships a forked kernel. Every tweak lives in standard, documented config files that power users can inspect, override, or remove; some Wi-Fi adapters with firmware self-management enforce country rules directly in hardware. Always follow local radio regulations." xml:space="preserve">
+    <value>AnduinOSはフォークされたカーネルを配布しません。すべての調整は、上級ユーザーが確認・上書き・削除できる標準かつドキュメント化された設定ファイルに収められています。ファームウェアによる自己管理機能を備えた一部のWi-Fiアダプターは、国別のルールをハードウェアで直接強制します。常に地域の電波規制を遵守してください。</value>
+  </data>
   <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
     <value>AnduinOS は定期的にオンラインで Btrfs のデータおよびメタデータのチェックサムを検証し、サイレントな破損を早期に検出します。また、冗長プロファイル（Metadata DUP / RAID1）では、損傷したブロックを自動的に自己修復します。内蔵の S.M.A.R.T. ディスクヘルス機能（smartmontools により提供）は、ドライブの摩耗、温度、および NVMe/SATA の信頼性カウンタを表示しますが、サポートされていないフィールドに対して正常なゼロを偽装することはありません。</value>
+  </data>
+  <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation readiness." xml:space="preserve">
+    <value>AnduinOS は RAM の 50% を LZ4 ZRAM に事前設定し、まず RAM 内のメモリページを圧縮します。これには、インストール時に自動でサイズが設定される、優先度の低い専用ディスク Swap パーティションがバックアップとして使用されます。組み込みの GTK4 Swap Control アプリは、ZRAM と任意の Zswap を管理し、uresourced のメモリ保護を調整し、メモリストレステストを実行し、ハイバーネーションの準備状況を検証します。</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation settings (capacity, resume target, and swapfile offsets)." xml:space="preserve">
     <value>AnduinOS は RAM の 50% に相当する容量で LZ4 ZRAM を事前設定し、まず RAM 内のメモリページを圧縮します。これには、インストール時に自動的にサイズが設定される、優先度の低い専用のディスク Swap パーティションがバックアップとして使用されます。組み込みの GTK4 Swap Control アプリは、ZRAM と任意の Zswap を管理し、uresourced のメモリ保護を調整し、メモリストレステストを実行し、休止状態の設定（容量、レジュームターゲット、スワップファイルオフセット）を検証します。</value>
   </data>
+  <data name="AnduinOS replaces scattered legacy tools with a single native GTK4 Driver Center. It surfaces actionable hardware issues across graphics, audio, printing, controllers, device firmware, and Secure Boot—so you can fix them in one click without hunting through terminal commands." xml:space="preserve">
+    <value>AnduinOSは、散在するレガシーツールを単一のネイティブGTK4ドライバーセンターに置き換えます。グラフィックス、オーディオ、印刷、コントローラー、デバイスファームウェア、Secure Bootにわたる対応可能なハードウェアの問題を可視化し、ターミナルコマンドを掘り起こすことなく、ワンクリックで修正できます。</value>
+  </data>
   <data name="AnduinOS ships unmodified upstream uresourced (0.5.5) wired into Linux cgroups v2—reserving 250 MiB of protected MemoryMin plus higher CPU and I/O priority for the active desktop session while boosting the focused window over background workloads. Scoped systemd-oomd drop-ins (80% PSI / 20s) target user app.slice and background.slice instead of tearing down your entire session, with GUI tuning inside Swap Control." xml:space="preserve">
     <value>AnduinOSは、上流の未変更のuresourced（0.5.5）をLinux cgroups v2に組み込み、アクティブなデスクトップセッション用に250 MiBの保護済みMemoryMinと、より高いCPUおよびI/O優先度を確保するとともに、フォーカスされたウィンドウをバックグラウンドのワークロードよりも優先的に強化します。スコープ付きのsystemd-oomdドロップイン（PSI 80% / 20秒）は、セッション全体を停止させる代わりに、user app.sliceおよびbackground.sliceを対象とし、Swap Control内のGUIで調整できます。</value>
+  </data>
+  <data name="AnduinOS ships upstream uresourced wired into Linux cgroups to protect 250 MiB of desktop memory and give your active window higher CPU and I/O priority over heavy background tasks. When memory runs out, targeted out-of-memory handling stops only the runaway app instead of freezing your whole desktop—tunable anytime in Swap Control." xml:space="preserve">
+    <value>AnduinOS は、Linux cgroups に組み込まれたアップストリームの uresourced を同梱し、デスクトップメモリの 250 MiB を保護するとともに、重いバックグラウンドタスクに対してアクティブなウィンドウに高い CPU および I/O 優先順位を付与します。メモリが不足した場合、ターゲットを絞ったアウトオブメモリ処理により、暴走しているアプリのみを停止し、デスクトップ全体がフリーズするのを防ぎます。Swap Control ではいつでも調整可能です。</value>
+  </data>
+  <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
+    <value>AnduinOSにはSnapパッケージがプリインストールされておらず、標準のAPTポリシーによりSnapがブロックされるため、システムアップグレード時に静かに再導入されることはありません。コアのシステムパッケージは署名付きAPT経由でネイティブの.debとして保持され、グラフィカルなデスクトップアプリはFlatpakおよびFlathubからサンドボックス化してインストールされ、権限制御が適用されます。</value>
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and installs anduinos-no-snapd—enforcing APT Pin-Priority: -10 alongside Conflicts/Replaces: snapd so Snap is not pulled back in automatically during upgrades. Core system packages remain native .deb packages via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOSにはプリインストールのSnapパッケージがゼロであり、anduinos-no-snapdをインストールすることで、APT Pin-Priority: -10およびConflicts/Replaces: snapdを強制し、アップグレード時にSnapが自動的に引き戻されるのを防ぎます。コアシステムパッケージは署名付きAPT経由のネイティブ.debパッケージのまま保持され、グラフィカルデスクトップアプリはFlatpakおよびFlathubからサンドボックス化されてインストールされ、権限管理が付与されます。</value>
@@ -135,11 +177,20 @@
   <data name="Auto pre-APT Btrfs snapshots, Nautilus file-version browsing, 40 GiB floor &amp; online scrub." xml:space="preserve">
     <value>APT実行前の自動Btrfsスナップショット、Nautilusによるファイルバージョンの閲覧、40 GiBの空き容量下限とオンラインスクラブ。</value>
   </data>
+  <data name="Auto pre-update snapshots, @home file history, smart time-bucket cleanup &amp; 40 GiB free-space floor." xml:space="preserve">
+    <value>更新前の自動スナップショット、@home ファイル履歴、スマートな時間区画クリーンアップ、および40 GiBの空き容量の下限。</value>
+  </data>
   <data name="Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical&apos;s terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
     <value>自動CIチェックにより、特定のリポートパッケージ（ubuntu-report、popularity-contest、apport、whoopsie、snapd、およびUbuntu Proコンポーネント）とCanonicalのターミナルニュースがブロックされ、AnduinOSには第一当事者によるOSテレメトリ、広告ID、バックグラウンドアクティベーションデーモンが一切組み込まれていません。無料のAnduinOS 2にはアカウントとアクティベーションが不要です。任意のAnduinOS 2 Pro（開発中）を自発的に選択した場合、アクティベーションはユーザーが開始する一度きりのオンラインアクティベーションであり、licenses.anduinos.comに対して、プライバシーポリシーに記載されているデバイス識別子と一方向暗号化ハードウェアフィンガープリントハッシュのみを送信して、ローカルで署名されたオフラインライセンスを発行します。</value>
   </data>
+  <data name="Automated CI checks block upstream crash-reporting, usage-statistics, Snap, and Ubuntu Pro promotional packages along with terminal ads—and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online step against licenses.anduinos.com transmitting only the device identifiers and one-way hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
+    <value>自動CIチェックにより、クラッシュレポート、利用統計、Snap、Ubuntu Proのプロモーションパッケージおよびターミナル広告がブロックされ、AnduinOSにはファーストパーティのOSテレメトリ、広告ID、バックグラウンドアクティベーションデーモンが一切組み込まれていません。無料版のAnduinOS 2では、アカウント作成もアクティベーションも不要です。オプションのAnduinOS 2 Pro（開発中）を任意で選択した場合、アクティベーションはユーザーが開始する一回限りのオンライン手順となり、licenses.anduinos.comに対して、プライバシーポリシーに明記されているデバイス識別子と一方向のハードウェアフィンガープリントハッシュのみを送信して、ローカルで署名されたオフラインライセンスを発行します。</value>
+  </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
     <value>自動化的な受け入れテストは、QEMU仮想マシン上で実際のリリースISOを起動し、AT-SPIアクセシビリティコントロールおよびQMPを通じてGTK4インストーラーを操作し、インストール済みデスクトップへ再起動してコアワークフローを検証します。スクリーンショットとログは公開されています。</value>
+  </data>
+  <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
+    <value>自動受け入れテストはQEMU仮想マシン上で実際のリリースISOを起動し、GTK4インストーラーを自動クリックとキーボード入力によって操作し、インストールされたデスクトップへ再起動して、コアワークフローを検証します。スクリーンショットとログを公開しています。</value>
   </data>
   <data name="Automatic 30-day online Btrfs Scrub (50 MiB/s cap, pauses on battery, heals DUP/RAID1) + built-in S.M.A.R.T. Disk Health." xml:space="preserve">
     <value>自動30日オンラインBtrfsスクラブ（50 MiB/s上限、バッテリー駆動時は一時停止、DUP/RAID1の修復）+ 内蔵S.M.A.R.T.ディスクヘルス</value>
@@ -152,6 +203,15 @@
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
     <value>APTがシステムパッケージをインストールまたはアップグレードする前に、また、あなたが選択したスケジュールに基づいて、AnduinOSは即時かつ低オーバーヘッドなBtrfsのコピーオンライトスナップショットを取得します。OSは@rootに、個人ファイルは@homeに保存されるため、デスクトップからのロールバック（まず安全スナップショットを取得します）は、再起動時にOSを復元しますが、文書、写真、デスクトップファイルには一切影響を与えません。</value>
+  </data>
+  <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
+    <value>APTがシステムパッケージのインストールまたはアップグレードを行う前に、また、ユーザーが選択したスケジュールに基づいて、AnduinOSは即座に低オーバーヘッドのBtrfsスナップショットを取得します。OSは@rootに、個人ファイルは@homeに格納されるため、デスクトップのロールバック（まず安全用スナップショットを取得します）は、再起動時にOSを復元しますが、ドキュメント、写真、デスクトップ上のファイルには一切影響を与えません。</value>
+  </data>
+  <data name="BitLocker-Safe Windows Dual-Boot" xml:space="preserve">
+    <value>BitLocker安全なWindowsデュアルブート</value>
+  </data>
+  <data name="Blank-screen protection recovers from graphical bootloader failures on older UEFI laptops, but cannot fix hardware that fails before the bootloader loads. See the docs below for full signing, encryption, and display-mode architecture." xml:space="preserve">
+    <value>ブランクスクリーン保護は、古いUEFIノートPCにおけるグラフィカルブートローダーの失敗から回復しますが、ブートローダーの読み込み前に失敗するハードウェアを修正することはできません。完全な署名、暗号化、およびディスプレイモードのアーキテクチャについては、以下のドキュメントを参照してください。</value>
   </data>
   <data name="Blank-screen watchdog for encrypted UEFI boot: if older UEFI firmware (such as legacy Intel Haswell laptops) blanks out during graphical LUKS2 unlock, interrupting boot once automatically switches the next startup—including the post-unlock GRUB menu—to pure UEFI text mode via /boot/efi/EFI/AnduinOS/unlock-grubenv, with a one-shot Shift hotkey, European keyboard US-layout fallback hints, commit-on-success switching back to graphics, and unified Control Panel display controls." xml:space="preserve">
     <value>暗画面ウォッチドッグ（暗画面監視）機能：暗号化UEFIブートにおいて、旧世代のUEFIファームウェア（例：レガシーのIntel Haswell搭載ラップトップ）がグラフィカルなLUKS2アンロック中に画面が真っ暗になりブートが中断した場合、1回だけ自動的に次の起動（アンロック後のGRUBメニューを含む）を /boot/efi/EFI/AnduinOS/unlock-grubenv 経由で純粋なUEFIテキストモードに切り替えます。これには、ワンショットのShiftホットキー、欧州キーボード向けのUSレイアウトフォールバックヒント、成功時のコミットによるグラフィックスモードへの復帰、そして統合されたコントロールパネルのディスプレイ制御が含まれます。</value>
@@ -180,6 +240,9 @@
   <data name="Btrfs by default, ext4 as a first-class option" xml:space="preserve">
     <value>デフォルトはBtrfs、ext4は第一級オプションとして提供</value>
   </data>
+  <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4 roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
+    <value>BtrfsのスナップショットとNew OSの工場出荷時リセットには、デフォルトのBtrfsインストールが必要です（ext4ルートでは、Recovery Environmentはスナップショットロールバックなしで、読み取り専用のSystem InformationとRestartのみを表示します）。スナップショットは引き続き同じドライブ上に保存されるため、代替不能なファイルには必ずデバイス外の独立したバックアップを保持してください。</value>
+  </data>
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
     <value>BtrfsスナップショットとNew OSの工場出荷時リセットには、デフォルトのBtrfsインストールが必要です（ext4、XFS、またはF2FSルートでは、Recovery Environmentはスナップショットロールバックなしで、読み取り専用のシステム情報と再起動のみを表示します）。スナップショットは依然として同じドライブ上に存在します—代替不可能なファイルには、常にデバイス外の独立したバックアップを保持してください。</value>
   </data>
@@ -191,6 +254,27 @@
   </data>
   <data name="Built-in Factory Reset" xml:space="preserve">
     <value>内蔵ファクトリリセット</value>
+  </data>
+  <data name="Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out." xml:space="preserve">
+    <value>暗号化ブート向けの組み込み白画面保護：古いラップトップのファームウェアがグラフィカルなパスワード入力画面で白画面になった場合、一度再起動すると自動的にクリーンなテキストモードにフォールバックし、ロックアウトされることはありません。</value>
+  </data>
+  <data name="Built-in device firmware updates, unified Secure Boot trust verification, and a clean hardware overview—all written to standard system files with full CLI equivalents in the docs." xml:space="preserve">
+    <value>内蔵のデバイスファームウェア更新、統合された Secure Boot の信頼性検証、および分かりやすいハードウェア概要—すべてが標準的なシステムファイルに書き込まれ、ドキュメントには完全な CLI 相当コマンドが記載されています。</value>
+  </data>
+  <data name="Built-in file browser, password reset, and clean maintenance shell—available in 29 languages." xml:space="preserve">
+    <value>組み込みファイルブラウザ、パスワードリセット、クリーンなメンテナンスシェル——29言語に対応。</value>
+  </data>
+  <data name="Built-in offline Voice Typing: local speech recognition with guided microphone setup, customizable shortcut, and zero cloud uploads." xml:space="preserve">
+    <value>内蔵オフライン音声入力：ガイド付きマイク設定、カスタマイズ可能なショートカット、クラウドアップロードゼロのローカル音声認識。</value>
+  </data>
+  <data name="Built-in on-device speech dictation in Control Panel plus optional offline Gemma local AI—zero cloud lock-in." xml:space="preserve">
+    <value>コントロールパネルに組み込みのオンデバイス音声入力を搭載し、オプションのオフラインGemmaローカルAIも利用可能——クラウドへの依存ゼロ。</value>
+  </data>
+  <data name="Calm automatic updates: background unattended updates only install Ubuntu security patches and current AnduinOS channels—never surprise major jumps." xml:space="preserve">
+    <value>穏やかな自動更新：バックグラウンドでの無人更新では、Ubuntu のセキュリティパッチと現在の AnduinOS チャンネルのみがインストールされます。突然のメジャーバージョンアップはありません。</value>
+  </data>
+  <data name="Clean boot separation: keeps AnduinOS as your default while letting you reboot straight into Windows without tripping Secure Boot or TPM measurements." xml:space="preserve">
+    <value>クリーンなブート分離: AnduinOSをデフォルトとして維持しつつ、Secure BootやTPM計測に干渉することなく、直接Windowsに再起動できます。</value>
   </data>
   <data name="Click any row for specs, boundaries &amp; source" xml:space="preserve">
     <value>行をクリックすると仕様、境界、ソースが表示されます</value>
@@ -210,6 +294,9 @@
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
     <value>コントロールパネル、外観、ドライバーセンター、セキュアブートツールキット、スワップコントロール、スナップショットマネージャー全体で共有される一貫した GTK4 + libadwaita デザイン。</value>
   </data>
+  <data name="Control Panel &amp; Voice Typing" xml:space="preserve">
+    <value>コントロールパネルと音声入力</value>
+  </data>
   <data name="Control Panel → Wireless Region surfaces active iw reg get status, time-zone mapping, searchable country override through a restricted Polkit helper (/usr/libexec/anduinos-control-panel/wireless-region-helper), and automatic detection of firmware self-managed radios." xml:space="preserve">
     <value>コントロールパネル → ワイヤレス地域では、制限付き Polkit ヘルパー（/usr/libexec/anduinos-control-panel/wireless-region-helper）を通じて、アクティブな iw reg get ステータス、タイムゾーンマッピング、検索可能な国オーバーライド、およびファームウェア自己管理ラジオの自動検出を提供します。</value>
   </data>
@@ -228,6 +315,9 @@
   <data name="Declarative installer tests" xml:space="preserve">
     <value>宣言的インストーラテスト</value>
   </data>
+  <data name="Declarative package specs + MIT-licensed Apkg toolchain + public GPLv3 ISO builder." xml:space="preserve">
+    <value>宣言的パッケージ仕様 + MITライセンスのApkgツールチェーン + 公開GPLv3 ISOビルダー</value>
+  </data>
   <data name="Declarative packaging &amp; public first-party ISO build pipeline" xml:space="preserve">
     <value>宣言型パッケージングと公開されたファーストパーティISOビルドパイプライン</value>
   </data>
@@ -243,11 +333,20 @@
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>チェックポイントを保留し再開</value>
   </data>
+  <data name="Desktop Kernel, I/O &amp; Wi-Fi Tuning" xml:space="preserve">
+    <value>デスクトップカーネル、I/OおよびWi-Fiのチューニング</value>
+  </data>
   <data name="Desktop Responsiveness (uresourced)" xml:space="preserve">
     <value>デスクトップの応答性（uresourced）</value>
   </data>
   <data name="Details open on the right →" xml:space="preserve">
     <value>詳細は右側に開きます →</value>
+  </data>
+  <data name="Dictate into any app without sending audio to the cloud: Control Panel includes built-in offline Voice Typing with a floating Wayland microphone bar that never steals window focus. Want a local AI assistant too? Install the optional Why AI package to run Google DeepMind&apos;s Gemma 4 E2B model completely offline via llama.cpp." xml:space="preserve">
+    <value>クラウドに音声を送信せずに、任意のアプリで音声入力が可能です。コントロールパネルには、ウィンドウのフォーカスを奪わない浮動式 Wayland マイクバーを備えた、組み込みのオフライン音声入力が搭載されています。ローカル AI アシスタントも必要ですか？ オプションの Why AI パッケージをインストールすると、llama.cpp を通じて Google DeepMind の Gemma 4 E2B モデルを完全にオフラインで実行できます。</value>
+  </data>
+  <data name="Direct UEFI handoff avoids BitLocker prompts, auto-aligns Windows clock &amp; never auto-shrinks partitions." xml:space="preserve">
+    <value>UEFI直接ハンドオフによりBitLockerプロンプトを回避し、Windowsの時刻を自動調整、パーティションを自動で縮小しません。</value>
   </data>
   <data name="Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side." xml:space="preserve">
     <value>ディスクスナップショットマネージャー：システムリカバリー（@root）と個人ファイル（@home）を並べて表示。</value>
@@ -260,6 +359,18 @@
   </data>
   <data name="Dual-Arch" xml:space="preserve">
     <value>デュアルアーキテクチャ</value>
+  </data>
+  <data name="Dual-Boot" xml:space="preserve">
+    <value>デュアルブート</value>
+  </data>
+  <data name="Dual-Boot Guide" xml:space="preserve">
+    <value>デュアルブートガイド</value>
+  </data>
+  <data name="Dual-boot alongside Windows without BitLocker surprises" xml:space="preserve">
+    <value>Windowsとのデュアルブートで、BitLockerの思わぬトラブルなし</value>
+  </data>
+  <data name="Dual-booting Linux alongside Windows often triggers BitLocker recovery screens or throws the Windows clock off by hours. When AnduinOS detects Windows on a UEFI PC, it hands off directly to Windows through firmware (UEFI BootNext) instead of chainloading through GRUB, and automatically aligns the hardware clock so both systems stay in sync." xml:space="preserve">
+    <value>Windows と Linux のデュアルブートでは、BitLocker の復旧画面が表示されたり、Windows の時計が数時間ずれてしまうことがあります。AnduinOS が UEFI PC で Windows を検出すると、GRUB を介したチェーンローディングではなく、ファームウェア（UEFI BootNext）経由で直接 Windows にハンドオフし、ハードウェアクロックを自動的に調整することで、両システムの同期を維持します。</value>
   </data>
   <data name="Edge AI &amp; Native Linux CLI" xml:space="preserve">
     <value>エッジAI &amp; ネイティブLinux CLI</value>
@@ -282,6 +393,9 @@
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu&apos;s officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
     <value>すべてのISOイメージにはSHA-256チェックサムが公開されており、すべてのAnduinOSパッケージはAPTによって署名および検証されます。2.0.5以降のResoluteの新規インストール環境では（Live USBはUbuntu公式署名ブートローダー経由で起動します）、Secure Bootは以下のチェーンを形成します：Microsoft署名済みのUbuntu shim → ローカルMOK署名済みのAnduinOS GRUB（sbsignによる、ガイド付きの一度きりのMOK登録の後） → 公式署名済みのUbuntuカーネル（同じMOKによって署名されたローカルDKMSモジュールを含む）。これはAMD64およびARM64向けに、弊社のGTK4 Secure Boot Toolkitによってサポートされています。オプションのAnduinOS 2 Pro（開発中、購入はまだ利用不可）では、GRUBは起動前にOpenPGP（SHA256SUMS.sig）でRecovery Environmentを検証するように設計されています。</value>
   </data>
+  <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules." xml:space="preserve">
+    <value>すべてのISOイメージにはSHA-256チェックサムが公開されており、すべてのAnduinOSパッケージは署名付きAPTによって検証されます。Secure Bootは、Microsoft署名済みのUbuntu shimと公式署名済みのUbuntuカーネルをそのまま保持し、ワンタイムのガイド付きマシンの鍵を使用してAnduinOSブートローダーとローカルドライバモジュールに署名します。</value>
+  </data>
   <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
     <value>ファクトリーリセットとスナップショット履歴の削除は復旧機能であり、デバイス処分のための暗号データ消去ではありません。</value>
   </data>
@@ -297,11 +411,17 @@
   <data name="Familiar desktop, upstream LTS foundation" xml:space="preserve">
     <value>馴染みのあるデスクトップ、アップストリームのLTS基盤</value>
   </data>
+  <data name="Firewall Guide" xml:space="preserve">
+    <value>ファイアウォールガイド</value>
+  </data>
   <data name="First-class AMD64 &amp; ARM64 UEFI ISOs (~2.4 GB), signed boot chain &amp; automated tests." xml:space="preserve">
     <value>AMD64 &amp; ARM64 対応の UEFI ISO（約 2.4 GB）、署名付きブートチェーン、自動テスト。</value>
   </data>
   <data name="First-class AMD64 and ARM64 desktop builds" xml:space="preserve">
     <value>AMD64およびARM64のデスクトップビルド（第一級対応）</value>
+  </data>
+  <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64." xml:space="preserve">
+    <value>Free AnduinOS 2 は、AMD64 および ARM64 の両方で、Secure Boot の完全なサポートとセキュリティ更新を標準で提供します。</value>
   </data>
   <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box." xml:space="preserve">
     <value>無料版 AnduinOS 2 は、Secure Boot の完全なサポートとセキュリティ更新を標準搭載しています。</value>
@@ -327,6 +447,9 @@
   <data name="GTK4 Driver Center for NVIDIA, Intel, audio, printing, fwupd firmware &amp; Secure Boot checks." xml:space="preserve">
     <value>NVIDIA、Intel、オーディオ、印刷、fwupdファームウェアおよびSecure Bootチェックに対応したGTK4ドライバーセンター。</value>
   </data>
+  <data name="Graphical Driver Center" xml:space="preserve">
+    <value>グラフィカルドライバーセンター</value>
+  </data>
   <data name="Graphical Driver Center &amp; Hardware Health" xml:space="preserve">
     <value>グラフィカルドライバセンターとハードウェアの健全性</value>
   </data>
@@ -339,8 +462,14 @@
   <data name="Graphical Driver Center with System Health Spotlight &amp; DKMS verification" xml:space="preserve">
     <value>グラフィカルドライバーセンター（システムヘルススポットライト &amp; DKMS検証付き）</value>
   </data>
+  <data name="Guided Btrfs (Zstd compression, separated system &amp; home) or classic ext4—your choice upfront." xml:space="preserve">
+    <value>ガイド付きBtrfs（Zstd圧縮、システムとホームの分離）またはクラシックなext4——最初に選択。</value>
+  </data>
   <data name="Guided Btrfs (Zstd level 3, separated subvolumes) or ext4—plus manual XFS and F2FS." xml:space="preserve">
     <value>ガイド付き Btrfs（Zstd レベル 3、分離サブボリューム）または ext4—手動での XFS および F2FS も対応。</value>
+  </data>
+  <data name="Guided boot diagnosis highlights missing EFI loaders or boot entries right up front with live repair output." xml:space="preserve">
+    <value>ガイド付きブート診断により、欠落しているEFIローダーやブートエントリが即座にハイライト表示され、ライブ修理出力が提供されます。</value>
   </data>
   <data name="Guided choice" xml:space="preserve">
     <value>ガイド付き選択</value>
@@ -348,14 +477,23 @@
   <data name="Guided installation defaults to Btrfs with Zstd level 3 transparent compression and isolated subvolumes (@root for the OS, @home for personal files, plus dedicated subvolumes for logs, containers, and virtual machines). On fresh Btrfs installations, @libvirt (/var/lib/libvirt/images) and /var/tmp are automatically marked NoCOW (+C) to avoid copy-on-write write amplification—with non-creating tmpfiles.d guardrails for common database directories—while @containers keeps Zstd level 3 CoW compression. Prefer classic simplicity? Select ext4 right in the guided installer, or configure XFS / F2FS in manual partitioning." xml:space="preserve">
     <value>ガイド付きインストールは、Zstdレベル3の透明圧縮と分離されたサブボリューム（OS用の@root、個人ファイル用の@home、およびログ、コンテナ、仮想マシン用の専用サブボリューム）を備えたBtrfsをデフォルトとして使用します。新規のBtrfsインストールでは、コピーオンライトによる書き込み増幅を回避するために、@libvirt (/var/lib/libvirt/images) と /var/tmp が自動的にNoCOW (+C)としてマークされます。一般的なデータベースディレクトリには作成しないtmpfiles.dのガードレールが適用され、@containersはZstdレベル3のCoW圧縮を維持します。クラシックなシンプルさを好む場合は、ガイド付きインストーラー内でext4を選択するか、手動パーティション設定でXFS / F2FSを設定してください。</value>
   </data>
+  <data name="Guided installation defaults to Btrfs with Zstd transparent compression and separate subvolumes for your system and personal files. Virtual machine images and temporary scratch space automatically bypass copy-on-write to stay fast under heavy random writes. Prefer classic simplicity? Pick ext4 right in the guided installer or manual partitioning." xml:space="preserve">
+    <value>ガイド付きインストールでは、Zstd透過圧縮を有効にしたBtrfsが既定で選択され、システムと個人ファイルをそれぞれ別のサブボリュームに配置します。仮想マシンのイメージや一時作業領域は、コピーオンライトを自動的にバイパスするため、大量のランダム書き込みが発生しても高速なまま保たれます。従来のシンプルな構成を望む場合は、ガイド付きインストーラーや手動パーティション分割でext4を選択できます。</value>
+  </data>
   <data name="Guided storage setup with clear Btrfs/ext4 selection and zero surprise writes." xml:space="preserve">
     <value>Btrfs/ext4を明確に選択できるガイド付きストレージ設定で、予期せぬ書き込みは一切ありません。</value>
+  </data>
+  <data name="Hardware-key desktop security &amp; firewall without terminal guesswork" xml:space="preserve">
+    <value>ターミナルでの推測不要なハードウェアキーによるデスクトップセキュリティ＆ファイアウォール</value>
   </data>
   <data name="Honest Engineering Limits" xml:space="preserve">
     <value>誠実なエンジニアリングの限界</value>
   </data>
   <data name="Honest engineering boundaries." xml:space="preserve">
     <value>誠実なエンジニアリングの限界。</value>
+  </data>
+  <data name="If your desktop ever refuses to start, boot any AnduinOS Live USB and open Rescue Center. It discovers installed AnduinOS systems read-only—including LUKS2 encrypted drives with your passphrase or recovery key—so you can roll back the OS without touching personal files, rebuild AnduinOS boot files without disturbing Windows, rescue files, or reset a forgotten password." xml:space="preserve">
+    <value>デスクトップが起動しなくなった場合、AnduinOS Live USBのいずれかを起動して、Rescue Centerを開いてください。インストール済みのAnduinOSシステムを読み取り専用で検出します。LUKS2暗号化ドライブ（パスフレーズまたはリカバリーキー付き）も対象です。これにより、個人ファイルに影響を与えることなくOSをロールバックし、Windowsに干渉することなくAnduinOSのブートファイルを再構築し、ファイルを救出したり、忘れたパスワードをリセットしたりできます。</value>
   </data>
   <data name="Important engineering boundaries" xml:space="preserve">
     <value>重要なエンジニアリング上の境界</value>
@@ -377,6 +515,9 @@
   </data>
   <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla&apos;s IP &amp; Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla&apos;s own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
     <value>無断のリパックを配布したり、Snap ラッパーを強制したりするのではなく、AnduinOS は、Mozilla の知的財産権および商標顧問からの書面による許可に基づき、無修正のアップストリームの Mozilla Firefox .deb バイナリ（firefox-anduinos）を配布しています。この許可には、無料配布および計画されている Pro オフライン更新バンドル（すべてのユーザーに対する無料オンライン更新を維持しつつ）が含まれます。この許可は、Mozilla による公式なレビュー、認証、または推奨を意味するものではありません。Firefox は Mozilla 独自のプライバシー設定を保持し、エンタープライズの監査人は leadership@aiursoft.com 宛に許可の確認を依頼できます。</value>
+  </data>
+  <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4 roots." xml:space="preserve">
+    <value>統合された Btrfs スナップショット、ファイル履歴、および新 OS ファクトリリセットは、デフォルトの Btrfs レイアウトを必要とし、ext4 ルートでは利用できません。</value>
   </data>
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4, XFS, or F2FS roots." xml:space="preserve">
     <value>統合された Btrfs スナップショット、ファイル履歴、および新 OS ファクトリリセットは、デフォルトの Btrfs レイアウトを必要とし、ext4、XFS、または F2FS ルートでは利用できません。</value>
@@ -402,8 +543,14 @@
   <data name="Live USB Rescue Center" xml:space="preserve">
     <value>ライブUSBレスキューセンター</value>
   </data>
+  <data name="Low-latency kernel, stall-free USB copies, media-matched I/O, auto Wi-Fi region, ntsync &amp; 1 GB log cap." xml:space="preserve">
+    <value>低遅延カーネル、停止しないUSBコピー、メディア対応I/O、自動Wi-Fi地域設定、ntsync &amp; 1 GBログ上限</value>
+  </data>
   <data name="Machine-local MOK signing: signing native GRUB and DKMS modules with a local MOK is a documented trade-off compared to an offline distro signing key." xml:space="preserve">
     <value>マシンローカルMOK署名：ネイティブのGRUBおよびDKMSモジュールをローカルMOKで署名することは、オフラインのディストリビューション署名キーと比較した際の、文書化されたトレードオフです。</value>
+  </data>
+  <data name="Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel &amp; AMD PCs) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines)—each around 2.4 GB, covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures." xml:space="preserve">
+    <value>多くのデスクトップLinuxディストリビューションはx86_64のみを提供しています。AnduinOSは、AMD64（64ビットのIntelおよびAMD PC）とARM64（UEFI対応のARM64 PC、ワークステーション、および仮想マシン）の両方に対して、ネイティブなデスクトップインストールイメージをビルドします。各イメージは約2.4 GBで、GTK4インストーラー、署名済みのUEFIブートファイル、APKGパッケージ定義、および両アーキテクチャにわたる自動QEMUテストを含みます。</value>
   </data>
   <data name="Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel &amp; AMD PCs, ~2.40 GB) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines, ~2.42 GB)—covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures." xml:space="preserve">
     <value>多くのデスクトップ向けLinuxディストリビューションはx86_64のみを提供しています。AnduinOSは、AMD64（64ビットのIntelおよびAMD PC、約2.40 GB）とARM64（UEFI対応のARM64 PC、ワークステーション、仮想マシン、約2.42 GB）の両方に対して、ネイティブのデスクトップインストールイメージをビルドしています。これには、GTK4インストーラー、署名済みのUEFIブートファイル、APKGパッケージ定義、および両アーキテクチャにわたる自動QEMUテストが含まれます。</value>
@@ -420,6 +567,9 @@
   <data name="Memory, Drivers &amp; Edge AI" xml:space="preserve">
     <value>メモリ、ドライバー &amp; エッジAI</value>
   </data>
+  <data name="Memory, Drivers &amp; Local AI" xml:space="preserve">
+    <value>メモリ、ドライバー &amp; ローカル AI</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>ネイティブ ARM64 + AMD64</value>
   </data>
@@ -432,17 +582,29 @@
   <data name="Native UEFI ISOs (~2.4 GB)" xml:space="preserve">
     <value>ネイティブ UEFI ISO（約 2.4 GB）</value>
   </data>
+  <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
+    <value>ネイティブのグラフィカルファイアウォール：ファイアウォールの構文を覚えることなく、ネットワーク保護の切り替えやルールの管理をすっきりと行えます。</value>
+  </data>
   <data name="Need local offline AI inference without cloud lock-in? Install the optional anduinos-why-ai package in a single command (sudo apt install anduinos-why-ai), powered by llama.cpp and a bundled Google DeepMind Gemma 4 E2B (Q4_K_M) model. For developers and AI workflows, AnduinOS also supports standard Linux KVM virtualization, Docker containers, and native SSH/APT/filesystem tooling." xml:space="preserve">
     <value>クラウドへの依存なしでローカル・オフラインAI推論を行いたい場合、オプションのanduinos-why-aiパッケージを1つのコマンド（sudo apt install anduinos-why-ai）でインストールできます。llama.cppと、バンドルされているGoogle DeepMindのGemma 4 E2B（Q4_K_M）モデルにより駆動されます。開発者やAIワークフロー向けに、AnduinOSは標準的なLinux KVM仮想化、Dockerコンテナ、およびネイティブのSSH/APT/ファイルシステムツールにも対応しています。</value>
   </data>
   <data name="Next item" xml:space="preserve">
     <value>次の項目</value>
   </data>
+  <data name="Non-destructive guided coexistence: installs into existing free space or a dedicated second drive—never silently shrinking your Windows partitions." xml:space="preserve">
+    <value>非破壊のガイド付き共存：既存の空き領域または専用の2番目のドライブにインストールし、Windowsパーティションを無言で縮小することはありません。</value>
+  </data>
   <data name="Not an off-device backup: Btrfs snapshots and LUKS2 cannot recover data from sudden SSD hardware failure—always keep independent external or cloud backups." xml:space="preserve">
     <value>デバイス外バックアップではない：BtrfsスナップショットとLUKS2では、SSDの突然のハードウェア故障からデータを復旧できません。必ず独立した外部またはクラウドバックアップを維持してください。</value>
   </data>
   <data name="Offline @root snapshot rollback, vendor-only signed GRUB repair, LUKS2 unlock, and file rescue." xml:space="preserve">
     <value>オフライン @root スナップショットのロールバック、ベンダー限定の署名付き GRUB 修復、LUKS2 のアンロック、ファイルレスキュー。</value>
+  </data>
+  <data name="Offline Voice Typing &amp; Local AI" xml:space="preserve">
+    <value>オフライン音声入力 &amp; ローカルAI</value>
+  </data>
+  <data name="Offline snapshot rollback, safe boot repair, encrypted disk unlock, and file rescue from any Live USB." xml:space="preserve">
+    <value>任意のライブUSBから、オフラインスナップショットのロールバック、安全なブート修復、暗号化ディスクのロック解除、およびファイルレスキュー。</value>
   </data>
   <data name="Offline system repair without touching other OSes" xml:space="preserve">
     <value>他のOSに影響を与えないオフラインシステム修復</value>
@@ -456,11 +618,26 @@
   <data name="On by default / Pro" xml:space="preserve">
     <value>デフォルトで有効 / Pro</value>
   </data>
+  <data name="On-Device" xml:space="preserve">
+    <value>デバイス内</value>
+  </data>
+  <data name="One native Driver Center for hardware &amp; system health" xml:space="preserve">
+    <value>ハードウェアとシステムヘルス向けのネイティブドライバーセンター</value>
+  </data>
+  <data name="One native app for NVIDIA, Intel, dual-GPU launch, audio, printing, firmware &amp; Secure Boot health." xml:space="preserve">
+    <value>NVIDIA、Intel、デュアルGPU起動、オーディオ、印刷、ファームウェア、Secure Bootの健全性を管理するネイティブアプリ1つ。</value>
+  </data>
+  <data name="One unified Dracut boot pipeline for both the installed system and the Live USB." xml:space="preserve">
+    <value>インストール済みシステムとライブUSBの両方に統一されたDracutブートパイプライン。</value>
+  </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>ワンクリックで推奨NVIDIAドライバのインストール、更新、および不足しているカーネルモジュールの修復を行い、厳選されたIntelビデオ/コンピュートアクセラレーションパッケージと安全なGRUBオーバーライドリセットを同時に行います。</value>
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset." xml:space="preserve">
     <value>ワンクリックで推奨されるNVIDIAドライバーのインストール、更新、および不足しているカーネルモジュールの修復、厳選されたIntelビデオ/コンピュートアクセラレーションパッケージ、switcheroo-controlによるオンデマンドのデュアルGPU離散型GPU起動（シングルGPUの機器では自動的に非表示）、そして安全なGRUBオーバーライドリセット。</value>
+  </data>
+  <data name="One-click recommended NVIDIA driver setup and repair, curated Intel media acceleration, and automatic right-click discrete-GPU launch on dual-GPU laptops." xml:space="preserve">
+    <value>ワンクリックで推奨NVIDIAドライバのセットアップと修復、厳選されたIntelメディアアクセラレーション、デュアルGPU搭載ラップトップでの右クリックによる離散GPU起動の自動化。</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>ワンコマンドでローカルLLM（anduinos-why-ai）、ネイティブKVM + Docker、そして本格的なSSH/CLI Linux。</value>
@@ -479,6 +656,12 @@
   </data>
   <data name="Optional AnduinOS 2 Pro (in development) adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>オプションの AnduinOS 2 Pro（開発中）は、デスクトップが起動しない場合に、署名済みの独立したブート時リカバリー環境を追加します。</value>
+  </data>
+  <data name="Optional AnduinOS 2 Pro (in development) adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security." xml:space="preserve">
+    <value>オプションの AnduinOS 2 Pro（開発中）では、ガイド付き LUKS2 全盘暗号化、SSD/NVMe 向けの自動パフォーマンスチューニング、および TRIM に対応し、暗号化ドライブの高速性を維持しながらセキュリティを損なわないようにしています。</value>
+  </data>
+  <data name="Optional Why AI assistant: not preinstalled by default, keeping the base ISO lean (~2.4 GB) until you choose to install it." xml:space="preserve">
+    <value>オプションの Why AI アシスタント：デフォルトではプリインストールされておらず、インストールを選択するまでベース ISO を軽量（約 2.4 GB）に保ちます。</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
     <value>自社製コードは、特に明記されていない限り GPLv3 の下でライセンスされています。サードパーティ製コンポーネントは、それぞれの上流ライセンスを維持します。OSS.md では、AnduinOS-Packages のリリースタグおよび .aosproj ソースピンにリンクされた本番環境 ISO パッケージのマニフェスト全体とともに、サードパーティの SPDX ライセンス通知を公開しています。法務、セキュリティ、コンプライアンスのチームは、leadership@aiursoft.com まで AIURSOFT LIMITED にご連絡ください。</value>
@@ -504,6 +687,9 @@
   <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
     <value>更新前スナップショット &amp; @home 分離</value>
   </data>
+  <data name="Preinstalled GTK4 YubiKey sign-in modes (keyring-safe default), SSH/Git signing &amp; graphical firewall." xml:space="preserve">
+    <value>GTK4 YubiKey サインインモード（キーリング安全デフォルト）、SSH/Git 署名 &amp; グラフィカルファイアウォールをプリインストール。</value>
+  </data>
   <data name="Preinstalled Snap or first-party OS telemetry" xml:space="preserve">
     <value>プリインストール済みSnapまたは第一当事者OSテレメトリ</value>
   </data>
@@ -513,8 +699,14 @@
   <data name="Privacy Policy" xml:space="preserve">
     <value>プライバシーポリシー</value>
   </data>
+  <data name="Private voice dictation &amp; optional local AI—100% on your PC" xml:space="preserve">
+    <value>プライバシーに配慮した音声入力＆任意のローカルAI——100%あなたのPC上で動作</value>
+  </data>
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro &amp; 安全復旧</value>
+  </data>
+  <data name="Protects active desktop memory (250 MiB), prioritizes the focused window, and keeps OOM kills scoped." xml:space="preserve">
+    <value>アクティブなデスクトップメモリ（250 MiB）を保護し、フォーカスされたウィンドウを優先し、OOMキルをスコープ内に限定します。</value>
   </data>
   <data name="Public CI" xml:space="preserve">
     <value>公開CI</value>
@@ -534,14 +726,29 @@
   <data name="Purely local mapping: derives the country code offline from /usr/share/zoneinfo/zone1970.tab with zero geolocation queries or network calls, falling back safely to 00 (World) for UTC or ambiguous zones." xml:space="preserve">
     <value>純粋にローカルでのマッピング: /usr/share/zoneinfo/zone1970.tab からオフラインで国コードを導出し、ジオロケーションクエリやネットワーク呼び出しはゼロです。UTCまたは不明確なゾーンの場合には、安全に 00 (World) にフォールバックします。</value>
   </data>
+  <data name="Quiet background maintenance &amp; SSD protection: automatic package updates and manual-page indexing step aside when you are active, and system logs are capped at 1 GB so they never bloat your drive or snapshots." xml:space="preserve">
+    <value>静かなバックグラウンド保守とSSD保護：自動パッケージ更新とマニュアルページインデックス作成は、ユーザーがアクティブなときに待機し、システムログは1 GBに制限されるため、ドライブやスナップショットが肥大化することはありません。</value>
+  </data>
+  <data name="Read-only disk inspection until final confirmation, backed by 900+ automated tests." xml:space="preserve">
+    <value>最終確認までの読み取り専用ディスク検査、900以上の自動テストで裏付け。</value>
+  </data>
   <data name="Read-only disk inspection until your final explicit confirmation; backed by 900+ automated tests." xml:space="preserve">
     <value>最終的な明示的な確認まで読み取り専用のディスク検査; 900以上の自動テストによって裏付けられています。</value>
+  </data>
+  <data name="Read-only hardware check before you confirm, clean privilege separation, 900+ automated tests." xml:space="preserve">
+    <value>確認前の読み取り専用ハードウェアチェック、明確な権限分離、900以上の自動テスト。</value>
+  </data>
+  <data name="Read-only single-file rescue: right-click any file or folder in Files (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier versions with no reboot." xml:space="preserve">
+    <value>読み取り専用の単一ファイル復旧: Files アプリで任意のファイルまたはフォルダを右クリックして「ファイル履歴を表示…」を選択するか、ディスクスナップショットマネージャーを開いて、再起動なしで以前のバージョンを確認・復元できます。</value>
   </data>
   <data name="Read-only single-file rescue: right-click any file or folder in Nautilus (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
     <value>読み取り専用の単一ファイル救済: Disk Snapshots Manager または Nautilus（「ファイル履歴を表示…」）から、再起動なしで過去の @home スナップショットを直接閲覧できます。</value>
   </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via AT-SPI/QMP, with public reports." xml:space="preserve">
     <value>実際の AMD64 および ARM64 ISO を QEMU でブートし、AT-SPI/QMP 経由でインストール、公開レポート付き。</value>
+  </data>
+  <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via real UI clicks, with public reports." xml:space="preserve">
+    <value>実際の AMD64 および ARM64 ISO を QEMU でブートし、実際の UI クリックでインストール、レポートは公開。</value>
   </data>
   <data name="Refund Policy" xml:space="preserve">
     <value>返金ポリシー</value>
@@ -567,8 +774,17 @@
   <data name="Roll back updates on reboot &amp; browse file history live" xml:space="preserve">
     <value>再起動で更新をロールバック &amp; ファイル履歴をリアルタイムで閲覧</value>
   </data>
+  <data name="Roll back updates on reboot, rescue files &amp; guard disk space" xml:space="preserve">
+    <value>再起動で更新をロールバック、ファイルを復旧し、ディスク容量を守る</value>
+  </data>
   <data name="SSD/NVMe encryption acceleration: on fresh LUKS2 installations targeting non-rotational drives (queue/rotational == 0), the installer writes luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach in /etc/crypttab—bypassing dm-crypt workqueue threads for higher 4K random IOPS without mutating the LUKS2 header—while leaving rotational HDDs on default workqueues." xml:space="preserve">
     <value>SSD/NVMe 暗号化アクセラレーション：回転しないドライブ（queue/rotational == 0）を対象とする新規 LUKS2 インストールの場合、インストーラーは /etc/crypttab に luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach を書き込みます。これにより、LUKS2 ヘッダーを変更せずに dm-crypt のワークキュースレッドをバイパスし、4K ランダム IOPS を向上させます。一方、回転する HDD はデフォルトのワークキューのままであります。</value>
+  </data>
+  <data name="Safer desktop upgrades: graphical system updates in Software apply cleanly on reboot (Offline Updates) so live apps stay stable." xml:space="preserve">
+    <value>より安全なデスクトップのアップグレード：ソフトウェア内のグラフィカルシステム更新は、再起動時にクリーンに適用されるため（オフライン更新）、実行中のアプリケーションは安定したままです。</value>
+  </data>
+  <data name="Scheduled Retention &amp; 40 GiB Guard" xml:space="preserve">
+    <value>スケジュール保持 &amp; 40 GiB ガード</value>
   </data>
   <data name="Scheduled System and Home policies are independent (1–24 hour freshness) and organize history into explicit time buckets (recent, daily, weekly, monthly, yearly)." xml:space="preserve">
     <value>スケジュールされたシステムとホームのポリシーは独立しており（鮮度1〜24時間）、履歴を明示的な時間バケット（最近、毎日、毎週、毎月、毎年）に整理します。</value>
@@ -594,20 +810,41 @@
   <data name="See how updates stay reversible." xml:space="preserve">
     <value>更新がどのように逆可能に保たれるかをご覧ください。</value>
   </data>
+  <data name="Setting up a hardware security key on Linux often breaks your desktop keyring or requires hand-editing auth files. AnduinOS preinstalls YubiKey Security Center alongside a native GTK4 Firewall—making FIDO2 sign-in, administrator approval, SSH keys, Git commit signing, and network protection straightforward out of the box." xml:space="preserve">
+    <value>Linuxでハードウェアセキュリティキーを設定すると、デスクトップのキーリングが壊れたり、認証ファイルを手動で編集する必要があったりすることがよくあります。AnduinOSでは、YubiKey Security CenterとネイティブGTK4ファイアウォールがプリインストールされており、FIDO2サインイン、管理者承認、SSHキー、Gitコミット署名、ネットワーク保護がそのまま簡単に利用できます。</value>
+  </data>
+  <data name="Smart retention &amp; 40 GiB floor: independent System and Home schedules organize history into recent, daily, weekly, monthly, and yearly buckets—automatically pausing scheduled snapshots below 40 GiB free space (configurable) while never blocking manual, pre-update, or pinned New OS baselines." xml:space="preserve">
+    <value>スマートなリテンション &amp; 40 GiB 下限: System と Home の独立したスケジュールが、履歴を直近、日次、週次、月次、年次のバケットに整理します。空き容量が 40 GiB 未満（設定可能）になった場合はスケジュールスナップショットを自動的に一時停止し、手動、更新前、またはピン留めされた新しい OS のベースラインをブロックすることはありません。</value>
+  </data>
   <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
     <value>スマートな時間バケット保持 &amp; 40 GiB 下限</value>
   </data>
   <data name="Smart time-bucket retention + configurable 40 GiB free-space floor skips new scheduled snapshots when space is low while keeping pinned milestones safe." xml:space="preserve">
     <value>スマートな時間バケット保持ポリシーと設定可能な40 GiBの空き容量下限により、空き容量が不足している場合は新しいスケジュールスナップショットをスキップし、ピン留めされたマイルストーンを安全に保ちます。</value>
   </data>
+  <data name="Snap permanently blocked; native APT + Flathub apps, calm security patches &amp; offline reboot upgrades." xml:space="preserve">
+    <value>Snapを恒久的にブロック; ネイティブAPT + Flathubアプリ、穏やかなセキュリティパッチ &amp; オフライン再起動アップグレード。</value>
+  </data>
+  <data name="Snappier everyday responsiveness: low-latency kernel preemption, fixed writeback limits (64 / 256 MiB) to prevent USB copy freezes, per-drive I/O scheduling (NVMe, SSD, and HDD), and faster 10-second session shutdown." xml:space="preserve">
+    <value>よりキビキビとした日常のレスポンス：低レイテンシカーネルプリエンプション、USBコピー時のフリーズを防ぐ固定の書き戻し制限（64 / 256 MiB）、ドライブごとのI/Oスケジューリング（NVMe、SSD、HDD）、そしてより高速な10秒でのセッション終了。</value>
+  </data>
+  <data name="Snapshots, File History &amp; Space Guard" xml:space="preserve">
+    <value>スナップショット、ファイル履歴、スペースガード</value>
+  </data>
   <data name="Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3." xml:space="preserve">
     <value>特定のグラフィックス機能（HDR、VRR、Wayland アクセラレーションなど）は、お使いの正確な GPU モデルおよびドライバーシリーズに依存します。オプションのプロプライエタリ NVIDIA ドライバーおよびデバイスファームウェアは、GPLv3 ではなく、それぞれのベンダーライセンスによって管理されるサードパーティ製ソフトウェアです。</value>
+  </data>
+  <data name="Speech models and the optional Why AI package download only when you opt in; local speed depends on your CPU, GPU, and RAM. First-party code is GPL-3.0-or-later, while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE)." xml:space="preserve">
+    <value>音声モデルおよびオプションのWhy AIパッケージは、オプトインした際にのみダウンロードされます。ローカルでの処理速度は、CPU、GPU、RAMに依存します。第一当事者コードはGPL-3.0-or-laterで提供されますが、バンドルされているGemma 4 E2Bモデルは、Apache-2.0の下で個別にライセンスされています（MODEL-NOTICEを参照）。</value>
   </data>
   <data name="Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy." xml:space="preserve">
     <value>標準的なシステム更新やアプリのインストールは、Ubuntu アーカイブ、packages.anduinos.com、または Flathub に対して HTTPS 経由で接続します。アップストリームまたはサードパーティのアプリケーション（プリインストール済みの Mozilla Firefox を含む）は、当社プライバシーポリシーに詳述されている独自のプライバシー設定とポリシーを有しています。</value>
   </data>
   <data name="Starting AnduinOS drop-ins at 60- prevents upstream /usr/lib/sysctl.d/ files (such as 30-localsearch.conf or 55-bufferbloat.conf) from silently reverting max_user_watches to 65,536 or default_qdisc to fq_codel at boot." xml:space="preserve">
     <value>AnduinOS の drop-in を 60- から開始することで、起動時に上流の /usr/lib/sysctl.d/ ファイル（30-localsearch.conf や 55-bufferbloat.conf など）が max_user_watches を 65,536 に、default_qdisc を fq_codel に静かに戻してしまう問題を防ぎます。</value>
+  </data>
+  <data name="Stock Ubuntu kernel, tuned for real-world desktop work" xml:space="preserve">
+    <value>標準のUbuntuカーネル、実世界のデスクトップ作業向けにチューニング済み</value>
   </data>
   <data name="Strict privilege boundary: unprivileged UI planner + fixed privileged executor." xml:space="preserve">
     <value>厳格な権限境界：非特権UIプランナー＋固定の特権エグゼキューター。</value>
@@ -618,8 +855,14 @@
   <data name="Strict zero-lock-in packaging: anduinos-network-tweaks is a standalone package (recommended, not hard-required), so advanced users can inspect /etc/iw-regdomain directly or remove it cleanly via sudo apt remove anduinos-network-tweaks." xml:space="preserve">
     <value>厳格なゼロロックインパッケージング: anduinos-network-tweaks は独立したパッケージ（推奨されますが、必須ではありません）であり、上級ユーザーは /etc/iw-regdomain を直接確認したり、sudo apt remove anduinos-network-tweaks を実行してクリーンに削除したりできます。</value>
   </data>
+  <data name="System &amp; File Snapshots" xml:space="preserve">
+    <value>システム &amp; ファイルのスナップショット</value>
+  </data>
   <data name="System Tweaks &amp; Sysctl Docs" xml:space="preserve">
     <value>System Tweaks &amp; Sysctl ドキュメント</value>
+  </data>
+  <data name="System Updates Docs" xml:space="preserve">
+    <value>システム更新ドキュメント</value>
   </data>
   <data name="Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; optional AnduinOS 2 Pro features remain in development and are not yet available for purchase." xml:space="preserve">
     <value>本ページの技術的な説明は、パブリックリポジトリに文書化されているAnduinOS 2.0 LTSを反映したものであり、明示的な保証を構成するものではありません。無料のAnduinOSソフトウェアは、適用されるオープンソースライセンスに基づき「現状のまま（as is）」提供されます。オプションのAnduinOS 2 Pro機能は開発中であり、現在はまだ購入できません。</value>
@@ -638,6 +881,12 @@
   </data>
   <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub." xml:space="preserve">
     <value>これは意図的なデフォルトのソフトウェアポリシーであり、すべてのアプリケーションがFlathubにパッケージ化されているという主張ではありません。</value>
+  </data>
+  <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub; power users who need Snap can still opt out cleanly." xml:space="preserve">
+    <value>これは意図的なデフォルトのソフトウェアポリシーであり、すべてのアプリケーションが Flathub にパッケージ化されているという主張ではありません。Snap が必要な上級ユーザーは、依然としてクリーンに除外（オプトアウト）できます。</value>
+  </data>
+  <data name="Three thoughtful YubiKey sign-in modes: defaults to Lock screen only (so your desktop login keyring still unlocks automatically), plus two-factor (password + key) and passwordless everywhere." xml:space="preserve">
+    <value>YubiKeyのサインインモードを3つの選択肢から選べます。デフォルトは「ロック画面のみ」で、デスクトップのログインキーリングが自動的にアンロックされ続けるようになっています。また、「2要素認証（パスワード＋キー）」や、あらゆる場面で使える「パスワードレス」モードも利用可能です。</value>
   </data>
   <data name="Tiered memory compression, auto-sized Swap &amp; GUI diagnostics" xml:space="preserve">
     <value>階層型メモリ圧縮、自動サイズ調整Swap &amp; GUI診断</value>
@@ -672,6 +921,9 @@
   <data name="Under the Hood" xml:space="preserve">
     <value>内部構造</value>
   </data>
+  <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
+    <value>AnduinOS 2 の内部：ネイティブ AMD64 &amp; ARM64、HDR &amp; VRR 対応の純粋な Wayland、100% Dracut ライブ &amp; インストール済みブート、宣言型 GTK4 インストーラー、BitLocker 対応の Windows ダブルブート、Btrfs ロールバック &amp; ファイル履歴、uresourced &amp; Swap Control、グラフィカルな Driver Center、オフライン Voice Typing、プリインストール済み Snap + Flatpak ゼロ、Apkg 宣言型ビルド、Secure Boot、YubiKey Security Center、ファーストパーティ OS テレメトリ ゼロ、Mozilla 商標許可付きの無修正 Firefox .deb、公開 OSS.md マニフェスト。</value>
+  </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
     <value>AnduinOS 2 の内部: ネイティブ AMD64 &amp; ARM64、HDR &amp; VRR 対応の純粋な Wayland、100% Dracut ライブ &amp; インストール済みブート、宣言型 GTK4 インストーラー、Btrfs ロールバック &amp; ファイル履歴、uresourced &amp; Swap Control、グラフィカルな Driver Center、プリインストール済み Snap + Flatpak ゼロ、Apkg 宣言型ビルド、Secure Boot、ファーストパーティ OS テレメトリ ゼロ、Mozilla の商標使用許諾を得た未修正 Firefox .deb、および公開 OSS.md マニフェスト。</value>
   </data>
@@ -681,11 +933,17 @@
   <data name="Unified Dracut initramfs across installed OS &amp; Live USB (Ubuntu 26.04 Live images use Casper)." xml:space="preserve">
     <value>インストール済みOSとLive USBの両方でDracut initramfsを統一（Ubuntu 26.04のLiveイメージはCasperを使用）。</value>
   </data>
+  <data name="Unified GTK4 design across Control Panel, Appearance, Driver Center, Swap Control, and Snapshot Manager." xml:space="preserve">
+    <value>コントロールパネル、外観、ドライバーセンター、スワップ制御、スナップショットマネージャー全体で統一された GTK4 デザイン。</value>
+  </data>
   <data name="Unified Secure Boot trust checks (MOK certificate, enrollment, automatic DKMS signing, and AnduinOS bootloader) plus direct fwupd firmware updates and a privacy-safe About This Computer hardware overview." xml:space="preserve">
     <value>統合された Secure Boot 信頼性チェック（MOK 証明書、登録、DKMS 自動署名、AnduinOS ブートローダー）に加え、fwupd によるファームウェアの直接更新と、プライバシーに配慮した「このコンピュータについて」のハードウェア概要。</value>
   </data>
   <data name="Unifying installed and Live boot tooling under Dracut improves reliability, diagnostics, and maintenance; it is not a claim that every USB stick boots faster." xml:space="preserve">
     <value>インストール環境とLive環境のブートツールをDracutに統一することで、信頼性、診断機能、保守性が向上します。すべてのUSBメモリがより高速にブートするということではありません。</value>
+  </data>
+  <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its entire first-party build chain openly: every native package is defined declaratively across releases and AMD64/ARM64 architectures, built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
+    <value>個別のパッケージを公開しながらISOアセンブリパイプラインを非公開にしているデスクトップディストリビューションとは異なり、AnduinOSは一次提供のビルドチェーン全体を公開しています。すべてのネイティブパッケージは、リリースおよびAMD64/ARM64アーキテクチャ全体にわたって宣言的に定義され、MITライセンスのApkgツールチェーンでビルドされ、公開されているGPLv3のISOビルダーによってアセンブルされます。サードパーティ製パッケージ、ハードウェアファームウェア、オプションのドライバー、および個別のPro Webサービス/アートワークは、それぞれの利用規約とライセンスに従って管理されます。</value>
   </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its first-party build chain openly: each native package is declared in an .aosproj file (target releases, AMD64/ARM64 architectures, dependencies, conflicts, services, AppStream metadata, and build checks), built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 AnduinOS-2 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
     <value>個々のパッケージを公開しながらISOアセンブリパイプラインを非公開にしているデスクトップディストリビューションとは異なり、AnduinOSはファーストパーティのビルドチェーンを公開しています。各ネイティブパッケージは .aosproj ファイルで宣言されており（ターゲットリリース、AMD64/ARM64アーキテクチャ、依存関係、競合、サービス、AppStreamメタデータ、ビルドチェック）、MITライセンスのApkgツールチェーンで構築され、公開されているGPLv3のAnduinOS-2 ISOビルダーによってアセンブルされます。サードパーティのパッケージ、ハードウェアファームウェア、オプションのドライバー、および別売りのPro Webサービス/アートワークは、それぞれの規約およびライセンスに従います。</value>
@@ -702,11 +960,23 @@
   <data name="Unprivileged planner + fixed privileged executor, read-only scan, 900+ automated tests." xml:space="preserve">
     <value>非特権プランナー + 固定の特権エグゼキューター、読み取り専用スキャン、900以上の自動テスト。</value>
   </data>
+  <data name="Upstream Ubuntu 26.04 uses Dracut on installed systems, but still relies on legacy Casper tooling for the Live USB. AnduinOS unifies both under Dracut—handling live startup, optional persistent USB storage, and boot recovery through one clean, consistent boot stack." xml:space="preserve">
+    <value>アップストリームの Ubuntu 26.04 はインストール済みシステムで Dracut を使用していますが、Live USB にはまだレガシーな Casper ツール群に依存しています。AnduinOS はこれらを Dracut に統一し、ライブ起動、任意の永続化 USB ストレージ、ブート復旧を、1つのクリーンで一貫したブートスタックで処理します。</value>
+  </data>
+  <data name="Upstream shim &amp; Ubuntu kernels, guided Secure Boot, SSD-tuned LUKS2 encryption &amp; blank-screen protection." xml:space="preserve">
+    <value>アップストリームのshimおよびUbuntuカーネル、ガイド付きSecure Boot、SSDチューニング済みLUKS2暗号化＆ブランクスクリーン保護。</value>
+  </data>
   <data name="Upstream shim &amp; Ubuntu kernels; local MOK signs GRUB &amp; DKMS; Pro LUKS2 (in dev)." xml:space="preserve">
     <value>アップストリームのshimおよびUbuntuカーネル; ローカルMOKによるGRUBとDKMSへの署名; Pro版LUKS2(開発中)。</value>
   </data>
   <data name="VM OOM stress rounds keeping GNOME Shell responsive" xml:space="preserve">
     <value>VM OOMストレステストでGNOME Shellをレスポンシブに保つラウンド数</value>
+  </data>
+  <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
+    <value>仮想メモリ &amp; スワップ制御</value>
+  </data>
+  <data name="Virtual Memory Control: live RAM, ZRAM, Swap, hibernation readiness, and stress testing in one native app." xml:space="preserve">
+    <value>仮想メモリ制御：リアルタイムRAM、ZRAM、スワップ、ハイバーネーション準備状況、ストレステストを1つのネイティブアプリで。</value>
   </data>
   <data name="Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral." xml:space="preserve">
     <value>仮想マシンの受け入れテストは、統合リグレッションを確実に検出しますが、すべての物理ラップトップや周辺機器のテストに代わるものではありません。</value>
@@ -717,8 +987,23 @@
   <data name="Wi-Fi Regulatory Domain Docs" xml:space="preserve">
     <value>Wi-Fi 規制ドメイン ドキュメント</value>
   </data>
+  <data name="Wi-Fi, gaming &amp; developer ready: offline time-zone Wi-Fi region matching for 5/6 GHz channels (adjustable anytime in Control Panel → Wireless Region), generous file-watch and memory-map limits, BBR networking, AppImage compatibility, and automatic Linux ntsync support for Wine, Proton, and Windows EXE Runner." xml:space="preserve">
+    <value>Wi-Fi・ゲーム・開発者向け対応：5/6 GHzチャネル向けオフラインタイムゾーンWi-Fi地域マッチング（コントロールパネル → ワイヤレス地域でいつでも調整可能）、寛大なファイル監視およびメモリマップ上限、BBRネットワーク、AppImage互換性、Wine、Proton、Windows EXEランナー向けLinux ntsyncの自動サポート。</value>
+  </data>
   <data name="Your desktop stays smooth when builds run wild." xml:space="preserve">
     <value>ビルドが猛威を振るっても、デスクトップは滑らかに。</value>
+  </data>
+  <data name="YubiKey Security Center &amp; Firewall" xml:space="preserve">
+    <value>YubiKey Security Center &amp; ファイアウォール</value>
+  </data>
+  <data name="YubiKey Security Center Docs" xml:space="preserve">
+    <value>YubiKey Security Center ドキュメント</value>
+  </data>
+  <data name="YubiKey Security Center: sign-in modes, administrator access, SSH keys, and Git signing in one native app." xml:space="preserve">
+    <value>YubiKey Security Center：ネイティブアプリでサインインモード、管理者アクセス、SSH鍵、Git署名を一元管理</value>
+  </data>
+  <data name="YubiKey features require a compatible FIDO2 hardware security key; always register a backup key or keep your recovery passphrase before enabling passwordless sign-in." xml:space="preserve">
+    <value>YubiKeyの機能を利用するには、互換性のあるFIDO2ハードウェアセキュリティキーが必要です。パスワードレスサインインを有効にする前に、必ずバックアップキーを登録するか、リカバリーパスフレーズを保管してください。</value>
   </data>
   <data name="Zero OS Telemetry &amp; Honest Activation" xml:space="preserve">
     <value>OSテレメトリゼロ &amp; 誠実なアクティベーション</value>
@@ -726,8 +1011,14 @@
   <data name="Zero Snap + Flatpak Ready" xml:space="preserve">
     <value>Snapゼロ + Flatpak対応</value>
   </data>
+  <data name="Zero Snap by design, Flatpak &amp; calm updates" xml:space="preserve">
+    <value>設計上Snapをゼロに、Flatpakと穏やかなアップデート</value>
+  </data>
   <data name="Zero Snap by design, Flatpak out of the box" xml:space="preserve">
     <value>Snapゼロを設計理念とし、Flatpakを標準搭載</value>
+  </data>
+  <data name="Zero Snap, Flatpak &amp; Safe Updates" xml:space="preserve">
+    <value>Snapゼロ、Flatpakと安全な更新</value>
   </data>
   <data name="Zero built-in first-party OS telemetry; reporting packages blocked in CI; no account for free OS." xml:space="preserve">
     <value>OSのファーストパーティ製組み込みテレメトリはゼロ。CIでレポートパッケージをブロック。無料OSにはアカウント不要。</value>
