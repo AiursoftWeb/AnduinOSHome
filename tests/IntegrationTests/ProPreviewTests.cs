@@ -25,12 +25,14 @@ public class ProPreviewTests : TestBase
         var html = await response.Content.ReadAsStringAsync();
         var decoded = WebUtility.HtmlDecode(html);
 
-        // Preview UI and Try Pro Free -> Public Preview modal rendered
+        // Preview UI, early permanent purchase link, and Try Pro Free -> Public Preview modal rendered
         Assert.Contains("id=\"pro-preview\"", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"pro-preview-upgrade\"", html, StringComparison.Ordinal);
         Assert.Contains("id=\"pro-buy-modal\"", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-buy-trigger", html, StringComparison.Ordinal);
         Assert.Contains("Try Pro Free", decoded, StringComparison.Ordinal);
         Assert.Contains("Buy AnduinOS 2 Pro", decoded, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://licenses.anduinos.com/Buy\"", html, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2 Pro is in Public Preview", decoded, StringComparison.Ordinal);
         Assert.Contains("class=\"pro-status-pill\"", html, StringComparison.Ordinal);
         Assert.Contains("data-pro-copy-code=\"11111-11111-11111-11111\"", html, StringComparison.Ordinal);
