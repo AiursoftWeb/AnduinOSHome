@@ -218,10 +218,18 @@
 <vc:marketing-navbar></vc:marketing-navbar>
 
 @* Main content section *@
-<section class="landing-intro text-bg-dark pt-5 pt-lg-6 pb-5 pb-lg-7">
-    <div class="landing-intro-content container h-100">
+<section class="landing-intro hero-cyber-section text-bg-dark position-relative overflow-hidden pt-5 pt-lg-6 pb-5 pb-lg-7" id="hero-section">
+    <div id="hero-laptop-stage"
+         class="hero-3d-bg"
+         data-module-url="@Url.Content("~/js/togo-laptop-3d.bundle.js")"
+         data-desktop-url="@Url.Content("~/sc.webp")"
+         data-logo-url="@Url.Content("~/logo.svg")"
+         aria-hidden="true"></div>
+    <div class="hero-cyber-vignette" aria-hidden="true"></div>
+
+    <div class="landing-intro-content hero-cyber-content container h-100 position-relative z-2">
         <div class="row align-items-center h-100">
-            <div class="col-lg-5 mx-auto">
+            <div class="col-lg-5 hero-cyber-copy">
                 <span class="badge badge-subtle-primary p-1">@Localizer["Open Source"]</span>
                 <span class="badge badge-subtle-primary p-1">@Localizer["Free"]</span>
                 <h1 id="main-slogan" class="my-4 text-white" style="font-size: 3rem;">
@@ -247,11 +255,7 @@
                     </a>
                 </div>
             </div>
-            <div class="col-lg-7 d-none d-lg-flex mx-auto text-center">
-                <div class="landing-intro-screenshot">
-                    <img src="sc.webp" alt="@Localizer["AnduinOS Main screenshot"]" class="img-fluid"/>
-                </div>
-            </div>
+            <div class="col-lg-7 d-none d-lg-block"></div>
         </div>
     </div>
 </section>
@@ -503,34 +507,70 @@
 
                 <div class="row">
                     <div class="col-md-4 py-3">
-                        <img gallery src="scs/watch_comp.webp" class="img-fluid rounded-3 landing-img" loading="lazy"
-                             alt="@Localizer["Watching Youtube Videos on AnduinOS"]"/>
+                        <div class="uses-desktop-card landing-img" data-gallery-full="@Url.Content("~/images/uses/watch-full.webp")"
+                             role="button" tabindex="0" aria-label="@Localizer["Watching Youtube Videos on AnduinOS"]">
+                            <img src="~/images/uses/desktop-base.webp" class="uses-base" loading="lazy" decoding="async" alt="" />
+                            <img src="~/images/uses/watch-win.webp" class="uses-win uses-win-watch" loading="lazy" decoding="async"
+                                 alt="@Localizer["Watching Youtube Videos on AnduinOS"]" />
+                        </div>
                         <h4 class="mt-3">@Localizer["Browsing"]</h4>
                     </div>
                     <div class="col-md-4 py-3">
-                        <img gallery src="scs/steam_comp.webp" class="img-fluid rounded-3 landing-img" loading="lazy"
-                             alt="@Localizer["Steam Playing Games on AnduinOS"]"/>
+                        <div class="uses-desktop-card landing-img" data-gallery-full="@Url.Content("~/images/uses/steam-full.webp")"
+                             role="button" tabindex="0" aria-label="@Localizer["Steam Playing Games on AnduinOS"]">
+                            <img src="~/images/uses/desktop-base.webp" class="uses-base" loading="lazy" decoding="async" alt="" />
+                            <img src="~/images/uses/steam-win.webp" class="uses-win uses-win-steam" loading="lazy" decoding="async"
+                                 alt="@Localizer["Steam Playing Games on AnduinOS"]" />
+                        </div>
                         <h4 class="mt-3">@Localizer["Gaming"] <sup><small
                                     class="badge badge-subtle-primary">@Localizer["With Steam"]</small></sup></h4>
                     </div>
                     <div class="col-md-4 py-3">
-                        <img gallery src="scs/build_comp.webp" class="img-fluid rounded-3 landing-img" loading="lazy"
-                             alt="@Localizer["Writing Code on AnduinOS"]"/>
+                        <div class="uses-desktop-card landing-img" data-gallery-full="@Url.Content("~/images/uses/build-full.webp")"
+                             role="button" tabindex="0" aria-label="@Localizer["Writing Code on AnduinOS"]">
+                            <img src="~/images/uses/desktop-base.webp" class="uses-base" loading="lazy" decoding="async" alt="" />
+                            <img src="~/images/uses/build-win1.webp" class="uses-win uses-win-build-back" loading="lazy" decoding="async"
+                                 alt="@Localizer["Writing Code on AnduinOS"]" />
+                            <img src="~/images/uses/build-win2.webp" class="uses-win uses-win-build-front" loading="lazy" decoding="async"
+                                 alt="" />
+                        </div>
                         <h4 class="mt-3">@Localizer["Build"]</h4>
                     </div>
                     <div class="col-md-4 py-3">
-                        <img gallery src="scs/office_comp.webp" class="img-fluid rounded-3 landing-img" loading="lazy"
-                             alt="@Localizer["Working on mail and chat on AnduinOS"]"/>
+                        <div class="uses-desktop-card landing-img" data-gallery-full="@Url.Content("~/images/uses/office-full.webp")"
+                             role="button" tabindex="0" aria-label="@Localizer["Working on mail and chat on AnduinOS"]">
+                            <img src="~/images/uses/desktop-base.webp" class="uses-base" loading="lazy" decoding="async" alt="" />
+                            <img src="~/images/uses/office-win1.webp" class="uses-win uses-win-office-1" loading="lazy" decoding="async"
+                                 alt="@Localizer["Working on mail and chat on AnduinOS"]" />
+                            <img src="~/images/uses/office-win2.webp" class="uses-win uses-win-office-2" loading="lazy" decoding="async"
+                                 alt="" />
+                            <img src="~/images/uses/office-win3.webp" class="uses-win uses-win-office-3" loading="lazy" decoding="async"
+                                 alt="" />
+                        </div>
                         <h4 class="mt-3">@Localizer["Work"]</h4>
                     </div>
                     <div class="col-md-4 py-3">
-                        <img gallery src="scs/serve_comp.webp" class="img-fluid rounded-3 landing-img" loading="lazy"
-                             alt="@Localizer["Hosting a server on AnduinOS"]"/>
+                        <div class="uses-desktop-card landing-img" data-gallery-full="@Url.Content("~/images/uses/serve-full.webp")"
+                             role="button" tabindex="0" aria-label="@Localizer["Hosting a server on AnduinOS"]">
+                            <img src="~/images/uses/desktop-base.webp" class="uses-base" loading="lazy" decoding="async" alt="" />
+                            <img src="~/images/uses/serve-win1.webp" class="uses-win uses-win-serve-1" loading="lazy" decoding="async"
+                                 alt="@Localizer["Hosting a server on AnduinOS"]" />
+                            <img src="~/images/uses/serve-win2.webp" class="uses-win uses-win-serve-2" loading="lazy" decoding="async"
+                                 alt="" />
+                            <img src="~/images/uses/serve-win3.webp" class="uses-win uses-win-serve-3" loading="lazy" decoding="async"
+                                 alt="" />
+                        </div>
                         <h4 class="mt-3">@Localizer["Serve"]</h4>
                     </div>
                     <div class="col-md-4 py-3">
-                        <img gallery src="scs/blender_comp.webp" class="img-fluid rounded-3 landing-img" loading="lazy"
-                             alt="@Localizer["Editing blender 3D model on AnduinOS"]"/>
+                        <div class="uses-desktop-card landing-img" data-gallery-full="@Url.Content("~/images/uses/blender-full.webp")"
+                             role="button" tabindex="0" aria-label="@Localizer["Editing blender 3D model on AnduinOS"]">
+                            <img src="~/images/uses/desktop-base.webp" class="uses-base" loading="lazy" decoding="async" alt="" />
+                            <img src="~/images/uses/blender-win1.webp" class="uses-win uses-win-blender-back" loading="lazy" decoding="async"
+                                 alt="@Localizer["Editing blender 3D model on AnduinOS"]" />
+                            <img src="~/images/uses/blender-win2.webp" class="uses-win uses-win-blender-front" loading="lazy" decoding="async"
+                                 alt="" />
+                        </div>
                         <h4 class="mt-3">@Localizer["Editing"]</h4>
                     </div>
                 </div>
@@ -811,7 +851,7 @@
     
     <div class="ai-immersive-bg">
         <div class="bg-image-wrapper">
-             <img src="~/images/ainative.webp" alt="@Localizer["AI Native Environment"]" class="img-fluid object-fit-cover w-100 h-100">
+             <img src="~/images/ainative.webp" alt="@Localizer["AI Native Environment"]" class="img-fluid object-fit-cover w-100 h-100" loading="lazy" decoding="async">
         </div>
         <div class="bg-overlay"></div>
     </div>
@@ -1547,7 +1587,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section scripts {
-    <script src="~/js/index.js" asp-append-version="true" defer></script>
+    <script src="~/js/index.js" asp-append-version="true" async></script>
 }
 
 
@@ -1577,5 +1617,6 @@
     <meta name="twitter:image" content="https://www.anduinos.com/sc.webp">
     <meta name="twitter:image:alt" content="@Localizer["AnduinOS Main screenshot"]">
 
+    <link rel="modulepreload" href="@Url.Content("~/js/togo-laptop-3d.bundle.js")">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
 }
