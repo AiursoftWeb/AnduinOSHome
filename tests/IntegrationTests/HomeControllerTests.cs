@@ -461,7 +461,7 @@ public class HomeControllerTests : TestBase
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
         var decoded = System.Net.WebUtility.HtmlDecode(html);
-        Assert.Contains("Last updated: December 7, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("Last updated: December 22, 2026", html, StringComparison.Ordinal);
         Assert.Contains("licenses.anduinos.com/Buy", decoded, StringComparison.Ordinal);
         Assert.Contains("cdn.paddle.com", decoded, StringComparison.Ordinal);
         Assert.Contains("claim_token", decoded, StringComparison.Ordinal);
@@ -471,11 +471,13 @@ public class HomeControllerTests : TestBase
         Assert.Contains("<code>licenses.anduinos.com</code>", html, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2 Pro Online Activation and Device Management", html, StringComparison.Ordinal);
         Assert.Contains("Using AnduinOS without Pro does not require online activation and does not collect or transmit any activation or hardware data to us.", decoded, StringComparison.Ordinal);
+        Assert.Contains("Temporary public preview activation uses the same online activation mechanism and processes the same fields, without requiring an account.", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Community Edition", html, StringComparison.Ordinal);
         Assert.DoesNotContain("AnduinOS Community", html, StringComparison.Ordinal);
         Assert.Contains("Your motherboard model name", html, StringComparison.Ordinal);
         Assert.Contains("hostname", html, StringComparison.Ordinal);
         Assert.Contains("hw_fingerprint_hash", html, StringComparison.Ordinal);
+        Assert.Contains("board_model_hash", html, StringComparison.Ordinal);
         Assert.Contains("one-way cryptographic hash", html, StringComparison.Ordinal);
         Assert.Contains("Raw motherboard serial numbers and firmware UUIDs are never transmitted to our servers in plaintext.", html, StringComparison.Ordinal);
         Assert.DoesNotContain("one-way salted", html, StringComparison.Ordinal);
@@ -484,6 +486,9 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Purchases and Payment Processing (Paddle)", html, StringComparison.Ordinal);
         Assert.Contains("https://www.paddle.com/legal/privacy", html, StringComparison.Ordinal);
         Assert.Contains("Official Support Tickets", html, StringComparison.Ordinal);
+        Assert.Contains("Optional Website AI Assistants", html, StringComparison.Ordinal);
+        Assert.Contains("automated AI system", decoded, StringComparison.Ordinal);
+        Assert.Contains("self-hosted AI gateway", decoded, StringComparison.Ordinal);
         Assert.Contains("our official support portal (licenses.anduinos.com)", decoded, StringComparison.Ordinal);
         Assert.Contains("primarily self-hosted models operated by AIURSOFT LIMITED", decoded, StringComparison.Ordinal);
         Assert.Contains("confidentiality and non-training commitments", decoded, StringComparison.Ordinal);
