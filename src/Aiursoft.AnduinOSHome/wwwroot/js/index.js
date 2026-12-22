@@ -4,16 +4,37 @@
 document.addEventListener('DOMContentLoaded', (() => {
     document.querySelectorAll('img[gallery]').forEach(x => {
         x.addEventListener('click', function () {
-            igl_show(this)
+            igl_show(this.src.replace('_comp', '').replace('.webp', '.png'));
         });
+    });
+
+    document.querySelectorAll('[data-gallery-full]').forEach(card => {
+        const openFull = () => {
+            if (card.dataset.galleryFull) {
+                igl_show(card.dataset.galleryFull);
+            }
+        };
+        card.addEventListener('click', openFull);
+        card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openFull();
+            }
+        });
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            igl_hide();
+        }
     });
 }));
 
-function igl_show(img) {
+function igl_show(fullSrc) {
     var iglmodal = document.getElementById('iglmodal');
     var iglmodalImg = document.getElementById('iglmodal-img');
     iglmodal.style.display = 'flex';
-    iglmodalImg.src = img.src.replace('_comp', '').replace('.webp', '.png');
+    iglmodalImg.src = fullSrc;
     iglmodalImg.onclick = function (event) {
         event.stopPropagation();
     };
@@ -35,8 +56,122 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    initHeroLaptop3d();
     initTogoLaptop3d();
 });
+
+async function initHeroLaptop3d() {
+    const stageEl = document.getElementById('hero-laptop-stage');
+    const sectionEl = document.getElementById('hero-section');
+    if (!stageEl || !sectionEl || !stageEl.dataset.moduleUrl) {
+        return;
+    }
+
+    let stage;
+    try {
+        const mod = await import(stageEl.dataset.moduleUrl);
+        stage = mod.createLaptopStage(stageEl, {
+            allowOrbit: true,
+            showUsb: false,
+            showToast: false,
+            bootProfile: 'desktop',
+            defaultYaw: 0.46,
+            defaultPitch: 0.18,
+            cameraDistance: 7.15,
+            lookAtOffsetX: -1.35,
+            lookAtY: 0.72,
+            gridSize: 38,
+            gridDivisions: 52,
+            gridOpacity: 0.30,
+            fogDensity: 0.055,
+            desktopUrl: stageEl.dataset.desktopUrl || '/sc.webp',
+            logoUrl: stageEl.dataset.logoUrl || '/logo.svg',
+            heroWindows: [
+                { url: '/images/hero-apps/driver-center.webp', x: 320, y: 36,  w: 465, h: 300 },
+                { url: '/images/hero-apps/control-panel.webp', x: 355, y: 158, w: 465, h: 309 },
+                { url: '/images/hero-apps/appearance.webp',    x: 745, y: 44,  w: 475, h: 320 },
+                { url: '/images/hero-apps/transfers.webp',     x: 420, y: 438, w: 460, h: 290 },
+                { url: '/images/hero-apps/terminal.webp',      x: 765, y: 452, w: 475, h: 236 },
+                { url: '/images/hero-apps/steam.webp',         x: 575, y: 196, w: 525, h: 305 },
+            ],
+        });
+        stageEl.classList.add('is-ready');
+    } catch {
+        return;
+    }
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DURATION = 9800;
+    let progress = reducedMotion ? 1 : 0;
+    let playing = !reducedMotion;
+    let startTime = performance.now();
+    let inView = true;
+    let rafId = null;
+
+    if (reducedMotion) {
+        stage.setProgress(1);
+    }
+
+    function ensureLoop() {
+        if (rafId !== null) {
+            return;
+        }
+        rafId = requestAnimationFrame(loop);
+    }
+
+    function loop(now) {
+        rafId = null;
+        if (playing) {
+            progress = Math.min(1, (now - startTime) / DURATION);
+            stage.setProgress(progress);
+            if (progress >= 1) {
+                playing = false;
+            }
+        }
+        stage.render();
+        if (inView || playing) {
+            rafId = requestAnimationFrame(loop);
+        }
+    }
+
+    const visObserver = new IntersectionObserver(entries => {
+        inView = entries.some(e => e.isIntersecting);
+        if (inView) {
+            ensureLoop();
+        }
+    }, { threshold: 0.01 });
+    visObserver.observe(sectionEl);
+
+    // Drag to rotate + subtle pointer parallax on desktop
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let dragYaw = 0;
+    let dragPitch = 0;
+
+    stageEl.addEventListener('pointerdown', e => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        stageEl.setPointerCapture(e.pointerId);
+        ensureLoop();
+    });
+    stageEl.addEventListener('pointermove', e => {
+        if (!dragging) {
+            return;
+        }
+        dragYaw = Math.max(-0.9, Math.min(0.7, dragYaw - (e.clientX - lastX) * 0.005));
+        dragPitch = Math.max(-0.12, Math.min(0.45, dragPitch + (e.clientY - lastY) * 0.004));
+        lastX = e.clientX;
+        lastY = e.clientY;
+        stage.setOrbitTarget(dragYaw, dragPitch);
+    });
+    const stopDrag = () => { dragging = false; };
+    stageEl.addEventListener('pointerup', stopDrag);
+    stageEl.addEventListener('pointercancel', stopDrag);
+
+    ensureLoop();
+}
 
 function initTogoLaptop3d() {
     const stageEl = document.getElementById('togo-laptop-stage');

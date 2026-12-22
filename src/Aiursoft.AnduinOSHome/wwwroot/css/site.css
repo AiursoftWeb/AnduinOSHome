@@ -36,6 +36,170 @@ img[gallery] {
     cursor: pointer
 }
 
+/* ── Uses 6-Card CSS-Layered Desktop Previews ── */
+.uses-desktop-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #0b1120;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    user-select: none;
+}
+
+.uses-desktop-card[data-gallery-full] {
+    cursor: pointer;
+}
+
+.uses-desktop-card .uses-base {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.uses-desktop-card .uses-win {
+    position: absolute;
+    display: block;
+    height: auto;
+    border-radius: 4px;
+    border: none;
+    box-shadow: none;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.48));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    pointer-events: none;
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win {
+    transform: translateY(-2px) scale(1.015);
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.62));
+}
+
+.uses-desktop-card .uses-win-watch {
+    width: 56%;
+    left: 18.5%;
+    top: 11.5%;
+}
+
+.uses-desktop-card .uses-win-steam {
+    width: 83%;
+    left: 6.7%;
+    top: 4.5%;
+}
+
+.uses-desktop-card .uses-win-build-back {
+    width: 68.5%;
+    left: 6.0%;
+    top: 3.4%;
+    z-index: 1;
+}
+
+.uses-desktop-card .uses-win-build-front {
+    width: 61.5%;
+    left: 32.2%;
+    top: 25.5%;
+    z-index: 2;
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-build-back {
+    transform: translate(-1.5px, -1.5px) scale(1.01);
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-build-front {
+    transform: translate(2px, -3px) scale(1.02);
+}
+
+.uses-desktop-card .uses-win-office-1 {
+    width: 56%;
+    left: 5.0%;
+    top: 4.5%;
+    z-index: 1;
+}
+
+.uses-desktop-card .uses-win-office-2 {
+    width: 52%;
+    left: 41.5%;
+    top: 8.5%;
+    z-index: 2;
+}
+
+.uses-desktop-card .uses-win-office-3 {
+    width: 58%;
+    left: 23.5%;
+    top: 30.0%;
+    z-index: 3;
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-office-1 {
+    transform: translate(-2px, -1px) scale(1.01);
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-office-2 {
+    transform: translate(2px, -1.5px) scale(1.01);
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-office-3 {
+    transform: translateY(-3px) scale(1.02);
+}
+
+.uses-desktop-card .uses-win-serve-1 {
+    width: 43.2%;
+    left: 6.4%;
+    top: 3.4%;
+    z-index: 1;
+}
+
+.uses-desktop-card .uses-win-serve-2 {
+    width: 45.2%;
+    left: 51.3%;
+    top: 3.4%;
+    z-index: 2;
+}
+
+.uses-desktop-card .uses-win-serve-3 {
+    width: 45.2%;
+    left: 51.3%;
+    top: 49.5%;
+    z-index: 2;
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-serve-1 {
+    transform: translate(-1.5px, -1.5px) scale(1.01);
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-serve-2 {
+    transform: translate(1.5px, -2px) scale(1.015);
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-serve-3 {
+    transform: translate(1.5px, 1px) scale(1.015);
+}
+
+.uses-desktop-card .uses-win-blender-back {
+    width: 78.8%;
+    left: 6.5%;
+    top: 6.2%;
+    z-index: 1;
+}
+
+.uses-desktop-card .uses-win-blender-front {
+    width: 51.2%;
+    left: 43.4%;
+    top: 30.8%;
+    z-index: 2;
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-blender-back {
+    transform: translate(-1.5px, -1.5px) scale(1.01);
+}
+
+.uses-desktop-card[data-gallery-full]:hover .uses-win-blender-front {
+    transform: translate(2px, -3px) scale(1.02);
+}
+
 .row.py-4 {
     position: relative;
 }
@@ -82,6 +246,61 @@ nav.navbar{
 
 .landing-intro{
     padding-top:160px!important
+}
+
+/* ── Full-Bleed Cyber 3D Hero ── */
+.hero-cyber-section {
+    background: radial-gradient(ellipse 68% 72% at 68% 48%, #101d38 0%, #080d19 76%) !important;
+    min-height: clamp(640px, 84vh, 840px);
+    display: flex;
+    align-items: center;
+}
+
+.hero-3d-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.hero-3d-bg.is-ready {
+    opacity: 1;
+}
+
+.hero-3d-bg:active {
+    cursor: grabbing;
+}
+
+.hero-cyber-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(8, 13, 25, 0.88) 0%, rgba(8, 13, 25, 0.56) 36%, rgba(8, 13, 25, 0.08) 62%, transparent 100%),
+        linear-gradient(180deg, rgba(8, 13, 25, 0.35) 0%, transparent 18%, transparent 86%, rgba(8, 13, 25, 0.55) 100%);
+}
+
+.hero-cyber-content {
+    pointer-events: none;
+}
+
+.hero-cyber-copy {
+    pointer-events: auto;
+}
+
+@media (max-width: 991.98px) {
+    .hero-cyber-section {
+        min-height: auto;
+    }
+
+    .hero-cyber-vignette {
+        background: linear-gradient(180deg, rgba(8, 13, 25, 0.72) 0%, rgba(8, 13, 25, 0.84) 100%);
+    }
 }
 
 @media (max-width: 576px) {
