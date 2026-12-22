@@ -22,6 +22,7 @@ public class OfflineUpdatesTests : TestBase
         Assert.Contains(release.DownloadUrl, html);
         Assert.Contains("Intel / AMD (x64)", html);
         Assert.Contains("2.0.5", html);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", html);
         Assert.Contains("no-store", response.Headers.CacheControl!.ToString());
         using var chineseRequest = new HttpRequestMessage(HttpMethod.Get, "/pro/offline-update-package");
         chineseRequest.Headers.AcceptLanguage.ParseAdd("zh-CN");

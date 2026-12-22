@@ -5,7 +5,7 @@
             <div class="col-md-12">
                 <h1 class="text-center">@Localizer["Privacy Statement"]</h1>
                 <p class="text-center">
-                    <em>@Localizer["Last updated: December 7, 2026"]</em>
+                    <em>@Localizer["Last updated: December 22, 2026"]</em>
                 </p>
             </div>
             <div class="col-md-12">
@@ -77,13 +77,13 @@
                 <p>@Localizer["You can manage or delete cookies through your browser settings, although doing so may sign you out or reset your preferences. For questions about your account information or requests to access or delete personal data, contact us using the details in Section 8."]</p>
 
                 <h3>@Localizer["AnduinOS 2 Pro Online Activation and Device Management"]</h3>
-                <p>@Localizer["This subsection applies only if you choose to purchase, redeem, or activate AnduinOS 2 Pro. Using AnduinOS without Pro does not require online activation and does not collect or transmit any activation or hardware data to us. AnduinOS 2 Pro contains no background telemetry or periodic phone-home activation daemon; online activation occurs only when you choose to activate AnduinOS 2 Pro in the installer or built-in activation tool."]</p>
+                <p>@Localizer["This subsection applies only if you choose to purchase, redeem, or activate AnduinOS 2 Pro. Using AnduinOS without Pro does not require online activation and does not collect or transmit any activation or hardware data to us. AnduinOS 2 Pro contains no background telemetry or periodic phone-home activation daemon; online activation occurs only when you choose to activate AnduinOS 2 Pro in the installer or built-in activation tool. Temporary public preview activation uses the same online activation mechanism and processes the same fields, without requiring an account."]</p>
                 <p>@Localizer["When an AnduinOS 2 Pro device performs online activation against licenses.anduinos.com, our licensing service processes:"]</p>
                 <ul>
                     <li>@Localizer["Your activation code / license identifier (and, once redeemed or bound, your AIURSOFT account identifier);"]</li>
                     <li>@Localizer["The IP address of the connection (received by our servers as part of the network request);"]</li>
                     <li>@Localizer["Your motherboard model name (e.g., board vendor and model) and your device's hostname (plus any optional custom device nickname you set in licenses.anduinos.com/MyLicenses), solely so you can recognize your own machines when managing active device slots; and"]</li>
-                    <li>@Localizer["A locally computed one-way cryptographic hash of your hardware identifier (hw_fingerprint_hash, derived locally from firmware/board identifiers). Raw motherboard serial numbers and firmware UUIDs are never transmitted to our servers in plaintext."]</li>
+                    <li>@Localizer["A locally computed one-way cryptographic hash of your hardware identifier (hw_fingerprint_hash and board_model_hash, derived locally from firmware/board identifiers). Raw motherboard serial numbers and firmware UUIDs are never transmitted to our servers in plaintext."]</li>
                 </ul>
                 <p>@Localizer["We process this information strictly to verify activation eligibility, issue your locally signed offline license file, let you view and remove your own active devices in licenses.anduinos.com/MyLicenses, enforce fair-use anti-abuse limits against bulk unauthorized sharing, and track official support eligibility periods. It is never sold, shared for advertising, or used for behavioral tracking or general operating-system telemetry."]</p>
 
@@ -98,6 +98,9 @@
                 <h3>@Localizer["Official Support Tickets"]</h3>
                 <p>@Localizer["When you submit a support ticket through our official support portal (licenses.anduinos.com) or communicate with us by email or Discord during support follow-up, we process the account information, diagnostic logs, screenshots, and messages you choose to provide in order to troubleshoot your issue, enforce annual ticket quotas, and improve our support quality."]</p>
                 <p>@Localizer["We may use AI-assisted tools—primarily self-hosted models operated by AIURSOFT LIMITED, or vetted service providers where necessary under confidentiality and non-training commitments—alongside human engineering review to help triage and respond to support tickets. We do not make solely automated decisions that produce legal or similarly significant effects on you. If you choose to continue troubleshooting via Discord, any information you share on Discord is also governed by Discord's own privacy policy."]</p>
+
+                <h3>@Localizer["Optional Website AI Assistants"]</h3>
+                <p>@Localizer["Some of our public documentation and web pages (such as docs.anduinos.com and news.anduinos.com) offer an optional AI assistant widget. When you choose to interact with it, you are interacting with an automated AI system; its responses are generated automatically, may be inaccurate, and do not constitute official legal, technical, or warranty commitments. We process the prompts you submit and the context of the page you are viewing through our self-hosted AI gateway solely to generate your answer, and we do not sell or use your prompts for advertising."]</p>
 
                 <h3>@Localizer["Package Updates and Image Downloads"]</h3>
                 <p>@Localizer["Running apt update or apt upgrade does not send us telemetry or reports about how you use your computer. We do not retain HTTP access logs on the package origin servers behind packages.anduinos.com. This describes our origin servers; it does not mean that no connection information is processed along the delivery path."]</p>
@@ -139,7 +142,7 @@
                                 <td>@Localizer["While account remains active (subject to deletion requests and legal obligations)"]</td>
                             </tr>
                             <tr>
-                                <td>@Localizer["AnduinOS 2 Pro activation & device records (Pro activation only — never collected for free AnduinOS: code, IP, motherboard model, hostname, hw_fingerprint_hash)"]</td>
+                                <td>@Localizer["AnduinOS 2 Pro activation & device records (Pro activation only — never collected for free AnduinOS: code, IP, motherboard model, hostname, hw_fingerprint_hash, board_model_hash)"]</td>
                                 <td>@Localizer["License verification, active device management, fair-use anti-abuse, support eligibility"]</td>
                                 <td>@Localizer["AIURSOFT LIMITED"]</td>
                                 <td>@Localizer["While Pro entitlement or account remains active, or as needed to prevent abuse"]</td>
@@ -155,6 +158,12 @@
                                 <td>@Localizer["Technical troubleshooting, annual quota tracking, dispute resolution"]</td>
                                 <td>@Localizer["AIURSOFT LIMITED (human engineers, with optional AI-assisted triage under confidentiality safeguards)"]</td>
                                 <td>@Localizer["As long as reasonably necessary for quota tracking, follow-up, disputes, and legal obligations (typically reviewed for deletion or anonymization within 24 months after closure)"]</td>
+                            </tr>
+                            <tr>
+                                <td>@Localizer["Optional website AI assistant prompts (only when you use the widget: submitted prompt and current page context)"]</td>
+                                <td>@Localizer["Generating automated answers to your documentation or page questions"]</td>
+                                <td>@Localizer["AIURSOFT LIMITED (self-hosted AI gateway)"]</td>
+                                <td>@Localizer["Processed to generate the response; standard gateway access logs follow the 120-day limit"]</td>
                             </tr>
                         </tbody>
                     </table>
