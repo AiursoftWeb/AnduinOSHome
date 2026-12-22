@@ -160,17 +160,6 @@ async function mountTogoLaptop3d(stageEl, sectionEl) {
     stageEl.addEventListener('pointerup', stopDrag);
     stageEl.addEventListener('pointercancel', stopDrag);
 
-    document.getElementById('togo-replay-btn')?.addEventListener('click', () => {
-        hasPlayed = true;
-        startPlay();
-    });
-    document.getElementById('togo-reset-btn')?.addEventListener('click', () => {
-        dragYaw = 0;
-        dragPitch = 0;
-        stage.setOrbitTarget(0, 0);
-        ensureLoop();
-    });
-
     const modeCards = sectionEl.querySelectorAll('[data-togo-mode]');
     const selectMode = card => {
         modeCards.forEach(c => c.classList.toggle('is-active', c === card));
