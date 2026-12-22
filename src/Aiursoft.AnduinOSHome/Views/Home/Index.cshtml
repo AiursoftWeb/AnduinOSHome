@@ -851,7 +851,7 @@
     
     <div class="ai-immersive-bg">
         <div class="bg-image-wrapper">
-             <img src="~/images/ainative.webp" alt="@Localizer["AI Native Environment"]" class="img-fluid object-fit-cover w-100 h-100">
+             <img src="~/images/ainative.webp" alt="@Localizer["AI Native Environment"]" class="img-fluid object-fit-cover w-100 h-100" loading="lazy" decoding="async">
         </div>
         <div class="bg-overlay"></div>
     </div>
@@ -1587,7 +1587,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section scripts {
-    <script src="~/js/index.js" asp-append-version="true" defer></script>
+    <script src="~/js/index.js" asp-append-version="true" async></script>
 }
 
 
@@ -1617,5 +1617,6 @@
     <meta name="twitter:image" content="https://www.anduinos.com/sc.webp">
     <meta name="twitter:image:alt" content="@Localizer["AnduinOS Main screenshot"]">
 
+    <link rel="modulepreload" href="@Url.Content("~/js/togo-laptop-3d.bundle.js")">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
 }

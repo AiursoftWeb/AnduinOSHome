@@ -1,7 +1,15 @@
 //=====================================
 //         The Image Gallery
 //=====================================
-document.addEventListener('DOMContentLoaded', (() => {
+let pageInitialized = false;
+let heroInitStarted = false;
+
+function initPageInteractions() {
+    if (pageInitialized) {
+        return;
+    }
+    pageInitialized = true;
+
     document.querySelectorAll('img[gallery]').forEach(x => {
         x.addEventListener('click', function () {
             igl_show(this.src.replace('_comp', '').replace('.webp', '.png'));
@@ -28,7 +36,37 @@ document.addEventListener('DOMContentLoaded', (() => {
             igl_hide();
         }
     });
-}));
+
+    document.getElementById('iglmodal')?.addEventListener('click', igl_hide);
+    document.querySelectorAll('[data-requirement-panel]').forEach(button => {
+        button.addEventListener('click', () => {
+            document.querySelectorAll('[data-requirement-panel]').forEach(tab => {
+                const active = tab === button;
+                tab.classList.toggle('active', active);
+                document.getElementById(tab.dataset.requirementPanel)?.classList.toggle('show', active);
+            });
+        });
+    });
+
+    if (!heroInitStarted) {
+        heroInitStarted = true;
+        initHeroLaptop3d();
+    }
+    initTogoLaptop3d();
+}
+
+// Kick off Hero 3D immediately if #hero-laptop-stage is already in DOM,
+// so slow networks don't wait on synchronous uistack app.js before booting the 3D hero.
+if (document.getElementById('hero-laptop-stage') && !heroInitStarted) {
+    heroInitStarted = true;
+    initHeroLaptop3d();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPageInteractions);
+} else {
+    initPageInteractions();
+}
 
 function igl_show(fullSrc) {
     var iglmodal = document.getElementById('iglmodal');
@@ -43,22 +81,6 @@ function igl_show(fullSrc) {
 function igl_hide() {
     document.getElementById('iglmodal').style.display = 'none';
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('iglmodal')?.addEventListener('click', igl_hide);
-    document.querySelectorAll('[data-requirement-panel]').forEach(button => {
-        button.addEventListener('click', () => {
-            document.querySelectorAll('[data-requirement-panel]').forEach(tab => {
-                const active = tab === button;
-                tab.classList.toggle('active', active);
-                document.getElementById(tab.dataset.requirementPanel)?.classList.toggle('show', active);
-            });
-        });
-    });
-
-    initHeroLaptop3d();
-    initTogoLaptop3d();
-});
 
 async function initHeroLaptop3d() {
     const stageEl = document.getElementById('hero-laptop-stage');
