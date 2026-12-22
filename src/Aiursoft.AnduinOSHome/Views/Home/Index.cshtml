@@ -702,19 +702,10 @@
                      data-module-url="@Url.Content("~/js/togo-laptop-3d.bundle.js")"
                      data-desktop-url="@Url.Content("~/sc.webp")"
                      data-logo-url="@Url.Content("~/logo.svg")">
-                    <span class="togo-3d-hint">@Localizer["Drag to rotate"]</span>
                     <img class="togo-3d-fallback"
                          src="@Url.Content("~/sc.webp")"
                          alt="@Localizer["AnduinOS Live Desktop"]"
                          loading="lazy" />
-                </div>
-                <div class="togo-3d-controls d-flex align-items-center justify-content-center gap-2 mt-3 flex-wrap">
-                    <button type="button" id="togo-replay-btn" class="btn btn-sm togo-3d-btn">
-                        <i class="fas fa-rotate-right me-1"></i>@Localizer["Replay"]
-                    </button>
-                    <button type="button" id="togo-reset-btn" class="btn btn-sm togo-3d-btn">
-                        <i class="fas fa-crosshairs me-1"></i>@Localizer["Reset view"]
-                    </button>
                 </div>
             </div>
 
