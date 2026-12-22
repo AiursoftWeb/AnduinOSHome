@@ -80,7 +80,8 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("Please contact us with email at", html, StringComparison.Ordinal);
         Assert.DoesNotContain("(Running by community)", html, StringComparison.Ordinal);
         Assert.Contains("id=\"togo-laptop-stage\"", html, StringComparison.Ordinal);
-        Assert.Contains("data-module-url=\"/js/togo-laptop-3d.bundle.js\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-module-url=\"/js/togo-laptop-3d.bundle.js?v=", html, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"modulepreload\" href=\"/js/togo-laptop-3d.bundle.js?v=", html, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"togo-replay-btn\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"togo-reset-btn\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("togo-3d-hint", html, StringComparison.Ordinal);

@@ -1,9 +1,11 @@
 @using System.Globalization
 @using Aiursoft.AnduinOSHome.Models.HomeViewModels
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersionProvider
 
 @{
     var resolute = VersionData.Resolute;
     var stonking = VersionData.Stonking;
+    var laptop3dModuleUrl = FileVersionProvider.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/js/togo-laptop-3d.bundle.js"));
     var slogans = new[]
     {
         Localizer["No telemetry integrated! Choose <span class='text-primary'>AnduinOS</span> to regain your privacy"].Value,
@@ -221,7 +223,7 @@
 <section class="landing-intro hero-cyber-section text-bg-dark position-relative overflow-hidden pt-5 pt-lg-6 pb-5 pb-lg-7" id="hero-section">
     <div id="hero-laptop-stage"
          class="hero-3d-bg"
-         data-module-url="@Url.Content("~/js/togo-laptop-3d.bundle.js")"
+         data-module-url="@laptop3dModuleUrl"
          data-desktop-url="@Url.Content("~/sc.webp")"
          data-logo-url="@Url.Content("~/logo.svg")"
          aria-hidden="true"></div>
@@ -739,7 +741,7 @@
             <div class="col-lg-6 col-md-12">
                 <div id="togo-laptop-stage"
                      class="togo-3d-stage"
-                     data-module-url="@Url.Content("~/js/togo-laptop-3d.bundle.js")"
+                     data-module-url="@laptop3dModuleUrl"
                      data-desktop-url="@Url.Content("~/sc.webp")"
                      data-logo-url="@Url.Content("~/logo.svg")">
                     <img class="togo-3d-fallback"
@@ -1617,6 +1619,6 @@
     <meta name="twitter:image" content="https://www.anduinos.com/sc.webp">
     <meta name="twitter:image:alt" content="@Localizer["AnduinOS Main screenshot"]">
 
-    <link rel="modulepreload" href="@Url.Content("~/js/togo-laptop-3d.bundle.js")">
+    <link rel="modulepreload" href="@laptop3dModuleUrl">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
 }
