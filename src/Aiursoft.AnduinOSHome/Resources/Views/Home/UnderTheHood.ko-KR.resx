@@ -520,7 +520,7 @@
     <value>가이드된 선택</value>
   </data>
   <data name="Guided installation defaults to Btrfs with Zstd level 3 transparent compression and isolated subvolumes (@root for the OS, @home for personal files, plus dedicated subvolumes for logs, containers, and virtual machines). On fresh Btrfs installations, @libvirt (/var/lib/libvirt/images) and /var/tmp are automatically marked NoCOW (+C) to avoid copy-on-write write amplification—with non-creating tmpfiles.d guardrails for common database directories—while @containers keeps Zstd level 3 CoW compression. Prefer classic simplicity? Select ext4 right in the guided installer, or configure XFS / F2FS in manual partitioning." xml:space="preserve">
-    <value>가이드 설치에서는 기본적으로 Zstd 레벨 3 투명 압축 및 격리된 서브볼륨(@root는 OS, @home은 개인 파일, 로그, 컨테이너, 가상 머신을 위한 전용 서브볼륨 포함)을 갖춘 Btrfs를 사용합니다. 신규 Btrfs 설치 시, @libvirt (/var/lib/libvirt/images)와 /var/tmp는 카피 온 라이트(CoW) 쓰기 증폭을 방지하기 위해 자동으로 NoCOW(+C)로 설정되며, 일반 데이터베이스 디렉터리에 대한 생성되지 않는 tmpfiles.d 가드레일이 적용됩니다. 한편 @containers는 Zstd 레벨 3 CoW 압축을 유지합니다. 클래식한 단순함을 선호하시나요? 가이드 설치程序中에서 ext4를 바로 선택하거나, 수동 파티셔닝에서 XFS / F2FS를 구성하세요.</value>
+    <value>가이드 설치에서는 기본적으로 Zstd 레벨 3 투명 압축 및 격리된 서브볼륨(@root는 OS, @home은 개인 파일, 로그·컨테이너·가상 머신용 전용 서브볼륨 포함)을 갖춘 Btrfs를 사용합니다. 신규 Btrfs 설치 시, @libvirt (/var/lib/libvirt/images)와 /var/tmp는 카피 온 라이트(CoW) 쓰기 증폭을 방지하기 위해 자동으로 NoCOW(+C)로 설정되며, 일반 데이터베이스 디렉터리에 대한 비생성 tmpfiles.d 가드레일이 적용됩니다. 한편 @containers는 Zstd 레벨 3 CoW 압축을 유지합니다. 클래식한 단순함을 선호하시나요? 가이드 설치 프로그램에서 ext4를 바로 선택하거나, 수동 파티셔닝에서 XFS / F2FS를 구성하세요.</value>
   </data>
   <data name="Guided installation defaults to Btrfs with Zstd transparent compression and separate subvolumes for your system and personal files. Virtual machine images and temporary scratch space automatically bypass copy-on-write to stay fast under heavy random writes. Prefer classic simplicity? Pick ext4 right in the guided installer or manual partitioning." xml:space="preserve">
     <value>가이드 설치에서는 기본적으로 Zstd 투명한 압축을 적용한 Btrfs를 사용하며, 시스템과 개인 파일을 위한 별도 서브볼륨을 설정합니다. 가상 머신 이미지와 임시 작업 공간은 무거운 랜덤 쓰기 작업에서도 빠른 속도를 유지하기 위해 자동으로 복사 시 쓰기(CoW)를 우회합니다. 클래식한 단순함을 선호하십니까? 가이드 설치 프로그램 또는 수동 파티셔닝에서 ext4를 선택하세요.</value>
@@ -916,7 +916,7 @@
     <value>업데이트가 어떻게 되돌릴 수 있는지 확인하세요.</value>
   </data>
   <data name="Setting up a hardware security key on Linux often breaks your desktop keyring or requires hand-editing auth files. AnduinOS preinstalls YubiKey Security Center alongside a native GTK4 Firewall—making FIDO2 sign-in, administrator approval, SSH keys, Git commit signing, and network protection straightforward out of the box." xml:space="preserve">
-    <value>Linux에서 하드웨어 보안 키를 설정하면 데스크톱 키링이 손상되거나 인증 파일을 수동으로 편집해야 하는 경우가 많습니다. AnduinOS는 YubiKey Security Center와 네이티브 GTK4 방화벽을 사전 설치하여 FIDO2 로그인, 관리자 승인, SSH 키, Git 커밋 서명 및 네트워크 보호를開箱即用으로 간편하게 사용할 수 있습니다.</value>
+    <value>Linux에서 하드웨어 보안 키를 설정하면 데스크톱 키링이 손상되거나 인증 파일을 수동으로 편집해야 하는 경우가 많습니다. AnduinOS는 YubiKey Security Center와 네이티브 GTK4 방화벽을 사전 설치하여 FIDO2 로그인, 관리자 승인, SSH 키, Git 커밋 서명 및 네트워크 보호를 설치 직후부터 간편하게 사용할 수 있습니다.</value>
   </data>
   <data name="Smart ZRAM + disk swap with visual controls." xml:space="preserve">
     <value>지능형 ZRAM + 디스크 스왑 및 시각적 제어</value>
