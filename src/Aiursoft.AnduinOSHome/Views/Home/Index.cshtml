@@ -1174,7 +1174,7 @@
     </div>
 </section>
 
-@* ── Option 4 v3: Editorial Minimalist 7-Window Native Suite Stack ── *@
+@* ── Option 4 v4: Minimalist 4-Window Stack + Clean Tool Dropdown Solo View ── *@
 <section id="sec10-showcase" class="sec10-editorial position-relative overflow-hidden">
 	@* Subtle flowing organic horizon waves *@
 	<svg class="sec10-editorial-waves" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
@@ -1185,31 +1185,55 @@
 
 	<div class="container position-relative z-2">
 		<div class="row g-5 align-items-center">
-			@* Left: Strictly 一大 + 一小 + 轻盈动态说明 + 极简 7 窗快选词 + 一链 *@
+			@* Left: 一大 + 一小 + 下拉单选框 + 极简动态说明 + 一链 *@
 			<div class="col-lg-5">
 				<h2 class="sec10-ed-title text-white mb-4">
 					@Localizer["Just click."]<br>
 					@Localizer["No commands required."]
 				</h2>
 				<p class="sec10-ed-lead mb-4">
-					@Localizer["Control Panel, Firewall, Drivers, Snapshots, Appearance, Memory, and Security Keys — manage your whole computer visually."]
+					@Localizer["Control Panel, Firewall, Drivers, Snapshots, Appearance, and Memory — every everyday system setting lives in a clean visual app."]
 				</p>
 
-				@* Quiet dynamic spotlight caption synced with hovered window *@
+				@* Clean dropdown: empty/overview by default; picking a tool shows ONLY that tool on the right *@
+				<div class="sec10-select-wrap mb-4">
+					<select class="form-select sec10-ed-select" data-sec10-select aria-label="@Localizer["Choose a built-in tool to inspect"]">
+						<option value="" selected>@Localizer["Choose a tool to take a closer look…"]</option>
+						<option value="control-panel"
+								data-title="@Localizer["Control Panel"]"
+								data-desc="@Localizer["Every system setting organized in one familiar visual hub."]"
+								data-img="/images/home-suite/control-panel.webp">@Localizer["Control Panel"]</option>
+						<option value="appearance"
+								data-title="@Localizer["Appearance Settings"]"
+								data-desc="@Localizer["Switch taskbar style, layout position, themes, and colors with a click."]"
+								data-img="/images/home-suite/appearance.webp">@Localizer["Appearance Settings"]</option>
+						<option value="firewall"
+								data-title="@Localizer["Firewall"]"
+								data-desc="@Localizer["Turn network protection on or off and manage rules with simple toggles."]"
+								data-img="/images/home-suite/firewall.webp">@Localizer["Firewall"]</option>
+						<option value="driver-center"
+								data-title="@Localizer["Driver Center"]"
+								data-desc="@Localizer["Install graphics drivers, printers, audio, and firmware in one click."]"
+								data-img="/images/home-suite/driver-center.webp">@Localizer["Driver Center"]</option>
+						<option value="snapshots"
+								data-title="@Localizer["Disk Snapshots Manager"]"
+								data-desc="@Localizer["Save and restore your system anytime without touching personal files."]"
+								data-img="/images/home-suite/snapshots.webp">@Localizer["Disk Snapshots Manager"]</option>
+						<option value="virtual-memory"
+								data-title="@Localizer["Virtual Memory Control"]"
+								data-desc="@Localizer["See how your memory is used and keep heavy apps running smoothly."]"
+								data-img="/images/home-suite/virtual-memory.webp">@Localizer["Virtual Memory Control"]</option>
+						<option value="yubikey"
+								data-title="@Localizer["YubiKey Security Center"]"
+								data-desc="@Localizer["Set up hardware key sign-in and protection visually."]"
+								data-img="/images/home-suite/yubikey.webp">@Localizer["YubiKey Security Center"]</option>
+					</select>
+				</div>
+
+				@* Quiet dynamic spotlight caption synced with hovered window or selected tool *@
 				<div class="sec10-ed-caption mb-4" aria-live="polite">
 					<div class="sec10-ed-caption-name" data-sec10-cap-title>@Localizer["Control Panel"]</div>
 					<div class="sec10-ed-caption-text" data-sec10-cap-desc>@Localizer["Every system setting organized in one familiar visual hub."]</div>
-				</div>
-
-				@* Ultra-quiet text-only pill triggers synced 2-way with the 7 floating windows *@
-				<div class="sec10-ed-pills mb-4" role="tablist" aria-label="@Localizer["Built-in visual tools"]">
-					<button type="button" class="sec10-ed-pill is-active" data-sec10-pick="control-panel">@Localizer["Control Panel"]</button>
-					<button type="button" class="sec10-ed-pill" data-sec10-pick="appearance">@Localizer["Appearance"]</button>
-					<button type="button" class="sec10-ed-pill" data-sec10-pick="firewall">@Localizer["Firewall"]</button>
-					<button type="button" class="sec10-ed-pill" data-sec10-pick="driver-center">@Localizer["Drivers"]</button>
-					<button type="button" class="sec10-ed-pill" data-sec10-pick="snapshots">@Localizer["Snapshots"]</button>
-					<button type="button" class="sec10-ed-pill" data-sec10-pick="yubikey">@Localizer["YubiKey"]</button>
-					<button type="button" class="sec10-ed-pill" data-sec10-pick="virtual-memory">@Localizer["Memory"]</button>
 				</div>
 
 				<a href="/under-the-hood" class="sec10-ed-link">
@@ -1217,92 +1241,68 @@
 				</a>
 			</div>
 
-			@* Right: 7 floating native Glass Card v1.3 windows cascaded artfully *@
+			@* Right: Default 4 crisp solid windows (hover = topmost); switches cleanly to 1 full-size window when dropdown selects a tool *@
 			<div class="col-lg-7">
-				<div class="sec10-stack-stage" data-sec10-stack>
-					<figure class="sec10-win sec10-win-1"
-							tabindex="0"
-							data-sec10-win="driver-center"
-							data-win-title="@Localizer["Driver Center"]"
-							data-win-desc="@Localizer["Install graphics drivers, printers, audio, and firmware with one click."]"
-							data-win-full="/images/home-suite/driver-center.webp">
-						<img src="~/images/home-suite/driver-center.webp"
-							 width="1280" height="720"
-							 alt="@Localizer["AnduinOS Driver Center window"]"
-							 loading="lazy" decoding="async">
-					</figure>
+				<div class="sec10-stage-root" data-sec10-stage-root>
+					@* Default 4-window solid stack *@
+					<div class="sec10-stack-stage" data-sec10-stack>
+						<figure class="sec10-win sec10-win-1"
+								tabindex="0"
+								data-sec10-win="driver-center"
+								data-win-title="@Localizer["Driver Center"]"
+								data-win-desc="@Localizer["Install graphics drivers, printers, audio, and firmware in one click."]"
+								data-win-full="/images/home-suite/driver-center.webp">
+							<img src="~/images/home-suite/driver-center.webp"
+								 width="1280" height="720"
+								 alt="@Localizer["AnduinOS Driver Center window"]"
+								 loading="lazy" decoding="async">
+						</figure>
 
-					<figure class="sec10-win sec10-win-2"
-							tabindex="0"
-							data-sec10-win="appearance"
-							data-win-title="@Localizer["Appearance Settings"]"
-							data-win-desc="@Localizer["Switch taskbar style, layout position, themes, and colors effortlessly."]"
-							data-win-full="/images/home-suite/appearance.webp">
-						<img src="~/images/home-suite/appearance.webp"
-							 width="1070" height="730"
-							 alt="@Localizer["AnduinOS Appearance Settings window"]"
-							 loading="lazy" decoding="async">
-					</figure>
+						<figure class="sec10-win sec10-win-2"
+								tabindex="0"
+								data-sec10-win="snapshots"
+								data-win-title="@Localizer["Disk Snapshots Manager"]"
+								data-win-desc="@Localizer["Save and restore your system anytime without touching personal files."]"
+								data-win-full="/images/home-suite/snapshots.webp">
+							<img src="~/images/home-suite/snapshots.webp"
+								 width="1280" height="720"
+								 alt="@Localizer["AnduinOS Disk Snapshots Manager window"]"
+								 loading="lazy" decoding="async">
+						</figure>
 
-					<figure class="sec10-win sec10-win-3"
-							tabindex="0"
-							data-sec10-win="snapshots"
-							data-win-title="@Localizer["Disk Snapshots Manager"]"
-							data-win-desc="@Localizer["Save and restore your system anytime without touching personal files."]"
-							data-win-full="/images/home-suite/snapshots.webp">
-						<img src="~/images/home-suite/snapshots.webp"
-							 width="1280" height="720"
-							 alt="@Localizer["AnduinOS Disk Snapshots Manager window"]"
-							 loading="lazy" decoding="async">
-					</figure>
+						<figure class="sec10-win sec10-win-3"
+								tabindex="0"
+								data-sec10-win="virtual-memory"
+								data-win-title="@Localizer["Virtual Memory Control"]"
+								data-win-desc="@Localizer["See how your memory is used and keep heavy apps running smoothly."]"
+								data-win-full="/images/home-suite/virtual-memory.webp">
+							<img src="~/images/home-suite/virtual-memory.webp"
+								 width="993" height="680"
+								 alt="@Localizer["AnduinOS Virtual Memory Control window"]"
+								 loading="lazy" decoding="async">
+						</figure>
 
-					<figure class="sec10-win sec10-win-4"
-							tabindex="0"
-							data-sec10-win="firewall"
-							data-win-title="@Localizer["Firewall"]"
-							data-win-desc="@Localizer["Turn network protection on or off and control rules with simple toggles."]"
-							data-win-full="/images/home-suite/firewall.webp">
-						<img src="~/images/home-suite/firewall.webp"
-							 width="1100" height="780"
-							 alt="@Localizer["AnduinOS Firewall window"]"
-							 loading="lazy" decoding="async">
-					</figure>
+						<figure class="sec10-win sec10-win-4 is-front"
+								tabindex="0"
+								data-sec10-win="control-panel"
+								data-win-title="@Localizer["Control Panel"]"
+								data-win-desc="@Localizer["Every system setting organized in one familiar visual hub."]"
+								data-win-full="/images/home-suite/control-panel.webp">
+							<img src="~/images/home-suite/control-panel.webp"
+								 width="1191" height="818"
+								 alt="@Localizer["AnduinOS Control Panel window"]"
+								 loading="lazy" decoding="async">
+						</figure>
+					</div>
 
-					<figure class="sec10-win sec10-win-5"
-							tabindex="0"
-							data-sec10-win="yubikey"
-							data-win-title="@Localizer["YubiKey Security Center"]"
-							data-win-desc="@Localizer["Set up hardware key sign-in and protection visually."]"
-							data-win-full="/images/home-suite/yubikey.webp">
-						<img src="~/images/home-suite/yubikey.webp"
-							 width="1108" height="676"
-							 alt="@Localizer["AnduinOS YubiKey Security Center window"]"
-							 loading="lazy" decoding="async">
-					</figure>
-
-					<figure class="sec10-win sec10-win-6"
-							tabindex="0"
-							data-sec10-win="virtual-memory"
-							data-win-title="@Localizer["Virtual Memory Control"]"
-							data-win-desc="@Localizer["See how your memory is used and keep heavy apps running smoothly."]"
-							data-win-full="/images/home-suite/virtual-memory.webp">
-						<img src="~/images/home-suite/virtual-memory.webp"
-							 width="993" height="680"
-							 alt="@Localizer["AnduinOS Virtual Memory Control window"]"
-							 loading="lazy" decoding="async">
-					</figure>
-
-					<figure class="sec10-win sec10-win-7 is-front"
-							tabindex="0"
-							data-sec10-win="control-panel"
-							data-win-title="@Localizer["Control Panel"]"
-							data-win-desc="@Localizer["Every system setting organized in one familiar visual hub."]"
-							data-win-full="/images/home-suite/control-panel.webp">
-						<img src="~/images/home-suite/control-panel.webp"
-							 width="1194" height="820"
-							 alt="@Localizer["AnduinOS Control Panel window"]"
-							 loading="lazy" decoding="async">
-					</figure>
+					@* Solo single-window view (shown only when a specific tool is selected in dropdown) *@
+					<div class="sec10-solo-stage" data-sec10-solo hidden>
+						<figure class="sec10-solo-win" tabindex="0" data-sec10-solo-win>
+							<img src="~/images/home-suite/control-panel.webp"
+								 alt="@Localizer["Selected AnduinOS built-in tool window"]"
+								 data-sec10-solo-img>
+						</figure>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -54,40 +54,37 @@ function initPageInteractions() {
     }
     initTogoLaptop3d();
 
-    // Section 10 stacked native windows: hover/focus/pill brings window topmost & syncs caption
-    const stackRoot = document.querySelector('[data-sec10-stack]');
-    if (stackRoot) {
-        const wins = Array.from(stackRoot.querySelectorAll('[data-sec10-win]'));
-        const section = stackRoot.closest('section');
-        const pills = Array.from(section?.querySelectorAll('[data-sec10-pick]') || []);
+    // Section 10: 4 solid stacked windows by default (hover = topmost); dropdown selects 1 solo full-width window
+    const stageRoot = document.querySelector('[data-sec10-stage-root]');
+    if (stageRoot) {
+        const stackEl = stageRoot.querySelector('[data-sec10-stack]');
+        const soloEl = stageRoot.querySelector('[data-sec10-solo]');
+        const soloWin = stageRoot.querySelector('[data-sec10-solo-win]');
+        const soloImg = stageRoot.querySelector('[data-sec10-solo-img]');
+        const wins = Array.from(stackEl?.querySelectorAll('[data-sec10-win]') || []);
+        const section = stageRoot.closest('section');
+        const selectEl = section?.querySelector('[data-sec10-select]');
         const capBox = section?.querySelector('.sec10-ed-caption');
         const capTitle = section?.querySelector('[data-sec10-cap-title]');
         const capDesc = section?.querySelector('[data-sec10-cap-desc]');
-        let activeWin = stackRoot.querySelector('.sec10-win.is-front') || wins[wins.length - 1];
+        let activeWin = stackEl?.querySelector('.sec10-win.is-front') || wins[wins.length - 1];
+
+        const setCaption = (title, desc) => {
+            if (!capTitle || !capDesc) return;
+            capBox?.classList.add('is-updating');
+            window.setTimeout(() => {
+                capTitle.textContent = title || '';
+                capDesc.textContent = desc || '';
+                capBox?.classList.remove('is-updating');
+            }, 80);
+        };
 
         const promote = win => {
             if (!win || win === activeWin) return;
             activeWin = win;
-            const id = win.dataset.sec10Win;
             wins.forEach(w => w.classList.toggle('is-front', w === win));
-            pills.forEach(p => p.classList.toggle('is-active', p.dataset.sec10Pick === id));
-            if (capTitle && capDesc) {
-                capBox?.classList.add('is-updating');
-                window.setTimeout(() => {
-                    capTitle.textContent = win.dataset.winTitle || '';
-                    capDesc.textContent = win.dataset.winDesc || '';
-                    capBox?.classList.remove('is-updating');
-                }, 80);
-            }
+            setCaption(win.dataset.winTitle, win.dataset.winDesc);
         };
-
-        pills.forEach(pill => {
-            const target = () => wins.find(w => w.dataset.sec10Win === pill.dataset.sec10Pick);
-            pill.addEventListener('pointerenter', e => {
-                if (e.pointerType === 'mouse' || e.pointerType === 'pen') promote(target());
-            });
-            pill.addEventListener('click', () => promote(target()));
-        });
 
         wins.forEach(win => {
             win.addEventListener('pointerenter', e => {
@@ -114,6 +111,42 @@ function initPageInteractions() {
                 }
             });
         });
+
+        if (selectEl && stackEl && soloEl && soloImg) {
+            selectEl.addEventListener('change', () => {
+                const opt = selectEl.selectedOptions[0];
+                const val = selectEl.value;
+                if (!val || !opt) {
+                    soloEl.hidden = true;
+                    stackEl.hidden = false;
+                    if (activeWin) {
+                        setCaption(activeWin.dataset.winTitle, activeWin.dataset.winDesc);
+                    }
+                    return;
+                }
+                soloImg.src = opt.dataset.img || '';
+                soloImg.alt = opt.dataset.title || '';
+                soloWin.dataset.winFull = opt.dataset.img || '';
+                stackEl.hidden = true;
+                soloEl.hidden = false;
+                setCaption(opt.dataset.title, opt.dataset.desc);
+            });
+        }
+
+        if (soloWin) {
+            const openSoloFull = () => {
+                if (soloWin.dataset.winFull) {
+                    igl_show(soloWin.dataset.winFull);
+                }
+            };
+            soloWin.addEventListener('click', openSoloFull);
+            soloWin.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openSoloFull();
+                }
+            });
+        }
     }
 }
 

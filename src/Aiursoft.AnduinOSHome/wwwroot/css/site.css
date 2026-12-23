@@ -779,55 +779,66 @@ nav.navbar{
     border-bottom-color: #7dd3fc;
 }
 
-/* Quiet text-only pill selectors (2-way synced with stacked windows) */
-.sec10-ed-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    max-width: 28rem;
+/* Clean frosted dark dropdown */
+.sec10-select-wrap {
+    max-width: 24rem;
 }
-.sec10-ed-pill {
-    padding: 0.28rem 0.72rem;
-    border-radius: 999px;
-    font-size: 0.8rem;
+.sec10-ed-select {
+    background-color: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.75rem;
+    padding: 0.68rem 2.4rem 0.68rem 1rem;
+    font-size: 0.94rem;
     font-weight: 500;
-    color: rgba(203, 213, 225, 0.74);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
     cursor: pointer;
-    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    backdrop-filter: blur(12px);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cbd5e1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
-.sec10-ed-pill:hover {
-    color: #f8fafc;
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(125, 211, 252, 0.35);
+.sec10-ed-select:hover {
+    border-color: rgba(125, 211, 252, 0.45);
+    background-color: rgba(15, 23, 42, 0.86);
 }
-.sec10-ed-pill.is-active {
+.sec10-ed-select:focus {
+    background-color: rgba(15, 23, 42, 0.92);
     color: #f8fafc;
-    background: rgba(56, 189, 248, 0.18);
-    border-color: rgba(125, 211, 252, 0.6);
+    border-color: rgba(125, 211, 252, 0.75);
+    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+}
+.sec10-ed-select option {
+    background-color: #0f172a;
+    color: #f8fafc;
 }
 
-/* Open cascading 7-window stack (no outer card chrome) */
+/* Right stage container (fixed height keeps smooth transition between 4-window overview & solo view) */
+.sec10-stage-root {
+    position: relative;
+    width: 100%;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+}
+
+/* Default 4-window solid stack: 100% opaque, zero dizzy semi-transparency */
 .sec10-stack-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 12.2;
-    min-height: 500px;
+    aspect-ratio: 16 / 11;
+    min-height: 450px;
 }
 .sec10-win {
     position: absolute;
     margin: 0;
-    border-radius: 13px;
+    border-radius: 14px;
     overflow: hidden;
     background: #0b1120;
-    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.56), 0 0 0 1px rgba(255, 255, 255, 0.13);
+    opacity: 1;
+    box-shadow: 0 22px 52px rgba(2, 6, 23, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.14);
     cursor: pointer;
     transition:
-        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.28s ease,
-        filter 0.28s ease;
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
 }
 .sec10-win img {
@@ -838,51 +849,70 @@ nav.navbar{
     -webkit-user-drag: none;
 }
 
-/* 7-window staggered fan: top arc (3), middle wings (2), front duo (2) */
-.sec10-win-1 { top: 0%;    left: 0%;   width: 53%; z-index: 1; }
-.sec10-win-2 { top: 2%;    left: 24%;  width: 53%; z-index: 2; }
-.sec10-win-3 { top: 0%;    right: 0%;  width: 53%; z-index: 3; }
-.sec10-win-4 { top: 27%;   left: 0%;   width: 55%; z-index: 4; }
-.sec10-win-5 { top: 26%;   right: 0%;  width: 55%; z-index: 5; }
-.sec10-win-6 { bottom: 0%; left: 3%;   width: 57%; z-index: 6; }
-.sec10-win-7 { bottom: 2%; right: 1%;  width: 59%; z-index: 7; }
+/* 4-window staggered cascade: crisp solid windows, each corner peeks out cleanly */
+.sec10-win-1 { top: 0%;    left: 0%;  width: 64%; z-index: 1; }
+.sec10-win-2 { top: 7%;    right: 0%; width: 62%; z-index: 2; }
+.sec10-win-3 { bottom: 5%; left: 3%;  width: 63%; z-index: 3; }
+.sec10-win-4 { bottom: 0%; right: 2%; width: 66%; z-index: 4; }
 
-/* When any window is brought to front, others softly recede so the top window pops cleanly */
-.sec10-stack-stage .sec10-win:not(.is-front) {
-    opacity: 0.72;
-    filter: brightness(0.84);
-    transform: scale(0.975);
-}
 .sec10-stack-stage .sec10-win.is-front {
-    z-index: 40;
-    opacity: 1;
-    filter: brightness(1);
-    transform: translateY(-6px) scale(1.07);
+    z-index: 30;
+    transform: translateY(-6px) scale(1.025);
     box-shadow:
-        0 36px 86px rgba(2, 6, 23, 0.82),
-        0 0 0 1px rgba(125, 211, 252, 0.48),
-        0 0 40px rgba(56, 189, 248, 0.18);
+        0 34px 80px rgba(2, 6, 23, 0.82),
+        0 0 0 1px rgba(125, 211, 252, 0.45);
 }
-.sec10-win:focus-visible {
+.sec10-win:focus-visible,
+.sec10-solo-win:focus-visible {
     outline: 2px solid #7dd3fc;
     outline-offset: 3px;
+}
+
+/* Solo full-width window view when a tool is picked from dropdown */
+.sec10-solo-stage {
+    width: 100%;
+    animation: sec10SoloIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes sec10SoloIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.sec10-solo-win {
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0b1120;
+    box-shadow:
+        0 32px 80px rgba(2, 6, 23, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.16);
+    cursor: zoom-in;
+}
+.sec10-solo-win img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
 }
 
 @media (max-width: 991.98px) {
     .sec10-editorial {
         padding: 4.5rem 0;
     }
+    .sec10-stage-root,
     .sec10-stack-stage {
-        min-height: 400px;
+        min-height: 360px;
     }
 }
 @media (max-width: 575.98px) {
+    .sec10-stage-root {
+        min-height: 280px;
+    }
     .sec10-stack-stage {
-        aspect-ratio: 4 / 3.6;
-        min-height: 300px;
+        aspect-ratio: 4 / 3.5;
+        min-height: 280px;
     }
-    .sec10-win-1, .sec10-win-2, .sec10-win-3,
-    .sec10-win-4, .sec10-win-5, .sec10-win-6, .sec10-win-7 {
-        width: 72%;
-    }
+    .sec10-win-1 { width: 76%; }
+    .sec10-win-2 { width: 74%; }
+    .sec10-win-3 { width: 74%; }
+    .sec10-win-4 { width: 78%; }
 }
