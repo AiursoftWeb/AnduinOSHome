@@ -1174,136 +1174,88 @@
     </div>
 </section>
 
-@* ── Option 4: Native First-Party System Suite (Glass Card v1.3 Interactive Showcase) ── *@
-<section id="sec10-showcase" class="sec10-suite position-relative py-6 overflow-hidden">
+@* ── Option 4 v2: Editorial Minimalist Stacked Native Windows (WildOS / ZorinOS Rhythm) ── *@
+<section id="sec10-showcase" class="sec10-editorial position-relative overflow-hidden">
+	@* Subtle flowing organic horizon waves (atmospheric backdrop, zero harsh grid) *@
+	<svg class="sec10-editorial-waves" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+		<path d="M0,210 C320,115 620,295 960,205 C1180,145 1330,175 1440,220 L1440,420 L0,420 Z" fill="rgba(56, 189, 248, 0.08)" />
+		<path d="M0,285 C280,220 560,355 920,275 C1160,220 1320,250 1440,290 L1440,420 L0,420 Z" fill="rgba(99, 102, 241, 0.11)" />
+		<path d="M0,340 C380,290 760,385 1140,320 C1290,295 1380,315 1440,335 L1440,420 L0,420 Z" fill="rgba(14, 165, 233, 0.09)" />
+	</svg>
+
 	<div class="container position-relative z-2">
-		<div class="text-center mb-5 sec10-header mx-auto">
-			<span class="sec10-eyebrow-glass">@Localizer["First-Party System Suite"]</span>
-			<h2 class="display-5 fw-bold text-white mb-3">
-				@Localizer["System-level control."] <span class="sec10-accent-glass">@Localizer["No terminal guesswork."]</span>
-			</h2>
-			<p class="text-gray-400 fs-lg mb-0">
-				@Localizer["Every critical layer of your computer — drivers, memory, hardware security keys, snapshots, and firewall — managed through native GTK4 & Libadwaita tools crafted specifically for AnduinOS."]
-			</p>
-		</div>
+		<div class="row g-5 align-items-center">
+			@* Left: Strictly 一大 + 一小 + 一链 (zero boxes, zero clutter) *@
+			<div class="col-lg-5">
+				<h2 class="sec10-ed-title text-white mb-4">
+					@Localizer["Just click."]<br>
+					@Localizer["No commands required."]
+				</h2>
+				<p class="sec10-ed-lead mb-4">
+					@Localizer["Drivers, backups, memory, and hardware keys — manage your whole computer through clean visual apps built right in."]
+				</p>
 
-		<div class="row g-4 align-items-stretch">
-			@* Left 5 interactive app selectors *@
-			<div class="col-lg-4 d-flex flex-column gap-2" role="tablist" aria-label="@Localizer["AnduinOS first-party system apps"]">
-				<button type="button" class="sec10-app-tab is-active" role="tab" aria-selected="true" data-sec10-tab="app-swap">
-					<span class="sec10-app-icon is-sky"><i data-lucide="memory-stick" style="width:18px;height:18px;"></i></span>
-					<span class="sec10-app-meta">
-						<span class="sec10-app-name">@Localizer["Virtual Memory Control"]</span>
-						<span class="sec10-app-desc">@Localizer["Live DIMM topology, Zram & OOM guard"]</span>
-					</span>
-				</button>
-
-				<button type="button" class="sec10-app-tab" role="tab" aria-selected="false" data-sec10-tab="app-yubikey">
-					<span class="sec10-app-icon is-emerald"><i data-lucide="key-round" style="width:18px;height:18px;"></i></span>
-					<span class="sec10-app-meta">
-						<span class="sec10-app-name">@Localizer["YubiKey Security Center"]</span>
-						<span class="sec10-app-desc">@Localizer["FIDO2 sign-in, sudo & Git/SSH signing"]</span>
-					</span>
-				</button>
-
-				<button type="button" class="sec10-app-tab" role="tab" aria-selected="false" data-sec10-tab="app-driver">
-					<span class="sec10-app-icon is-violet"><i data-lucide="cpu" style="width:18px;height:18px;"></i></span>
-					<span class="sec10-app-meta">
-						<span class="sec10-app-name">@Localizer["Driver Center"]</span>
-						<span class="sec10-app-desc">@Localizer["NVIDIA, firmware & guided Secure Boot MOK"]</span>
-					</span>
-				</button>
-
-				<button type="button" class="sec10-app-tab" role="tab" aria-selected="false" data-sec10-tab="app-snap">
-					<span class="sec10-app-icon is-amber"><i data-lucide="history" style="width:18px;height:18px;"></i></span>
-					<span class="sec10-app-meta">
-						<span class="sec10-app-name">@Localizer["Disk Snapshots Manager"]</span>
-						<span class="sec10-app-desc">@Localizer["Btrfs rollback without touching @home"]</span>
-					</span>
-				</button>
-
-				<button type="button" class="sec10-app-tab" role="tab" aria-selected="false" data-sec10-tab="app-fw">
-					<span class="sec10-app-icon is-rose"><i data-lucide="shield" style="width:18px;height:18px;"></i></span>
-					<span class="sec10-app-meta">
-						<span class="sec10-app-name">@Localizer["Firewall"]</span>
-						<span class="sec10-app-desc">@Localizer["Clean rule control & profiles over UFW"]</span>
-					</span>
-				</button>
-
-				<div class="mt-auto pt-3">
-					<a href="/under-the-hood" class="btn btn-outline-light rounded-pill w-100">
-						@Localizer["Explore all tools in Under the Hood"] →
-					</a>
+				@* Quiet dynamic spotlight caption synced with hovered stacked window *@
+				<div class="sec10-ed-caption mb-4" aria-live="polite">
+					<div class="sec10-ed-caption-name" data-sec10-cap-title>@Localizer["Virtual Memory Control"]</div>
+					<div class="sec10-ed-caption-text" data-sec10-cap-desc>@Localizer["See how your memory is used and keep heavy apps running smoothly."]</div>
 				</div>
+
+				<a href="/under-the-hood" class="sec10-ed-link">
+					@Localizer["See all built-in tools"]
+				</a>
 			</div>
 
-			@* Right live Glass Card screenshot stage *@
-			<div class="col-lg-8">
-				<div class="sec10-suite-stage h-100">
-					<div class="sec10-panel is-active" data-sec10-panel="app-swap">
-						<div class="sec10-suite-imgwrap">
-							<img src="~/images/showcase/swap-control-overview.png" class="img-fluid rounded-3 w-100" alt="@Localizer["Virtual Memory Control real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/showcase/swap-control-overview.png">
-						</div>
-						<div class="sec10-suite-caption">
-							<div>
-								<h4 class="h5 text-white mb-1">@Localizer["Virtual Memory Control"]</h4>
-								<p class="small text-gray-400 mb-0">@Localizer["Inspect physical memory slots, Zram compression ratio, disk swap priority, and uresourced desktop protection in one clean native view."]</p>
-							</div>
-							<span class="sec10-cap-badge font-monospace">GTK4 · Libadwaita</span>
-						</div>
-					</div>
+			@* Right: Floating cascaded native Glass Card v1.3 windows (hover/focus brings to topmost) *@
+			<div class="col-lg-7">
+				<div class="sec10-stack-stage" data-sec10-stack>
+					<figure class="sec10-win sec10-win-1"
+							tabindex="0"
+							data-sec10-win
+							data-win-title="@Localizer["Driver Center"]"
+							data-win-desc="@Localizer["Install graphics drivers, printers, audio, and firmware with one click."]"
+							data-win-full="/images/home-suite/driver-center.webp">
+						<img src="~/images/home-suite/driver-center.webp"
+							 width="1280" height="720"
+							 alt="@Localizer["AnduinOS Driver Center window"]"
+							 loading="lazy" decoding="async">
+					</figure>
 
-					<div class="sec10-panel" data-sec10-panel="app-yubikey">
-						<div class="sec10-suite-imgwrap">
-							<img src="~/images/showcase/yubikey-security-center.png" class="img-fluid rounded-3 w-100" alt="@Localizer["YubiKey Security Center real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/showcase/yubikey-security-center.png">
-						</div>
-						<div class="sec10-suite-caption">
-							<div>
-								<h4 class="h5 text-white mb-1">@Localizer["YubiKey Security Center"]</h4>
-								<p class="small text-gray-400 mb-0">@Localizer["Pair FIDO2 hardware keys for desktop login, administrator sudo prompts, SSH authentication, and signed Git commits — zero manual PAM editing."]</p>
-							</div>
-							<span class="sec10-cap-badge font-monospace">FIDO2 · PAM · SSH</span>
-						</div>
-					</div>
+					<figure class="sec10-win sec10-win-2"
+							tabindex="0"
+							data-sec10-win
+							data-win-title="@Localizer["Disk Snapshots Manager"]"
+							data-win-desc="@Localizer["Save and restore your system anytime without touching personal files."]"
+							data-win-full="/images/home-suite/snapshots.webp">
+						<img src="~/images/home-suite/snapshots.webp"
+							 width="1280" height="720"
+							 alt="@Localizer["AnduinOS Disk Snapshots Manager window"]"
+							 loading="lazy" decoding="async">
+					</figure>
 
-					<div class="sec10-panel" data-sec10-panel="app-driver">
-						<div class="sec10-suite-imgwrap">
-							<img src="~/images/showcase/driver-center-overview.png" class="img-fluid rounded-3 w-100" alt="@Localizer["Driver Center real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/showcase/driver-center-overview.png">
-						</div>
-						<div class="sec10-suite-caption">
-							<div>
-								<h4 class="h5 text-white mb-1">@Localizer["Driver Center"]</h4>
-								<p class="small text-gray-400 mb-0">@Localizer["Detect GPU and hardware drivers automatically while guiding one-time local MOK enrollment so UEFI Secure Boot stays enabled."]</p>
-							</div>
-							<span class="sec10-cap-badge font-monospace">NVIDIA · MOK · UEFI</span>
-						</div>
-					</div>
+					<figure class="sec10-win sec10-win-3"
+							tabindex="0"
+							data-sec10-win
+							data-win-title="@Localizer["YubiKey Security Center"]"
+							data-win-desc="@Localizer["Set up hardware key sign-in and protection visually."]"
+							data-win-full="/images/home-suite/yubikey.webp">
+						<img src="~/images/home-suite/yubikey.webp"
+							 width="1108" height="676"
+							 alt="@Localizer["AnduinOS YubiKey Security Center window"]"
+							 loading="lazy" decoding="async">
+					</figure>
 
-					<div class="sec10-panel" data-sec10-panel="app-snap">
-						<div class="sec10-suite-imgwrap">
-							<img src="~/images/showcase/snapshots-overview.png" class="img-fluid rounded-3 w-100" alt="@Localizer["Disk Snapshots Manager real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/showcase/snapshots-overview.png">
-						</div>
-						<div class="sec10-suite-caption">
-							<div>
-								<h4 class="h5 text-white mb-1">@Localizer["Disk Snapshots Manager"]</h4>
-								<p class="small text-gray-400 mb-0">@Localizer["Browse automatic pre-upgrade Btrfs snapshots, create manual checkpoints, and roll back system state safely without touching personal data."]</p>
-							</div>
-							<span class="sec10-cap-badge font-monospace">Btrfs · Zstd</span>
-						</div>
-					</div>
-
-					<div class="sec10-panel" data-sec10-panel="app-fw">
-						<div class="sec10-suite-imgwrap">
-							<img src="~/images/ufwall-gtk-main.webp" class="img-fluid rounded-3 w-100" alt="@Localizer["AnduinOS Firewall real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/ufwall-gtk-main.webp">
-						</div>
-						<div class="sec10-suite-caption">
-							<div>
-								<h4 class="h5 text-white mb-1">@Localizer["Firewall"]</h4>
-								<p class="small text-gray-400 mb-0">@Localizer["Manage UFW policies, switch Home/Public profiles, and inspect allowed services with a clean native interface built for everyday desktop safety."]</p>
-							</div>
-							<span class="sec10-cap-badge font-monospace">UFW · Netfilter</span>
-						</div>
-					</div>
+					<figure class="sec10-win sec10-win-4 is-front"
+							tabindex="0"
+							data-sec10-win
+							data-win-title="@Localizer["Virtual Memory Control"]"
+							data-win-desc="@Localizer["See how your memory is used and keep heavy apps running smoothly."]"
+							data-win-full="/images/home-suite/virtual-memory.webp">
+						<img src="~/images/home-suite/virtual-memory.webp"
+							 width="993" height="680"
+							 alt="@Localizer["AnduinOS Virtual Memory Control window"]"
+							 loading="lazy" decoding="async">
+					</figure>
 				</div>
 			</div>
 		</div>

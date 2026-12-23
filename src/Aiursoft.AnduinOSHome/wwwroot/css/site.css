@@ -712,116 +712,145 @@ nav.navbar{
     }
 }
 
-/* ── Section 10 Option 4: Native First-Party System Suite (Glass Card v1.3) ── */
-.sec10-suite {
+/* ── Section 10 Option 4 v2: Editorial Minimalist Stacked Native Windows ── */
+.sec10-editorial {
+    padding: 6.5rem 0;
     background:
-        radial-gradient(ellipse 60% 50% at 72% 45%, rgba(56, 189, 248, 0.11), transparent 70%),
-        radial-gradient(ellipse 45% 45% at 18% 75%, rgba(16, 185, 129, 0.08), transparent 68%),
-        #070a12;
+        radial-gradient(ellipse 60% 55% at 74% 38%, rgba(56, 189, 248, 0.17), transparent 70%),
+        radial-gradient(ellipse 50% 50% at 16% 24%, rgba(99, 102, 241, 0.16), transparent 68%),
+        linear-gradient(155deg, #0b1326 0%, #12203f 48%, #0d1830 100%);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
-.sec10-header { max-width: 48rem; }
-.sec10-eyebrow-glass {
-    display: inline-block;
-    font-size: 0.78rem;
+.sec10-editorial-waves {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 46%;
+    pointer-events: none;
+    z-index: 0;
+}
+.sec10-ed-title {
+    font-size: clamp(2.35rem, 4.2vw, 3.5rem);
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #38bdf8;
-    margin-bottom: 0.75rem;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
 }
-.sec10-accent-glass {
-    background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+.sec10-ed-lead {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: rgba(226, 232, 240, 0.82);
+    max-width: 28rem;
 }
-.sec10-app-tab {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    text-align: left;
-    padding: 0.95rem 1.05rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-    cursor: pointer;
+.sec10-ed-caption {
+    padding-left: 1rem;
+    border-left: 2px solid rgba(125, 211, 252, 0.65);
+    min-height: 3.6rem;
+    max-width: 26rem;
+    transition: opacity 0.18s ease;
 }
-.sec10-app-tab:hover {
-    background: rgba(255, 255, 255, 0.055);
-    border-color: rgba(56, 189, 248, 0.35);
-    transform: translateX(3px);
+.sec10-ed-caption.is-updating {
+    opacity: 0.35;
 }
-.sec10-app-tab.is-active {
-    background: rgba(56, 189, 248, 0.10);
-    border-color: rgba(56, 189, 248, 0.6);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-}
-.sec10-app-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 0.75rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-.sec10-app-icon.is-sky { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
-.sec10-app-icon.is-emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; }
-.sec10-app-icon.is-violet { background: rgba(167, 139, 250, 0.14); color: #a78bfa; }
-.sec10-app-icon.is-amber { background: rgba(251, 191, 36, 0.14); color: #fbbf24; }
-.sec10-app-icon.is-rose { background: rgba(244, 63, 94, 0.14); color: #fb7185; }
-.sec10-app-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-}
-.sec10-app-name {
-    font-size: 0.94rem;
+.sec10-ed-caption-name {
+    font-size: 0.92rem;
     font-weight: 600;
     color: #f8fafc;
+    margin-bottom: 0.18rem;
 }
-.sec10-app-desc {
-    font-size: 0.78rem;
-    color: #94a3b8;
+.sec10-ed-caption-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(203, 213, 225, 0.78);
 }
-.sec10-suite-stage {
-    border-radius: 1.5rem;
-    padding: 1.25rem;
-    background: rgba(15, 23, 42, 0.58);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+.sec10-ed-link {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f8fafc;
+    text-decoration: none;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid rgba(248, 250, 252, 0.55);
+    transition: color 0.18s ease, border-color 0.18s ease;
 }
-.sec10-panel { display: none; }
-.sec10-panel.is-active { display: block; animation: sec10Fade 0.25s ease-out; }
-@keyframes sec10Fade {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.sec10-suite-imgwrap {
-    border-radius: 1rem;
-    overflow: hidden;
-    background: #020617;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    cursor: zoom-in;
-}
-.sec10-suite-caption {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.15rem 0.5rem 0.25rem;
-    flex-wrap: wrap;
-}
-.sec10-cap-badge {
-    font-size: 0.72rem;
+.sec10-ed-link:hover {
     color: #7dd3fc;
-    padding: 0.28rem 0.7rem;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.10);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    white-space: nowrap;
+    border-bottom-color: #7dd3fc;
+}
+
+/* Open cascading window stack (no outer card chrome) */
+.sec10-stack-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    min-height: 440px;
+}
+.sec10-win {
+    position: absolute;
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0b1120;
+    box-shadow: 0 22px 54px rgba(2, 6, 23, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.13);
+    cursor: pointer;
+    transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease,
+        filter 0.28s ease;
+    will-change: transform;
+}
+.sec10-win img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* 4-window staggered cascade: every window's header & iconic content peeks out clearly */
+.sec10-win-1 { top: 0%;    left: 0%;  width: 64%; z-index: 1; }
+.sec10-win-2 { top: 7%;    right: 0%; width: 62%; z-index: 2; }
+.sec10-win-3 { bottom: 6%; left: 3%;  width: 62%; z-index: 3; }
+.sec10-win-4 { bottom: 0%; right: 2%; width: 66%; z-index: 4; }
+
+/* When any window is brought to front, others softly step back so the top window pops cleanly */
+.sec10-stack-stage .sec10-win:not(.is-front) {
+    opacity: 0.78;
+    filter: brightness(0.86);
+    transform: scale(0.985);
+}
+.sec10-stack-stage .sec10-win.is-front {
+    z-index: 30;
+    opacity: 1;
+    filter: brightness(1);
+    transform: translateY(-6px) scale(1.03);
+    box-shadow:
+        0 34px 82px rgba(2, 6, 23, 0.78),
+        0 0 0 1px rgba(125, 211, 252, 0.42),
+        0 0 36px rgba(56, 189, 248, 0.16);
+}
+.sec10-win:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 3px;
+}
+
+@media (max-width: 991.98px) {
+    .sec10-editorial {
+        padding: 4.5rem 0;
+    }
+    .sec10-stack-stage {
+        min-height: 360px;
+    }
+}
+@media (max-width: 575.98px) {
+    .sec10-stack-stage {
+        aspect-ratio: 4 / 3.5;
+        min-height: 290px;
+    }
+    .sec10-win-1 { width: 76%; }
+    .sec10-win-2 { width: 74%; }
+    .sec10-win-3 { width: 74%; }
+    .sec10-win-4 { width: 78%; }
 }

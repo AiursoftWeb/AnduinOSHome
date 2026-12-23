@@ -54,22 +54,56 @@ function initPageInteractions() {
     }
     initTogoLaptop3d();
 
-    // Generic Section 10 interactive tab switcher
-    document.querySelectorAll('[data-sec10-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const target = btn.dataset.sec10Tab;
-            const root = btn.closest('section');
-            if (!root) return;
-            root.querySelectorAll('[data-sec10-tab]').forEach(t => {
-                const active = t === btn;
-                t.classList.toggle('is-active', active);
-                t.setAttribute('aria-selected', active ? 'true' : 'false');
+    // Section 10 stacked native windows: hover/focus brings window topmost & syncs caption
+    const stackRoot = document.querySelector('[data-sec10-stack]');
+    if (stackRoot) {
+        const wins = Array.from(stackRoot.querySelectorAll('[data-sec10-win]'));
+        const section = stackRoot.closest('section');
+        const capBox = section?.querySelector('.sec10-ed-caption');
+        const capTitle = section?.querySelector('[data-sec10-cap-title]');
+        const capDesc = section?.querySelector('[data-sec10-cap-desc]');
+        let activeWin = stackRoot.querySelector('.sec10-win.is-front') || wins[wins.length - 1];
+
+        const promote = win => {
+            if (!win || win === activeWin) return;
+            activeWin = win;
+            wins.forEach(w => w.classList.toggle('is-front', w === win));
+            if (capTitle && capDesc) {
+                capBox?.classList.add('is-updating');
+                window.setTimeout(() => {
+                    capTitle.textContent = win.dataset.winTitle || '';
+                    capDesc.textContent = win.dataset.winDesc || '';
+                    capBox?.classList.remove('is-updating');
+                }, 90);
+            }
+        };
+
+        wins.forEach(win => {
+            win.addEventListener('pointerenter', e => {
+                if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+                    promote(win);
+                }
             });
-            root.querySelectorAll('[data-sec10-panel]').forEach(p => {
-                p.classList.toggle('is-active', p.dataset.sec10Panel === target);
+            win.addEventListener('focus', () => promote(win));
+            win.addEventListener('click', () => {
+                if (win !== activeWin) {
+                    promote(win);
+                } else if (win.dataset.winFull) {
+                    igl_show(win.dataset.winFull);
+                }
+            });
+            win.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (win !== activeWin) {
+                        promote(win);
+                    } else if (win.dataset.winFull) {
+                        igl_show(win.dataset.winFull);
+                    }
+                }
             });
         });
-    });
+    }
 }
 
 // Kick off Hero 3D immediately if #hero-laptop-stage is already in DOM,
