@@ -830,16 +830,14 @@ nav.navbar{
 .sec10-win {
     position: absolute;
     margin: 0;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #0b1120;
+    background: transparent;
     opacity: 1;
-    box-shadow: 0 22px 52px rgba(2, 6, 23, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    filter: drop-shadow(0 14px 28px rgba(2, 6, 23, 0.45));
     cursor: pointer;
     transition:
         transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
+        filter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, filter;
 }
 .sec10-win img {
     display: block;
@@ -849,23 +847,22 @@ nav.navbar{
     -webkit-user-drag: none;
 }
 
-/* 4-window staggered cascade: crisp solid windows, each corner peeks out cleanly */
-.sec10-win-1 { top: 0%;    left: 0%;  width: 64%; z-index: 1; }
-.sec10-win-2 { top: 7%;    right: 0%; width: 62%; z-index: 2; }
-.sec10-win-3 { bottom: 5%; left: 3%;  width: 63%; z-index: 3; }
-.sec10-win-4 { bottom: 0%; right: 2%; width: 66%; z-index: 4; }
+/* 4-window staggered cascade: native Wayland rounded RGBA windows, zero fake CSS corners */
+.sec10-win-1 { top: -2%;    left: -2%;  width: 68%; z-index: 1; }
+.sec10-win-2 { top: 5%;     right: -2%; width: 66%; z-index: 2; }
+.sec10-win-3 { bottom: 3%;  left: 1%;   width: 67%; z-index: 3; }
+.sec10-win-4 { bottom: -2%; right: 0%;  width: 71%; z-index: 4; }
 
 .sec10-stack-stage .sec10-win.is-front {
     z-index: 30;
     transform: translateY(-6px) scale(1.025);
-    box-shadow:
-        0 34px 80px rgba(2, 6, 23, 0.82),
-        0 0 0 1px rgba(125, 211, 252, 0.45);
+    filter: drop-shadow(0 26px 52px rgba(2, 6, 23, 0.75));
 }
 .sec10-win:focus-visible,
 .sec10-solo-win:focus-visible {
     outline: 2px solid #7dd3fc;
-    outline-offset: 3px;
+    outline-offset: 2px;
+    border-radius: 16px;
 }
 
 /* Solo full-width window view when a tool is picked from dropdown */
@@ -879,12 +876,8 @@ nav.navbar{
 }
 .sec10-solo-win {
     margin: 0;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #0b1120;
-    box-shadow:
-        0 32px 80px rgba(2, 6, 23, 0.78),
-        0 0 0 1px rgba(255, 255, 255, 0.16);
+    background: transparent;
+    filter: drop-shadow(0 20px 44px rgba(2, 6, 23, 0.55));
     cursor: zoom-in;
 }
 .sec10-solo-win img {
