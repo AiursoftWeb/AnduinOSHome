@@ -711,3 +711,215 @@ nav.navbar{
         aspect-ratio: 4 / 3;
     }
 }
+
+/* ── Section 10 Option 4 v2: Editorial Minimalist Stacked Native Windows ── */
+.sec10-editorial {
+    padding: 6.5rem 0;
+    background:
+        radial-gradient(ellipse 60% 55% at 74% 38%, rgba(56, 189, 248, 0.17), transparent 70%),
+        radial-gradient(ellipse 50% 50% at 16% 24%, rgba(99, 102, 241, 0.16), transparent 68%),
+        linear-gradient(155deg, #0b1326 0%, #12203f 48%, #0d1830 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.sec10-editorial-waves {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 46%;
+    pointer-events: none;
+    z-index: 0;
+}
+.sec10-ed-title {
+    font-size: clamp(2.35rem, 4.2vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.sec10-ed-accent {
+    display: inline-block;
+    max-width: 100%;
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.sec10-ed-lead {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: rgba(226, 232, 240, 0.82);
+    max-width: 28rem;
+}
+.sec10-ed-caption {
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid rgba(125, 211, 252, 0.65);
+    min-height: 3.6rem;
+    max-width: 26rem;
+    transition: opacity 0.18s ease;
+}
+.sec10-ed-caption.is-updating {
+    opacity: 0.35;
+}
+.sec10-ed-caption-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 0.18rem;
+}
+.sec10-ed-caption-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(203, 213, 225, 0.78);
+}
+.sec10-ed-link {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f8fafc;
+    text-decoration: none;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid rgba(248, 250, 252, 0.55);
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+.sec10-ed-link:hover {
+    color: #7dd3fc;
+    border-bottom-color: #7dd3fc;
+}
+
+/* Clean frosted dark dropdown */
+.sec10-select-wrap {
+    max-width: 24rem;
+}
+.sec10-ed-select {
+    background-color: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.75rem;
+    padding-block: 0.68rem;
+    padding-inline-start: 1rem;
+    padding-inline-end: 2.4rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cbd5e1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+[dir="rtl"] .sec10-ed-select {
+    background-position: left 0.85rem center;
+}
+.sec10-ed-select:hover {
+    border-color: rgba(125, 211, 252, 0.45);
+    background-color: rgba(15, 23, 42, 0.86);
+}
+.sec10-ed-select:focus {
+    background-color: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    border-color: rgba(125, 211, 252, 0.75);
+    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+}
+.sec10-ed-select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+/* Right stage container (fixed height keeps smooth transition between 4-window overview & solo view) */
+.sec10-stage-root {
+    position: relative;
+    width: 100%;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+}
+
+/* Default 4-window solid stack: 100% opaque, zero dizzy semi-transparency */
+.sec10-stack-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    min-height: 450px;
+}
+.sec10-win {
+    position: absolute;
+    margin: 0;
+    background: transparent;
+    opacity: 1;
+    filter: drop-shadow(0 14px 28px rgba(2, 6, 23, 0.45));
+    cursor: pointer;
+    transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, filter;
+}
+.sec10-win img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* 4-window staggered cascade: native Wayland rounded RGBA windows, zero fake CSS corners */
+.sec10-win-1 { top: -2%;    left: -2%;  width: 68%; z-index: 1; }
+.sec10-win-2 { top: 5%;     right: -2%; width: 66%; z-index: 2; }
+.sec10-win-3 { bottom: 3%;  left: 1%;   width: 67%; z-index: 3; }
+.sec10-win-4 { bottom: -2%; right: 0%;  width: 71%; z-index: 4; }
+
+.sec10-stack-stage .sec10-win.is-front {
+    z-index: 30;
+    transform: translateY(-6px) scale(1.025);
+    filter: drop-shadow(0 26px 52px rgba(2, 6, 23, 0.75));
+}
+.sec10-win:focus-visible,
+.sec10-solo-win:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 2px;
+    border-radius: 16px;
+}
+
+/* Solo full-width window view when a tool is picked from dropdown */
+.sec10-solo-stage {
+    width: 100%;
+    animation: sec10SoloIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes sec10SoloIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.sec10-solo-win {
+    margin: 0;
+    background: transparent;
+    filter: drop-shadow(0 20px 44px rgba(2, 6, 23, 0.55));
+    cursor: zoom-in;
+}
+.sec10-solo-win img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+}
+
+@media (max-width: 991.98px) {
+    .sec10-editorial {
+        padding: 4.5rem 0;
+    }
+    .sec10-stage-root,
+    .sec10-stack-stage {
+        min-height: 360px;
+    }
+}
+@media (max-width: 575.98px) {
+    .sec10-stage-root {
+        min-height: 280px;
+    }
+    .sec10-stack-stage {
+        aspect-ratio: 4 / 3.5;
+        min-height: 280px;
+    }
+    .sec10-win-1 { width: 76%; }
+    .sec10-win-2 { width: 74%; }
+    .sec10-win-3 { width: 74%; }
+    .sec10-win-4 { width: 78%; }
+}

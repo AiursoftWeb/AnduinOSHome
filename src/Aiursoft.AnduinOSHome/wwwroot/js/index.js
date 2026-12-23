@@ -53,6 +53,101 @@ function initPageInteractions() {
         initHeroLaptop3d();
     }
     initTogoLaptop3d();
+
+    // Section 10: 4 solid stacked windows by default (hover = topmost); dropdown selects 1 solo full-width window
+    const stageRoot = document.querySelector('[data-sec10-stage-root]');
+    if (stageRoot) {
+        const stackEl = stageRoot.querySelector('[data-sec10-stack]');
+        const soloEl = stageRoot.querySelector('[data-sec10-solo]');
+        const soloWin = stageRoot.querySelector('[data-sec10-solo-win]');
+        const soloImg = stageRoot.querySelector('[data-sec10-solo-img]');
+        const wins = Array.from(stackEl?.querySelectorAll('[data-sec10-win]') || []);
+        const section = stageRoot.closest('section');
+        const selectEl = section?.querySelector('[data-sec10-select]');
+        const capBox = section?.querySelector('.sec10-ed-caption');
+        const capTitle = section?.querySelector('[data-sec10-cap-title]');
+        const capDesc = section?.querySelector('[data-sec10-cap-desc]');
+        let activeWin = stackEl?.querySelector('.sec10-win.is-front') || wins[wins.length - 1];
+
+        const setCaption = (title, desc) => {
+            if (!capTitle || !capDesc) return;
+            capBox?.classList.add('is-updating');
+            window.setTimeout(() => {
+                capTitle.textContent = title || '';
+                capDesc.textContent = desc || '';
+                capBox?.classList.remove('is-updating');
+            }, 80);
+        };
+
+        const promote = win => {
+            if (!win || win === activeWin) return;
+            activeWin = win;
+            wins.forEach(w => w.classList.toggle('is-front', w === win));
+            setCaption(win.dataset.winTitle, win.dataset.winDesc);
+        };
+
+        wins.forEach(win => {
+            win.addEventListener('pointerenter', e => {
+                if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+                    promote(win);
+                }
+            });
+            win.addEventListener('focus', () => promote(win));
+            win.addEventListener('click', () => {
+                if (win !== activeWin) {
+                    promote(win);
+                } else if (win.dataset.winFull) {
+                    igl_show(win.dataset.winFull);
+                }
+            });
+            win.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (win !== activeWin) {
+                        promote(win);
+                    } else if (win.dataset.winFull) {
+                        igl_show(win.dataset.winFull);
+                    }
+                }
+            });
+        });
+
+        if (selectEl && stackEl && soloEl && soloImg) {
+            selectEl.addEventListener('change', () => {
+                const opt = selectEl.selectedOptions[0];
+                const val = selectEl.value;
+                if (!val || !opt) {
+                    soloEl.hidden = true;
+                    stackEl.hidden = false;
+                    if (activeWin) {
+                        setCaption(activeWin.dataset.winTitle, activeWin.dataset.winDesc);
+                    }
+                    return;
+                }
+                soloImg.src = opt.dataset.img || '';
+                soloImg.alt = opt.dataset.title || '';
+                soloWin.dataset.winFull = opt.dataset.img || '';
+                stackEl.hidden = true;
+                soloEl.hidden = false;
+                setCaption(opt.dataset.title, opt.dataset.desc);
+            });
+        }
+
+        if (soloWin) {
+            const openSoloFull = () => {
+                if (soloWin.dataset.winFull) {
+                    igl_show(soloWin.dataset.winFull);
+                }
+            };
+            soloWin.addEventListener('click', openSoloFull);
+            soloWin.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openSoloFull();
+                }
+            });
+        }
+    }
 }
 
 // Kick off Hero 3D immediately if #hero-laptop-stage is already in DOM,
