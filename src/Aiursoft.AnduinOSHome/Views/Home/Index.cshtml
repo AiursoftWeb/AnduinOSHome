@@ -1174,199 +1174,134 @@
     </div>
 </section>
 
-@* ── Developer's Dream. AI's Ideal. Banner ── *@
-<section class="position-relative py-6 overflow-hidden" style="background: linear-gradient(135deg, #0a0e17 0%, #0d1520 50%, #0a1118 100%);">
-	@* Subtle grid overlay *@
-	<svg class="position-absolute top-0 start-0 w-100 h-100" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none; z-index: 0;">
-		<g stroke="rgba(56, 189, 248, 0.05)" stroke-width="0.4">
-			<path d="M 0 100 L 800 100 M 0 200 L 800 200 M 0 300 L 800 300 M 0 400 L 800 400 M 0 500 L 800 500" />
-			<path d="M 100 0 L 100 600 M 200 0 L 200 600 M 300 0 L 300 600 M 400 0 L 400 600 M 500 0 L 500 600 M 600 0 L 600 600 M 700 0 L 700 600" />
-		</g>
-	</svg>
-
+@* ── Option 4: Native First-Party System Suite (Glass Card v1.3 Interactive Showcase) ── *@
+<section id="sec10-showcase" class="sec10-suite position-relative py-6 overflow-hidden">
 	<div class="container position-relative z-2">
-		@* Section header *@
-		<div class="text-center mb-5">
-			<span class="text-uppercase text-primary text-sm fw-medium mb-2 d-block">@Localizer["All-in-Latest"]</span>
-			<h2 class="display-5 fw-bold text-white mb-2">@Localizer["Developer's Dream,"] <span style="background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">@Localizer["AI's Ideal."]</span></h2>
-			<p class="text-gray-400 fs-lg mb-0">@Localizer["Modern kernel, toolchains, and drivers — clean defaults, zero Snap friction, and no legacy dead weight."]</p>
+		<div class="text-center mb-5 sec10-header mx-auto">
+			<span class="sec10-eyebrow-glass">@Localizer["First-Party System Suite"]</span>
+			<h2 class="display-5 fw-bold text-white mb-3">
+				@Localizer["System-level control."] <span class="sec10-accent-glass">@Localizer["No terminal guesswork."]</span>
+			</h2>
+			<p class="text-gray-400 fs-lg mb-0">
+				@Localizer["Every critical layer of your computer — drivers, memory, hardware security keys, snapshots, and firewall — managed through native GTK4 & Libadwaita tools crafted specifically for AnduinOS."]
+			</p>
 		</div>
 
-		@* Two-pillar layout *@
-		<div class="row g-4">
-			@* ── Left: Developer's Dream ── *@
-			<div class="col-lg-6">
-				<div class="card bg-dark-glass border-white-10 h-100" style="border-left: 3px solid #0ea5e9;">
-					<div class="card-body p-4">
-						<div class="d-flex align-items-center gap-3 mb-4">
-							<div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 48px; height: 48px; background: linear-gradient(135deg, #0ea5e9, #8b5cf6);">
-								<i data-lucide="terminal" class="text-white" style="width: 24px; height: 24px;"></i>
-							</div>
-							<div>
-								<h4 class="text-white mb-0">@Localizer["Developer's Dream"]</h4>
-								<small class="text-gray-400">@Localizer["Your favorite languages. One clean Linux desktop."]</small>
-							</div>
-						</div>
+		<div class="row g-4 align-items-stretch">
+			@* Left 5 interactive app selectors *@
+			<div class="col-lg-4 d-flex flex-column gap-2" role="tablist" aria-label="@Localizer["AnduinOS first-party system apps"]">
+				<button type="button" class="sec10-app-tab is-active" role="tab" aria-selected="true" data-sec10-tab="app-swap">
+					<span class="sec10-app-icon is-sky"><i data-lucide="memory-stick" style="width:18px;height:18px;"></i></span>
+					<span class="sec10-app-meta">
+						<span class="sec10-app-name">@Localizer["Virtual Memory Control"]</span>
+						<span class="sec10-app-desc">@Localizer["Live DIMM topology, Zram & OOM guard"]</span>
+					</span>
+				</button>
 
-						@* Terminal window *@
-						<div class="bg-black rounded-3 p-3 mb-4 font-monospace" style="font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.06);">
-							<div class="d-flex gap-2 mb-3">
-								<span class="rounded-circle bg-danger" style="width: 10px; height: 10px;"></span>
-								<span class="rounded-circle bg-warning" style="width: 10px; height: 10px;"></span>
-								<span class="rounded-circle bg-success" style="width: 10px; height: 10px;"></span>
-								<small class="text-gray-500 ms-2">developer@@anduinos ~</small>
-							</div>
-							<div class="mb-1"><span class="text-success">$</span> <span class="text-white">sudo apt install build-essential cargo python3-pip</span></div>
-							<div class="text-gray-500 small mb-2">@Localizer["Reading package lists... Done. 0 upgraded, 142 newly installed."]</div>
-							<div class="mb-1"><span class="text-success">$</span> <span class="text-white">cat data.csv | python3 analyze.py | cargo run -- plot</span></div>
-							<div class="text-info small mb-1">⚡ @Localizer["Python → Rust → PNG. One pipe. Zero RPC."]</div>
-							<div class="mb-1"><span class="text-success">$</span> <span class="text-white">g++ -std=c++20 -O3 daemon.cpp -o daemon</span></div>
-							<div class="mb-1"><span class="text-success">$</span> <span class="text-white">bash deploy.sh && ./daemon &</span></div>
-							<div class="text-gray-500 small mb-2">@Localizer["C++ daemon + Bash orchestration. 3 seconds flat."]</div>
-							<div class="mb-1"><span class="text-success">$</span> <span class="text-white">docker compose up -d</span></div>
-							<div class="text-gray-500 small">✓ @Localizer["Containerized. Portable. Done."]</div>
-						</div>
+				<button type="button" class="sec10-app-tab" role="tab" aria-selected="false" data-sec10-tab="app-yubikey">
+					<span class="sec10-app-icon is-emerald"><i data-lucide="key-round" style="width:18px;height:18px;"></i></span>
+					<span class="sec10-app-meta">
+						<span class="sec10-app-name">@Localizer["YubiKey Security Center"]</span>
+						<span class="sec10-app-desc">@Localizer["FIDO2 sign-in, sudo & Git/SSH signing"]</span>
+					</span>
+				</button>
 
-						@* Language & tool badges *@
-						<div class="d-flex flex-wrap gap-2">
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								<i class="fas fa-code me-1" style="color:#0ea5e9;"></i> C++ gcc 15
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								🦀 Rust 1.92
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								🐍 Python 3.14
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								🔵 Go
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								⚡ Zig
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								☕ Java
-								</span>
-								<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-									🔮 Kotlin
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								<i class="fab fa-php me-1" style="color:#777BB4;"></i> PHP
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								💎 Ruby
-								</span>
-								<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-									🌙 Lua
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								<i class="fab fa-node-js me-1" style="color:#68A063;"></i> Node.js
-								</span>
-								<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-									🔷 TypeScript
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								λ Haskell
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								<i class="fab fa-microsoft me-1" style="color:#512BD4;"></i> .NET 10
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								<i class="fas fa-microchip me-1" style="color:#76B900;"></i> CUDA
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								🐍 Anaconda
-								</span>
-								<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-									📊 R
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								<i class="fab fa-docker me-1"></i> Docker
-								</span>
-								<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-									🐘 PostgreSQL
-								</span>
-								<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-									🔴 Redis
-								</span>
-								<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-									🟢 NGINX
-								</span>
-								<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-									<i class="fas fa-code-branch me-1" style="color:#f05133;"></i> Git
-							</span>
-							<span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">
-								<i data-lucide="terminal" style="width: 13px; height: 13px;" class="me-1"></i> GNU Bash
-							</span>
-						</div>
-					</div>
+				<button type="button" class="sec10-app-tab" role="tab" aria-selected="false" data-sec10-tab="app-driver">
+					<span class="sec10-app-icon is-violet"><i data-lucide="cpu" style="width:18px;height:18px;"></i></span>
+					<span class="sec10-app-meta">
+						<span class="sec10-app-name">@Localizer["Driver Center"]</span>
+						<span class="sec10-app-desc">@Localizer["NVIDIA, firmware & guided Secure Boot MOK"]</span>
+					</span>
+				</button>
+
+				<button type="button" class="sec10-app-tab" role="tab" aria-selected="false" data-sec10-tab="app-snap">
+					<span class="sec10-app-icon is-amber"><i data-lucide="history" style="width:18px;height:18px;"></i></span>
+					<span class="sec10-app-meta">
+						<span class="sec10-app-name">@Localizer["Disk Snapshots Manager"]</span>
+						<span class="sec10-app-desc">@Localizer["Btrfs rollback without touching @home"]</span>
+					</span>
+				</button>
+
+				<button type="button" class="sec10-app-tab" role="tab" aria-selected="false" data-sec10-tab="app-fw">
+					<span class="sec10-app-icon is-rose"><i data-lucide="shield" style="width:18px;height:18px;"></i></span>
+					<span class="sec10-app-meta">
+						<span class="sec10-app-name">@Localizer["Firewall"]</span>
+						<span class="sec10-app-desc">@Localizer["Clean rule control & profiles over UFW"]</span>
+					</span>
+				</button>
+
+				<div class="mt-auto pt-3">
+					<a href="/under-the-hood" class="btn btn-outline-light rounded-pill w-100">
+						@Localizer["Explore all tools in Under the Hood"] →
+					</a>
 				</div>
 			</div>
 
-			@* ── Right: AI's Ideal ── *@
-			<div class="col-lg-6">
-				<div class="card bg-dark-glass border-white-10 h-100" style="border-left: 3px solid #0ea5e9;">
-					<div class="card-body p-4">
-						<div class="d-flex align-items-center gap-3 mb-4">
-							<div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 48px; height: 48px; background: linear-gradient(135deg, #0ea5e9, #8b5cf6);">
-								<i data-lucide="sparkles" class="text-white" style="width: 24px; height: 24px;"></i>
-							</div>
+			@* Right live Glass Card screenshot stage *@
+			<div class="col-lg-8">
+				<div class="sec10-suite-stage h-100">
+					<div class="sec10-panel is-active" data-sec10-panel="app-swap">
+						<div class="sec10-suite-imgwrap">
+							<img src="~/images/showcase/swap-control-overview.png" class="img-fluid rounded-3 w-100" alt="@Localizer["Virtual Memory Control real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/showcase/swap-control-overview.png">
+						</div>
+						<div class="sec10-suite-caption">
 							<div>
-								<h4 class="text-white mb-0">@Localizer["Ideal Toolset"]</h4>
-								<small class="text-gray-400">@Localizer["Modern infrastructure. Dual architecture. Production ready."]</small>
+								<h4 class="h5 text-white mb-1">@Localizer["Virtual Memory Control"]</h4>
+								<p class="small text-gray-400 mb-0">@Localizer["Inspect physical memory slots, Zram compression ratio, disk swap priority, and uresourced desktop protection in one clean native view."]</p>
 							</div>
+							<span class="sec10-cap-badge font-monospace">GTK4 · Libadwaita</span>
 						</div>
+					</div>
 
-						@* Tech stack grid *@
-						<div class="row g-3 mb-4">
-							<div class="col-6">
-								<div class="bg-dark rounded-3 p-3 h-100" style="border: 1px solid rgba(255,255,255,0.06);">
-									<div class="text-primary mb-1"><i data-lucide="cpu" style="width: 16px; height: 16px;"></i></div>
-									<h6 class="text-white mb-1 small fw-semibold">ARM64 + AMD64</h6>
-									<small class="text-gray-500">@Localizer["x86_64 + ARM64. Two ISOs. One experience."]</small>
-								</div>
-							</div>
-							<div class="col-6">
-								<div class="bg-dark rounded-3 p-3 h-100" style="border: 1px solid rgba(255,255,255,0.06);">
-									<div class="text-success mb-1"><i data-lucide="shield-check" style="width: 16px; height: 16px;"></i></div>
-									<h6 class="text-white mb-1 small fw-semibold">@Localizer["Secure Boot"]</h6>
-									<small class="text-gray-500">@Localizer["Signed kernel & drivers with guided one-time MOK enrollment."]</small>
-								</div>
-							</div>
-							<div class="col-6">
-								<div class="bg-dark rounded-3 p-3 h-100" style="border: 1px solid rgba(255,255,255,0.06);">
-									<div class="text-info mb-1"><i data-lucide="monitor" style="width: 16px; height: 16px;"></i></div>
-									<h6 class="text-white mb-1 small fw-semibold">GTK4 + libadwaita</h6>
-									<small class="text-gray-500">@Localizer["Modern, responsive, GPU-accelerated. No legacy GTK3 cruft."]</small>
-								</div>
-							</div>
-							<div class="col-6">
-								<div class="bg-dark rounded-3 p-3 h-100" style="border: 1px solid rgba(255,255,255,0.06);">
-									<div class="text-warning mb-1"><i data-lucide="container" style="width: 16px; height: 16px;"></i></div>
-									<h6 class="text-white mb-1 small fw-semibold">KVM + Docker</h6>
-									<small class="text-gray-500">@Localizer["Native virtualization. Containers without a VM inside a VM."]</small>
-								</div>
-							</div>
-							<div class="col-6">
-								<div class="bg-dark rounded-3 p-3 h-100" style="border: 1px solid rgba(255,255,255,0.06);">
-									<div class="mb-1" style="color: #f59e0b;"><i data-lucide="sun" style="width: 16px; height: 16px;"></i></div>
-									<h6 class="text-white mb-1 small fw-semibold">Wayland + HDR</h6>
-									<small class="text-gray-500">@Localizer["Pure Wayland. No X11 fallback. HDR out of the box."]</small>
-								</div>
-							</div>
-							<div class="col-6">
-								<div class="bg-dark rounded-3 p-3 h-100" style="border: 1px solid rgba(255,255,255,0.06);">
-									<div class="mb-1" style="color: #a855f7;"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i></div>
-									<h6 class="text-white mb-1 small fw-semibold">@Localizer["Edge AI"]</h6>
-									<small class="text-gray-500"><code class="text-gray-300">sudo apt install anduinos-why-ai</code> — @Localizer["local LLM, one command away."]</small>
-								</div>
-							</div>
+					<div class="sec10-panel" data-sec10-panel="app-yubikey">
+						<div class="sec10-suite-imgwrap">
+							<img src="~/images/showcase/yubikey-security-center.png" class="img-fluid rounded-3 w-100" alt="@Localizer["YubiKey Security Center real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/showcase/yubikey-security-center.png">
 						</div>
+						<div class="sec10-suite-caption">
+							<div>
+								<h4 class="h5 text-white mb-1">@Localizer["YubiKey Security Center"]</h4>
+								<p class="small text-gray-400 mb-0">@Localizer["Pair FIDO2 hardware keys for desktop login, administrator sudo prompts, SSH authentication, and signed Git commits — zero manual PAM editing."]</p>
+							</div>
+							<span class="sec10-cap-badge font-monospace">FIDO2 · PAM · SSH</span>
+						</div>
+					</div>
 
-						@* AI-ready callout *@
-						<div class="p-3 rounded-3 d-flex align-items-center gap-2" style="background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.2);">
-							<i data-lucide="zap" class="text-primary" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
-							<small class="text-gray-300">@Localizer["AI agents can SSH in, install packages, edit configs, and debug — natively. No API wrappers. No sandboxed filesystem. Just real Linux."]</small>
+					<div class="sec10-panel" data-sec10-panel="app-driver">
+						<div class="sec10-suite-imgwrap">
+							<img src="~/images/showcase/driver-center-overview.png" class="img-fluid rounded-3 w-100" alt="@Localizer["Driver Center real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/showcase/driver-center-overview.png">
+						</div>
+						<div class="sec10-suite-caption">
+							<div>
+								<h4 class="h5 text-white mb-1">@Localizer["Driver Center"]</h4>
+								<p class="small text-gray-400 mb-0">@Localizer["Detect GPU and hardware drivers automatically while guiding one-time local MOK enrollment so UEFI Secure Boot stays enabled."]</p>
+							</div>
+							<span class="sec10-cap-badge font-monospace">NVIDIA · MOK · UEFI</span>
+						</div>
+					</div>
+
+					<div class="sec10-panel" data-sec10-panel="app-snap">
+						<div class="sec10-suite-imgwrap">
+							<img src="~/images/showcase/snapshots-overview.png" class="img-fluid rounded-3 w-100" alt="@Localizer["Disk Snapshots Manager real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/showcase/snapshots-overview.png">
+						</div>
+						<div class="sec10-suite-caption">
+							<div>
+								<h4 class="h5 text-white mb-1">@Localizer["Disk Snapshots Manager"]</h4>
+								<p class="small text-gray-400 mb-0">@Localizer["Browse automatic pre-upgrade Btrfs snapshots, create manual checkpoints, and roll back system state safely without touching personal data."]</p>
+							</div>
+							<span class="sec10-cap-badge font-monospace">Btrfs · Zstd</span>
+						</div>
+					</div>
+
+					<div class="sec10-panel" data-sec10-panel="app-fw">
+						<div class="sec10-suite-imgwrap">
+							<img src="~/images/ufwall-gtk-main.webp" class="img-fluid rounded-3 w-100" alt="@Localizer["AnduinOS Firewall real desktop screenshot"]" loading="lazy" decoding="async" data-gallery-full="/images/ufwall-gtk-main.webp">
+						</div>
+						<div class="sec10-suite-caption">
+							<div>
+								<h4 class="h5 text-white mb-1">@Localizer["Firewall"]</h4>
+								<p class="small text-gray-400 mb-0">@Localizer["Manage UFW policies, switch Home/Public profiles, and inspect allowed services with a clean native interface built for everyday desktop safety."]</p>
+							</div>
+							<span class="sec10-cap-badge font-monospace">UFW · Netfilter</span>
 						</div>
 					</div>
 				</div>

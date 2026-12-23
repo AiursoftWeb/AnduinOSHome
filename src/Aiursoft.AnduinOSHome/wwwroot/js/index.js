@@ -53,6 +53,23 @@ function initPageInteractions() {
         initHeroLaptop3d();
     }
     initTogoLaptop3d();
+
+    // Generic Section 10 interactive tab switcher
+    document.querySelectorAll('[data-sec10-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.sec10Tab;
+            const root = btn.closest('section');
+            if (!root) return;
+            root.querySelectorAll('[data-sec10-tab]').forEach(t => {
+                const active = t === btn;
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            root.querySelectorAll('[data-sec10-panel]').forEach(p => {
+                p.classList.toggle('is-active', p.dataset.sec10Panel === target);
+            });
+        });
+    });
 }
 
 // Kick off Hero 3D immediately if #hero-laptop-stage is already in DOM,
