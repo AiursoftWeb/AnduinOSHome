@@ -54,11 +54,12 @@ function initPageInteractions() {
     }
     initTogoLaptop3d();
 
-    // Section 10 stacked native windows: hover/focus brings window topmost & syncs caption
+    // Section 10 stacked native windows: hover/focus/pill brings window topmost & syncs caption
     const stackRoot = document.querySelector('[data-sec10-stack]');
     if (stackRoot) {
         const wins = Array.from(stackRoot.querySelectorAll('[data-sec10-win]'));
         const section = stackRoot.closest('section');
+        const pills = Array.from(section?.querySelectorAll('[data-sec10-pick]') || []);
         const capBox = section?.querySelector('.sec10-ed-caption');
         const capTitle = section?.querySelector('[data-sec10-cap-title]');
         const capDesc = section?.querySelector('[data-sec10-cap-desc]');
@@ -67,16 +68,26 @@ function initPageInteractions() {
         const promote = win => {
             if (!win || win === activeWin) return;
             activeWin = win;
+            const id = win.dataset.sec10Win;
             wins.forEach(w => w.classList.toggle('is-front', w === win));
+            pills.forEach(p => p.classList.toggle('is-active', p.dataset.sec10Pick === id));
             if (capTitle && capDesc) {
                 capBox?.classList.add('is-updating');
                 window.setTimeout(() => {
                     capTitle.textContent = win.dataset.winTitle || '';
                     capDesc.textContent = win.dataset.winDesc || '';
                     capBox?.classList.remove('is-updating');
-                }, 90);
+                }, 80);
             }
         };
+
+        pills.forEach(pill => {
+            const target = () => wins.find(w => w.dataset.sec10Win === pill.dataset.sec10Pick);
+            pill.addEventListener('pointerenter', e => {
+                if (e.pointerType === 'mouse' || e.pointerType === 'pen') promote(target());
+            });
+            pill.addEventListener('click', () => promote(target()));
+        });
 
         wins.forEach(win => {
             win.addEventListener('pointerenter', e => {
