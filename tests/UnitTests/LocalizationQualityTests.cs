@@ -1,0 +1,415 @@
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+
+namespace Aiursoft.AnduinOSHome.Tests.UnitTests;
+
+[TestClass]
+public class LocalizationQualityTests
+{
+    private static readonly string[] SupportedCultures =
+    [
+        "ar-SA", "da-DK", "de-DE", "el-GR", "en-GB", "es-ES", "fi-FI", "fr-FR",
+        "hi-IN", "hr-HR", "id-ID", "it-IT", "ja-JP", "ko-KR", "nl-NL", "pl-PL",
+        "pt-BR", "pt-PT", "ro-RO", "ru-RU", "sv-SE", "th-TH", "tr-TR", "uk-UA",
+        "vi-VN", "zh-CN", "zh-HK", "zh-TW"
+    ];
+
+    private static readonly string[] CorePublicViews =
+    [
+        "Index", "Pro", "ThankYou", "UnderTheHood", "Trust", "Press"
+    ];
+
+    private static readonly string[] CheckedHtmlTags =
+    [
+        "<span", "</span>", "<a ", "</a>", "<strong", "</strong>", "<code", "</code>"
+    ];
+
+    private static readonly Regex PlaceholderRegex = new(@"\{\d+\}", RegexOptions.Compiled);
+    private static readonly Regex RazorLocalizerKeyRegex = new(@"Localizer\[""((?:[^""\\]|\\.)*)""(?:,|\])", RegexOptions.Compiled);
+    private static readonly Regex KanaRegex = new(@"[\u3040-\u30ff]", RegexOptions.Compiled);
+    private static readonly Regex HangulRegex = new(@"[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]", RegexOptions.Compiled);
+    private static readonly Regex CjkRegex = new(@"[\u4e00-\u9fff]", RegexOptions.Compiled);
+    private static readonly Regex CyrillicRegex = new(@"[\u0400-\u04ff]", RegexOptions.Compiled);
+    private static readonly Regex ArabicRegex = new(@"[\u0600-\u06ff]", RegexOptions.Compiled);
+    private static readonly Regex SimplifiedOnlyForJaRegex = new(@"[们这为从个时发对说还给进让无经种题该应驱软网码证统备设启检认闭仅虽并录盘]", RegexOptions.Compiled);
+    private static readonly Regex SimplifiedOnlyForTcRegex = new(@"[们这为从个时发对会说还给进让将无经种题该应驱软网码证统备设启检认闭仅虽并录盘]", RegexOptions.Compiled);
+
+    private static readonly Dictionary<string, (Regex Pattern, string Reason)[]> ForbiddenPatternsByCulture = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["zh-HK"] =
+        [
+            (new Regex(@"[喺嘅嚟啲咗唔咩咁嘢冇乜佢]|呢[個啲樣度]|嗰[個啲樣度]|點樣|邊度", RegexOptions.Compiled),
+                "Colloquial spoken Cantonese particle in formal Hong Kong written Chinese")
+        ],
+        ["zh-TW"] =
+        [
+            (new Regex(@"此訂閱", RegexOptions.Compiled),
+                "Contradictory 'this subscription' wording for one-time Pro purchase")
+        ],
+        ["ro-RO"] =
+        [
+            (new Regex(@"șofer", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslated hardware 'driver' as car driver ('șofer')"),
+            (new Regex(@"zid(?:ul)? de protecție", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Literal translation of 'Firewall' instead of standard 'Firewall'")
+        ],
+        ["ar-SA"] =
+        [
+            (new Regex(@"سائق|سائقات", RegexOptions.Compiled),
+                "Mistranslated hardware 'driver' as vehicle driver"),
+            (new Regex(@"الحيات\b", RegexOptions.Compiled),
+                "Misspelled 'Life' as 'snakes' (الحيات instead of الحياة)"),
+            (new Regex(@"سمة USB", RegexOptions.Compiled),
+                "Mistranslated 'USB stick' as 'USB theme'"),
+            (new Regex(@"\bLUK2\b", RegexOptions.Compiled),
+                "Typo 'LUK2' instead of 'LUKS2'")
+        ],
+        ["fi-FI"] =
+        [
+            (new Regex(@"kuljettaj", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslated hardware 'driver' as vehicle driver ('kuljettaja')"),
+            (new Regex(@"palomuri", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Typo 'palomuri' instead of 'palomuuri'"),
+            (new Regex(@"näytöllisesti", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Unnatural coinage 'näytöllisesti'")
+        ],
+        ["id-ID"] =
+        [
+            (new Regex(@"tembok api", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Literal translation 'Tembok Api' instead of standard 'Firewall'")
+        ],
+        ["vi-VN"] =
+        [
+            (new Regex(@"ngoại hình", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslated desktop 'Appearance' as human physical appearance ('ngoại hình')")
+        ],
+        ["el-GR"] =
+        [
+            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα", RegexOptions.Compiled),
+                "Known AI mistranslation in Greek UI copy")
+        ],
+        ["ko-KR"] =
+        [
+            (new Regex(@"세금이 포함", RegexOptions.Compiled),
+                "Incorrectly states taxes are included instead of calculated separately at checkout"),
+            (new Regex(@"켜거나 끌고", RegexOptions.Compiled),
+                "Broken grammar '켜거나 끌고' instead of '켜거나 끄고'")
+        ],
+        ["ja-JP"] =
+        [
+            (new Regex(@"無修正", RegexOptions.Compiled),
+                "Inappropriate translation '無修正' instead of '未改変' for 'unmodified'"),
+            (new Regex(@"適用税を含む", RegexOptions.Compiled),
+                "Incorrectly states taxes are included instead of excluded/calculated separately")
+        ],
+        ["tr-TR"] =
+        [
+            (new Regex(@"dosların", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Garbled typo 'dosların'")
+        ],
+        ["da-DK"] =
+        [
+            (new Regex(@"virtuelt hukommelse|dit hukommelse", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Grammatical gender error with common-gender 'hukommelse'")
+        ],
+        ["sv-SE"] =
+        [
+            (new Regex(@"Virtuellt minneskontroll|All systeminställningar", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Grammatical gender/agreement error in Swedish")
+        ]
+    };
+
+    [TestMethod]
+    public void AllResxFilesAreValidAndHaveNoDuplicateOrEmptyEntries()
+    {
+        var resourcesRoot = GetResourcesRoot();
+        var files = Directory.EnumerateFiles(resourcesRoot, "*.resx", SearchOption.AllDirectories).ToList();
+        Assert.IsTrue(files.Count > 1000, $"Expected > 1000 .resx files, found {files.Count}.");
+
+        var errors = new List<string>();
+        foreach (var path in files)
+        {
+            var rel = Path.GetRelativePath(resourcesRoot, path);
+            XDocument doc;
+            try
+            {
+                doc = XDocument.Load(path);
+            }
+            catch (Exception ex)
+            {
+                errors.Add($"{rel}: invalid XML ({ex.Message})");
+                continue;
+            }
+
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var data in doc.Descendants("data"))
+            {
+                var key = data.Attribute("name")?.Value ?? string.Empty;
+                var value = data.Element("value")?.Value ?? string.Empty;
+
+                if (!seen.Add(key))
+                {
+                    errors.Add($"{rel}: duplicate key '{Truncate(key)}'");
+                }
+
+                if (!string.IsNullOrWhiteSpace(key) && string.IsNullOrWhiteSpace(value))
+                {
+                    errors.Add($"{rel}: empty value for key '{Truncate(key)}'");
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Resx structural errors:\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    [TestMethod]
+    public void AllResxFilesPreserveFormatPlaceholdersAndInlineHtmlTags()
+    {
+        var resourcesRoot = GetResourcesRoot();
+        var errors = new List<string>();
+
+        foreach (var path in Directory.EnumerateFiles(resourcesRoot, "*.resx", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(resourcesRoot, path);
+            var doc = XDocument.Load(path);
+
+            foreach (var data in doc.Descendants("data"))
+            {
+                var key = data.Attribute("name")?.Value ?? string.Empty;
+                var value = data.Element("value")?.Value ?? string.Empty;
+
+                var keyPlaceholders = PlaceholderRegex.Matches(key).Select(m => m.Value).Order().ToList();
+                var valuePlaceholders = PlaceholderRegex.Matches(value).Select(m => m.Value).Order().ToList();
+                if (!keyPlaceholders.SequenceEqual(valuePlaceholders))
+                {
+                    errors.Add($"{rel}: placeholder mismatch for '{Truncate(key)}' (expected [{string.Join(',', keyPlaceholders)}], got [{string.Join(',', valuePlaceholders)}])");
+                }
+
+                foreach (var tag in CheckedHtmlTags)
+                {
+                    var keyCount = CountOccurrences(key, tag);
+                    var valueCount = CountOccurrences(value, tag);
+                    if (keyCount != valueCount)
+                    {
+                        errors.Add($"{rel}: HTML tag '{tag}' count mismatch for '{Truncate(key)}' (expected {keyCount}, got {valueCount})");
+                    }
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Placeholder/HTML parity errors:\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    [TestMethod]
+    public void CorePublicViewsCoverAllSupportedCultures()
+    {
+        var projectRoot = GetProjectRoot();
+        var viewsRoot = Path.Combine(projectRoot, "src", "Aiursoft.AnduinOSHome", "Views", "Home");
+        var resRoot = Path.Combine(GetResourcesRoot(), "Views", "Home");
+        var errors = new List<string>();
+
+        foreach (var view in CorePublicViews)
+        {
+            var cshtmlPath = Path.Combine(viewsRoot, $"{view}.cshtml");
+            var cshtml = File.ReadAllText(cshtmlPath);
+            var activeKeys = RazorLocalizerKeyRegex.Matches(cshtml)
+                .Select(m => Regex.Unescape(m.Groups[1].Value))
+                .Where(k => !string.IsNullOrWhiteSpace(k))
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+
+            Assert.IsTrue(activeKeys.Count > 20, $"Expected > 20 active localizer keys in {view}.cshtml, found {activeKeys.Count}.");
+
+            foreach (var culture in SupportedCultures)
+            {
+                var resxPath = Path.Combine(resRoot, $"{view}.{culture}.resx");
+                if (!File.Exists(resxPath))
+                {
+                    errors.Add($"Missing resource file: Views/Home/{view}.{culture}.resx");
+                    continue;
+                }
+
+                var doc = XDocument.Load(resxPath);
+                var existingKeys = doc.Descendants("data")
+                    .Select(d => d.Attribute("name")?.Value ?? string.Empty)
+                    .ToHashSet(StringComparer.Ordinal);
+
+                var missing = activeKeys.Where(k => !existingKeys.Contains(k)).ToList();
+                if (missing.Count > 0)
+                {
+                    errors.Add($"Views/Home/{view}.{culture}.resx missing {missing.Count} active key(s), e.g. '{Truncate(missing[0])}'");
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Core view localization coverage errors:\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    [TestMethod]
+    public void AllResxFilesHaveZeroCrossScriptLeaks()
+    {
+        var resourcesRoot = GetResourcesRoot();
+        var errors = new List<string>();
+
+        foreach (var path in Directory.EnumerateFiles(resourcesRoot, "*.resx", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(resourcesRoot, path);
+            var stem = Path.GetFileNameWithoutExtension(path);
+            var dot = stem.LastIndexOf('.');
+            if (dot < 0)
+            {
+                continue;
+            }
+
+            var culture = stem[(dot + 1)..];
+            var doc = XDocument.Load(path);
+
+            foreach (var data in doc.Descendants("data"))
+            {
+                var key = data.Attribute("name")?.Value ?? string.Empty;
+                var value = data.Element("value")?.Value ?? string.Empty;
+
+                if (IsLanguageNameLiteral(key, value))
+                {
+                    continue;
+                }
+
+                if (!culture.Equals("ja-JP", StringComparison.OrdinalIgnoreCase) && KanaRegex.IsMatch(value))
+                {
+                    errors.Add($"{rel}: Japanese kana leak in '{Truncate(key)}' => '{Truncate(value)}'");
+                }
+
+                if (!culture.Equals("ko-KR", StringComparison.OrdinalIgnoreCase) && HangulRegex.IsMatch(value))
+                {
+                    errors.Add($"{rel}: Korean Hangul leak in '{Truncate(key)}' => '{Truncate(value)}'");
+                }
+
+                if (!IsCjkCulture(culture) && CjkRegex.IsMatch(value))
+                {
+                    errors.Add($"{rel}: CJK character leak in '{Truncate(key)}' => '{Truncate(value)}'");
+                }
+
+                if (!IsCyrillicCulture(culture) && CyrillicRegex.IsMatch(value))
+                {
+                    errors.Add($"{rel}: Cyrillic character leak in '{Truncate(key)}' => '{Truncate(value)}'");
+                }
+
+                if (!IsArabicScriptCulture(culture) && ArabicRegex.IsMatch(value))
+                {
+                    errors.Add($"{rel}: Arabic script leak in '{Truncate(key)}' => '{Truncate(value)}'");
+                }
+
+                if (culture.Equals("ja-JP", StringComparison.OrdinalIgnoreCase) && SimplifiedOnlyForJaRegex.IsMatch(value))
+                {
+                    errors.Add($"{rel}: Simplified Chinese character leak in ja-JP '{Truncate(key)}' => '{Truncate(value)}'");
+                }
+
+                if ((culture.Equals("zh-TW", StringComparison.OrdinalIgnoreCase) || culture.Equals("zh-HK", StringComparison.OrdinalIgnoreCase))
+                    && SimplifiedOnlyForTcRegex.IsMatch(value))
+                {
+                    errors.Add($"{rel}: Simplified Chinese character leak in {culture} '{Truncate(key)}' => '{Truncate(value)}'");
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Cross-script LLM leak errors ({errors.Count}):\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    [TestMethod]
+    public void AllResxFilesHaveZeroKnownMistranslationsOrColloquialCantonese()
+    {
+        var resourcesRoot = GetResourcesRoot();
+        var errors = new List<string>();
+
+        foreach (var path in Directory.EnumerateFiles(resourcesRoot, "*.resx", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(resourcesRoot, path);
+            var stem = Path.GetFileNameWithoutExtension(path);
+            var dot = stem.LastIndexOf('.');
+            if (dot < 0)
+            {
+                continue;
+            }
+
+            var culture = stem[(dot + 1)..];
+            if (!ForbiddenPatternsByCulture.TryGetValue(culture, out var rules))
+            {
+                continue;
+            }
+
+            var doc = XDocument.Load(path);
+            foreach (var data in doc.Descendants("data"))
+            {
+                var key = data.Attribute("name")?.Value ?? string.Empty;
+                var value = data.Element("value")?.Value ?? string.Empty;
+
+                foreach (var (pattern, reason) in rules)
+                {
+                    if (pattern.IsMatch(value))
+                    {
+                        errors.Add($"{rel}: {reason} in '{Truncate(key)}' => '{Truncate(value)}'");
+                    }
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Forbidden mistranslation regressions ({errors.Count}):\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    private static bool IsLanguageNameLiteral(string key, string value)
+    {
+        return key is "English" or "Chinese" or "Japanese" or "Korean" or "Russian" or "Arabic" ||
+               value.Contains("中文", StringComparison.Ordinal) ||
+               value.Contains("日本語", StringComparison.Ordinal) ||
+               value.Contains("Русский", StringComparison.Ordinal) ||
+               value.Contains("Українська", StringComparison.Ordinal) ||
+               value.Contains("العربية", StringComparison.Ordinal);
+    }
+
+    private static bool IsCjkCulture(string culture) =>
+        culture.Equals("ja-JP", StringComparison.OrdinalIgnoreCase) ||
+        culture.Equals("zh-CN", StringComparison.OrdinalIgnoreCase) ||
+        culture.Equals("zh-TW", StringComparison.OrdinalIgnoreCase) ||
+        culture.Equals("zh-HK", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsCyrillicCulture(string culture) =>
+        culture.Equals("ru-RU", StringComparison.OrdinalIgnoreCase) ||
+        culture.Equals("uk-UA", StringComparison.OrdinalIgnoreCase) ||
+        culture.Equals("bg-BG", StringComparison.OrdinalIgnoreCase) ||
+        culture.Equals("sr-RS", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsArabicScriptCulture(string culture) =>
+        culture.Equals("ar-SA", StringComparison.OrdinalIgnoreCase) ||
+        culture.Equals("fa-IR", StringComparison.OrdinalIgnoreCase) ||
+        culture.Equals("ur-PK", StringComparison.OrdinalIgnoreCase);
+
+    private static int CountOccurrences(string text, string sub)
+    {
+        var count = 0;
+        var index = 0;
+        while ((index = text.IndexOf(sub, index, StringComparison.Ordinal)) >= 0)
+        {
+            count++;
+            index += sub.Length;
+        }
+
+        return count;
+    }
+
+    private static string Truncate(string text) =>
+        text.Length <= 70 ? text : text[..70] + "...";
+
+    private static string GetResourcesRoot() =>
+        Path.Combine(GetProjectRoot(), "src", "Aiursoft.AnduinOSHome", "Resources");
+
+    private static string GetProjectRoot()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory != null && !Directory.Exists(Path.Combine(directory.FullName, "src", "Aiursoft.AnduinOSHome")))
+        {
+            directory = directory.Parent;
+        }
+
+        return directory?.FullName ?? throw new DirectoryNotFoundException("Project root not found.");
+    }
+}
