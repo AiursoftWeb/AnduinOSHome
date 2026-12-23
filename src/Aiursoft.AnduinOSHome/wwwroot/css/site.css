@@ -739,6 +739,8 @@ nav.navbar{
     text-wrap: balance;
 }
 .sec10-ed-accent {
+    display: inline-block;
+    max-width: 100%;
     background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -751,8 +753,8 @@ nav.navbar{
     max-width: 28rem;
 }
 .sec10-ed-caption {
-    padding-left: 1rem;
-    border-left: 2px solid rgba(125, 211, 252, 0.65);
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid rgba(125, 211, 252, 0.65);
     min-height: 3.6rem;
     max-width: 26rem;
     transition: opacity 0.18s ease;
@@ -795,7 +797,9 @@ nav.navbar{
     color: #f8fafc;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 0.75rem;
-    padding: 0.68rem 2.4rem 0.68rem 1rem;
+    padding-block: 0.68rem;
+    padding-inline-start: 1rem;
+    padding-inline-end: 2.4rem;
     font-size: 0.94rem;
     font-weight: 500;
     cursor: pointer;
