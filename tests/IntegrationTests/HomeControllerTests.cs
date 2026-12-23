@@ -71,7 +71,12 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("href=\"/Compare.html\"", html[..navEnd], StringComparison.OrdinalIgnoreCase);
         Assert.Contains("href=\"/trust\"", html[navEnd..], StringComparison.Ordinal);
         Assert.Contains("Rich software ecosystem", html, StringComparison.Ordinal);
-        Assert.Contains("guided one-time MOK enrollment", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"sec10-showcase\"", html, StringComparison.Ordinal);
+        Assert.Contains("Manage your PC, <span class='sec10-ed-accent'>the visual way.</span>", html, StringComparison.Ordinal);
+        Assert.Contains("data-sec10-select", html, StringComparison.Ordinal);
+        Assert.Contains("/images/home-suite/virtual-memory.webp", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/under-the-hood\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("No commands required.", html, StringComparison.Ordinal);
         Assert.Contains("(Community-run)", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Ecological perfection", html, StringComparison.Ordinal);
         Assert.DoesNotContain("No MOK enrollment nightmares", html, StringComparison.Ordinal);
