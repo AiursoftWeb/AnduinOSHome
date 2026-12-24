@@ -403,7 +403,7 @@
     <value>Fiecare ISO publică sume de control SHA-256, iar fiecare pachet AnduinOS este semnat și verificat de APT. Pe instalările noi Resolute 2.0.5+ (în timp ce Live USB pornește prin încărcătoarele de pornire semnate oficial de Ubuntu), Secure Boot lansează șirul: shim Ubuntu semnat de Microsoft în amonte → GRUB AnduinOS semnat local cu MOK (sbsign, după înscrierea ghidată, unică, în MOK) → nucleele Ubuntu semnate oficial (cu module DKMS locale semnate prin același MOK), susținut de setul nostru de instrumente GTK4 Secure Boot pe AMD64 și ARM64. Pentru opționalul AnduinOS 2 Pro (în dezvoltare, nu este încă disponibil pentru achiziție), GRUB este, de asemenea, conceput să verifice Mediul de Recuperare cu OpenPGP (SHA256SUMS.sig) înainte de a-l porni.</value>
   </data>
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules." xml:space="preserve">
-    <value>Fiecare ISO publică sume de control SHA-256, iar fiecare pachet AnduinOS este verificat prin APT semnat. Secure Boot păstrează intacte shim-ul Ubuntu semnat de Microsoft și nucleele Ubuntu semnate oficial, utilizând o cheie de mașină ghidată, utilizată o singură dată, pentru a semna încărcătorul de sistem AnduinOS și modulele de șofer locale.</value>
+    <value>Fiecare ISO publică sume de control SHA-256, iar fiecare pachet AnduinOS este verificat prin APT semnat. Secure Boot păstrează intacte shim-ul Ubuntu semnat de Microsoft și nucleele Ubuntu semnate oficial, utilizând o cheie de sistem ghidată o singură dată pentru a semna încărcătorul de sistem AnduinOS și modulele locale de driver.</value>
   </data>
   <data name="Every core decision behind AnduinOS 2, in one place. Click any item to inspect." xml:space="preserve">
     <value>Fiecare decizie fundamentală din spatele AnduinOS 2, într-un singur loc. Faceți clic pe orice element pentru a-l inspecta.</value>
@@ -628,7 +628,7 @@
     <value>ISO-uri UEFI native (~2,4 GB)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
-    <value>Zid de protecție grafic nativ: activați/dezactivați protecția rețelei și gestionați regulile cu ușurință, fără a memora sintaxa zidului de protecție.</value>
+    <value>Firewall grafic nativ: activați/dezactivați protecția rețelei și gestionați regulile cu ușurință, fără a memora sintaxa zidului de protecție.</value>
   </data>
   <data name="Need local offline AI inference without cloud lock-in? Install the optional anduinos-why-ai package in a single command (sudo apt install anduinos-why-ai), powered by llama.cpp and a bundled Google DeepMind Gemma 4 E2B (Q4_K_M) model. For developers and AI workflows, AnduinOS also supports standard Linux KVM virtualization, Docker containers, and native SSH/APT/filesystem tooling." xml:space="preserve">
     <value>Aveți nevoie de inferență AI locală offline, fără dependență de cloud? Instalați pachetul opțional anduinos-why-ai cu o singură comandă (sudo apt install anduinos-why-ai), alimentat de llama.cpp și de un model Google DeepMind Gemma 4 E2B (Q4_K_M) inclus. Pentru dezvoltatori și fluxuri de lucru AI, AnduinOS suportă, de asemenea, virtualizarea standard Linux KVM, containere Docker și instrumente native SSH/APT/sistem de fișiere.</value>
@@ -679,10 +679,10 @@
     <value>Recuperare a încrederii Secure Boot cu un singur clic după o schimbare de placă de bază sau o resetare a BIOS-ului — reînregistrarea certificatului de boot verificat al sistemului dvs. și restaurarea intrării sale de boot, fără a scrie pe discul instalat.</value>
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset." xml:space="preserve">
-    <value>Instalare, actualizare și reparare cu un singur clic a șoferului NVIDIA recomandat, alături de pachete selectate pentru accelerarea video/compensare Intel, pornire discretă pe cerere a GPU-ului dual prin switcheroo-control (ascuns automat pe mașinile cu GPU unic) și resetare sigură a suprascrierii GRUB.</value>
+    <value>Instalare, actualizare și reparare cu un singur clic a driverului NVIDIA recomandat, alături de pachete selectate pentru accelerarea video și de calcul Intel, pornire la cerere pe GPU-ul dedicat prin switcheroo-control (ascunsă automat pe sistemele cu un singur GPU) și resetare sigură a suprascrierilor GRUB.</value>
   </data>
   <data name="One-click recommended NVIDIA driver setup and repair, curated Intel media acceleration, and automatic right-click discrete-GPU launch on dual-GPU laptops." xml:space="preserve">
-    <value>Configurare și reparare cu un singur clic pentru șoferii NVIDIA recomandați, accelerare media Intel selectată și lansare automată cu clic dreapta pe GPU discret pentru laptopuri cu dublu GPU.</value>
+    <value>Configurare și reparare cu un singur clic pentru driverele NVIDIA recomandate, accelerare media Intel selectată și lansare automată cu clic dreapta pe GPU dedicat pe laptopurile cu GPU dual.</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>LLM local cu o singură comandă (anduinos-why-ai), KVM nativ + Docker și Linux real SSH/CLI.</value>
@@ -736,7 +736,7 @@
     <value>Platformă și afișaj</value>
   </data>
   <data name="Plug-and-play game controller support for PlayStation, Nintendo Switch, and Flatpak Steam out of the box, alongside one-click installation for the optional Xbox Bluetooth controller driver." xml:space="preserve">
-    <value>Suport Plug-and-play pentru controlere de jocuri PlayStation, Nintendo Switch și Steam Flatpak, disponibil din cutie, alături de instalare cu un singur clic pentru șoferul opțional de controler Xbox Bluetooth.</value>
+    <value>Suport Plug-and-Play din fabrică pentru controllere de jocuri PlayStation, Nintendo Switch și Steam Flatpak, alături de instalare cu un singur clic pentru driverul opțional de controller Xbox Bluetooth.</value>
   </data>
   <data name="Pre-Update Snapshots &amp; @home Split" xml:space="preserve">
     <value>Instantanee de inainte de actualizare &amp; separare @home</value>
