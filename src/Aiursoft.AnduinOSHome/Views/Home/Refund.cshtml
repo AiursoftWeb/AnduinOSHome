@@ -15,18 +15,22 @@
                 <hr>
                 <h2 id="1-purchases-completed-through-paddle">@Localizer["1. Purchases Completed Through Paddle"]</h2>
                 <p>@Localizer["For purchases made through our official website checkout powered by Paddle, Paddle (Paddle.com Market Limited or the applicable Paddle entity shown on your checkout screen and receipt) acts as our Merchant of Record and authorized reseller."]</p>
+                @{
+                    var paddleLawTemplate = Localizer["For purchases completed through Paddle, refund and withdrawal requests are handled under {0}, {1}, and applicable mandatory consumer law—including statutory withdrawal rights such as the 14-day withdrawal right for eligible EU, EEA, Switzerland, and UK consumers and the 7-day unconditional right of withdrawal for Brazilian consumers under Brazil's Consumer Defense Code (Código de Defesa do Consumidor)."].Value;
+                    var paddleLawParts0 = paddleLawTemplate.Split("{0}", 2);
+                    var paddleLawAfter0 = paddleLawParts0.Length > 1 ? paddleLawParts0[1] : string.Empty;
+                    var paddleLawParts1 = paddleLawAfter0.Split("{1}", 2);
+
+                    var paddlePortalTemplate = Localizer["To exercise a statutory right of withdrawal or request a refund for a Paddle order, please use the \"Manage transaction\" link in your Paddle order confirmation email or visit the Paddle buyer portal at {0} (including Paddle's online withdrawal button for eligible EU consumer transactions). You may also contact us at {1} with your order reference if you need assistance locating your order or troubleshooting a technical issue first."].Value;
+                    var paddlePortalParts0 = paddlePortalTemplate.Split("{0}", 2);
+                    var paddlePortalAfter0 = paddlePortalParts0.Length > 1 ? paddlePortalParts0[1] : string.Empty;
+                    var paddlePortalParts1 = paddlePortalAfter0.Split("{1}", 2);
+                }
                 <p>
-                    @Localizer["For purchases completed through Paddle, refund and withdrawal requests are handled under"]
-                    <a href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noopener noreferrer">@Localizer["Paddle's Refund Policy"]</a>,
-                    <a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noopener noreferrer">@Localizer["Paddle's Buyer Terms"]</a>,
-                    @Localizer["and applicable mandatory consumer law—including statutory withdrawal rights such as the 14-day withdrawal right for eligible EU, EEA, Switzerland, and UK consumers and the 7-day unconditional right of withdrawal for Brazilian consumers under Brazil's Consumer Defense Code (Código de Defesa do Consumidor)."]
+                    @paddleLawParts0[0]<a href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noopener noreferrer">@Localizer["Paddle's Refund Policy"]</a>@paddleLawParts1[0]<a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noopener noreferrer">@Localizer["Paddle's Buyer Terms"]</a>@(paddleLawParts1.Length > 1 ? paddleLawParts1[1] : string.Empty)
                 </p>
                 <p>
-                    @Localizer["To exercise a statutory right of withdrawal or request a refund for a Paddle order, please use the \"Manage transaction\" link in your Paddle order confirmation email or visit the Paddle buyer portal at"]
-                    <a href="https://paddle.net/" target="_blank" rel="noopener noreferrer">paddle.net</a>
-                    @Localizer["(including Paddle's online withdrawal button for eligible EU consumer transactions). You may also contact us at"]
-                    <a href="mailto:leadership@aiursoft.com">leadership@aiursoft.com</a>
-                    @Localizer["with your order reference if you need assistance locating your order or troubleshooting a technical issue first."]
+                    @paddlePortalParts0[0]<a href="https://paddle.net/" target="_blank" rel="noopener noreferrer">paddle.net</a>@paddlePortalParts1[0]<a href="mailto:leadership@aiursoft.com">leadership@aiursoft.com</a>@(paddlePortalParts1.Length > 1 ? paddlePortalParts1[1] : string.Empty)
                 </p>
 
                 <hr>
