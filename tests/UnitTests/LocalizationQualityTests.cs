@@ -432,6 +432,159 @@ public class LocalizationQualityTests
         Assert.AreEqual(0, errors.Count, $"Inline fragment regressions ({errors.Count}):\n{string.Join('\n', errors)}");
     }
 
+    [TestMethod]
+    public void AllResxFilesHaveZeroLlmRepetitionLoopsOrRunawayBloat()
+    {
+        var resourcesRoot = GetResourcesRoot();
+        var loopRegex = new Regex(@"(.{4,}?)\1{3,}", RegexOptions.Compiled | RegexOptions.Singleline);
+        var punctOnlyRegex = new Regex(@"^[\.\-_=*•·\s]+$", RegexOptions.Compiled);
+        var errors = new List<string>();
+
+        foreach (var path in Directory.EnumerateFiles(resourcesRoot, "*.resx", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(resourcesRoot, path);
+            var doc = XDocument.Load(path);
+
+            foreach (var data in doc.Descendants("data"))
+            {
+                var key = data.Attribute("name")?.Value ?? string.Empty;
+                var value = data.Element("value")?.Value ?? string.Empty;
+
+                var match = loopRegex.Match(value);
+                if (match.Success && !key.Contains(match.Value, StringComparison.Ordinal) && !punctOnlyRegex.IsMatch(match.Groups[1].Value))
+                {
+                    errors.Add($"{rel}: LLM repetition loop detected in '{Truncate(key)}' => '{Truncate(match.Value)}'");
+                }
+
+                if (key.Length >= 30 && value.Length > key.Length * 3.5)
+                {
+                    errors.Add($"{rel}: runaway bloat ({value.Length} chars vs {key.Length} English chars) in '{Truncate(key)}'");
+                }
+
+                if (!key.Contains('`') && value.Contains('`'))
+                {
+                    errors.Add($"{rel}: stray markdown backtick leaked into HTML text in '{Truncate(key)}'");
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"LLM meltdown / bloat regressions ({errors.Count}):\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    [TestMethod]
+    public void AllResxFilesPreserveCriticalUrlsEmailsAndIdentifiers()
+    {
+        var resourcesRoot = GetResourcesRoot();
+        string[] criticalTokens =
+        [
+            "leadership@aiursoft.com",
+            "licenses.anduinos.com",
+            "cf.anduinos.com",
+            "packages.anduinos.com",
+            "79541265",
+            "123456",
+            "AOS_RECOVERY",
+            "SHA256SUMS.sig",
+            "anduinos_verify_recovery",
+            "11111-11111-11111-11111"
+        ];
+
+        var errors = new List<string>();
+        foreach (var path in Directory.EnumerateFiles(resourcesRoot, "*.resx", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(resourcesRoot, path);
+            var doc = XDocument.Load(path);
+
+            foreach (var data in doc.Descendants("data"))
+            {
+                var key = data.Attribute("name")?.Value ?? string.Empty;
+                var value = data.Element("value")?.Value ?? string.Empty;
+
+                foreach (var token in criticalTokens)
+                {
+                    if (key.Contains(token, StringComparison.Ordinal) && !value.Contains(token, StringComparison.Ordinal))
+                    {
+                        errors.Add($"{rel}: dropped/corrupted critical token '{token}' in '{Truncate(key)}'");
+                    }
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Critical identifier regressions ({errors.Count}):\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    [TestMethod]
+    public void CommercialPagesPreserveCriticalPricingAndQuotaNumbers()
+    {
+        var homeRes = Path.Combine(GetResourcesRoot(), "Views", "Home");
+        string[] commercialViews = ["Pro", "Terms", "Refund", "ThankYou", "Privacy"];
+        string[] criticalNumbers = ["29", "40", "256", "2031"];
+        var errors = new List<string>();
+
+        foreach (var view in commercialViews)
+        {
+            foreach (var culture in SupportedCultures)
+            {
+                var path = Path.Combine(homeRes, $"{view}.{culture}.resx");
+                if (!File.Exists(path))
+                {
+                    continue;
+                }
+
+                var doc = XDocument.Load(path);
+                foreach (var data in doc.Descendants("data"))
+                {
+                    var key = data.Attribute("name")?.Value ?? string.Empty;
+                    var value = NormalizeLocalizedDigits(data.Element("value")?.Value ?? string.Empty);
+
+                    foreach (var num in criticalNumbers)
+                    {
+                        var numRegex = new Regex($@"(?<!\d){num}(?!\d)");
+                        if (numRegex.IsMatch(key) && !numRegex.IsMatch(value))
+                        {
+                            errors.Add($"Views/Home/{view}.{culture}.resx: dropped critical number '{num}' in '{Truncate(key)}'");
+                        }
+                    }
+
+                    if (key.Contains("4 Urgent", StringComparison.Ordinal) && !value.Contains('4'))
+                    {
+                        errors.Add($"Views/Home/{view}.{culture}.resx: dropped '4' Urgent quota in '{Truncate(key)}'");
+                    }
+
+                    if (key.Contains("25 Standard", StringComparison.Ordinal) && !value.Contains("25", StringComparison.Ordinal))
+                    {
+                        errors.Add($"Views/Home/{view}.{culture}.resx: dropped '25' Standard quota in '{Truncate(key)}'");
+                    }
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Commercial numeric fidelity regressions ({errors.Count}):\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    private static string NormalizeLocalizedDigits(string input)
+    {
+        var chars = input.ToCharArray();
+        for (var i = 0; i < chars.Length; i++)
+        {
+            var c = chars[i];
+            if (c is >= '\u0660' and <= '\u0669')
+            {
+                chars[i] = (char)('0' + (c - '\u0660'));
+            }
+            else if (c is >= '\u06F0' and <= '\u06F9')
+            {
+                chars[i] = (char)('0' + (c - '\u06F0'));
+            }
+            else if (c is >= '\u0966' and <= '\u096F')
+            {
+                chars[i] = (char)('0' + (c - '\u0966'));
+            }
+        }
+
+        return new string(chars);
+    }
+
     private static bool IsLanguageNameLiteral(string key, string value)
     {
         return key is "English" or "Chinese" or "Japanese" or "Korean" or "Russian" or "Arabic" ||
