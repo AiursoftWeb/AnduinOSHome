@@ -16,7 +16,7 @@ public class LocalizationQualityTests
 
     private static readonly string[] CorePublicViews =
     [
-        "Index", "Pro", "ThankYou", "UnderTheHood", "Trust", "Press"
+        "Index", "Pro", "Refund", "ThankYou", "UnderTheHood", "Trust", "Press"
     ];
 
     private static readonly string[] CheckedHtmlTags =
@@ -38,8 +38,13 @@ public class LocalizationQualityTests
     {
         ["zh-HK"] =
         [
-            (new Regex(@"[喺嘅嚟啲咗唔咩咁嘢冇乜佢]|呢[個啲樣度]|嗰[個啲樣度]|點樣|邊度", RegexOptions.Compiled),
+            (new Regex(@"[喺嘅嚟啲咗唔咩咁嘢冇乜佢撳]|呢[個啲樣度]|嗰[個啲樣度]|點樣|邊度|鍾意", RegexOptions.Compiled),
                 "Colloquial spoken Cantonese particle in formal Hong Kong written Chinese")
+        ],
+        ["en-GB"] =
+        [
+            (new Regex(@"Personvern er ikkje", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Leaked Norwegian Nynorsk text inside British English (en-GB) resource file")
         ],
         ["zh-TW"] =
         [
@@ -82,28 +87,28 @@ public class LocalizationQualityTests
                 "Unnatural coinage 'näytöllisesti'"),
             (new Regex(@"kertaluotto", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Mistranslated 'One-time purchase' as consumer loan ('Kertaluotto')"),
-            (new Regex(@"Levä vaurioitunut|elinkorkosi|Sveitsin huoltosakki|Hupin alla|Linux-kotelo", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Absurd AI mistranslation in Finnish copy")
+            (new Regex(@"Levä vaurioitunut|elinkorkosi|Sveitsin huoltosakki|Hupin alla|Linux-kotelo|Katkaisee enintään|Aktivaatiosäteen|eikä estä levyäsi lukitsemasta|Paddlen voimanantaman", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Absurd or inverted AI mistranslation in Finnish copy")
         ],
         ["id-ID"] =
         [
-            (new Regex(@"tembok api", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Literal translation 'Tembok Api' instead of standard 'Firewall'")
+            (new Regex(@"tembok api|Laluji Pratinjau", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Literal translation or gibberish in Indonesian copy")
         ],
         ["vi-VN"] =
         [
-            (new Regex(@"ngoại hình", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Mistranslated desktop 'Appearance' as human physical appearance ('ngoại hình')")
+            (new Regex(@"ngoại hình|tiêu bản SHA-256|Thương nhân Ghi nhận", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslation or AI calque in Vietnamese copy")
         ],
         ["el-GR"] =
         [
-            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα|Μονόδρομη αγορά|Μονοεπίπεδη αγορά|Εξάρτητο Λειτουργικό|κακό οδήγηση|Προσοχή Τύπου|Φυσικού Θαλάμου|Λinux|\bproviennent\b", RegexOptions.Compiled),
+            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα|Μονόδρομη αγορά|Μονοεπίπεδη αγορά|Εξάρτητο Λειτουργικό|κακό οδήγηση|Προσοχή Τύπου|Φυσικού Θαλάμου|Λinux|\bproviennent\b|Δημόσια πρόβα|πλήρη πρόβλεψη|οθόνη αποστολής", RegexOptions.Compiled),
                 "Known AI mistranslation or foreign leak in Greek UI copy")
         ],
         ["hr-HR"] =
         [
-            (new Regex(@"povraći|Gladan i poznat|Vaša radna ploča", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Absurd/embarrassing AI mistranslation in Croatian copy")
+            (new Regex(@"povraći|Gladan i poznat|Vaša radna ploča|nikada neće otključati|Javna pretraga|prijenosni računalnik", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Absurd/inverted AI mistranslation or Slovenian leak in Croatian copy")
         ],
         ["th-TH"] =
         [
@@ -117,13 +122,18 @@ public class LocalizationQualityTests
         ],
         ["uk-UA"] =
         [
-            (new Regex(@"Прес-кит", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Mistranslated 'Press Kit' as 'Press Whale' ('Прес-кит')")
+            (new Regex(@"Прес-кит|облої стіни|обойми залишаються|та Обои", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslation, gibberish, or Russian leak in Ukrainian copy")
         ],
         ["nl-NL"] =
         [
-            (new Regex(@"Eenvoudige aankoop", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Mistranslated 'One-time purchase' as 'Simple purchase' ('Eenvoudige aankoop')")
+            (new Regex(@"Eenvoudige aankoop|Terugbeleid|KvK-nummer|Vind je de preview\?", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslation, gibberish, or factual error in Dutch copy")
+        ],
+        ["ru-RU"] =
+        [
+            (new Regex(@"Отображение коммерческих прав|любую шифровку диска", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Severe mistranslation in Russian copy")
         ],
         ["ko-KR"] =
         [
@@ -560,6 +570,60 @@ public class LocalizationQualityTests
         }
 
         Assert.AreEqual(0, errors.Count, $"Commercial numeric fidelity regressions ({errors.Count}):\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    [TestMethod]
+    public void LegalRegisteredAddressAndUnlocalizedFragmentsAreClean()
+    {
+        var resourcesRoot = GetResourcesRoot();
+        var errors = new List<string>();
+        string[] hallucinatedAddresses = ["金钟道", "金鐘道", "金乐道", "高士道", "高信大廈", "坚拿道", "京士柏道", "添馬艦大廈", "華昌大廈", "堅尼地道"];
+
+        foreach (var path in Directory.EnumerateFiles(resourcesRoot, "*.resx", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(resourcesRoot, path).Replace('\\', '/');
+            var cultureMatch = Regex.Match(rel, @"\.([a-z]{2}-[A-Z]{2})\.resx$");
+            if (!cultureMatch.Success)
+            {
+                continue;
+            }
+
+            var culture = cultureMatch.Groups[1].Value;
+            var doc = XDocument.Load(path);
+            foreach (var data in doc.Descendants("data"))
+            {
+                var key = data.Attribute("name")?.Value ?? string.Empty;
+                var value = data.Element("value")?.Value ?? string.Empty;
+
+                if (key.Contains("79541265", StringComparison.Ordinal) && key.Contains("Glenealy", StringComparison.Ordinal))
+                {
+                    if (!value.Contains("Glenealy", StringComparison.Ordinal) || !value.Contains("79541265", StringComparison.Ordinal))
+                    {
+                        errors.Add($"{rel}: legal address dropped canonical 'Glenealy' or '79541265'");
+                    }
+
+                    foreach (var badAddr in hallucinatedAddresses)
+                    {
+                        if (value.Contains(badAddr, StringComparison.Ordinal))
+                        {
+                            errors.Add($"{rel}: hallucinated HK address '{badAddr}'");
+                        }
+                    }
+                }
+
+                if (!culture.StartsWith("en-", StringComparison.OrdinalIgnoreCase) && value.Contains("—including", StringComparison.Ordinal))
+                {
+                    errors.Add($"{rel}: unlocalized '—including' in '{Truncate(value)}'");
+                }
+
+                if (value.Contains("... kapsam", StringComparison.OrdinalIgnoreCase))
+                {
+                    errors.Add($"{rel}: unfinished placeholder '... kapsam' in '{Truncate(value)}'");
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Legal address / unlocalized fragment regressions ({errors.Count}):\n{string.Join('\n', errors.Take(30))}");
     }
 
     private static string NormalizeLocalizedDigits(string input)
