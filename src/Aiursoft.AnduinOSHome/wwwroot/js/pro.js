@@ -43,6 +43,24 @@
     reducedMotion.addEventListener('change', configureMotion);
     configureMotion();
 
+    // Expandable Official Support overview panel inside #pro-support
+    const supportToggle = root.querySelector('[data-pro-support-toggle]');
+    const supportPanel = root.querySelector('[data-pro-support-panel]');
+    if (supportToggle && supportPanel) {
+        supportToggle.addEventListener('click', () => {
+            const expanded = supportToggle.getAttribute('aria-expanded') === 'true';
+            const next = !expanded;
+            supportToggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+            supportPanel.classList.toggle('is-open', next);
+            supportPanel.setAttribute('aria-hidden', next ? 'false' : 'true');
+            if (next) {
+                supportPanel.removeAttribute('inert');
+            } else {
+                supportPanel.setAttribute('inert', '');
+            }
+        });
+    }
+
     // One-click copy for Public Preview activation code
     root.querySelectorAll('[data-pro-copy-code]').forEach(copyBtn => {
         let resetTimer = null;
