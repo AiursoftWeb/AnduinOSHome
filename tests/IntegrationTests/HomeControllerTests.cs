@@ -545,6 +545,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("25 Standard tickets", html, StringComparison.Ordinal);
         Assert.Contains("25-minute initial response target", html, StringComparison.Ordinal);
         Assert.Contains("24-hour initial response target", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://licenses.anduinos.com/MySupport\"", html, StringComparison.Ordinal);
+        Assert.Contains("Open support portal", decoded, StringComparison.Ordinal);
+        Assert.Contains("25 min", decoded, StringComparison.Ordinal);
+        Assert.Contains("24 hr", decoded, StringComparison.Ordinal);
         Assert.Contains("our official support portal at licenses.anduinos.com", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Tickets are submitted via www.anduinos.com", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("self-hosted AI-assisted triage", decoded, StringComparison.Ordinal);
