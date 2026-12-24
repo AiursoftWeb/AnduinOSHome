@@ -62,7 +62,13 @@ public class LocalizationQualityTests
             (new Regex(@"سمة USB", RegexOptions.Compiled),
                 "Mistranslated 'USB stick' as 'USB theme'"),
             (new Regex(@"\bLUK2\b", RegexOptions.Compiled),
-                "Typo 'LUK2' instead of 'LUKS2'")
+                "Typo 'LUK2' instead of 'LUKS2'"),
+            (new Regex(@"محاكي الوعاء", RegexOptions.Compiled),
+                "Mistranslated 'Container' as 'pot simulator'"),
+            (new Regex(@"مسح فوري لمدة 30", RegexOptions.Compiled),
+                "Mistranslated '30-day online scrub' as 'instant wipe for 30 days'"),
+            (new Regex(@"\bunidade\b", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Leaked Portuguese word 'unidade' in Arabic copy")
         ],
         ["fi-FI"] =
         [
@@ -71,7 +77,9 @@ public class LocalizationQualityTests
             (new Regex(@"palomuri", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Typo 'palomuri' instead of 'palomuuri'"),
             (new Regex(@"näytöllisesti", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Unnatural coinage 'näytöllisesti'")
+                "Unnatural coinage 'näytöllisesti'"),
+            (new Regex(@"kertaluotto", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslated 'One-time purchase' as consumer loan ('Kertaluotto')")
         ],
         ["id-ID"] =
         [
@@ -85,8 +93,13 @@ public class LocalizationQualityTests
         ],
         ["el-GR"] =
         [
-            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα", RegexOptions.Compiled),
+            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα|Μονόδρομη αγορά", RegexOptions.Compiled),
                 "Known AI mistranslation in Greek UI copy")
+        ],
+        ["nl-NL"] =
+        [
+            (new Regex(@"Eenvoudige aankoop", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslated 'One-time purchase' as 'Simple purchase' ('Eenvoudige aankoop')")
         ],
         ["ko-KR"] =
         [
@@ -354,6 +367,43 @@ public class LocalizationQualityTests
         }
 
         Assert.AreEqual(0, errors.Count, $"Forbidden mistranslation regressions ({errors.Count}):\n{string.Join('\n', errors.Take(30))}");
+    }
+
+    [TestMethod]
+    public void InlineFragmentGuardrailsPreventDuplicateNumbersAndGluedSentences()
+    {
+        var homeRes = Path.Combine(GetResourcesRoot(), "Views", "Home");
+        var errors = new List<string>();
+
+        foreach (var culture in SupportedCultures)
+        {
+            var proPath = Path.Combine(homeRes, $"Pro.{culture}.resx");
+            var proDoc = XDocument.Load(proPath);
+            var yearVal = proDoc.Descendants("data")
+                .FirstOrDefault(d => d.Attribute("name")?.Value == "year of official support")
+                ?.Element("value")?.Value ?? string.Empty;
+            if (yearVal.Contains('1') || yearVal.Contains('一'))
+            {
+                errors.Add($"Pro.{culture}.resx: 'year of official support' duplicates leading '1' (already rendered by <strong>1</strong>): '{yearVal}'");
+            }
+
+            var thankYouPath = Path.Combine(homeRes, $"ThankYou.{culture}.resx");
+            var thankYouDoc = XDocument.Load(thankYouPath);
+            var matchVal = thankYouDoc.Descendants("data")
+                .FirstOrDefault(d => d.Attribute("name")?.Value == ". If they match, your ISO is valid.")
+                ?.Element("value")?.Value ?? string.Empty;
+            if (!string.IsNullOrEmpty(matchVal))
+            {
+                var first = matchVal[0];
+                var hasCleanBoundary = first is '.' or ' ' or '。' or '।' or 'と' or '과' or '와';
+                if (!hasCleanBoundary)
+                {
+                    errors.Add($"ThankYou.{culture}.resx: '. If they match, your ISO is valid.' glues directly onto preceding <a> link without punctuation/space: '{matchVal}'");
+                }
+            }
+        }
+
+        Assert.AreEqual(0, errors.Count, $"Inline fragment regressions ({errors.Count}):\n{string.Join('\n', errors)}");
     }
 
     private static bool IsLanguageNameLiteral(string key, string value)
