@@ -32,14 +32,14 @@ public class LocalizationQualityTests
     private static readonly Regex CyrillicRegex = new(@"[\u0400-\u04ff]", RegexOptions.Compiled);
     private static readonly Regex ArabicRegex = new(@"[\u0600-\u06ff]", RegexOptions.Compiled);
     private static readonly Regex SimplifiedOnlyForJaRegex = new(@"[们这为从个时发对说还给进让无经种题该应驱软网码证统备设启检认闭仅虽并录盘]", RegexOptions.Compiled);
-    private static readonly Regex SimplifiedOnlyForTcRegex = new(@"[们这为从个时发对会说还给进让将无经种题该应驱软网码证统备设启检认闭仅虽并录盘]", RegexOptions.Compiled);
+    private static readonly Regex SimplifiedOnlyForTcRegex = new(@"[们这为从个时发对会说还给进让将无经种题该应驱软网码证统备设启检认闭仅虽并录盘装]", RegexOptions.Compiled);
 
     private static readonly Dictionary<string, (Regex Pattern, string Reason)[]> ForbiddenPatternsByCulture = new(StringComparer.OrdinalIgnoreCase)
     {
         ["zh-HK"] =
         [
-            (new Regex(@"[喺嘅嚟啲咗唔咩咁嘢冇乜佢撳]|呢[個啲樣度]|嗰[個啲樣度]|點樣|邊度|鍾意", RegexOptions.Compiled),
-                "Colloquial spoken Cantonese particle in formal Hong Kong written Chinese")
+            (new Regex(@"[喺嘅嚟啲咗唔咩咁嘢冇乜佢撳]|呢[個啲樣度]|嗰[個啲樣度]|點樣|邊度|鍾意|Cookie 同帳戶|支援票務", RegexOptions.Compiled),
+                "Colloquial spoken Cantonese particle or mistranslated ticketing noun in formal Hong Kong written Chinese")
         ],
         ["en-GB"] =
         [
@@ -63,8 +63,8 @@ public class LocalizationQualityTests
         ],
         ["pl-PL"] =
         [
-            (new Regex(@"Dostępając|Wymyślać, atakować|zapewnić timely", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Non-word, wrong meaning, or English leak in Polish copy")
+            (new Regex(@"Dostępając|Wymyślać, atakować|zapewnić timely|Mogliśmy zaktualizować|górnych potoków|Odesłanie odpowiedzialności", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Non-word, wrong tense/meaning, or English leak in Polish copy")
         ],
         ["pt-BR"] =
         [
@@ -78,8 +78,8 @@ public class LocalizationQualityTests
         ],
         ["zh-TW"] =
         [
-            (new Regex(@"此訂閱", RegexOptions.Compiled),
-                "Contradictory 'this subscription' wording for one-time Pro purchase")
+            (new Regex(@"此訂閱|履約金資料", RegexOptions.Compiled),
+                "Contradictory 'this subscription' wording or mistranslated metadata ('履約金') in zh-TW copy")
         ],
         ["ro-RO"] =
         [
@@ -106,8 +106,8 @@ public class LocalizationQualityTests
                 "Mistranslated '30-day online scrub' as 'instant wipe for 30 days'"),
             (new Regex(@"\bunidade\b", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Leaked Portuguese word 'unidade' in Arabic copy"),
-            (new Regex(@"يتPaddle|شيطان|شياطين|مملكتنا|اشتراك Pro", RegexOptions.Compiled),
-                "Corrupted token, absurd 'daemon'->'devil' translation, or false subscription claim in Arabic copy")
+            (new Regex(@"يتPaddle|شيطان|شياطين|مملكتنا|اشتراك Pro|المادة 7\(و\)|منع الإساءة العادلة|النسخات المعدلة", RegexOptions.Compiled),
+                "Corrupted token, absurd 'daemon'->'devil' translation, wrong statute numeral, or false subscription claim in Arabic copy")
         ],
         ["fi-FI"] =
         [
@@ -119,12 +119,12 @@ public class LocalizationQualityTests
                 "Unnatural coinage 'näytöllisesti'"),
             (new Regex(@"kertaluotto", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Mistranslated 'One-time purchase' as consumer loan ('Kertaluotto')"),
-            (new Regex(@"Levä vaurioitunut|elinkorkosi|Sveitsin huoltosakki|Hupin alla|Linux-kotelo|Katkaisee enintään|Aktivaatiosäteen|eikä estä levyäsi lukitsemasta|Paddlen voimanantaman|Hattu alla|Turvavarrastus|ostopiirtoehdot|EU:n/YK:n|EU:n tai YK:n|Firefox tarjoaa Mozillan|lipunmyyntikvootit|Äitilevyteesi", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            (new Regex(@"Levä vaurioitunut|elinkorkosi|Sveitsin huoltosakki|Hupin alla|Linux-kotelo|Katkaisee enintään|Aktivaatiosäteen|eikä estä levyäsi lukitsemasta|Paddlen voimanantaman|Hattu alla|Turvavarrastus|ostopiirtoehdot|EU:n/YK:n|EU:n tai YK:n|Firefox tarjoaa Mozillan|lipunmyyntikvootit|Äitilevyteesi|kerätä ilmaiseksi|ehtoehtoja|ihmisteitse|Ylösturvallisuusallekirjoitetut|Tavoitteenainen", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Absurd or inverted AI mistranslation in Finnish copy")
         ],
         ["id-ID"] =
         [
-            (new Regex(@"tembok api|Laluji Pratinjau|Untuk menyalakannya|\bsengkut\b", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            (new Regex(@"tembok api|Laluji Pratinjau|Untuk menyalakannya|\bsengkut\b|telepon-ke-rumah", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Literal translation, typo, or gibberish in Indonesian copy")
         ],
         ["vi-VN"] =
@@ -134,12 +134,12 @@ public class LocalizationQualityTests
         ],
         ["el-GR"] =
         [
-            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα|Μονόδρομη αγορά|Μονοεπίπεδη αγορά|Εξάρτητο Λειτουργικό|κακό οδήγηση|Προσοχή Τύπου|Φυσικού Θαλάμου|Λinux|\bproviennent\b|Δημόσια πρόβα|πλήρη πρόβλεψη|οθόνη αποστολής|görüntείτε|αυτοξενοδοχούμενη|Καθεραιδίων|την άνοιξη επίσημων|τις διαφθορές|συνδρομή Pro", RegexOptions.Compiled),
+            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα|Μονόδρομη αγορά|Μονοεπίπεδη αγορά|Εξάρτητο Λειτουργικό|κακό οδήγηση|Προσοχή Τύπου|Φυσικού Θαλάμου|Λinux|\bproviennent\b|Δημόσια πρόβα|πλήρη πρόβλεψη|οθόνη αποστολής|görüntείτε|αυτοξενοδοχούμενη|Καθεραιδίων|την άνοιξη επίσημων|τις διαφθορές|συνδρομή Pro|ελέγχου επισκέπτη|λήψη σε λειτουργία dd|αυτόχθονης πύλης", RegexOptions.Compiled),
                 "Known AI mistranslation or foreign leak in Greek UI copy")
         ],
         ["hr-HR"] =
         [
-            (new Regex(@"povraći|Gladan i poznat|Vaša radna ploča|nikada neće otključati|Javna pretraga|prijenosni računalnik|službene izdaje|kôdnu kôdnu|Prijeko i informacije|preporučuje vozač|otključati lokalno šifrirane", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            (new Regex(@"povraći|Gladan i poznat|Vaša radna ploča|nikada neće otključati|Javna pretraga|prijenosni računalnik|službene izdaje|kôdnu kôdnu|Prijeko i informacije|preporučuje vozač|otključati lokalno šifrirane|a ne ograničavaju ove Uvjete|sporazumne radnje|samopokrenuta AI vrata|Višeplošni", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Absurd/inverted AI mistranslation or Slovenian leak in Croatian copy")
         ],
         ["th-TH"] =
@@ -149,17 +149,17 @@ public class LocalizationQualityTests
         ],
         ["hi-IN"] =
         [
-            (new Regex(@"लागू कर सहित|लागू करों सहित|लागू करीदा|गैर-व्यापारिक लिखित लाइसेंस|अप्राकृतिक टिकट|आप्रहक|चरचा प्रदर्शन|बौद्धिक संपदा और पेटेन्ट", RegexOptions.Compiled),
+            (new Regex(@"लागू कर सहित|लागू करों सहित|लागू करीदा|गैर-व्यापारिक लिखित लाइसेंस|अप्राकृतिक टिकट|आप्रहक|चरचा प्रदर्शन|बौद्धिक संपदा और पेटेन्ट|उचित उपयोग के खिलाफ दुरुपयोग", RegexOptions.Compiled),
                 "Incorrect legal claim or gibberish mistranslation in Hindi copy")
         ],
         ["uk-UA"] =
         [
-            (new Regex(@"Прес-кит|облої стіни|обойми залишаються|та Обои|придбуваєте|офлайн-паунків|знінки екрана", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            (new Regex(@"Прес-кит|облої стіни|обойми залишаються|та Обои|придбуваєте|офлайн-паунків|знінки екрана|реквізитних та бухгалтерських|покарані збитки", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Mistranslation, gibberish, or Russian leak in Ukrainian copy")
         ],
         ["nl-NL"] =
         [
-            (new Regex(@"Eenvoudige aankoop|Terugbeleid|KvK-nummer|Vind je de preview\?|gegevensonderwerpers|Inheemse AnduinOS|moedermodel|activeringskorting|ingediagnosticeerde|entsleutelen", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            (new Regex(@"Eenvoudige aankoop|Terugbeleid|KvK-nummer|Vind je de preview\?|gegevensonderwerpers|Inheemse AnduinOS|moedermodel|activeringskorting|ingediagnosticeerde|entsleutelen|aggregaat aansprakelijkheid|vorderingen aan te stellen", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Mistranslation, gibberish, or factual error in Dutch copy")
         ],
         ["ru-RU"] =
@@ -181,23 +181,25 @@ public class LocalizationQualityTests
             (new Regex(@"無修正", RegexOptions.Compiled),
                 "Inappropriate translation '無修正' instead of '未改変' for 'unmodified'"),
             (new Regex(@"適用税を含む", RegexOptions.Compiled),
-                "Incorrectly states taxes are included instead of excluded/calculated separately")
+                "Incorrectly states taxes are included instead of excluded/calculated separately"),
+            (new Regex(@"\bboyunca\b|パings|電話ホーム", RegexOptions.Compiled),
+                "Turkish leak, corrupted token, or literal 'phone-home' calque in Japanese copy")
         ],
         ["tr-TR"] =
         [
-            (new Regex(@"dosların|etkinleştirme daemonsu|Hari Tutulanlar|AB/İngiltere KVKK", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Garbled typo, gibberish, or wrong legal statute (KVKK for EU/UK GDPR) in Turkish"),
+            (new Regex(@"dosların|etkinleştirme daemonsu|Hari Tutulanlar|AB/İngiltere KVKK|Kişisel verilerimizi|ilk maddi yanıt", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Garbled typo, gibberish, inverted pronoun, or wrong legal term in Turkish"),
             (new Regex(@"uygulanabilir vergiler dahil", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Incorrectly states taxes are included instead of plus applicable taxes")
         ],
         ["da-DK"] =
         [
-            (new Regex(@"virtuelt hukommelse|dit hukommelse|SHA-256-fordøjelserne|tekstfaldbag|redningslederbånd|LUKS2-opspærring|adgangsløg|betriebssystemsoftwaren|Dit modems modelnavn", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            (new Regex(@"virtuelt hukommelse|dit hukommelse|SHA-256-fordøjelserne|tekstfaldbag|redningslederbånd|LUKS2-opspærring|adgangsløg|betriebssystemsoftwaren|Dit modems modelnavn|upåagtet deling|fejlafgrave", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Grammatical gender error, German leak, or absurd AI mistranslation in Danish")
         ],
         ["sv-SE"] =
         [
-            (new Regex(@"Virtuellt minneskontroll|All systeminställningar|Svårt att komma överens med alla dotfiles|länked till litar|förbehåller oss uttryckligen alla garantier|ISO-flaskningsverktyg|dataåsättning|repoinatorier|timely säkerhetsuppdateringar", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            (new Regex(@"Virtuellt minneskontroll|All systeminställningar|Svårt att komma överens med alla dotfiles|länked till litar|förbehåller oss uttryckligen alla garantier|ISO-flaskningsverktyg|dataåsättning|repoinatorier|timely säkerhetsuppdateringar|Juridiskt grundlag|programvarulagrar|periodisk periodisk", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Grammatical error, English leak, or inverted AI mistranslation in Swedish")
         ]
     };
