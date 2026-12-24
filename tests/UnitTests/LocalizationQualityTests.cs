@@ -51,7 +51,9 @@ public class LocalizationQualityTests
             (new Regex(@"șofer", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Mistranslated hardware 'driver' as car driver ('șofer')"),
             (new Regex(@"zid(?:ul)? de protecție", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Literal translation of 'Firewall' instead of standard 'Firewall'")
+                "Literal translation of 'Firewall' instead of standard 'Firewall'"),
+            (new Regex(@"^Necesită Instalare$|Sub capot\b|Navegador predeterminat|Mântuitorul", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Inverted or absurd AI mistranslation in Romanian copy")
         ],
         ["ar-SA"] =
         [
@@ -79,7 +81,9 @@ public class LocalizationQualityTests
             (new Regex(@"näytöllisesti", RegexOptions.Compiled | RegexOptions.IgnoreCase),
                 "Unnatural coinage 'näytöllisesti'"),
             (new Regex(@"kertaluotto", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Mistranslated 'One-time purchase' as consumer loan ('Kertaluotto')")
+                "Mistranslated 'One-time purchase' as consumer loan ('Kertaluotto')"),
+            (new Regex(@"Levä vaurioitunut|elinkorkosi|Sveitsin huoltosakki|Hupin alla|Linux-kotelo", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Absurd AI mistranslation in Finnish copy")
         ],
         ["id-ID"] =
         [
@@ -93,8 +97,28 @@ public class LocalizationQualityTests
         ],
         ["el-GR"] =
         [
-            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα|Μονόδρομη αγορά", RegexOptions.Compiled),
-                "Known AI mistranslation in Greek UI copy")
+            (new Regex(@"ληπτών|Τείχος Πυρός|οθονικά οδήγματα|Μονόδρομη αγορά|Μονοεπίπεδη αγορά|Εξάρτητο Λειτουργικό|κακό οδήγηση|Προσοχή Τύπου|Φυσικού Θαλάμου|Λinux|\bproviennent\b", RegexOptions.Compiled),
+                "Known AI mistranslation or foreign leak in Greek UI copy")
+        ],
+        ["hr-HR"] =
+        [
+            (new Regex(@"povraći|Gladan i poznat|Vaša radna ploča", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Absurd/embarrassing AI mistranslation in Croatian copy")
+        ],
+        ["th-TH"] =
+        [
+            (new Regex(@"ภายใต้กระโปรง|ใช้งานableได้", RegexOptions.Compiled),
+                "Inappropriate or half-English AI mistranslation in Thai copy")
+        ],
+        ["hi-IN"] =
+        [
+            (new Regex(@"लागू कर सहित|लागू करों सहित|लागू करीदा|गैर-व्यापारिक लिखित लाइसेंस", RegexOptions.Compiled),
+                "Incorrect tax-included or non-commercial legal claim in Hindi copy")
+        ],
+        ["uk-UA"] =
+        [
+            (new Regex(@"Прес-кит", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Mistranslated 'Press Kit' as 'Press Whale' ('Прес-кит')")
         ],
         ["nl-NL"] =
         [
@@ -118,17 +142,19 @@ public class LocalizationQualityTests
         ["tr-TR"] =
         [
             (new Regex(@"dosların", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Garbled typo 'dosların'")
+                "Garbled typo 'dosların'"),
+            (new Regex(@"uygulanabilir vergiler dahil", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Incorrectly states taxes are included instead of plus applicable taxes")
         ],
         ["da-DK"] =
         [
-            (new Regex(@"virtuelt hukommelse|dit hukommelse", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Grammatical gender error with common-gender 'hukommelse'")
+            (new Regex(@"virtuelt hukommelse|dit hukommelse|SHA-256-fordøjelserne|tekstfaldbag|redningslederbånd|LUKS2-opspærring", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Grammatical gender error or absurd AI mistranslation in Danish")
         ],
         ["sv-SE"] =
         [
-            (new Regex(@"Virtuellt minneskontroll|All systeminställningar", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-                "Grammatical gender/agreement error in Swedish")
+            (new Regex(@"Virtuellt minneskontroll|All systeminställningar|Svårt att komma överens med alla dotfiles|länked till litar", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+                "Grammatical error or inverted AI mistranslation in Swedish")
         ]
     };
 
