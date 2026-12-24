@@ -84,26 +84,59 @@
                     </figure>
                 </article>
                 <article class="pro-card pro-support" id="pro-support" data-pro-reveal>
-                    <div class="pro-support-copy">
-                        <p class="pro-eyebrow">@Localizer["Official support"]</p>
-                        <h3>@Localizer["You don't have to figure it out alone."]</h3>
-                        <p>@Localizer["Submit private tickets with logs and screenshots through our official support portal — backed by AIURSOFT LIMITED with clear response targets, not just public forum posts."]</p>
-                        <div class="pro-support-links">
-                            <a class="pro-text-link" href="https://licenses.anduinos.com/MySupport" target="_blank" rel="noopener noreferrer">@Localizer["Open support portal"] <span aria-hidden="true">↗</span></a>
-                            <a class="pro-text-link" href="#pro-questions">@Localizer["About your purchase"] <span aria-hidden="true">↗</span></a>
+                    <div class="pro-support-summary">
+                        <div class="pro-support-copy">
+                            <p class="pro-eyebrow">@Localizer["Official support"]</p>
+                            <h3>@Localizer["You don't have to figure it out alone."]</h3>
+                            <p>@Localizer["Get help with installing and using AnduinOS, from the team behind it."]</p>
+                            <button type="button"
+                                    class="pro-text-link pro-text-btn pro-support-toggle"
+                                    data-pro-support-toggle
+                                    aria-expanded="false"
+                                    aria-controls="pro-support-details">
+                                <span>@Localizer["About support"]</span>
+                                <i data-lucide="chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="pro-support-promise">
+                            <i data-lucide="headphones" aria-hidden="true"></i>
+                            <div class="pro-support-term"><strong>1</strong><span>@Localizer["year of official support"]<sup class="pro-inline-reference"><a id="pro-note-ref-3" href="#pro-note-3" class="pro-note-link" aria-label="@Localizer["Notes"] 3">3</a></sup></span></div>
                         </div>
                     </div>
-                    <div class="pro-support-promise">
-                        <i data-lucide="headphones" aria-hidden="true"></i>
-                        <div class="pro-support-term"><strong>1</strong><span>@Localizer["year of official support"]<sup class="pro-inline-reference"><a id="pro-note-ref-3" href="#pro-note-3" class="pro-note-link" aria-label="@Localizer["Notes"] 3">3</a></sup></span></div>
-                        <div class="pro-support-metrics">
-                            <div class="pro-support-metric">
-                                <strong>@Localizer["25 min"]</strong>
-                                <span>@Localizer["Urgent response target (4/yr · 24/7)"]</span>
-                            </div>
-                            <div class="pro-support-metric">
-                                <strong>@Localizer["24 hr"]</strong>
-                                <span>@Localizer["Standard response target (25/yr)"]</span>
+                    <div class="pro-support-panel" id="pro-support-details" data-pro-support-panel aria-hidden="true" inert>
+                        <div class="pro-support-panel-inner">
+                            <div class="pro-support-panel-grid">
+                                <figure class="pro-support-panel-visual">
+                                    <div class="pro-support-screen">
+                                        <img src="~/images/pro/support-portal-preview.webp" width="1280" height="800" loading="lazy"
+                                             alt="@Localizer["AnduinOS Licensing Center showing active Pro support status, remaining urgent and standard ticket allowances, and ticket history"]">
+                                    </div>
+                                </figure>
+                                <div class="pro-support-panel-info">
+                                    <div class="pro-support-kpis">
+                                        <div class="pro-support-kpi">
+                                            <strong>@Localizer["25 min"]</strong>
+                                            <span>@Localizer["Urgent target · 4/yr · 24/7"]</span>
+                                        </div>
+                                        <div class="pro-support-kpi">
+                                            <strong>@Localizer["24 hr"]</strong>
+                                            <span>@Localizer["Standard target · 25/yr"]</span>
+                                        </div>
+                                    </div>
+                                    <ul class="pro-support-bullets">
+                                        <li><i data-lucide="ticket" aria-hidden="true"></i><span>@Localizer["Private ticket portal — separate from public forums"]</span></li>
+                                        <li><i data-lucide="paperclip" aria-hidden="true"></i><span>@Localizer["Attach diagnostic logs and screenshots privately"]</span></li>
+                                        <li><i data-lucide="shield-check" aria-hidden="true"></i><span>@Localizer["Backed by AIURSOFT LIMITED · up to 7 active PCs"]</span></li>
+                                    </ul>
+                                    <div class="pro-support-panel-actions">
+                                        <a class="pro-button pro-support-portal-btn" href="https://licenses.anduinos.com/MySupport" target="_blank" rel="noopener noreferrer">
+                                            @Localizer["Open support portal"] <span aria-hidden="true">↗</span>
+                                        </a>
+                                        <a class="pro-text-link" asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">
+                                            @Localizer["Support Terms"] <span aria-hidden="true">↗</span>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

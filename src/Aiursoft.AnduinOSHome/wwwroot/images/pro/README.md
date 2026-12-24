@@ -10,6 +10,11 @@ These are unedited captures of AnduinOS, not rendered product mockups.
   `anduinos-recovery-env` version `2.1.0-13+resolute`. The blue controls are
   the actual interface. A keyboard-only virtual machine avoids capturing a
   pointer. The snapshot entry is from the test installation.
+- `support-portal-preview.webp`: the official `Licensing Center` consumer
+  support portal (`/MySupport`), captured on 24 December 2026 from a real
+  `Aiursoft.LicenseServer` instance signed in as a standard Pro user account
+  with active 1-year official support, remaining Urgent/Standard ticket
+  allowances, and two example support tickets.
 
 The page labels development and installation-layout limitations next to the images.
 These captures do not establish general availability or full Pro release acceptance.
