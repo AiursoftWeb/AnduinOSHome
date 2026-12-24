@@ -269,7 +269,11 @@
                                 <span class="badge bg-primary bg-opacity-10 text-primary px-2 py-1">Rufus</span>
                                 <span class="text-muted small">@Localizer["Free, open-source USB flashing tool"]</span>
                             </div>
-                            <p class="text-muted mb-3">@Localizer["We recommend using Rufus to create the bootable USB drive. Make sure to select"] <strong>@Localizer["dd mode"]</strong> @Localizer["instead of ISO mode."]</p>
+                            @{
+                                var rufusDdTemplate = Localizer["We recommend using Rufus to create the bootable USB drive. Make sure to select {0} instead of ISO mode."].Value;
+                                var rufusDdParts = rufusDdTemplate.Split("{0}", 2);
+                            }
+                            <p class="text-muted mb-3">@rufusDdParts[0]<strong>@Localizer["dd mode"]</strong>@(rufusDdParts.Length > 1 ? rufusDdParts[1] : string.Empty)</p>
                             <div class="bg-warning-subtle border-start border-4 border-warning rounded-2 p-3 mb-3">
                                 <p class="fw-semibold mb-1 small">⚠️ @Localizer["Use dd mode, not ISO mode!"]</p>
                                 <p class="mb-0 small text-muted">@Localizer["ISO mode may cause AnduinOS to fail to boot."]</p>
@@ -450,9 +454,12 @@
                             <div class="bg-dark rounded-3 p-3 mb-3">
                                 <code class="text-white" style="font-size: 0.85rem;">Get-FileHash .\@Model.IsoFileName -Algorithm SHA256</code>
                             </div>
+                            @{
+                                var checksumCompareTemplate = Localizer["Compare the output with the {0}. If they match, your ISO is valid."].Value;
+                                var checksumCompareParts = checksumCompareTemplate.Split("{0}", 2);
+                            }
                             <p class="mb-0">
-                                @Localizer["Compare the output with the"]
-                                <a id="official-checksum-link" href="@Model.ChecksumUrl" target="_blank" rel="noopener noreferrer">@Localizer["official SHA256 checksum"]</a>@Localizer[". If they match, your ISO is valid."]
+                                @checksumCompareParts[0]<a id="official-checksum-link" href="@Model.ChecksumUrl" target="_blank" rel="noopener noreferrer">@Localizer["official SHA256 checksum"]</a>@(checksumCompareParts.Length > 1 ? checksumCompareParts[1] : string.Empty)
                             </p>
                         </div>
                         <div class="col-lg-7">

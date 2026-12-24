@@ -40,7 +40,11 @@
 				<hr>
 				<h2 id="6-disclaimer-of-warranties">@Localizer["6. Disclaimer of Warranties"]</h2>
 				<p>@Localizer["For paid products or support, the specific commitments in the applicable purchase or support agreement remain in effect. The disclaimers and limitations in these Terms do not override those commitments or any rights that cannot be excluded under applicable law."]</p>
-				<p>@Localizer["The Website, Services, and AnduinOS software are provided"] <strong>@Localizer["\"as is\" and \"as available,\""]</strong> @Localizer["without any warranties of any kind, whether express or implied."]<br>@Localizer["We expressly disclaim all warranties, including but not limited to:"]</p>
+				@{
+					var asIsTemplate = Localizer["The Website, Services, and AnduinOS software are provided {0} without any warranties of any kind, whether express or implied."].Value;
+					var asIsParts = asIsTemplate.Split("{0}", 2);
+				}
+				<p>@asIsParts[0]<strong>@Localizer["\"as is\" and \"as available,\""]</strong>@(asIsParts.Length > 1 ? asIsParts[1] : string.Empty)<br>@Localizer["We expressly disclaim all warranties, including but not limited to:"]</p>
 				<ul>
 					<li>@Localizer["Fitness for a particular purpose"]</li>
 					<li>@Localizer["Non-infringement"]</li>
@@ -108,25 +112,31 @@
 
 				<h3>@Localizer["11.2 Pricing, Taxes, and Payment"]</h3>
 				<p>@Localizer["The listed price for AnduinOS 2 Pro is US$29 as a one-time payment, excluding applicable taxes. Applicable value-added tax (VAT), goods and services tax (GST), sales tax, or similar indirect taxes are calculated and added at checkout based on your billing location."]</p>
+				@{
+					var paddleBuyerTermsTemplate = Localizer["For online orders completed through our checkout at licenses.anduinos.com/Buy (whether signed in or via guest checkout) powered by Paddle, Paddle acts as the Merchant of Record and authorized reseller, processes your payment, calculates and collects applicable taxes, and issues your purchase receipt or invoice under {0}."].Value;
+					var paddleBuyerTermsParts = paddleBuyerTermsTemplate.Split("{0}", 2);
+				}
 				<p>
-					@Localizer["For online orders completed through our checkout at licenses.anduinos.com/Buy (whether signed in or via guest checkout) powered by Paddle, Paddle acts as the Merchant of Record and authorized reseller, processes your payment, calculates and collects applicable taxes, and issues your purchase receipt or invoice under"]
-					<a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noopener noreferrer">@Localizer["Paddle's Buyer Terms"]</a>.
+					@paddleBuyerTermsParts[0]<a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noopener noreferrer">@Localizer["Paddle's Buyer Terms"]</a>@(paddleBuyerTermsParts.Length > 1 ? paddleBuyerTermsParts[1] : string.Empty)
 				</p>
 
 				<h3>@Localizer["11.3 Activation, Device Limits, and Data Safety"]</h3>
 				<p>@Localizer["Using official Pro GUI management features requires a valid activation code and one-time online activation for each device via our licensing service (licenses.anduinos.com). After online activation succeeds, our service issues a permanently valid locally signed license file—AnduinOS 2 Pro runs no background activation daemon, installs no boot-time licensing service, displays no desktop watermark, and does not require ongoing internet connectivity to keep working. If you install AnduinOS 2 Pro offline with a valid code, your installed system, encrypted disk, and standard Linux tools work normally, and you may complete online activation at any time in AnduinOS's built-in activation tool to enable official Pro GUI management features."]</p>
+				@{
+					var portalDevicesTemplate = Localizer["Each activation code is for one individual user on up to seven (7) active devices at a time (not for sharing across multiple users or deploying across an organization's fleet). You may remove old or retired devices at any time in your license portal ({0}) to free active slots for new or replacement hardware. Official customer support covers up to seven (7) eligible devices under your AIURSOFT account."].Value;
+					var portalDevicesParts = portalDevicesTemplate.Split("{0}", 2);
+
+					var antiAbuseContactTemplate = Localizer["Reinstalling on the same hardware does not use an additional device slot. To protect against leaked keys, public code sharing, resale, or mass fleet deployment, our activation service applies automated anti-abuse safeguards. If legitimate hardware upgrades or testing ever trigger an anti-abuse block, contact {0} and we will review and restore your activation allowance at no extra cost. These commercial service limits do not restrict any rights—including commercial use—granted under GPLv3 or other open-source software licenses."].Value;
+					var antiAbuseContactParts = antiAbuseContactTemplate.Split("{0}", 2);
+				}
 				<ul>
 					<li>
 						<strong>@Localizer["Individual use and 7 active devices:"]</strong>
-						@Localizer["Each activation code is for one individual user on up to seven (7) active devices at a time (not for sharing across multiple users or deploying across an organization's fleet). You may remove old or retired devices at any time in your license portal"]
-						(<a href="https://licenses.anduinos.com/MyLicenses" target="_blank" rel="noopener noreferrer">licenses.anduinos.com/MyLicenses</a>)
-						@Localizer["to free active slots for new or replacement hardware. Official customer support covers up to seven (7) eligible devices under your AIURSOFT account."]
+						@portalDevicesParts[0]<a href="https://licenses.anduinos.com/MyLicenses" target="_blank" rel="noopener noreferrer">licenses.anduinos.com/MyLicenses</a>@(portalDevicesParts.Length > 1 ? portalDevicesParts[1] : string.Empty)
 					</li>
 					<li>
 						<strong>@Localizer["Fair use and anti-abuse protection:"]</strong>
-						@Localizer["Reinstalling on the same hardware does not use an additional device slot. To protect against leaked keys, public code sharing, resale, or mass fleet deployment, our activation service applies automated anti-abuse safeguards. If legitimate hardware upgrades or testing ever trigger an anti-abuse block, contact"]
-						<a href="mailto:leadership@aiursoft.com">leadership@aiursoft.com</a>
-						@Localizer["and we will review and restore your activation allowance at no extra cost. These commercial service limits do not restrict any rights—including commercial use—granted under GPLv3 or other open-source software licenses."]
+						@antiAbuseContactParts[0]<a href="mailto:leadership@aiursoft.com">leadership@aiursoft.com</a>@(antiAbuseContactParts.Length > 1 ? antiAbuseContactParts[1] : string.Empty)
 					</li>
 					<li><strong>@Localizer["No data lockout:"]</strong> @Localizer["Offline installation, activation errors, server outages, hardware changes, refund revocation, or expiration of the one-year support period will never lock you out of locally encrypted files or prevent you from decrypting your disk. You remain solely responsible for safely storing your encryption passphrase/recovery key and maintaining independent backups."]</li>
 				</ul>
@@ -159,10 +169,13 @@
 					<li><strong>@Localizer["No unofficial builds or third-party resale:"]</strong> @Localizer["Unofficial or modified versions of AnduinOS, devices beyond the 7-device account support scope, commercial resale of support to third parties, and abusive or harassing conduct toward our team are outside the scope of official support."]</li>
 				</ul>
 
+				@{
+					var refundLinkTemplate = Localizer["Refunds and cancellations for AnduinOS 2 Pro purchases are governed by our {0}."].Value;
+					var refundLinkParts = refundLinkTemplate.Split("{0}", 2);
+				}
 				<h3>@Localizer["11.7 Refunds"]</h3>
 				<p>
-					@Localizer["Refunds and cancellations for AnduinOS 2 Pro purchases are governed by our"]
-					<a asp-controller="Home" asp-action="Refund">@Localizer["Refund Policy"]</a>.
+					@refundLinkParts[0]<a asp-controller="Home" asp-action="Refund">@Localizer["Refund Policy"]</a>@(refundLinkParts.Length > 1 ? refundLinkParts[1] : string.Empty)
 				</p>
 				<hr>
 				<h2 id="12-contact-information">@Localizer["12. Contact Information and Language"]</h2>
