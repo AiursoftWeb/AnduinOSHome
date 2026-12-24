@@ -430,7 +430,7 @@
         {
             <template id="comparison-detail-@item.Id-@project.Key">
                 <p class="comparison-detail-summary">@Localizer[project.Cell.Summary]</p>
-                @foreach (var paragraph in Localizer[project.Cell.Detail].Value.Split("\n\n", StringSplitOptions.RemoveEmptyEntries))
+                @foreach (var paragraph in GetLocalizedParagraphs(project.Cell.Detail))
                 {
                     <p class="comparison-detail-description">@paragraph</p>
                 }
@@ -479,6 +479,21 @@
 </section>
 
 @functions {
+    private string[] GetLocalizedParagraphs(string detail)
+    {
+        var escapedKey = detail.Replace("\r\n", "\n").Replace("\n", "\\n");
+        var localized = escapedKey != detail ? Localizer[escapedKey] : Localizer[detail];
+        if (localized.IsResourceNotFound)
+        {
+            localized = Localizer[detail];
+        }
+
+        return localized.Value
+            .Replace("\\n", "\n")
+            .Replace("\r\n", "\n")
+            .Split("\n\n", StringSplitOptions.RemoveEmptyEntries);
+    }
+
     private static ComparisonCell GetCell(ComparisonItem item, string project)
     {
         return project switch
