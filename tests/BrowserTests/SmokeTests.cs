@@ -93,6 +93,94 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task PublicPagesLoadAllImagesWithoutBrokenAssets()
+    {
+        var failedImageResponses = new List<string>();
+        Page.Response += (_, response) =>
+        {
+            if (response.Url.Contains("/images/", StringComparison.OrdinalIgnoreCase) && !response.Ok)
+            {
+                failedImageResponses.Add($"{response.Status} {response.Url}");
+            }
+        };
+
+        await Page.SetViewportSizeAsync(1440, 900);
+
+        var routes = new[]
+        {
+            "/",
+            "/thankyou.html",
+            "/under-the-hood",
+            "/press",
+            "/pro",
+            "/trust",
+            "/Compare.html"
+        };
+
+        foreach (var route in routes)
+        {
+            await NavigateAsync(route);
+
+            // Force lazy images on the page to load so broken assets below the fold are caught.
+            var brokenImages = await Page.EvaluateAsync<string[]>(@"async () => {
+                const imgs = [...document.querySelectorAll('img')].filter(img => {
+                    const style = window.getComputedStyle(img);
+                    return style.display !== 'none' && style.visibility !== 'hidden' && !img.closest('[hidden]');
+                });
+                for (const img of imgs) {
+                    if (img.loading === 'lazy') {
+                        img.loading = 'eager';
+                    }
+                    img.scrollIntoView({ behavior: 'instant', block: 'center' });
+                }
+                await Promise.all(imgs.map(img => {
+                    if (img.complete) return Promise.resolve();
+                    return new Promise(resolve => {
+                        const timer = setTimeout(resolve, 10000);
+                        img.addEventListener('load', () => { clearTimeout(timer); resolve(); }, { once: true });
+                        img.addEventListener('error', () => { clearTimeout(timer); resolve(); }, { once: true });
+                    });
+                }));
+                return imgs
+                    .filter(img => !img.complete || img.naturalWidth === 0)
+                    .map(img => img.getAttribute('src') || img.currentSrc || '(empty src)');
+            }");
+
+            Assert.AreEqual(
+                0,
+                brokenImages.Length,
+                $"Broken visible <img> elements on {route}: {string.Join(", ", brokenImages)}");
+        }
+
+        // Also open the updated Btrfs snapshot drawer on /under-the-hood and verify its figure loads cleanly.
+        await NavigateAsync("/under-the-hood#detail-btrfs-rollback");
+        await Expect(Page.Locator(".sc-drawer.is-open")).ToBeVisibleAsync();
+        var drawerImgWidth = await Page.EvaluateAsync<int>(@"async () => {
+            const img = document.querySelector('.sc-drawer.is-open img');
+            if (!img) return 0;
+            if (img.loading === 'lazy') img.loading = 'eager';
+            if (!img.complete) {
+                await new Promise(resolve => {
+                    const timer = setTimeout(resolve, 10000);
+                    img.addEventListener('load', () => { clearTimeout(timer); resolve(); }, { once: true });
+                    img.addEventListener('error', () => { clearTimeout(timer); resolve(); }, { once: true });
+                });
+            }
+            return img.naturalWidth || 0;
+        }");
+        Assert.IsTrue(drawerImgWidth > 0, "Expected Btrfs rollback drawer image to load with naturalWidth > 0.");
+
+        // Verify the Aiursoft ecosystem gallery endpoint (/images/screenshot.png) serves HTTP 200.
+        var galleryResponse = await Page.APIRequest.GetAsync("/images/screenshot.png");
+        Assert.IsTrue(galleryResponse.Ok, $"Expected /images/screenshot.png to return HTTP 200, got {galleryResponse.Status}.");
+
+        Assert.AreEqual(
+            0,
+            failedImageResponses.Count,
+            $"Failed image HTTP responses: {string.Join("; ", failedImageResponses)}");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();
