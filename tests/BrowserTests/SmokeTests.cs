@@ -181,6 +181,45 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task UndoableUpdatesPreviewTogglesStateWithoutOverflow()
+    {
+        var pageErrors = new List<string>();
+        Page.PageError += (_, error) => pageErrors.Add(error);
+
+        foreach (var viewport in new[] { new ViewportSize { Width = 1440, Height = 900 }, new ViewportSize { Width = 390, Height = 844 } })
+        {
+            await Page.SetViewportSizeAsync(viewport.Width, viewport.Height);
+            await NavigateAsync("/");
+
+            var root = Page.Locator("[data-sec11-root]");
+            var toggleBtn = root.Locator("[data-undo-toggle]");
+            var pillText = root.Locator("[data-sec11-pill-text]");
+            var artwork = root.Locator(".sec11-art-svg");
+
+            await root.ScrollIntoViewIfNeededAsync();
+            await Expect(artwork).ToBeVisibleAsync();
+            await Expect(toggleBtn).ToBeVisibleAsync();
+            await Expect(toggleBtn).ToHaveAttributeAsync("aria-pressed", "false");
+            await Expect(pillText).ToContainTextAsync("Update applied");
+
+            await toggleBtn.ClickAsync();
+            await Expect(root).ToHaveClassAsync(new Regex(@"\bis-restored\b"));
+            await Expect(toggleBtn).ToHaveAttributeAsync("aria-pressed", "true");
+            await Expect(pillText).ToContainTextAsync("Restored");
+
+            await toggleBtn.ClickAsync();
+            await Expect(root).Not.ToHaveClassAsync(new Regex(@"\bis-restored\b"));
+            await Expect(toggleBtn).ToHaveAttributeAsync("aria-pressed", "false");
+            await Expect(pillText).ToContainTextAsync("Update applied");
+
+            var overflow = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");
+            Assert.IsLessThanOrEqualTo(0, overflow, $"Horizontal overflow ({overflow}px) on / at {viewport.Width}x{viewport.Height}.");
+        }
+
+        Assert.AreEqual(0, pageErrors.Count, $"Page errors: {string.Join("; ", pageErrors)}");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();

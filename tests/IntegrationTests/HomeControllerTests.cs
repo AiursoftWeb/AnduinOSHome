@@ -1067,6 +1067,37 @@ public class HomeControllerTests : TestBase
             $"Broken image references detected: {string.Join("; ", missing.Distinct(StringComparer.Ordinal))}");
     }
 
+    [TestMethod]
+    public async Task HomePageRendersConsumerUndoableUpdatesSectionBetweenMediaAndHardware()
+    {
+        var response = await Http.GetAsync("/");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        var mediaIdx = html.IndexOf("Windows Central", StringComparison.Ordinal);
+        var sec11Idx = html.IndexOf("id=\"sec11-undo-updates\"", StringComparison.Ordinal);
+        var faqIdx = html.IndexOf("id=\"accordionFaq\"", StringComparison.Ordinal);
+
+        Assert.IsGreaterThan(0, mediaIdx, "Expected Media Reviews section on homepage.");
+        Assert.IsGreaterThan(mediaIdx, sec11Idx, "Expected #sec11-undo-updates after Media Reviews.");
+        Assert.IsGreaterThan(sec11Idx, faqIdx, "Expected #sec11-undo-updates before FAQ.");
+
+        var sec11End = html.IndexOf("</section>", sec11Idx, StringComparison.Ordinal);
+        Assert.IsGreaterThan(sec11Idx, sec11End);
+        var sec11Html = html[sec11Idx..sec11End];
+
+        Assert.Contains("Updates you can undo.", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("data-sec11-root", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("data-undo-toggle", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("class=\"sec11-art-svg\"", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/under-the-hood#uth-storage\"", sec11Html, StringComparison.Ordinal);
+        Assert.DoesNotContain("sec11-preview-bar", sec11Html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Btrfs", sec11Html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("@root", sec11Html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("OpenPGP", sec11Html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("initrd", sec11Html, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

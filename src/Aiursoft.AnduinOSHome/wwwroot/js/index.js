@@ -148,6 +148,32 @@ function initPageInteractions() {
             });
         }
     }
+
+    // Section 11: Interactive Undoable Updates dual-track SVG toggle
+    const sec11Root = document.querySelector('[data-sec11-root]');
+    if (sec11Root) {
+        const toggleBtn = sec11Root.querySelector('[data-undo-toggle]');
+        const btnText = sec11Root.querySelector('[data-undo-btn-text]');
+        const pill = sec11Root.querySelector('[data-sec11-pill]');
+        const pillText = sec11Root.querySelector('[data-sec11-pill-text]');
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                const restored = sec11Root.classList.toggle('is-restored');
+                toggleBtn.setAttribute('aria-pressed', restored ? 'true' : 'false');
+                if (btnText) {
+                    btnText.textContent = restored
+                        ? (toggleBtn.dataset.labelReset || '')
+                        : (toggleBtn.dataset.labelUndo || '');
+                }
+                if (pill && pillText) {
+                    pillText.textContent = restored
+                        ? (pill.dataset.labelRestored || '')
+                        : (pill.dataset.labelUpdated || '');
+                }
+            });
+        }
+    }
 }
 
 // Kick off Hero 3D immediately if #hero-laptop-stage is already in DOM,
