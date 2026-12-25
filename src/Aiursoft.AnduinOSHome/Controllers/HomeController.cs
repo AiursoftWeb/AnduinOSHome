@@ -148,6 +148,9 @@ public class HomeController : Controller
     [Route("/thankyou")]
     public IActionResult ThankYouRedirect() => RedirectPermanent("/thankyou.html");
 
+    [HttpGet("/download")]
+    public IActionResult DownloadRedirect() => Redirect("/#download-links");
+
     [Route("/thankyou.html")]
     public IActionResult ThankYou([FromQuery] string? download, [FromQuery] string? version, [FromQuery] string? channel)
     {

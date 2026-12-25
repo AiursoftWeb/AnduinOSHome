@@ -394,6 +394,20 @@ public class HomeControllerTests : TestBase
     }
 
     [TestMethod]
+    [DataRow("/download")]
+    [DataRow("/Download")]
+    [DataRow("/download/")]
+    public async Task BareDownloadRouteRedirectsToHomepageDownloadSection(string path)
+    {
+        var response = await Http.GetAsync(path);
+        Assert.AreEqual(System.Net.HttpStatusCode.Redirect, response.StatusCode);
+        Assert.AreEqual("/#download-links", response.Headers.Location?.OriginalString);
+
+        var fileResponse = await Http.GetAsync("/download/non-existing.txt");
+        Assert.AreEqual(System.Net.HttpStatusCode.NotFound, fileResponse.StatusCode);
+    }
+
+    [TestMethod]
     public async Task GetRefundPolicyAndSiteFooterLink()
     {
         var indexHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
