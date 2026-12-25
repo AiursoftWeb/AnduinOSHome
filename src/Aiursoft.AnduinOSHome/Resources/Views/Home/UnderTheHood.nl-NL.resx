@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -17,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="100% Dracut" xml:space="preserve">
+      <data name="100% Dracut" xml:space="preserve">
     <value>100% Dracut</value>
   </data>
   <data name="100% Dracut (Installed + Live)" xml:space="preserve">
@@ -54,7 +55,7 @@
     <value>Een van begin tot eind ontwikkelde GTK4-native installatieprogramma.</value>
   </data>
   <data name="ARM64 desktop support does not guarantee every ARM device can boot the image; device-specific UEFI firmware, ACPI/Device Tree support, and upstream kernel drivers still apply." xml:space="preserve">
-    <value>ARM64-desktopondersteuning garandeert niet dat elk ARM-apparaat de image kan opstarten; apparaatspecifieke UEFI-firmware, ACPI/Device Tree-ondersteuning en upstream kernelstuurprogramma's gelden nog steeds.</value>
+    <value>ARM64-desktopondersteuning garandeert niet dat elk ARM-apparaat de image kan opstarten; apparaatspecifieke UEFI-firmware, ACPI/Device Tree-ondersteuning en upstream kernelstuurprogramma&apos;s gelden nog steeds.</value>
   </data>
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>ARM64-hardwarevariatie: het leveren van native ARM64-UEFI-beelden garandeert geen opstart- of periferaalondersteuning op elk ARM-bord of laptop zonder firmware- of kernelondersteuning van de fabrikant.</value>
@@ -72,7 +73,7 @@
     <value>Maak altijd een back-up van je BitLocker-herstelsleutel voordat je een tweede besturingssysteem installeert. Een aparte fysieke SSD blijft de veiligste dual-bootopstelling, en wijzigingen in firmware of TPM kunnen Windows nog steeds om herstel vragen.</value>
   </data>
   <data name="AnduinOS 2 replaces generic wrappers with a declarative, native GTK4 + libadwaita installer. The unprivileged UI validates hardware and emits a strongly typed installation plan; a separate privileged executor re-validates that plan and constructs fixed commands—never accepting arbitrary shell strings or raw paths from the UI." xml:space="preserve">
-    <value>AnduinOS 2 vervangt generieke wrappers door een declaratieve, native GTK4 + libadwaita-installatieprogramma. De niet-geprivilegieerde UI valideert de hardware en genereert een sterk getypeerd installatieplan; een aparte geprivilegieerde executor valideert dat plan opnieuw en construeert vaste commando's — accepteert nooit willekeurige shell-strings of ruwe paden van de UI.</value>
+    <value>AnduinOS 2 vervangt generieke wrappers door een declaratieve, native GTK4 + libadwaita-installatieprogramma. De niet-geprivilegieerde UI valideert de hardware en genereert een sterk getypeerd installatieplan; een aparte geprivilegieerde executor valideert dat plan opnieuw en construeert vaste commando&apos;s — accepteert nooit willekeurige shell-strings of ruwe paden van de UI.</value>
   </data>
   <data name="AnduinOS 2 replaces generic wrappers with a native GTK4 installer built from the ground up. It inspects your hardware read-only, builds a clear installation plan, and runs all disk writes through a strict, separate privileged step—never touching your drives until your final confirmation." xml:space="preserve">
     <value>AnduinOS 2 vervangt generieke wrappers door een native GTK4-installatieprogramma dat van de grond af is opgebouwd. Het inspecteert uw hardware alleen-lezen, bouwt een helder installatieplan en voert alle schijfschrijvingen uit via een strikt, apart geprivilegieerde stap — raakt uw schijven nooit aan tot uw definitieve bevestiging.</value>
@@ -99,7 +100,7 @@
     <value>AnduinOS 2.0.7 ARM64 ISO</value>
   </data>
   <data name="AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status" xml:space="preserve">
-    <value>AnduinOS Driver Center met GPU-stuurprogramma's, audio, printen, Secure Boot en firmwarestatus van apparaten</value>
+    <value>AnduinOS Driver Center met GPU-stuurprogramma&apos;s, audio, printen, Secure Boot en firmwarestatus van apparaten</value>
   </data>
   <data name="AnduinOS Driver Center: graphics drivers, audio, printing, controllers, Secure Boot trust, and device firmware in one glance." xml:space="preserve">
     <value>AnduinOS Driver Center: grafische drivers, audio, printen, controllers, Secure Boot-vertrouwen en apparaatfirmware in één oogopslag.</value>
@@ -135,7 +136,7 @@
     <value>AnduinOS houdt de upstream Ubuntu generic/HWE-kernel intact en combineert /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) met gelagde /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf stelt 524.288 inotify-limieten in, TCP BBR met fq pacing, TCP Fast Open, vaste 64 MiB / 256 MiB schone-schrijfback-ceilings (vm.dirty_background_bytes en vm.dirty_bytes) om vertragingen bij het kopiëren naar USB met veel RAM te elimineren, vloeiender geheugenterugvraag (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 voor moderne spellen en containers, AppArmor user-namespace-compatibiliteit voor Electron/AppImage, en een stop-time-out van 10 seconden voor gebruikerssessies, terwijl 70-anduinos-swap.conf Zram swappiness=100 behoudt en 90-anduinos-swapcontrol.conf / 95-* gebruikers-overrides altijd de voorrang hebben.</value>
   </data>
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, lower dirty-writeback ratios (5%/10%), AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
-    <value>AnduinOS laat de upstream Ubuntu generic/HWE-kernel intact en combineert /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) met gelaagde /etc/sysctl.d/-bestanden: 60-anduinos-tweaks.conf stelt 524.288 inotify-limieten, TCP BBR met fq-pacing, TCP Fast Open, lagere dirty-writeback-ratio's (5%/10%), AppArmor user-namespace-compatibiliteit voor Electron/AppImage en een stoptime-out van 10 s voor gebruikerssessies in, terwijl 70-anduinos-swap.conf Zram swappiness=100 behoudt en 90-anduinos-swapcontrol.conf / 95-* gebruikersinstellingen altijd voorrang hebben.</value>
+    <value>AnduinOS laat de upstream Ubuntu generic/HWE-kernel intact en combineert /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) met gelaagde /etc/sysctl.d/-bestanden: 60-anduinos-tweaks.conf stelt 524.288 inotify-limieten, TCP BBR met fq-pacing, TCP Fast Open, lagere dirty-writeback-ratio&apos;s (5%/10%), AppArmor user-namespace-compatibiliteit voor Electron/AppImage en een stoptime-out van 10 s voor gebruikerssessies in, terwijl 70-anduinos-swap.conf Zram swappiness=100 behoudt en 90-anduinos-swapcontrol.conf / 95-* gebruikersinstellingen altijd voorrang hebben.</value>
   </data>
   <data name="AnduinOS keeps the upstream Ubuntu kernel untouched and layers clean, standard system defaults on top to smooth out everyday Linux rough edges—so the desktop stays responsive under load, large copies to slow USB drives never stall at 99%, faster 5/6 GHz Wi-Fi channels work out of the box, and heavy developer or gaming workloads run smoothly." xml:space="preserve">
     <value>AnduinOS laat de upstream Ubuntu-kernel ongewijzigd en legt er schone, standaard systeeminstellingen overheen om de dagelijkse Linux-ruwigheden glad te strijken—zodat het bureaublad responsief blijft onder belasting, grote kopieën naar langzame USB-stations nooit vastlopen op 99%, snellere 5/6 GHz Wi-Fi-kanalen direct werken en zware ontwikkelaar- of spellast vloeiend draaien.</value>
@@ -147,13 +148,13 @@
     <value>AnduinOS verifieert periodiek Btrfs-data- en metadata-controlesommen online om stille corruptie vroeg te detecteren — en herstelt automatisch beschadigde blokken op redundante (Metadata DUP / RAID1) profielen. De ingebouwde S.M.A.R.T. schijfgezondheid (aangedreven door smartmontools) toont slijtage, temperatuur en NVMe/SATA-betrouwbaarheidstellers zonder valse gezonde nullen te tonen voor niet-ondersteunde velden.</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app features a zero-root Live Hardware Memory Map and per-app RSS/ZRAM/Swap monitor alongside ZRAM/Zswap controls, uresourced memory protection, stress testing, and hibernation readiness checks." xml:space="preserve">
-    <value>AnduinOS configureert LZ4 ZRAM vooraf op 50% van het RAM-geheugen om geheugenpagina's eerst in RAM te comprimeren, aangevuld met een automatisch gedimensioneerde Swap-partitie met lagere prioriteit. De ingebouwde GTK4 Swap Control-app biedt een live hardwaregeheugenkaart zonder rootrechten en een RSS/ZRAM/Swap-monitor per app, naast ZRAM/Zswap-beheer, uresourced-geheugenbescherming, stresstests en slaapstandcontroles.</value>
+    <value>AnduinOS configureert LZ4 ZRAM vooraf op 50% van het RAM-geheugen om geheugenpagina&apos;s eerst in RAM te comprimeren, aangevuld met een automatisch gedimensioneerde Swap-partitie met lagere prioriteit. De ingebouwde GTK4 Swap Control-app biedt een live hardwaregeheugenkaart zonder rootrechten en een RSS/ZRAM/Swap-monitor per app, naast ZRAM/Zswap-beheer, uresourced-geheugenbescherming, stresstests en slaapstandcontroles.</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation settings (capacity, resume target, and swapfile offsets)." xml:space="preserve">
-    <value>AnduinOS configureert LZ4 ZRAM vooraf op 50% van het RAM-geheugen om geheugenpagina's in het RAM-geheugen eerst te comprimeren, ondersteund door een dedicated schijf-Swap-partitie met lagere prioriteit die automatisch wordt gedimensioneerd tijdens de installatie. De ingebouwde GTK4 Swap Control-app beheert ZRAM en optionele Zswap, stemt uresourced-geheugensbescherming af, voert geheugenbelastingstests uit en valideert de hibernatie-instellingen (capaciteit, hervattingstarget en swapfile-afzettingen).</value>
+    <value>AnduinOS configureert LZ4 ZRAM vooraf op 50% van het RAM-geheugen om geheugenpagina&apos;s in het RAM-geheugen eerst te comprimeren, ondersteund door een dedicated schijf-Swap-partitie met lagere prioriteit die automatisch wordt gedimensioneerd tijdens de installatie. De ingebouwde GTK4 Swap Control-app beheert ZRAM en optionele Zswap, stemt uresourced-geheugensbescherming af, voert geheugenbelastingstests uit en valideert de hibernatie-instellingen (capaciteit, hervattingstarget en swapfile-afzettingen).</value>
   </data>
   <data name="AnduinOS replaces scattered legacy tools with a single native GTK4 Driver Center. It surfaces actionable hardware issues across graphics, audio, printing, controllers, device firmware, and Secure Boot—so you can fix them in one click without hunting through terminal commands." xml:space="preserve">
-    <value>AnduinOS vervangt verspreide legacytools door één native GTK4 Driver Center. Het toont oplosbare hardwareproblemen op het gebied van grafische kaarten, audio, afdrukken, controllers, apparaatfirmware en Secure Boot, zodat u ze met één klik kunt oplossen zonder door terminalcommando's te hoeven zoeken.</value>
+    <value>AnduinOS vervangt verspreide legacytools door één native GTK4 Driver Center. Het toont oplosbare hardwareproblemen op het gebied van grafische kaarten, audio, afdrukken, controllers, apparaatfirmware en Secure Boot, zodat u ze met één klik kunt oplossen zonder door terminalcommando&apos;s te hoeven zoeken.</value>
   </data>
   <data name="AnduinOS ships unmodified upstream uresourced (0.5.5) wired into Linux cgroups v2—reserving 250 MiB of protected MemoryMin plus higher CPU and I/O priority for the active desktop session while boosting the focused window over background workloads. Scoped systemd-oomd drop-ins (80% PSI / 20s) target user app.slice and background.slice instead of tearing down your entire session, with GUI tuning inside Swap Control." xml:space="preserve">
     <value>AnduinOS levert de ongewijzigde upstream uresourced (0.5.5) geïntegreerd in Linux cgroups v2 — met een gereserveerde MemoryMin van 250 MiB beschermd geheugen, plus hogere CPU- en I/O-prioriteit voor de actieve desktopsessie, terwijl het gefocuste venster wordt versterkt ten opzichte van achtergrondwerkbelastingen. Gescoopte systemd-oomd drop-ins (80% PSI / 20s) richten zich op user app.slice en background.slice in plaats van uw volledige sessie neer te halen, met GUI-instellingen in Swap Control.</value>
@@ -185,20 +186,20 @@
   <data name="Auto pre-update snapshots, @home file history, smart time-bucket cleanup &amp; 40 GiB free-space floor." xml:space="preserve">
     <value>Automatische pre-update-snapshots, @home-bestandsverloop, slimme opschoning per tijdsperiode &amp; minimum van 40 GiB vrije ruimte.</value>
   </data>
-  <data name="Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical's terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
-    <value>Gecombineerde CI-controles blokkeren geselecteerde rapportagepakketten (zoals ubuntu-report, popularity-contest, apport, whoopsie, snapd en Ubuntu Pro-componenten) en de terminalnieuws van Canonical, en AnduinOS bevat geen ingebouwde eerste-partij-OS-telemetrie, advertentie-ID's of achtergrondactiveringsdemonen. Gratis AnduinOS 2 vereist geen account en geen activatie. Als u vrijwillig de optionele AnduinOS 2 Pro (in ontwikkeling) kiest, is de activatie een door de gebruiker ingeleide, eenmalige online activatie via licenses.anduinos.com, waarbij alleen de apparaatidentifiers en de eenweg-cryptografische hardware-fingerprint-hash worden verzonden, zoals beschreven in ons Privacybeleid, om een lokaal ondertekende offline licentie uit te geven.</value>
+  <data name="Automated CI checks block selected reporting packages (such as ubuntu-report, popularity-contest, apport, whoopsie, snapd, and Ubuntu Pro components) and Canonical&apos;s terminal news, and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online activation against licenses.anduinos.com transmitting only the device identifiers and one-way cryptographic hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
+    <value>Gecombineerde CI-controles blokkeren geselecteerde rapportagepakketten (zoals ubuntu-report, popularity-contest, apport, whoopsie, snapd en Ubuntu Pro-componenten) en de terminalnieuws van Canonical, en AnduinOS bevat geen ingebouwde eerste-partij-OS-telemetrie, advertentie-ID&apos;s of achtergrondactiveringsdemonen. Gratis AnduinOS 2 vereist geen account en geen activatie. Als u vrijwillig de optionele AnduinOS 2 Pro (in ontwikkeling) kiest, is de activatie een door de gebruiker ingeleide, eenmalige online activatie via licenses.anduinos.com, waarbij alleen de apparaatidentifiers en de eenweg-cryptografische hardware-fingerprint-hash worden verzonden, zoals beschreven in ons Privacybeleid, om een lokaal ondertekende offline licentie uit te geven.</value>
   </data>
   <data name="Automated CI checks block upstream crash-reporting, usage-statistics, Snap, and Ubuntu Pro promotional packages along with terminal ads—and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro, activation is a user-initiated, one-time online step against licenses.anduinos.com transmitting only the device identifiers and one-way hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
-    <value>Automatische CI-controles blokkeren upstream crashrapportage, gebruiksstatistieken, Snap- en Ubuntu Pro-promotiepakketten, evenals terminaladvertenties—en AnduinOS bevat geen ingebouwde first-party OS-telemetrie, advertentie-ID's of achtergrondactivatiedemons. Gratis AnduinOS 2 vereist geen account en geen activatie. Als u vrijwillig de optionele AnduinOS 2 Pro kiest, is activatie een door de gebruiker geïnitieerde, eenmalige online stap via licenses.anduinos.com die alleen de apparaatidentificatoren en de eenweg hardware-vingerafdrukhash overdraagt die in ons Privacybeleid zijn gedocumenteerd, om een lokaal ondertekende offline licentie uit te geven.</value>
+    <value>Automatische CI-controles blokkeren upstream crashrapportage, gebruiksstatistieken, Snap- en Ubuntu Pro-promotiepakketten, evenals terminaladvertenties—en AnduinOS bevat geen ingebouwde first-party OS-telemetrie, advertentie-ID&apos;s of achtergrondactivatiedemons. Gratis AnduinOS 2 vereist geen account en geen activatie. Als u vrijwillig de optionele AnduinOS 2 Pro kiest, is activatie een door de gebruiker geïnitieerde, eenmalige online stap via licenses.anduinos.com die alleen de apparaatidentificatoren en de eenweg hardware-vingerafdrukhash overdraagt die in ons Privacybeleid zijn gedocumenteerd, om een lokaal ondertekende offline licentie uit te geven.</value>
   </data>
   <data name="Automated QEMU tests verify light and dark theme switching across GNOME Shell, GTK, Qt 6, and Firefox before every release." xml:space="preserve">
-    <value>Automatische QEMU-tests verifiëren het wisselen van lichte en donkere thema's over GNOME Shell, GTK, Qt 6 en Firefox vóór elke release.</value>
+    <value>Automatische QEMU-tests verifiëren het wisselen van lichte en donkere thema&apos;s over GNOME Shell, GTK, Qt 6 en Firefox vóór elke release.</value>
   </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, drive the GTK4 installer through AT-SPI accessibility controls and QMP, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
-    <value>Geautomatiseerde acceptatietests starten echte release-ISO's in QEMU-virtuele machines, bedienen de GTK4-installer via AT-SPI-toegankelijkheidsbesturingselementen en QMP, herstarten naar de geïnstalleerde desktop en verifiëren kernwerkstromen — waarbij screenshots en logboeken openbaar worden gepubliceerd.</value>
+    <value>Geautomatiseerde acceptatietests starten echte release-ISO&apos;s in QEMU-virtuele machines, bedienen de GTK4-installer via AT-SPI-toegankelijkheidsbesturingselementen en QMP, herstarten naar de geïnstalleerde desktop en verifiëren kernwerkstromen — waarbij screenshots en logboeken openbaar worden gepubliceerd.</value>
   </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
-    <value>Gestuurde acceptatietests starten echte release-ISO's in QEMU-virtuele machines, navigeren door het GTK4-installatieprogramma met geautomatiseerde klikken en toetsenbordinput, herstarten naar het geïnstalleerde bureaublad en verifiëren kernprocessen — met openbare publicatie van screenshots en logs.</value>
+    <value>Gestuurde acceptatietests starten echte release-ISO&apos;s in QEMU-virtuele machines, navigeren door het GTK4-installatieprogramma met geautomatiseerde klikken en toetsenbordinput, herstarten naar het geïnstalleerde bureaublad en verifiëren kernprocessen — met openbare publicatie van screenshots en logs.</value>
   </data>
   <data name="Automatic Wi-Fi Regulatory Domain" xml:space="preserve">
     <value>Automatisch Wi-Fi-regulatieterrein</value>
@@ -213,10 +214,10 @@
     <value>Batterijveilig</value>
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>Voordat APT systeempackages installeert of opwaardert—en volgens uw gekozen schema—maakt AnduinOS een directe, lage-overhead Btrfs copy-on-write-snapshot. Uw besturingssysteem staat in @root, terwijl persoonlijke bestanden in @home staan, zodat desktop-rollback (die eerst een veiligheidssnapshot maakt) het besturingssysteem herstelt bij herstart zonder documenten, foto's of bureaubladbestanden aan te raken.</value>
+    <value>Voordat APT systeempackages installeert of opwaardert—en volgens uw gekozen schema—maakt AnduinOS een directe, lage-overhead Btrfs copy-on-write-snapshot. Uw besturingssysteem staat in @root, terwijl persoonlijke bestanden in @home staan, zodat desktop-rollback (die eerst een veiligheidssnapshot maakt) het besturingssysteem herstelt bij herstart zonder documenten, foto&apos;s of bureaubladbestanden aan te raken.</value>
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>Voordat APT systeempakketten installeert of opwaardert — en volgens uw gekozen schema — maakt AnduinOS een directe, lage-overhead Btrfs-snapshot. Uw besturingssysteem staat in @root en persoonlijke bestanden in @home, zodat een bureaublad-rollback (die eerst een veiligheidssnapshot maakt) het besturingssysteem herstelt bij herstart zonder documenten, foto's of bureaubladbestanden aan te raken.</value>
+    <value>Voordat APT systeempakketten installeert of opwaardert — en volgens uw gekozen schema — maakt AnduinOS een directe, lage-overhead Btrfs-snapshot. Uw besturingssysteem staat in @root en persoonlijke bestanden in @home, zodat een bureaublad-rollback (die eerst een veiligheidssnapshot maakt) het besturingssysteem herstelt bij herstart zonder documenten, foto&apos;s of bureaubladbestanden aan te raken.</value>
   </data>
   <data name="BitLocker-Safe Windows Dual-Boot" xml:space="preserve">
     <value>BitLocker-veilige Windows dual-boot</value>
@@ -260,7 +261,7 @@
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
     <value>Btrfs-snapshots en de fabrieksreset van het nieuwe OS vereisen de standaard Btrfs-installatie (bij ext4-, XFS- of F2FS-wortels toont de herstelomgeving alleen de alleen-lezen Systeem-informatie en Herstart, zonder terugrol van snapshots). Snapshots bevinden zich nog steeds op hetzelfde station—houd altijd onafhankelijke back-ups buiten het apparaat voor onvervangbare bestanden.</value>
   </data>
-  <data name="Btrfs snapshots, online integrity scrub, and Pro's independent Recovery Environment." xml:space="preserve">
+  <data name="Btrfs snapshots, online integrity scrub, and Pro&apos;s independent Recovery Environment." xml:space="preserve">
     <value>Btrfs-snapshots, online-integriteitsscrub en de onafhankelijke Recovery Environment van Pro.</value>
   </data>
   <data name="Built-in 40 GiB free-space floor (configurable) pauses new scheduled snapshots when disk space gets tight—while keeping retention cleanup active and never blocking manual, pre-package, or pinned New OS snapshots." xml:space="preserve">
@@ -290,7 +291,7 @@
   <data name="Clean boot separation: reuses the EFI System Partition without overwriting Windows Boot Manager or WinRE, keeping AnduinOS as your default while letting you reboot straight into Windows without tripping Secure Boot or TPM measurements." xml:space="preserve">
     <value>Schone opstartscheiding: hergebruikt de EFI-systeempartitie zonder Windows Boot Manager of WinRE te overschrijven, houdt AnduinOS standaard en herstart direct naar Windows zonder Secure Boot of TPM te verstoren.</value>
   </data>
-  <data name="Clear about what AnduinOS is—and isn't—built for." xml:space="preserve">
+  <data name="Clear about what AnduinOS is—and isn&apos;t—built for." xml:space="preserve">
     <value>Duidelijk over waar AnduinOS voor is ontworpen — en waar niet.</value>
   </data>
   <data name="Click any row for specs, boundaries &amp; source" xml:space="preserve">
@@ -299,17 +300,17 @@
   <data name="Close details" xml:space="preserve">
     <value>Details sluiten</value>
   </data>
-  <data name="Combining Ubuntu 26.04 hardware drivers and GNOME 50's Wayland frame-timing improvements, AnduinOS includes a native GTK4 Driver Center to inspect and manage proprietary NVIDIA and kernel drivers alongside Secure Boot status, MOK key enrollment, and DKMS module signature checks—no hunting through terminal flags required." xml:space="preserve">
-    <value>Met de combinatie van Ubuntu 26.04-hardwarestuurprogramma's en de Wayland frame-timingverbeteringen van GNOME 50, bevat AnduinOS een native GTK4 Driver Center om propriëtaire NVIDIA- en kernelstuurprogramma's te inspecteren en te beheren, naast de Secure Boot-status, MOK-sleutelregistratie en DKMS-moduletekeningscontroles—geen zoeken door terminalvlaggen meer nodig.</value>
+  <data name="Combining Ubuntu 26.04 hardware drivers and GNOME 50&apos;s Wayland frame-timing improvements, AnduinOS includes a native GTK4 Driver Center to inspect and manage proprietary NVIDIA and kernel drivers alongside Secure Boot status, MOK key enrollment, and DKMS module signature checks—no hunting through terminal flags required." xml:space="preserve">
+    <value>Met de combinatie van Ubuntu 26.04-hardwarestuurprogramma&apos;s en de Wayland frame-timingverbeteringen van GNOME 50, bevat AnduinOS een native GTK4 Driver Center om propriëtaire NVIDIA- en kernelstuurprogramma&apos;s te inspecteren en te beheren, naast de Secure Boot-status, MOK-sleutelregistratie en DKMS-moduletekeningscontroles—geen zoeken door terminalvlaggen meer nodig.</value>
   </data>
   <data name="Compact ~2.4 GB ISO with instant Live USB try-before-you-install support." xml:space="preserve">
     <value>Compact ISO van ± 2,4 GB met onmiddellijke Live USB-ondersteuning om te proberen vóór installatie.</value>
   </data>
   <data name="Companion non-daemon defaults in anduinos-system-tweaks match block I/O schedulers to each medium via /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (none on NVMe, mq-deadline on SATA SSD/eMMC/SD, bfq on rotational HDDs), deprioritize apt-daily, apt-daily-upgrade, dpkg-db-backup, and man-db (CPUWeight=20, IOWeight=20), auto-load mainline ntsync (/dev/ntsync) via /usr/lib/modules-load.d/anduinos-ntsync.conf on Linux 6.14+ for Wine/Proton and Windows EXE Runner, and cap persistent systemd-journald logs at SystemMaxUse=1000M in /usr/lib/systemd/journald.conf.d/20-anduinos.conf." xml:space="preserve">
-    <value>De bijbehorende niet-daemonstandaardwaarden in anduinos-system-tweaks koppelen de blokkeer-I/O-schedulers aan elk medium via /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (geen op NVMe, mq-deadline op SATA SSD/eMMC/SD, bfq op draaiende HDD's), verlagen de prioriteit van apt-daily, apt-daily-upgrade, dpkg-db-backup en man-db (CPUWeight=20, IOWeight=20), laden automatisch de mainline ntsync (/dev/ntsync) via /usr/lib/modules-load.d/anduinos-ntsync.conf op Linux 6.14+ voor Wine/Proton en Windows EXE Runner, en beperken de persistente systemd-journald-logboeken tot SystemMaxUse=1000M in /usr/lib/systemd/journald.conf.d/20-anduinos.conf.</value>
+    <value>De bijbehorende niet-daemonstandaardwaarden in anduinos-system-tweaks koppelen de blokkeer-I/O-schedulers aan elk medium via /usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules (geen op NVMe, mq-deadline op SATA SSD/eMMC/SD, bfq op draaiende HDD&apos;s), verlagen de prioriteit van apt-daily, apt-daily-upgrade, dpkg-db-backup en man-db (CPUWeight=20, IOWeight=20), laden automatisch de mainline ntsync (/dev/ntsync) via /usr/lib/modules-load.d/anduinos-ntsync.conf op Linux 6.14+ voor Wine/Proton en Windows EXE Runner, en beperken de persistente systemd-journald-logboeken tot SystemMaxUse=1000M in /usr/lib/systemd/journald.conf.d/20-anduinos.conf.</value>
   </data>
   <data name="Consistent GTK4 + libadwaita design shared across Control Panel, Appearance, Driver Center, Secure Boot Toolkit, Swap Control, and Snapshot Manager." xml:space="preserve">
-    <value>Consistent GTK4 + libadwaita-design, gedeeld over het Configuratiescherm, Weergave, Stuurprogramma's Centrum, Secure Boot-gereedschapskist, Swap-besturing en Snapshotbeheer.</value>
+    <value>Consistent GTK4 + libadwaita-design, gedeeld over het Configuratiescherm, Weergave, Stuurprogramma&apos;s Centrum, Secure Boot-gereedschapskist, Swap-besturing en Snapshotbeheer.</value>
   </data>
   <data name="Control Panel &amp; Voice Typing" xml:space="preserve">
     <value>Configuratiepaneel &amp; Systeeminvoer</value>
@@ -318,7 +319,7 @@
     <value>Documentatie van Gaming in het Configuratiescherm</value>
   </data>
   <data name="Control Panel → Wireless Region surfaces active iw reg get status, time-zone mapping, searchable country override through a restricted Polkit helper (/usr/libexec/anduinos-control-panel/wireless-region-helper), and automatic detection of firmware self-managed radios." xml:space="preserve">
-    <value>Systeembeheer → Draadloos gebied toont actieve iw reg get-status, tijdzone-mapping, doorzoekbare landsoverschrijving via een beperkte Polkit-helper (/usr/libexec/anduinos-control-panel/wireless-region-helper) en automatische detectie van firmwarebeheerde radio's.</value>
+    <value>Systeembeheer → Draadloos gebied toont actieve iw reg get-status, tijdzone-mapping, doorzoekbare landsoverschrijving via een beperkte Polkit-helper (/usr/libexec/anduinos-control-panel/wireless-region-helper) en automatische detectie van firmwarebeheerde radio&apos;s.</value>
   </data>
   <data name="Cycle + 30-day initial grace" xml:space="preserve">
     <value>Cyclus + 30 dagen aanloopperiode</value>
@@ -362,7 +363,7 @@
   <data name="Details open on the right →" xml:space="preserve">
     <value>Details openen rechts →</value>
   </data>
-  <data name="Dictate into any app without sending audio to the cloud: Control Panel includes built-in offline Voice Typing with a floating Wayland microphone bar that never steals window focus. Want a local AI assistant too? Install the optional Why AI package to run Google DeepMind's Gemma 4 E2B model completely offline via llama.cpp." xml:space="preserve">
+  <data name="Dictate into any app without sending audio to the cloud: Control Panel includes built-in offline Voice Typing with a floating Wayland microphone bar that never steals window focus. Want a local AI assistant too? Install the optional Why AI package to run Google DeepMind&apos;s Gemma 4 E2B model completely offline via llama.cpp." xml:space="preserve">
     <value>Dicteer in elke app zonder audio naar de cloud te sturen: het Control Panel bevat ingebouwde offline Voice Typing met een zwevende Wayland-microfoonbalk die nooit de vensterfocus overneemt. Wilt u ook een lokale AI-assistent? Installeer het optionele Why AI-pakket om het Gemma 4 E2B-model van Google DeepMind volledig offline uit te voeren via llama.cpp.</value>
   </data>
   <data name="Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side." xml:space="preserve">
@@ -407,7 +408,7 @@
   <data name="Engineering Transparency" xml:space="preserve">
     <value>Technische transparantie</value>
   </data>
-  <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu's officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
+  <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is signed and verified by APT. On new 2.0.5+ Resolute installations (while the Live USB boots via Ubuntu&apos;s officially signed bootloaders), Secure Boot chains upstream Microsoft-signed Ubuntu shim → locally MOK-signed AnduinOS GRUB (sbsign, after guided one-time MOK enrollment) → officially signed Ubuntu kernels (with local DKMS modules signed via the same MOK), backed by our GTK4 Secure Boot Toolkit on AMD64 and ARM64. For optional AnduinOS 2 Pro (in development, not yet available for purchase), GRUB is also designed to verify the Recovery Environment with OpenPGP (SHA256SUMS.sig) before booting it." xml:space="preserve">
     <value>Elke ISO publiceert SHA-256-controlesommen en elk AnduinOS-pakket is ondertekend en geverifieerd door APT. Bij nieuwe 2.0.5+ Resolute-installaties (terwijl de Live USB opstart via de officieel ondertekende bootloaders van Ubuntu) koppelt Secure Boot de upstream Microsoft-ondertekende Ubuntu-shim → de lokaal MOK-ondertekende AnduinOS-GRUB (sbsign, na begeleid eenmalige MOK-registratie) → de officieel ondertekende Ubuntu-kernels (met lokale DKMS-modules ondertekend via dezelfde MOK), ondersteund door onze GTK4 Secure Boot Toolkit op AMD64 en ARM64. Voor de optionele AnduinOS 2 Pro (in ontwikkeling, nog niet verkrijgbaar) is GRUB ook ontworpen om de Recovery Environment te verifiëren met OpenPGP (SHA256SUMS.sig) voordat deze wordt opgestart.</value>
   </data>
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules." xml:space="preserve">
@@ -435,13 +436,13 @@
     <value>Firewallgids</value>
   </data>
   <data name="First-class AMD64 &amp; ARM64 UEFI ISOs (~2.4 GB), signed boot chain &amp; automated tests." xml:space="preserve">
-    <value>Eerste-klasse AMD64- en ARM64-UEFI-ISO's (~2,4 GB), gesigneerd opstartpad en geautomatiseerde tests.</value>
+    <value>Eerste-klasse AMD64- en ARM64-UEFI-ISO&apos;s (~2,4 GB), gesigneerd opstartpad en geautomatiseerde tests.</value>
   </data>
   <data name="First-class AMD64 and ARM64 desktop builds" xml:space="preserve">
     <value>Eerste-klasse AMD64- en ARM64-desktopbuilds</value>
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
-    <value>Eerste-klasse UEFI ISO's voor beide architecturen.</value>
+    <value>Eerste-klasse UEFI ISO&apos;s voor beide architecturen.</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>Vier declaratieve bureaubladindelingen met taakbalkgrootte, multi-monitor taakbalkschakelaar en bureaubladpictogrambesturing — allemaal gelokaliseerd in 29 talen.</value>
@@ -452,8 +453,8 @@
   <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box." xml:space="preserve">
     <value>De gratis versie van AnduinOS 2 bevat volledige Secure Boot-ondersteuning en beveiligingsupdates standaard.</value>
   </data>
-  <data name="Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS's standard maintenance window and AnduinOS 2.0 LTS's target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11." xml:space="preserve">
-    <value>Gratis AnduinOS-software wordt "zoals zij is" geleverd onder de toepasselijke open-source licenties; april 2031 weerspiegelt het standaardonderhoudsvenster van Ubuntu 26.04 LTS en de doellevenscyclus van AnduinOS 2.0 LTS, en is geen onvoorwaardelijke ondersteuningsgarantie. Officiële klantondersteuning wordt apart aangeboden onder Sectie 11 van de Algemene Voorwaarden.</value>
+  <data name="Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS&apos;s standard maintenance window and AnduinOS 2.0 LTS&apos;s target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11." xml:space="preserve">
+    <value>Gratis AnduinOS-software wordt &quot;zoals zij is&quot; geleverd onder de toepasselijke open-source licenties; april 2031 weerspiegelt het standaardonderhoudsvenster van Ubuntu 26.04 LTS en de doellevenscyclus van AnduinOS 2.0 LTS, en is geen onvoorwaardelijke ondersteuningsgarantie. Officiële klantondersteuning wordt apart aangeboden onder Sectie 11 van de Algemene Voorwaarden.</value>
   </data>
   <data name="Full Dracut migration—including the Live USB" xml:space="preserve">
     <value>Volledige Dracut-migratie – inclusief de Live-USB</value>
@@ -471,7 +472,7 @@
     <value>GRUB-weergavemodi</value>
   </data>
   <data name="GTK4 Driver Center for NVIDIA &amp; hardware drivers with Secure Boot &amp; DKMS checks." xml:space="preserve">
-    <value>GTK4 Driver Center voor NVIDIA &amp; hardwarestuurprogramma's met Secure Boot- en DKMS-controles.</value>
+    <value>GTK4 Driver Center voor NVIDIA &amp; hardwarestuurprogramma&apos;s met Secure Boot- en DKMS-controles.</value>
   </data>
   <data name="GTK4 Driver Center for NVIDIA, Intel, audio, printing, fwupd firmware &amp; Secure Boot checks." xml:space="preserve">
     <value>GTK4-stuurprogrammacentrum voor NVIDIA, Intel, audio, printen, fwupd-firmware- en Secure Boot-controles.</value>
@@ -539,7 +540,7 @@
   <data name="Important engineering boundaries" xml:space="preserve">
     <value>Belangrijke engineeringgrenzen</value>
   </data>
-  <data name="In Ubuntu 26.04, installed systems default to Dracut while the upstream Live installation image uses initramfs-tools and Casper. AnduinOS uses Dracut across both environments: Dracut's dmsquash-live plus our custom anduinos-live-layers module handles Live boot, temporary or persistent writable USB layers, and USB layout repair, while anduinos-dracut-migration blocks incompatible initramfs-tools, casper, and finalrd packages." xml:space="preserve">
+  <data name="In Ubuntu 26.04, installed systems default to Dracut while the upstream Live installation image uses initramfs-tools and Casper. AnduinOS uses Dracut across both environments: Dracut&apos;s dmsquash-live plus our custom anduinos-live-layers module handles Live boot, temporary or persistent writable USB layers, and USB layout repair, while anduinos-dracut-migration blocks incompatible initramfs-tools, casper, and finalrd packages." xml:space="preserve">
     <value>In Ubuntu 26.04 gebruiken geïnstalleerde systemen standaard Dracut, terwijl de upstream Live-installatieimage initramfs-tools en Casper gebruikt. AnduinOS gebruikt Dracut in beide omgevingen: de dmsquash-live-module van Dracut in combinatie met onze aangepaste anduinos-live-layers-module verzorgt het Live-opstarten, tijdelijke of permanente schrijfbare USB-lagen en het herstellen van de USB-indeling, terwijl anduinos-dracut-migration incompatibele initramfs-tools-, casper- en finalrd-pakketten blokkeert.</value>
   </data>
   <data name="Inspect" xml:space="preserve">
@@ -557,7 +558,7 @@
   <data name="Installer, Storage &amp; Recovery" xml:space="preserve">
     <value>Installer, opslag en herstel</value>
   </data>
-  <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla's IP &amp; Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla's own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
+  <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla&apos;s IP &amp; Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla&apos;s own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
     <value>In plaats van een ongeautoriseerde repack te leveren of een Snap-wrapper op te dringen, distribueert AnduinOS ongewijzigde upstream Mozilla Firefox .deb-binaire bestanden (firefox-anduinos) onder schriftelijke toestemming van het IP- en merkrechtenteam van Mozilla, die gratis distributie en geplande Pro offline-updatepakketten dekt (terwijl gratis online updates voor alle gebruikers worden behouden). Deze toestemming impliceert geen officiële Mozilla-review, certificering of goedkeuring; Firefox behoudt de eigen privacyinstellingen van Mozilla, en enterprise-auditors kunnen verificatie van de toestemming aanvragen via leadership@aiursoft.com.</value>
   </data>
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4 roots." xml:space="preserve">
@@ -567,7 +568,7 @@
     <value>Geïntegreerde Btrfs-snapshots, bestandsverloop en fabrieksreset van het nieuwe OS vereisen de standaard Btrfs-indeling en zijn niet beschikbaar op ext4-, XFS- of F2FS-wortels.</value>
   </data>
   <data name="Intel LAR and other firmware self-managed Wi-Fi adapters (reported as phy#N (self-managed) by iw reg get) enforce country rules directly in firmware from nearby AP beacons and may ignore host-level iw reg set changes. Always ensure your configured regulatory domain complies with local radio regulations." xml:space="preserve">
-    <value>Intel LAR en andere Wi-Fi-adapteren die door firmware zelf worden beheerd (gemeld als phy#N (zelfbeheerd) door iw reg get) handhaven landregels rechtstreeks in de firmware op basis van beacon's van naburige AP's en kunnen wijzigingen op host-niveau via iw reg set negeren. Zorg er altijd voor dat uw geconfigureerde reguleringsgebied voldoet aan de lokale radioregels.</value>
+    <value>Intel LAR en andere Wi-Fi-adapteren die door firmware zelf worden beheerd (gemeld als phy#N (zelfbeheerd) door iw reg get) handhaven landregels rechtstreeks in de firmware op basis van beacon&apos;s van naburige AP&apos;s en kunnen wijzigingen op host-niveau via iw reg set negeren. Zorg er altijd voor dat uw geconfigureerde reguleringsgebied voldoet aan de lokale radioregels.</value>
   </data>
   <data name="Interactive kernel preemption &amp; layered sysctl.d defaults" xml:space="preserve">
     <value>Interactieve kernel-preëmptie &amp; gelaagde sysctl.d-standaarden</value>
@@ -584,7 +585,7 @@
   <data name="Legal &amp; trademark notices" xml:space="preserve">
     <value>Juridische en handelsmerkenvermeldingen</value>
   </data>
-  <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other's light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
+  <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other&apos;s light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
     <value>Linux-desktopomgevingen lopen vaak tegen elkaar in wanneer GTK-apps, Qt-apps, iconen en browsers de lichte of donkere stijl en accentkleur van elkaar negeren. Met AnduinOS Appearance kunt u wisselen tussen vier desktoplayouts (Classic, Separated, Centered en GNOME), lichte of donkere modus en negen accentkleuren — waardoor de desktopshell, GTK, Qt, iconen, achtergronden en Firefox automatisch visueel consistent blijven, terwijl elke first-party-app netjes wordt gebouwd op de oorspronkelijke GTK4- en Libadwaita-fundamenten.</value>
   </data>
   <data name="Live USB" xml:space="preserve">
@@ -603,10 +604,10 @@
     <value>Machine-lokale MOK-handtekening: het ondertekenen van native GRUB- en DKMS-modules met een lokale MOK is een gedocumenteerde afweging in vergelijking met een offline distro-handtekeningssleutel.</value>
   </data>
   <data name="Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel &amp; AMD PCs) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines)—each around 2.4 GB, covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures." xml:space="preserve">
-    <value>Veel desktop-Linuxdistributies leveren alleen x86_64 uit. AnduinOS bouwt native desktop-installatiebeelden voor zowel AMD64 (64-bits Intel- en AMD-pc's) als ARM64 (ARM64-pc's, werkstations en virtuele machines met UEFI-ondersteuning) — elk ongeveer 2,4 GB groot, inclusief het GTK4-installatieprogramma, ondertekende UEFI-opstartbestanden, APKG-pakketdefinities en geautomatiseerde QEMU-tests op beide architecturen.</value>
+    <value>Veel desktop-Linuxdistributies leveren alleen x86_64 uit. AnduinOS bouwt native desktop-installatiebeelden voor zowel AMD64 (64-bits Intel- en AMD-pc&apos;s) als ARM64 (ARM64-pc&apos;s, werkstations en virtuele machines met UEFI-ondersteuning) — elk ongeveer 2,4 GB groot, inclusief het GTK4-installatieprogramma, ondertekende UEFI-opstartbestanden, APKG-pakketdefinities en geautomatiseerde QEMU-tests op beide architecturen.</value>
   </data>
   <data name="Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel &amp; AMD PCs, ~2.40 GB) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines, ~2.42 GB)—covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures." xml:space="preserve">
-    <value>Veel desktop-Linux-distributies worden uitsluitend geleverd voor x86_64. AnduinOS bouwt native desktop-installatiebeelden voor zowel AMD64 (64-bits Intel- en AMD-pc's, ~2,40 GB) als ARM64 (ARM64-pc's met UEFI-ondersteuning, werkstations en virtuele machines, ~2,42 GB) — inclusief de GTK4-installer, ondertekende UEFI-opstartbestanden, APKG-pakketdefinities en geautomatiseerde QEMU-tests op beide architecturen.</value>
+    <value>Veel desktop-Linux-distributies worden uitsluitend geleverd voor x86_64. AnduinOS bouwt native desktop-installatiebeelden voor zowel AMD64 (64-bits Intel- en AMD-pc&apos;s, ~2,40 GB) als ARM64 (ARM64-pc&apos;s met UEFI-ondersteuning, werkstations en virtuele machines, ~2,42 GB) — inclusief de GTK4-installer, ondertekende UEFI-opstartbestanden, APKG-pakketdefinities en geautomatiseerde QEMU-tests op beide architecturen.</value>
   </data>
   <data name="Maps time zone to ISO country code for 5/6 GHz channels, with Control Panel UI &amp; clean APT removal." xml:space="preserve">
     <value>Kaart tijdzone af op ISO-landcode voor 5/6 GHz-kanalen, met Configuratiescherm-UI en schone APT-verwijdering.</value>
@@ -615,13 +616,13 @@
     <value>Geheugencompressie vervangt fysiek RAM niet, en voldoende Swap-ruimte alleen zorgt niet voor hibernatie zonder compatibele hardware en firmware-resume-ondersteuning.</value>
   </data>
   <data name="Memory, Drivers &amp; AI" xml:space="preserve">
-    <value>Geheugen, stuurprogramma's &amp; AI</value>
+    <value>Geheugen, stuurprogramma&apos;s &amp; AI</value>
   </data>
   <data name="Memory, Drivers &amp; Edge AI" xml:space="preserve">
     <value>Geheugen, drivers &amp; Edge AI</value>
   </data>
   <data name="Memory, Drivers &amp; Local AI" xml:space="preserve">
-    <value>Geheugen, stuurprogramma's &amp; lokale AI</value>
+    <value>Geheugen, stuurprogramma&apos;s &amp; lokale AI</value>
   </data>
   <data name="Modern Btrfs by default, or classic ext4." xml:space="preserve">
     <value>Standaard moderne Btrfs, of klassieke ext4.</value>
@@ -639,7 +640,7 @@
     <value>Native GTK4 + libadwaita-installatieprogramma met duidelijke hardwarecontroles en expliciete bevestiging.</value>
   </data>
   <data name="Native UEFI ISOs (~2.4 GB)" xml:space="preserve">
-    <value>Native UEFI ISO's (~2,4 GB)</value>
+    <value>Native UEFI ISO&apos;s (~2,4 GB)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>Ingebouwde grafische firewall: schakel netwerkbeveiliging in en beheer regels op een overzichtelijke manier zonder firewall-syntaxis te hoeven onthouden.</value>
@@ -693,22 +694,22 @@
     <value>Één native app voor NVIDIA, Intel, dual-GPU-opstart, audio, printen, firmware &amp; Secure Boot-status.</value>
   </data>
   <data name="One native hub for GPUs, audio, firmware &amp; health." xml:space="preserve">
-    <value>Eén native hub voor GPU's, audio, firmware &amp; gezondheid.</value>
+    <value>Eén native hub voor GPU&apos;s, audio, firmware &amp; gezondheid.</value>
   </data>
   <data name="One unified Dracut boot pipeline for both the installed system and the Live USB." xml:space="preserve">
     <value>Eén geïntegreerde Dracut-opstartpipeline voor zowel het geïnstalleerde systeem als de Live-USB.</value>
   </data>
-  <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system's verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
+  <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system&apos;s verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
     <value>Eén-klik Secure Boot-vertrouwensherstel na een moederbordwissel of BIOS-reset — herregistratie van het geverifieerde opstartcertificaat van uw systeem en het herstellen van de opstartitem zonder te schrijven naar de geïnstalleerde schijf.</value>
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
-    <value>Aanrader voor één-klik installatie, bijwerking en reparatie van ontbrekende kernelmodules voor NVIDIA-stuurprogramma's, samen met geselecteerde Intel video-/compute-versnellingspakketten en veilige GRUB-override-reset.</value>
+    <value>Aanrader voor één-klik installatie, bijwerking en reparatie van ontbrekende kernelmodules voor NVIDIA-stuurprogramma&apos;s, samen met geselecteerde Intel video-/compute-versnellingspakketten en veilige GRUB-override-reset.</value>
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages, on-demand dual-GPU discrete launch via switcheroo-control (hidden automatically on single-GPU machines), and safe GRUB override reset." xml:space="preserve">
-    <value>Aanrader met één klik voor het installeren, bijwerken en repareren van ontbrekende kernelmodules voor NVIDIA-stuurprogramma's, gecombineerd met geseleceerde Intel video-/computeververselingspakketten, op aanvraag activering van discrete dual-GPU via switcheroo-control (automatisch verborgen op machines met één GPU) en veilige reset van GRUB-overrides.</value>
+    <value>Aanrader met één klik voor het installeren, bijwerken en repareren van ontbrekende kernelmodules voor NVIDIA-stuurprogramma&apos;s, gecombineerd met geseleceerde Intel video-/computeververselingspakketten, op aanvraag activering van discrete dual-GPU via switcheroo-control (automatisch verborgen op machines met één GPU) en veilige reset van GRUB-overrides.</value>
   </data>
   <data name="One-click recommended NVIDIA driver setup, repair, and offline switch to open-source drivers, curated Intel media acceleration, non-GPU hardware support (Intel IPU6/IPU7 webcams, Wi-Fi/Ethernet, VM guests, and OEM packages), and automatic right-click discrete-GPU launch on dual-GPU laptops." xml:space="preserve">
-    <value>Installatie, herstel en offline overschakeling naar opensourcestuurprogramma's voor aanbevolen NVIDIA-stuurprogramma's met één klik, geselecteerde Intel-mediaversnelling, ondersteuning voor niet-GPU-hardware (Intel IPU6/IPU7-webcams, wifi/ethernet, VM-gasten en OEM-pakketten) en automatisch starten via de rechtermuisknop op de losse GPU bij laptops met twee GPU's.</value>
+    <value>Installatie, herstel en offline overschakeling naar opensourcestuurprogramma&apos;s voor aanbevolen NVIDIA-stuurprogramma&apos;s met één klik, geselecteerde Intel-mediaversnelling, ondersteuning voor niet-GPU-hardware (Intel IPU6/IPU7-webcams, wifi/ethernet, VM-gasten en OEM-pakketten) en automatisch starten via de rechtermuisknop op de losse GPU bij laptops met twee GPU&apos;s.</value>
   </data>
   <data name="One-command local LLM (anduinos-why-ai), native KVM + Docker, and real SSH/CLI Linux." xml:space="preserve">
     <value>LLM lokaal via één commando (anduinos-why-ai), native KVM + Docker en echt SSH/CLI Linux.</value>
@@ -731,7 +732,7 @@
   <data name="Optional AnduinOS 2 Pro (currently in development and not yet available for purchase) is designed to add guided LUKS2 full-disk encryption covering system files, personal files, and disk swap while keeping Secure Boot enabled." xml:space="preserve">
     <value>Optionele AnduinOS 2 Pro (momenteel in ontwikkeling en nog niet verkrijgbaar) is ontworpen om begeleid LUKS2 volledige schijfcodering toe te voegen die bestandsystemen, persoonlijke bestanden en schijfopletting dekt, terwijl Secure Boot ingeschakeld blijft.</value>
   </data>
-  <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won't start." xml:space="preserve">
+  <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>Optioneel AnduinOS 2 Pro voegt een ondertekende, onafhankelijke opstartomgeving voor herstel toe wanneer de desktop niet start.</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security." xml:space="preserve">
@@ -741,7 +742,7 @@
     <value>Optionele Why AI-assistent: niet standaard geïnstalleerd, zodat de basis-ISO slank blijft (~2,4 GB) totdat u ervoor kiest deze te installeren.</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
-    <value>Onze eerste-partijcode is gelicenseerd onder GPLv3, tenzij anders vermeld, terwijl derdencomponenten hun respectievelijke upstream-licenties behouden. OSS.md publiceert derden-SPDX-licentievermeldingen naast volledige volledige pakketmanifesten van productie-ISO's voor ISO, gekoppeld aan onze AnduinOS-Packages release tags en .aosproj source pins. Juridische, beveiligings- en conformiteitsteams kunnen AIURSOFT LIMITED bereiken op leadership@aiursoft.com.</value>
+    <value>Onze eerste-partijcode is gelicenseerd onder GPLv3, tenzij anders vermeld, terwijl derdencomponenten hun respectievelijke upstream-licenties behouden. OSS.md publiceert derden-SPDX-licentievermeldingen naast volledige volledige pakketmanifesten van productie-ISO&apos;s voor ISO, gekoppeld aan onze AnduinOS-Packages release tags en .aosproj source pins. Juridische, beveiligings- en conformiteitsteams kunnen AIURSOFT LIMITED bereiken op leadership@aiursoft.com.</value>
   </data>
   <data name="Packages &amp; Build" xml:space="preserve">
     <value>Pakketten &amp; Bouw</value>
@@ -810,7 +811,7 @@
     <value>Puur lokaal mapping: leidt de landcode offline af uit /usr/share/zoneinfo/zone1970.tab zonder geolocatie-opvragingen of netwerkoproepen, met een veilige terugval naar 00 (World) voor UTC of ambiguë zones.</value>
   </data>
   <data name="Quiet background maintenance &amp; SSD protection: automatic package updates and manual-page indexing step aside when you are active, and system logs are capped at 1 GB so they never bloat your drive or snapshots." xml:space="preserve">
-    <value>Stil achtergrondonderhoud &amp; SSD-bescherming: automatische pakketupdates en indexering van handleidingpagina's staan stil terwijl u actief bent, en systeemlogbestanden zijn beperkt tot 1 GB, zodat ze uw schijf of snapshots nooit opblazen.</value>
+    <value>Stil achtergrondonderhoud &amp; SSD-bescherming: automatische pakketupdates en indexering van handleidingpagina&apos;s staan stil terwijl u actief bent, en systeemlogbestanden zijn beperkt tot 1 GB, zodat ze uw schijf of snapshots nooit opblazen.</value>
   </data>
   <data name="Read-only disk inspection until final confirmation, backed by 900+ automated tests." xml:space="preserve">
     <value>Alleen-lezen schijfinspectie tot bevestiging, ondersteund door 900+ geautomatiseerde tests.</value>
@@ -824,20 +825,20 @@
   <data name="Read-only scan before writing a single byte." xml:space="preserve">
     <value>Alleen-lezen scan voordat er een enkele byte wordt geschreven.</value>
   </data>
-  <data name="Read-only single-file rescue: right-click any file or folder in Files ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier versions with no reboot." xml:space="preserve">
-    <value>Alleen-lezen redding van individuele bestanden: klik met de rechtermuisknop op elk bestand of map in Bestanden ('Bestandsgeschiedenis weergeven…') of open Beheerder schijfsnapshots om eerdere versies te inspecteren en te herstellen zonder opnieuw op te starten.</value>
+  <data name="Read-only single-file rescue: right-click any file or folder in Files (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier versions with no reboot." xml:space="preserve">
+    <value>Alleen-lezen redding van individuele bestanden: klik met de rechtermuisknop op elk bestand of map in Bestanden (&apos;Bestandsgeschiedenis weergeven…&apos;) of open Beheerder schijfsnapshots om eerdere versies te inspecteren en te herstellen zonder opnieuw op te starten.</value>
   </data>
-  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
-    <value>Alleen-lezen redding van één bestand: klik met de rechtermuisknop op elk bestand of map in Nautilus ('Bekijk bestandsgeschiedenis…') of open Schijfsnelafbeeldingsbeheerder om eerdere @home-versies te inspecteren en te herstellen zonder herstart.</value>
+  <data name="Read-only single-file rescue: right-click any file or folder in Nautilus (&apos;View File History…&apos;) or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
+    <value>Alleen-lezen redding van één bestand: klik met de rechtermuisknop op elk bestand of map in Nautilus (&apos;Bekijk bestandsgeschiedenis…&apos;) of open Schijfsnelafbeeldingsbeheerder om eerdere @home-versies te inspecteren en te herstellen zonder herstart.</value>
   </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via AT-SPI/QMP, with public reports." xml:space="preserve">
-    <value>Echte AMD64- en ARM64-ISO's opgestart in QEMU, geïnstalleerd via AT-SPI/QMP, met openbare rapporten.</value>
+    <value>Echte AMD64- en ARM64-ISO&apos;s opgestart in QEMU, geïnstalleerd via AT-SPI/QMP, met openbare rapporten.</value>
   </data>
   <data name="Real AMD64 &amp; ARM64 ISOs booted in QEMU, installed via real UI clicks, with public reports." xml:space="preserve">
-    <value>Echte AMD64- en ARM64-ISO's opgestart in QEMU, geïnstalleerd via echte UI-kliks, met openbare rapporten.</value>
+    <value>Echte AMD64- en ARM64-ISO&apos;s opgestart in QEMU, geïnstalleerd via echte UI-kliks, met openbare rapporten.</value>
   </data>
   <data name="Real ISOs tested via UI clicks on every release." xml:space="preserve">
-    <value>Echte ISO's getest via UI-klikken bij elke release.</value>
+    <value>Echte ISO&apos;s getest via UI-klikken bij elke release.</value>
   </data>
   <data name="Reboot snapshots &amp; Live USB Rescue" xml:space="preserve">
     <value>Herstartmomentopnames &amp; Live USB-redding</value>
@@ -846,7 +847,7 @@
     <value>Terugbetalingsbeleid</value>
   </data>
   <data name="Replacing legacy software-properties dialogs, AnduinOS ships a native GTK4 + libadwaita Driver Center styled with the thin Glass Card design baseline. Its System Health Spotlight prioritizes actionable hardware and trust issues across NVIDIA and Intel graphics, audio, printing, Xbox controllers, LVFS device firmware (fwupd), and Secure Boot / MOK / DKMS signing—all through restricted, auditable polkit helpers with standard CLI equivalents." xml:space="preserve">
-    <value>In plaats van de verouderde software-properties-dialogen levert AnduinOS een inheems GTK4 + libadwaita Driver Center op, gestyled met de dunne Glass Card-ontwerpbasis. De System Health Spotlight geeft prioriteit aan oplosbare hardware- en vertrouwensproblemen in NVIDIA- en Intel-grafica, audio, afdrukken, Xbox-controllers, LVFS-apparatuurfirmware (fwupd) en Secure Boot / MOK / DKMS-handtekening—alles via beperkte, controleerbare polkit-hulpprogramma's met standaard CLI-equivalenten.</value>
+    <value>In plaats van de verouderde software-properties-dialogen levert AnduinOS een inheems GTK4 + libadwaita Driver Center op, gestyled met de dunne Glass Card-ontwerpbasis. De System Health Spotlight geeft prioriteit aan oplosbare hardware- en vertrouwensproblemen in NVIDIA- en Intel-grafica, audio, afdrukken, Xbox-controllers, LVFS-apparatuurfirmware (fwupd) en Secure Boot / MOK / DKMS-handtekening—alles via beperkte, controleerbare polkit-hulpprogramma&apos;s met standaard CLI-equivalenten.</value>
   </data>
   <data name="Rescue Center Docs" xml:space="preserve">
     <value>Documentatie Herstelcentrum</value>
@@ -870,7 +871,7 @@
     <value>Updates terugdraaien na herstart, bestanden redden &amp; schijfruimte bewaken</value>
   </data>
   <data name="SSD/NVMe encryption acceleration: on fresh LUKS2 installations targeting non-rotational drives (queue/rotational == 0), the installer writes luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach in /etc/crypttab—bypassing dm-crypt workqueue threads for higher 4K random IOPS without mutating the LUKS2 header—while leaving rotational HDDs on default workqueues." xml:space="preserve">
-    <value>SSD/NVMe-versnelling van encryptie: bij nieuwe LUKS2-installaties op niet-rotatorische schijven (queue/rotational == 0) schrijft de installateur luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach in /etc/crypttab—waardoor dm-crypt-workqueue-threads worden omzeild voor hogere 4K willekeurige IOPS zonder de LUKS2-kop te wijzigen—terwijl rotatorische HDD's op de standaard workqueues blijven.</value>
+    <value>SSD/NVMe-versnelling van encryptie: bij nieuwe LUKS2-installaties op niet-rotatorische schijven (queue/rotational == 0) schrijft de installateur luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach in /etc/crypttab—waardoor dm-crypt-workqueue-threads worden omzeild voor hogere 4K willekeurige IOPS zonder de LUKS2-kop te wijzigen—terwijl rotatorische HDD&apos;s op de standaard workqueues blijven.</value>
   </data>
   <data name="Safer desktop upgrades: graphical system updates in Software apply cleanly on reboot (Offline Updates) so live apps stay stable." xml:space="preserve">
     <value>Veiligere desktop-upgrades: grafische systeemupdates in Software worden netjes toegepast bij herstart (Offline Updates), zodat actieve apps stabiel blijven.</value>
@@ -912,7 +913,7 @@
     <value>Slimme ZRAM + schijfswap met visuele besturingsmogelijkheden.</value>
   </data>
   <data name="Smart retention &amp; 40 GiB floor: independent System and Home schedules organize history into recent, daily, weekly, monthly, and yearly buckets—automatically pausing scheduled snapshots below 40 GiB free space (configurable) while never blocking manual, pre-update, or pinned New OS baselines." xml:space="preserve">
-    <value>Slimme retentie &amp; 40 GiB-minimum: onafhankelijke schema's voor Systeem en Home organiseren de geschiedenis in recente, dagelijkse, wekelijkse, maandelijkse en jaarlijkse buckets—automatisch pauzeren van geplande snapshots onder 40 GiB vrije ruimte (configureerbaar) zonder ooit handmatige, pre-update of vastgezette nieuwe OS-baselines te blokkeren.</value>
+    <value>Slimme retentie &amp; 40 GiB-minimum: onafhankelijke schema&apos;s voor Systeem en Home organiseren de geschiedenis in recente, dagelijkse, wekelijkse, maandelijkse en jaarlijkse buckets—automatisch pauzeren van geplande snapshots onder 40 GiB vrije ruimte (configureerbaar) zonder ooit handmatige, pre-update of vastgezette nieuwe OS-baselines te blokkeren.</value>
   </data>
   <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
     <value>Slimme opslagretentie per tijdsperiode &amp; 40 GiB-minimum</value>
@@ -927,7 +928,7 @@
     <value>Snapshots, bestandsgeschiedenis &amp; ruimtewacht</value>
   </data>
   <data name="Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3." xml:space="preserve">
-    <value>Specifieke grafische functies (zoals HDR, VRR of Wayland-versnelling) hangen af van uw exacte GPU-model en driverreeks. Optionele propriëtaire NVIDIA-stuurprogramma's en apparaatfirmware zijn derdensoftware die wordt beheerd door de respectievelijke leverancierslicenties, niet door GPLv3.</value>
+    <value>Specifieke grafische functies (zoals HDR, VRR of Wayland-versnelling) hangen af van uw exacte GPU-model en driverreeks. Optionele propriëtaire NVIDIA-stuurprogramma&apos;s en apparaatfirmware zijn derdensoftware die wordt beheerd door de respectievelijke leverancierslicenties, niet door GPLv3.</value>
   </data>
   <data name="Speech models and the optional Why AI package download only when you opt in; local speed depends on your CPU, GPU, and RAM. First-party code is GPL-3.0-or-later, while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE)." xml:space="preserve">
     <value>Spraakmodellen en het optionele Why AI-pakket worden alleen gedownload wanneer u ervoor kiest; de lokale snelheid hangt af van uw CPU, GPU en RAM. Eerste-partijcode is GPL-3.0-or-later, terwijl het meegeleverde Gemma 4 E2B-model apart gelicentieerd is onder Apache-2.0 (zie MODEL-NOTICE).</value>
@@ -975,7 +976,7 @@
     <value>De blank-screen-watchdog beschermt tegen grafische GRUB-framebufferstoringen op oudere UEFI-firmware, maar kan geen hardware herstellen die faalt voordat shim en GRUB worden geladen; pre-boot-GRUB-updates beperken zich tot de actieve EFI-map totdat de bureaubladinstellingen de draagbare fallback-kopie spiegelen.</value>
   </data>
   <data name="There is no legacy Xorg desktop session to switch back to, so niche Xorg-only utilities may not be supported. HDR and VRR availability also depends on compatible monitors, graphics drivers, and applications." xml:space="preserve">
-    <value>Er is geen legacy Xorg-bureaubladsessie waarnaar teruggekeerd kan worden, dus niche Xorg-utility's worden mogelijk niet ondersteund. De beschikbaarheid van HDR en VRR hangt ook af van compatibele monitoren, grafische stuurprogramma's en applicaties.</value>
+    <value>Er is geen legacy Xorg-bureaubladsessie waarnaar teruggekeerd kan worden, dus niche Xorg-utility&apos;s worden mogelijk niet ondersteund. De beschikbaarheid van HDR en VRR hangt ook af van compatibele monitoren, grafische stuurprogramma&apos;s en applicaties.</value>
   </data>
   <data name="Third-party apps that bundle custom toolkits or ignore standard desktop color-scheme portals may not follow system theme or accent changes automatically." xml:space="preserve">
     <value>Derde-partij-apps die aangepaste toolkits bundelen of de standaard bureaubladkleurschema-portalen negeren, volgen mogelijk niet automatisch systeemthema- of accentwijzigingen.</value>
@@ -1004,7 +1005,7 @@
   <data name="Tuned for smooth USB copies, NVMe, Wi-Fi &amp; gaming." xml:space="preserve">
     <value>Afgestemd voor soepele USB-kopieën, NVMe, Wi-Fi en gaming.</value>
   </data>
-  <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu's kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
+  <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu&apos;s kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
     <value>Ubuntu 26.04 LTS-basis: wij erven de kernels, kernbibliotheken en beveiligingspatches van Ubuntu in, in plaats van een onafhankelijke pakketrepository van 50.000 pakketten te onderhouden.</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
@@ -1022,7 +1023,7 @@
   <data name="Ubuntu LTS base, Wayland-only, local MOK trade-off, ARM64 firmware variance, not a backup." xml:space="preserve">
     <value>Ubuntu LTS-basis, uitsluitend Wayland, lokale MOK-compromis, ARM64-firmwarevariatie, geen back-up.</value>
   </data>
-  <data name="Ubuntu ships Linux's wireless-regdb in the conservative 00 (World) domain by default, which can leave compliant 5 GHz and 6 GHz channels disabled or power-capped. AnduinOS isolates regulatory domain automation in its own standalone anduinos-network-tweaks package: at boot, on Wi-Fi hotplug, and whenever /etc/timezone or /etc/iw-regdomain changes, iw-set-regdomain resolves your time zone (or explicit manual override) to an ISO 3166-1 country code and applies it live via iw reg set—managed graphically from Control Panel → Wireless Region without restarting." xml:space="preserve">
+  <data name="Ubuntu ships Linux&apos;s wireless-regdb in the conservative 00 (World) domain by default, which can leave compliant 5 GHz and 6 GHz channels disabled or power-capped. AnduinOS isolates regulatory domain automation in its own standalone anduinos-network-tweaks package: at boot, on Wi-Fi hotplug, and whenever /etc/timezone or /etc/iw-regdomain changes, iw-set-regdomain resolves your time zone (or explicit manual override) to an ISO 3166-1 country code and applies it live via iw reg set—managed graphically from Control Panel → Wireless Region without restarting." xml:space="preserve">
     <value>Ubuntu levert de Linux wireless-regdb standaard uit in het conservatieve 00 (World)-domein, waardoor conforme 5 GHz- en 6 GHz-kanalen mogelijk uitgeschakeld of aan een vermogenslimiet gebonden blijven. AnduinOS isoleert de automatisering van het regelgevingsdomein in zijn eigen standalone anduinos-network-tweaks-pakket: bij het opstarten, bij Wi-Fi-hotplug en telkens wanneer /etc/timezone of /etc/iw-regdomain verandert, lost iw-set-regdomain uw tijdzone (of expliciete handmatige override) op naar een ISO 3166-1-landcode en past deze live toe via iw reg set—grafisch beheerd vanuit Control Panel → Wireless Region zonder herstart.</value>
   </data>
   <data name="Under the Hood" xml:space="preserve">
@@ -1035,7 +1036,7 @@
     <value>Onder de motorkap van AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland met HDR &amp; VRR, 100% Dracut live- en geïnstalleerde opstart, declaratief GTK4-installatieprogramma, Btrfs-rollback &amp; bestandsgeschiedenis, uresourced &amp; Swap Control, grafisch Driver Center, nul vooraf geïnstalleerde Snap + Flatpak, Apkg declaratieve builds, Secure Boot, nul first-party OS-telemetrie, ongewijzigde Firefox .deb met Mozilla handelsmerkinstantie, en publieke OSS.md-manifesten.</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>Onder de motorkap van AnduinOS 2: native AMD64 &amp; ARM64, puur Wayland met HDR &amp; VRR, geünificeerde GTK/Qt/Firefox-thema's en vier bureaubladindelingen, declaratief GTK4-installatieprogramma, BitLocker-veilige Windows dual-boot, Btrfs-terugrol &amp; bestandsgeschiedenis, uresourced &amp; Swap Control, grafisch Driver Center, offline Voice Typing, nul vooraf geïnstalleerde Snap + Flatpak, Apkg declaratieve builds, Secure Boot, YubiKey Security Center, nul eerste-partij OS-telemetrie, ongewijzigde Firefox .deb met Mozilla handelsmerktoestemming, en openbare OSS.md-manifesten.</value>
+    <value>Onder de motorkap van AnduinOS 2: native AMD64 &amp; ARM64, puur Wayland met HDR &amp; VRR, geünificeerde GTK/Qt/Firefox-thema&apos;s en vier bureaubladindelingen, declaratief GTK4-installatieprogramma, BitLocker-veilige Windows dual-boot, Btrfs-terugrol &amp; bestandsgeschiedenis, uresourced &amp; Swap Control, grafisch Driver Center, offline Voice Typing, nul vooraf geïnstalleerde Snap + Flatpak, Apkg declaratieve builds, Secure Boot, YubiKey Security Center, nul eerste-partij OS-telemetrie, ongewijzigde Firefox .deb met Mozilla handelsmerktoestemming, en openbare OSS.md-manifesten.</value>
   </data>
   <data name="Under the hood." xml:space="preserve">
     <value>Onder de motorkap.</value>
@@ -1047,7 +1048,7 @@
     <value>Gecombineerde Dracut initramfs voor geïnstalleerd besturingssysteem en Live USB (Ubuntu 26.04 Live-images gebruiken Casper).</value>
   </data>
   <data name="Unified GTK4 design across Control Panel, Appearance, Driver Center, Swap Control, and Snapshot Manager." xml:space="preserve">
-    <value>Eenduidig GTK4-ontwerp in het Configuratiescherm, Weergave, Stuurprogramma's, Swap-beheer en Snapshotbeheer.</value>
+    <value>Eenduidig GTK4-ontwerp in het Configuratiescherm, Weergave, Stuurprogramma&apos;s, Swap-beheer en Snapshotbeheer.</value>
   </data>
   <data name="Unified Secure Boot trust checks (MOK certificate, enrollment, automatic DKMS signing, and AnduinOS bootloader) plus direct fwupd firmware updates and a privacy-safe About This Computer hardware overview." xml:space="preserve">
     <value>Gecombineerde Secure Boot-vertrouwenscontroles (MOK-certificaat, registratie, automatische DKMS-handtekening en AnduinOS-bootlader) plus directe fwupd-firmware-updates en een privacyvriendelijk overzicht van de hardware van dit computer.</value>
@@ -1071,7 +1072,7 @@
     <value>Ongewijzigd native .deb met toestemming van Mozilla.</value>
   </data>
   <data name="Unprivileged GTK4/Libadwaita Glass Card v1.3 interface delegating every disk probe and write to fixed Polkit helpers that re-verify block-device identity before mutating." xml:space="preserve">
-    <value>Privilegeloze GTK4/Libadwaita Glass Card v1.3-interface die elke schijfonderzoek en schrijfbewerking overdraagt naar vaste Polkit-hulpprogramma's die de identiteit van het blokapparaat opnieuw verifiëren vóór wijziging.</value>
+    <value>Privilegeloze GTK4/Libadwaita Glass Card v1.3-interface die elke schijfonderzoek en schrijfbewerking overdraagt naar vaste Polkit-hulpprogramma&apos;s die de identiteit van het blokapparaat opnieuw verifiëren vóór wijziging.</value>
   </data>
   <data name="Unprivileged planner + fixed privileged executor, read-only scan, 900+ automated tests." xml:space="preserve">
     <value>Onbevoegdgeprivilegide planner + vaste bevoegdgeprivilegide executor, alleen-lezen-scan, 900+ geautomatiseerde tests.</value>
@@ -1080,7 +1081,7 @@
     <value>Upstream Ubuntu 26.04 gebruikt Dracut op geïnstalleerde systemen, maar vertrouwt nog steeds op de legacy Casper-tooling voor de Live USB. AnduinOS verenigt beide onder Dracut—met ondersteuning voor live opstart, optionele persistente USB-opslag en boot-herstel via één schone, consistente bootstack.</value>
   </data>
   <data name="Upstream shim &amp; Ubuntu kernels, guided Secure Boot, SSD-tuned LUKS2 encryption &amp; blank-screen protection." xml:space="preserve">
-    <value>Upstream-shim &amp; Ubuntu-kernels, begeleid Secure Boot, voor SSD's afgestemde LUKS2-versleuteling &amp; bescherming tegen een leeg scherm.</value>
+    <value>Upstream-shim &amp; Ubuntu-kernels, begeleid Secure Boot, voor SSD&apos;s afgestemde LUKS2-versleuteling &amp; bescherming tegen een leeg scherm.</value>
   </data>
   <data name="Upstream shim &amp; Ubuntu kernels; local MOK signs GRUB &amp; DKMS; Pro LUKS2 (in dev)." xml:space="preserve">
     <value>Upstream shim &amp; Ubuntu-kernels; lokale MOK tekent GRUB &amp; DKMS; Pro LUKS2 (in ontwikkeling).</value>
@@ -1104,7 +1105,7 @@
     <value>Wi-Fi-reguleringsdomein-documentatie</value>
   </data>
   <data name="Wi-Fi, gaming &amp; developer ready: offline time-zone Wi-Fi region matching for 5/6 GHz channels (adjustable anytime in Control Panel → Wireless Region), generous file-watch and memory-map limits, BBR networking, AppImage compatibility, and automatic Linux ntsync support for Wine, Proton, and Windows EXE Runner." xml:space="preserve">
-    <value>Klaar voor wifi, gaming en ontwikkeling: offline tijdzone-koppeling voor wifi-regio's op 5/6 GHz-kanalen (altijd aanpasbaar in Configuratiescherm → Draadloze regio), ruime limieten voor bestandsbewaking en geheugentoewijzing, BBR-netwerken, AppImage-compatibiliteit en automatische Linux ntsync-ondersteuning voor Wine, Proton en Windows EXE Runner.</value>
+    <value>Klaar voor wifi, gaming en ontwikkeling: offline tijdzone-koppeling voor wifi-regio&apos;s op 5/6 GHz-kanalen (altijd aanpasbaar in Configuratiescherm → Draadloze regio), ruime limieten voor bestandsbewaking en geheugentoewijzing, BBR-netwerken, AppImage-compatibiliteit en automatische Linux ntsync-ondersteuning voor Wine, Proton en Windows EXE Runner.</value>
   </data>
   <data name="Your desktop stays smooth when builds run wild." xml:space="preserve">
     <value>Je bureaublad blijft soepel, ook wanneer builds volop draaien.</value>
@@ -1149,7 +1150,7 @@
     <value>Zero-CSS Libadwaita-robustheid en 29 gelokaliseerde talen met strikte AT-SPI end-to-end hersteldekking.</value>
   </data>
   <data name="anduinos-why-ai is optional and not preinstalled; local LLM speed requires adequate RAM/CPU/GPU. Its CLI code is GPL-3.0-or-later while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE). KVM and Docker require compatible hardware virtualization and separate installation." xml:space="preserve">
-    <value>anduinos-why-ai is optioneel en niet vooraf geïnstalleerd; de snelheid van lokale LLM's vereist voldoende RAM/CPU/GPU. De CLI-code is onder GPL-3.0-or-later gelicenseerd, terwijl het meegeleverde Gemma 4 E2B-model apart is gelicenseerd onder Apache-2.0 (zie MODEL-NOTICE). KVM en Docker vereisen compatibele hardwarevirtualisatie en een aparte installatie.</value>
+    <value>anduinos-why-ai is optioneel en niet vooraf geïnstalleerd; de snelheid van lokale LLM&apos;s vereist voldoende RAM/CPU/GPU. De CLI-code is onder GPL-3.0-or-later gelicenseerd, terwijl het meegeleverde Gemma 4 E2B-model apart is gelicenseerd onder Apache-2.0 (zie MODEL-NOTICE). KVM en Docker vereisen compatibele hardwarevirtualisatie en een aparte installatie.</value>
   </data>
   <data name="cgroups v2 MemoryMin (250 MiB), focused-window boost, and scoped systemd-oomd." xml:space="preserve">
     <value>cgroups v2 MemoryMin (250 MiB), boost voor het gefocuste venster en gescopeerde systemd-oomd.</value>
@@ -1163,4 +1164,5 @@
   <data name="snapd blocked via APT Pin-Priority -10; native APT for system, sandboxed Flatpak (Flathub) for apps." xml:space="preserve">
     <value>snapd geblokkeerd via APT Pin-Priority -10; native APT voor het systeem, gesandeboxte Flatpak (Flathub) voor apps.</value>
   </data>
+
 </root>
