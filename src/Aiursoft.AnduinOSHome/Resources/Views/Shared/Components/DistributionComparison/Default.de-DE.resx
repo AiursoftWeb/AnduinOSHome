@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -110,13 +109,13 @@ Das unterscheidet sich vom installierten Ubuntu-System, bei dem standardmäßig 
   <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>AnduinOS bündelt das Upstream-Paket uresourced (0.5.5) und empfiehlt es im Desktop-Metapaket. Mit Linux cgroups v2 reserviert es geschützten Speicher (MemoryMin, standardmäßig 250 MiB) sowie eine höhere CPU- und I/O-Priorität für die aktive Desktop-Sitzung, während die fokussierte Anwendung gegenüber Hintergrund-Workloads priorisiert wird.
 
-Systemweite systemd-oomd-Drop-ins überwachen Benutzer- und Hintergrund-Slices, anstatt die gesamte Benutzersitzung zu beenden. Swap Control fügt einen Tab „Speicherschutz“ hinzu, um diese Limits umzuschalten oder anzupassen. Die Ressourcenreservierung hält den Desktop länger reaktionsfähig; sie fügt keinen physischen RAM hinzu und verhindert nicht, dass extreme Workloads an Speicherlimits (Out-of-Memory) stoßen.</value>
+Gezielte (bereichsbegrenzte) systemd-oomd-Drop-ins überwachen Benutzer- und Hintergrund-Slices, anstatt die gesamte Benutzersitzung zu beenden. Swap Control fügt einen Tab „Speicherschutz“ hinzu, um diese Limits umzuschalten oder anzupassen. Die Ressourcenreservierung hält den Desktop länger reaktionsfähig; sie fügt keinen physischen RAM hinzu und verhindert nicht, dass extreme Workloads an Speicherlimits (Out-of-Memory) stoßen.</value>
   </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS bietet Installationsabbilder für AMD64 und ARM64. AMD64 umfasst 64-Bit-PCs mit Intel- und AMD-Prozessoren; ARM64 ist eine andere Prozessorfamilie. Installationsprogramm, signierte UEFI-Startdateien und automatisierte Tests berücksichtigen beide. ARM64-Unterstützung bedeutet nicht, dass das Abbild auf jedem ARM-Gerät startet.</value>
   </data>
   <data name="AnduinOS publishes its operating system packages, ISO builder (AnduinOS-2) and automated test scripts under GPLv3, alongside its APKG packaging and repository toolchain under the MIT license.\n\nAnyone can inspect the exact source code, package definitions and image assembly pipeline used to produce official AMD64 and ARM64 ISOs, or rebuild the distribution from scratch without relying on hidden internal build scripts." xml:space="preserve">
-    <value>AnduinOS veröffentlicht seine Betriebssystempakete, den ISO-Bauer (AnduinOS-2) und die automatisierten Testskripte unter GPLv3, während die APKG-Paketierung und das Repository-Toolchain unter der MIT-Lizenz stehen.\n\nJeder kann den exakten Quellcode, die Paketdefinitionen und die Bildmontage-Pipeline, die zur Erstellung der offiziellen AMD64- und ARM64-ISOs verwendet wird, einsehen oder die Distribution von Grund auf neu aufbauen, ohne sich auf versteckte interne Build-Skripte zu verlassen.</value>
+    <value>AnduinOS veröffentlicht seine Betriebssystempakete, den ISO-Builder (AnduinOS-2) und die automatisierten Testskripte unter GPLv3, während die APKG-Paketierung und die Repository-Toolchain unter der MIT-Lizenz stehen.\n\nJeder kann den exakten Quellcode, die Paketdefinitionen und die Image-Erstellungs-Pipeline, die zur Erstellung der offiziellen AMD64- und ARM64-ISOs verwendet wird, einsehen oder die Distribution von Grund auf neu aufbauen, ohne sich auf versteckte interne Build-Skripte zu verlassen.</value>
   </data>
   <data name="AnduinOS removes or blocks Ubuntu reporting components such as whoopsie and disables Canonical's online terminal news. These choices are applied through system packages. They concern operating-system components; separately installed apps and websites can have their own data-collection settings." xml:space="preserve">
     <value>AnduinOS entfernt oder blockiert Ubuntu-Berichtskomponenten wie whoopsie und deaktiviert Canonicals Online-Nachrichten im Terminal. Dies wird über Systempakete umgesetzt. Die Einstellungen betreffen Betriebssystemkomponenten; zusätzlich installierte Apps und Websites können eigene Datenerfassungseinstellungen haben.</value>
@@ -676,7 +675,7 @@ Die offiziellen Installationsdokumente von Mint warnen vor bekannten Problemen z
     <value>Ubuntu 24.04 · Linux 6.17</value>
   </data>
   <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS bietet sowohl die standardmäßige LUKS-Verschlüsselung per Passphrase als auch die allgemein verfügbare, TPM-gestützte Hardware-Diskverschlüsselung in seinem kostenlosen Desktop-Installer, wobei Secure Boot erforderlich ist.\n\nDie TPM-gestützte Verschlüsselung wird mit Wiederherstellungsschlüsseln und dem Security Center integriert, erfordert jedoch kompatibles UEFI/TPM 2.0-Hardware und schränkt derzeit Out-of-Tree-DKMS-Kernelmodule über die unterstützten NVIDIA-Treiber hinaus ein.</value>
+    <value>Ubuntu 26.04 LTS bietet sowohl die standardmäßige LUKS-Verschlüsselung per Passphrase als auch die allgemein verfügbare, TPM-gestützte Hardware-Diskverschlüsselung in seinem kostenlosen Desktop-Installer, wobei Secure Boot erforderlich ist.\n\nDie TPM-gestützte Verschlüsselung wird mit Wiederherstellungsschlüsseln und dem Security Center integriert, erfordert jedoch kompatible UEFI/TPM-2.0-Hardware und schränkt derzeit Out-of-Tree-DKMS-Kernelmodule über die unterstützten NVIDIA-Treiber hinaus ein.</value>
   </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS bietet den Linux-7.0-Kernel und fünf Jahre reguläre LTS-Wartung. LTS bedeutet Langzeitunterstützung. Auf dieser Ubuntu-Version basiert AnduinOS 2.</value>
@@ -729,7 +728,7 @@ Ohne uresourced verlässt sich Ubuntu auf die Standard-Slice-Einstellungen von s
     <value>Hardwarebasierte Festplattenverschlüsselung von Ubuntu</value>
   </data>
   <data name="Ubuntu image builder (ubuntu-cdimage)" xml:space="preserve">
-    <value>Ubuntu-Image-Bauer (ubuntu-cdimage)</value>
+    <value>Ubuntu-Image-Builder (ubuntu-cdimage)</value>
   </data>
   <data name="Ubuntu includes diagnostic and online-service components whose controls depend on the release. Review the privacy options offered during setup and in system settings. These defaults differ from removing or blocking the components in AnduinOS." xml:space="preserve">
     <value>Ubuntu enthält Diagnose- und Online-Dienstkomponenten, deren Einstellmöglichkeiten von der Version abhängen. Prüfe die Datenschutzoptionen bei der Einrichtung und in den Systemeinstellungen. Diese Vorgaben unterscheiden sich vom Entfernen oder Blockieren der Komponenten in AnduinOS.</value>
@@ -851,7 +850,7 @@ Sowohl Ubuntu als auch AnduinOS veröffentlichen ihre Image-Build-Pipelines offe
     <value>Zorin OS auf GitHub</value>
   </data>
   <data name="Zorin OS publishes open-source Debian source packages via Launchpad PPAs and hosts desktop themes and utilities on GitHub.\n\nHowever, the official ISO builder and automated image-assembly pipeline used to produce release ISOs are not publicly published, so users cannot inspect or reproduce official release images from a public builder repository." xml:space="preserve">
-    <value>Zorin OS veröffentlicht Open-Source-Debian-Quellpakete über Launchpad-PPAs und betreibt Desktop-Themes und -Nutzprogramme auf GitHub.
+    <value>Zorin OS veröffentlicht Open-Source-Debian-Quellpakete über Launchpad-PPAs und betreibt Desktop-Themes und -Dienstprogramme auf GitHub.
 
 Allerdings werden der offizielle ISO-Builder und die automatisierte Image-Assembly-Pipeline, die zur Erstellung der Release-ISOs verwendet werden, nicht öffentlich veröffentlicht, sodass Benutzer die offiziellen Release-Images nicht aus einem öffentlichen Builder-Repository prüfen oder nachbauen können.</value>
   </data>

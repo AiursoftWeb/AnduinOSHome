@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -70,7 +69,7 @@
     <value>All-in Wayland, HDR &amp; VRR</value>
   </data>
   <data name="Always back up your BitLocker recovery key before installing any second operating system. A separate physical SSD remains the safest dual-boot layout, and firmware or TPM changes can still prompt Windows for recovery." xml:space="preserve">
-    <value>Selalu cadangkan kunci pemulihan BitLocker Anda sebelum menginstal sistem operasi kedua. SSD fisik terpisah tetap menjadi tata letak dual-boot paling aman, dan perubahan firmware atau TPM masih dapat mempromosikan Windows untuk pemulihan.</value>
+    <value>Selalu cadangkan kunci pemulihan BitLocker Anda sebelum menginstal sistem operasi kedua. SSD fisik terpisah tetap menjadi tata letak dual-boot paling aman, dan perubahan firmware atau TPM masih dapat memicu Windows meminta pemulihan.</value>
   </data>
   <data name="AnduinOS 2 replaces generic wrappers with a declarative, native GTK4 + libadwaita installer. The unprivileged UI validates hardware and emits a strongly typed installation plan; a separate privileged executor re-validates that plan and constructs fixed commands—never accepting arbitrary shell strings or raw paths from the UI." xml:space="preserve">
     <value>AnduinOS 2 menggantikan pembungkus generik dengan installer GTK4 + libadwaita asli yang deklaratif. UI tanpa privilese memvalidasi perangkat keras dan menghasilkan rencana instalasi yang bertipe kuat; eksekutor berprivilese terpisah memvalidasi ulang rencana tersebut dan membangun perintah tetap—tidak pernah menerima string shell sewenang-wenang atau jalur mentah dari UI.</value>
@@ -307,7 +306,7 @@
     <value>Desain GTK4 + libadwaita yang konsisten dan dibagikan di seluruh Panel Kontrol, Tampilan, Pusat Driver, Toolkit Secure Boot, Kontrol Swap, dan Manajer Snapshot.</value>
   </data>
   <data name="Control Panel &amp; Voice Typing" xml:space="preserve">
-    <value>Panel Kontrol &amp; Pengejaan Suara</value>
+    <value>Panel Kontrol &amp; Pengetikan Suara</value>
   </data>
   <data name="Control Panel Gaming Docs" xml:space="preserve">
     <value>Dokumen Panel Kontrol Gaming</value>
@@ -508,7 +507,7 @@
     <value>Instalasi terpandu secara bawaan menggunakan Btrfs dengan kompresi transparan Zstd level 3 dan subvolume terisolasi (@root untuk OS, @home untuk file pribadi, serta subvolume khusus untuk log, container, dan mesin virtual). Pada instalasi Btrfs baru, @libvirt (/var/lib/libvirt/images) dan /var/tmp secara otomatis ditandai NoCOW (+C) untuk menghindari amplifikasi penulisan copy-on-write—dengan pengaman tmpfiles.d yang tidak membuat direktori basis data umum—sementara @containers tetap menggunakan kompresi CoW Zstd level 3. Lebih memilih kesederhanaan klasik? Pilih ext4 langsung di instalator terpandu, atau konfigurasikan XFS / F2FS dalam partisi manual.</value>
   </data>
   <data name="Guided installation defaults to Btrfs with Zstd transparent compression and separate subvolumes for your system and personal files. Virtual machine images and temporary scratch space automatically bypass copy-on-write to stay fast under heavy random writes. Prefer classic simplicity? Pick ext4 right in the guided installer or manual partitioning." xml:space="preserve">
-    <value>Instalasi terpandu secara bawaan menggunakan Btrfs dengan kompresi transparan Zstd dan subvolume terpisah untuk file sistem dan file pribadi Anda. Citra mesin virtual dan ruang gores sementara secara otomatis melewati copy-on-write agar tetap cepat di bawah penulisan acak yang berat. Lebih suka kesederhanaan klasik? Pilih ext4 langsung di instalator terpandu atau partisi manual.</value>
+    <value>Instalasi terpandu secara bawaan menggunakan Btrfs dengan kompresi transparan Zstd dan subvolume terpisah untuk file sistem dan file pribadi Anda. Citra mesin virtual dan ruang kerja sementara (scratch space) secara otomatis melewati copy-on-write agar tetap cepat di bawah penulisan acak yang berat. Lebih suka kesederhanaan klasik? Pilih ext4 langsung di instalator terpandu atau partisi manual.</value>
   </data>
   <data name="Guided storage setup with clear Btrfs/ext4 selection and zero surprise writes." xml:space="preserve">
     <value>Pengaturan penyimpanan terpandu dengan pilihan Btrfs/ext4 yang jelas dan tanpa penulisan tak terduga.</value>
@@ -649,7 +648,7 @@
     <value>Pemulihan snapshot @root offline, perbaikan GRUB bertanda tangan khusus vendor, pembongkaran LUKS2, dan penyelamatan file.</value>
   </data>
   <data name="Offline Voice Typing &amp; Local AI" xml:space="preserve">
-    <value>Pencatikan Suara Luring &amp; AI Lokal</value>
+    <value>Pengetikan Suara Luring &amp; AI Lokal</value>
   </data>
   <data name="Offline rollback, boot repair, and Secure Boot recovery." xml:space="preserve">
     <value>Pengembalian offline, perbaikan boot, dan pemulihan Secure Boot.</value>
@@ -715,7 +714,7 @@
     <value>Asisten Why AI opsional: tidak terpasang secara bawaan, menjaga ISO dasar tetap ringkas (~2,4 GB) hingga Anda memilih untuk menginstalnya.</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
-    <value>Kode pihak pertama kami dilisensikan di bawah GPLv3 kecuali dinyatakan lain, sedangkan komponen pihak ketiga mempertahankan lisens upstream masing-masing. OSS.md menerbitkan pemberitahuan lisensi SPDX pihak ketiga bersama dengan manifest paket ISO produksi lengkap yang terkait dengan tag rilis AnduinOS-Packages kami dan pin sumber .aosproj. Tim hukum, keamanan, dan kepatuhan dapat menghubungi AIURSOFT LIMITED di leadership@aiursoft.com.</value>
+    <value>Kode pihak pertama kami dilisensikan di bawah GPLv3 kecuali dinyatakan lain, sedangkan komponen pihak ketiga mempertahankan lisensi upstream masing-masing. OSS.md menerbitkan pemberitahuan lisensi SPDX pihak ketiga bersama dengan manifest paket ISO produksi lengkap yang terkait dengan tag rilis AnduinOS-Packages kami dan pin sumber .aosproj. Tim hukum, keamanan, dan kepatuhan dapat menghubungi AIURSOFT LIMITED di leadership@aiursoft.com.</value>
   </data>
   <data name="Packages &amp; Build" xml:space="preserve">
     <value>Paket &amp; Build</value>
@@ -751,7 +750,7 @@
     <value>Kebijakan Privasi</value>
   </data>
   <data name="Private offline dictation and optional local AI." xml:space="preserve">
-    <value>Dikteasi offline privat dan AI lokal opsional.</value>
+    <value>Dikte offline privat dan AI lokal opsional.</value>
   </data>
   <data name="Private voice dictation &amp; optional local AI—100% on your PC" xml:space="preserve">
     <value>Dikte suara pribadi &amp; AI lokal opsional—100% di PC Anda</value>
@@ -772,7 +771,7 @@
     <value>Kode sumber publik &amp; inventaris lisensi pihak ketiga</value>
   </data>
   <data name="Pure Wayland with GNOME 50 HDR, VRR &amp; fractional scaling" xml:space="preserve">
-    <value>Wayland Murnu dengan GNOME 50 HDR, VRR &amp; penskalaan fraksional</value>
+    <value>Wayland Murni dengan GNOME 50 HDR, VRR &amp; penskalaan fraksional</value>
   </data>
   <data name="Purely local mapping: derives the country code offline from /usr/share/zoneinfo/zone1970.tab with zero geolocation queries or network calls, falling back safely to 00 (World) for UTC or ambiguous zones." xml:space="preserve">
     <value>Pemetaan sepenuhnya lokal: menurunkan kode negara secara offline dari /usr/share/zoneinfo/zone1970.tab dengan nol kueri geolokasi atau panggilan jaringan, kembali secara aman ke 00 (Dunia) untuk UTC atau zona ambigu.</value>
@@ -880,13 +879,13 @@
     <value>Retensi time-bucket cerdas &amp; batas bawah 40 GiB</value>
   </data>
   <data name="Snappier everyday responsiveness: low-latency kernel preemption, fixed writeback limits (64 / 256 MiB) to prevent USB copy freezes, per-drive I/O scheduling (NVMe, SSD, and HDD), and faster 10-second session shutdown." xml:space="preserve">
-    <value>Responsivitas harian yang lebih gesit: pre-emptive kernel latensi rendah, batas writeback tetap (64 / 256 MiB) untuk mencegah USB copy freezes, penjadwalan I/O per-drive (NVMe, SSD, dan HDD), dan penutupan sesi 10 detik yang lebih cepat.</value>
+    <value>Responsivitas harian yang lebih gesit: pre-emptive kernel latensi rendah, batas writeback tetap (64 / 256 MiB) untuk mencegah pembekuan saat menyalin ke USB, penjadwalan I/O per-drive (NVMe, SSD, dan HDD), dan penutupan sesi 10 detik yang lebih cepat.</value>
   </data>
   <data name="Snapshots, File History &amp; Space Guard" xml:space="preserve">
     <value>Snapshot, Riwayat File &amp; Pengaman Ruang</value>
   </data>
   <data name="Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3." xml:space="preserve">
-    <value>Fitur grafis tertentu (seperti HDR, VRR, atau akselerasi Wayland) bergantung pada model GPU dan seri driver yang tepat. Driver NVIDIA proprietary opsional dan firmware perangkat adalah perangkat lunak pihak ketiga yang diatur oleh lisens vendor masing-masing, bukan GPLv3.</value>
+    <value>Fitur grafis tertentu (seperti HDR, VRR, atau akselerasi Wayland) bergantung pada model GPU dan seri driver yang tepat. Driver NVIDIA proprietary opsional dan firmware perangkat adalah perangkat lunak pihak ketiga yang diatur oleh lisensi vendor masing-masing, bukan GPLv3.</value>
   </data>
   <data name="Speech models and the optional Why AI package download only when you opt in; local speed depends on your CPU, GPU, and RAM. First-party code is GPL-3.0-or-later, while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE)." xml:space="preserve">
     <value>Model ucapan dan paket Why AI opsional hanya diunduh ketika Anda memilih untuk bergabung; kecepatan lokal bergantung pada CPU, GPU, dan RAM Anda. Kode pihak pertama berlisensi GPL-3.0-or-later, sedangkan model Gemma 4 E2B yang dibundel berlisensi terpisah di bawah Apache-2.0 (lihat MODEL-NOTICE).</value>
@@ -943,10 +942,10 @@
     <value>Ini adalah kebijakan perangkat lunak default yang disengaja, bukan klaim bahwa setiap aplikasi dikemas di Flathub.</value>
   </data>
   <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub; power users who need Snap can still opt out cleanly." xml:space="preserve">
-    <value>Ini adalah kebijakan perangkat lunak bawaan yang disengaja, bukan klaim bahwa setiap aplikasi dikemas di Flathub; pengguna lanjut yang membutuhkan Snap masih dapat memilih keluar dengan bersih.</value>
+    <value>Ini adalah kebijakan perangkat lunak bawaan yang disengaja, bukan klaim bahwa setiap aplikasi dikemas di Flathub; pengguna lanjut yang membutuhkan Snap masih dapat menonaktifkan kebijakan blokir ini dengan bersih.</value>
   </data>
   <data name="Three thoughtful YubiKey sign-in modes: defaults to Lock screen only (so your desktop login keyring still unlocks automatically), plus two-factor (password + key) and passwordless everywhere." xml:space="preserve">
-    <value>Tiga mode masuk YubiKey yang dirancang dengan cermat: secara bawaan hanya Layar Kunci (sehingga kunci kunci login desktop Anda tetap terbuka secara otomatis), ditambah dua faktor (kata sandi + kunci) dan tanpa kata sandi di mana saja.</value>
+    <value>Tiga mode masuk YubiKey yang dirancang dengan cermat: secara bawaan hanya Layar Kunci (sehingga keyring login desktop Anda tetap terbuka secara otomatis), ditambah dua faktor (kata sandi + kunci) dan tanpa kata sandi di mana saja.</value>
   </data>
   <data name="Tiered memory compression, auto-sized Swap &amp; GUI diagnostics" xml:space="preserve">
     <value>Kompresi memori bertingkat, Swap berukuran otomatis &amp; diagnostik GUI</value>
@@ -991,7 +990,7 @@
     <value>Di balik layar AnduinOS 2: AMD64 &amp; ARM64 native, Wayland murni dengan HDR &amp; VRR, boot live &amp; terpasang 100% Dracut, installer GTK4 deklaratif, rollback Btrfs &amp; riwayat file, uresourced &amp; Swap Control, Driver Center grafis, nol Snap + Flatpak pra-terpasang, build deklaratif Apkg, Secure Boot, nol telemetri OS pihak pertama, Firefox .deb tak dimodifikasi dengan izin merek dagang Mozilla, dan manifest OSS.md publik.</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>Di balik AnduinOS 2: AMD64 &amp; ARM64 asli, Wayland murni dengan HDR &amp; VRR, tema GTK/Qt/Firefox terpadu dan empat tata letak desktop, instaler GTK4 deklaratif, dual-boot Windows yang aman untuk BitLocker, rollback Btrfs &amp; riwayat file, uresourced &amp; Swap Control, Driver Center grafis, Voice Typing offline, nol Snap + Flatpak bawaan, build deklaratif Apkg, Secure Boot, YubiKey Security Center, nol telemetri OS pihak pertama, Firefox .deb yang tidak dimodifikasi dengan izin merek dagang Mozilla, dan manifest OSS.md publik.</value>
+    <value>Di balik AnduinOS 2: AMD64 &amp; ARM64 asli, Wayland murni dengan HDR &amp; VRR, tema GTK/Qt/Firefox terpadu dan empat tata letak desktop, instaler GTK4 deklaratif, dual-boot Windows yang aman untuk BitLocker, rollback Btrfs &amp; riwayat file, uresourced &amp; Swap Control, Driver Center grafis, Voice Typing offline, tanpa Snap bawaan + dukungan Flatpak, build deklaratif Apkg, Secure Boot, YubiKey Security Center, nol telemetri OS pihak pertama, Firefox .deb yang tidak dimodifikasi dengan izin merek dagang Mozilla, dan manifest OSS.md publik.</value>
   </data>
   <data name="Under the hood." xml:space="preserve">
     <value>Di balik kap mesin.</value>

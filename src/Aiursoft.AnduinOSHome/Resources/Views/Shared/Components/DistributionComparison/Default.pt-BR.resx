@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -48,7 +47,7 @@ Isso difere do sistema Ubuntu instalado, que usa o Dracut por padrão. O AnduinO
     <value>O APKG constrói pacotes AnduinOS a partir de projetos .aosproj. Cada projeto registra versões e processadores suportados, dependências, conflitos, arquivos, serviços, informações AppStream e verificações de compilação. Metapacotes os agrupam no sistema instalável. Isso ajuda principalmente quem mantém ou reconstrói o AnduinOS.</value>
   </data>
   <data name="APKG open-source toolchain" xml:space="preserve">
-    <value>APKG open-source toolchain</value>
+    <value>Toolchain de código aberto APKG</value>
   </data>
   <data name="APT + Flatpak + Snap" xml:space="preserve">
     <value>APT + Flatpak + Snap</value>
@@ -378,7 +377,7 @@ O AnduinOS usa o Dracut tanto no sistema instalado quanto no Live USB. Seu pacot
     <value>Notas do Linux Mint 22.3</value>
   </data>
   <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
-    <value>O Linux Mint 22.3 depende da agendação padrão do Linux em sua base Ubuntu 24.04, sem que o uresourced esteja empacotado ou ativado por padrão. A documentação de lançamento revisada não confirma a reserva de memória de sessão cgroup v2 integrada ou o aumento de prioridade para aplicações em primeiro plano.</value>
+    <value>O Linux Mint 22.3 depende do escalonamento padrão do Linux em sua base Ubuntu 24.04, sem que o uresourced esteja empacotado ou ativado por padrão. A documentação de lançamento revisada não confirma a reserva de memória de sessão cgroup v2 integrada ou o aumento de prioridade para aplicações em primeiro plano.</value>
   </data>
   <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually." xml:space="preserve">
     <value>O Linux Mint 22.3 utiliza os padrões normais do Ubuntu 24.04 para kernel, E/S e manutenção em segundo plano. Usuários podem configurar sysctl, udev ou região Wi-Fi manualmente.</value>
@@ -685,7 +684,7 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
   <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
     <value>O Ubuntu 26.04 LTS inclui o systemd-oomd no desktop para responder a pressão severa de memória, mas não empacota nem habilita o uresourced por padrão.
 
-Sem o uresourced, o Ubuntu depende dos padrões padrão dos slices do systemd, em vez de reservar o MemoryMin do cgroup v2 para a sessão de desktop ativa e aumentar dinamicamente a prioridade da janela em foco.</value>
+Sem o uresourced, o Ubuntu depende dos valores padrão dos slices do systemd, em vez de reservar o MemoryMin do cgroup v2 para a sessão de desktop ativa e aumentar dinamicamente a prioridade da janela em foco.</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
@@ -745,9 +744,9 @@ Sem o uresourced, o Ubuntu depende dos padrões padrão dos slices do systemd, e
     <value>O Ubuntu oferece as ferramentas de kernel e instalação necessárias para Swap. A configuração desktop consultada não confirma um aplicativo integrado que reúna dimensionamento de Swap e diagnóstico de hibernação. Confira o suporte do hardware e as configurações de retomada antes de depender dela.</value>
   </data>
   <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu's infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
-    <value>O Ubuntu publica seus pacotes-fonte do arquivo, as sementes de sabor, os hooks de imagem do livecd-rootfs e o orquestrador de build ubuntu-cdimage publicamente no Launchpad, juntamente com logs de build públicos.
+    <value>O Ubuntu publica seus pacotes-fonte do arquivo, as listas seed dos sabores (flavors), os hooks de imagem do livecd-rootfs e o orquestrador de build ubuntu-cdimage publicamente no Launchpad, juntamente com logs de build públicos.
 
-Tanto o Ubuntu quanto o AnduinOS publicam abertamente seus pipelines de construção de imagens, embora a infraestrutura do Ubuntu opere em escala de arquivo multi-sabor, enquanto o AnduinOS utiliza APKG e um repositório de construtor de ISO autossuficiente.</value>
+Tanto o Ubuntu quanto o AnduinOS publicam abertamente seus pipelines de construção de imagens, embora a infraestrutura do Ubuntu opere em escala de arquivo múltiplos sabores, enquanto o AnduinOS utiliza APKG e um repositório de construtor de ISO autossuficiente.</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS's combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>O Ubuntu oferece memória e Swap Linux com configurações gerais para desktop. Seu padrão difere da combinação do AnduinOS de Zram pré-configurado, partição Swap dedicada e ferramenta gráfica de gerenciamento.</value>
@@ -843,7 +842,7 @@ Tanto o Ubuntu quanto o AnduinOS publicam abertamente seus pipelines de constru�
     <value>O Zorin OS 18.1 usa Ubuntu 24.04 LTS e Linux 6.17. A área de trabalho e os programas do sistema continuam seguindo a base Ubuntu 24.04. Um kernel mais novo não traz sozinho os recursos de desktop do Ubuntu 26.04 ou do GNOME 50.</value>
   </data>
   <data name="Zorin OS 18.1 uses Ubuntu 24.04's standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
-    <value>O Zorin OS 18.1 utiliza a agendação e o gerenciamento de memória padrão do Linux do Ubuntu 24.04. Nem o uresourced nem uma interface integrada de reserva de memória do desktop foram confirmados nas especificações do Zorin revisadas.</value>
+    <value>O Zorin OS 18.1 utiliza o escalonamento e o gerenciamento de memória padrão do Linux do Ubuntu 24.04. Nem o uresourced nem uma interface integrada de reserva de memória do desktop foram confirmados nas especificações do Zorin revisadas.</value>
   </data>
   <data name="Zorin OS on GitHub" xml:space="preserve">
     <value>Zorin OS no GitHub</value>

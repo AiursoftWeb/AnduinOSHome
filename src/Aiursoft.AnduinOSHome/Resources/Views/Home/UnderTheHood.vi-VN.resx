@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -148,7 +147,7 @@
     <value>AnduinOS không bao giờ phát hành nhân (kernel) đã tách nhánh (forked). Mọi điều chỉnh đều nằm trong các tệp cấu hình tiêu chuẩn, được tài liệu hóa, mà người dùng nâng cao có thể kiểm tra, ghi đè hoặc xóa; một số bộ điều hợp Wi-Fi có quản lý firmware tự động áp dụng các quy tắc quốc gia trực tiếp trên phần cứng. Hãy luôn tuân thủ các quy định về vô tuyến cục bộ.</value>
   </data>
   <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
-    <value>AnduinOS định kỳ xác minh các mã kiểm tra (checksum) dữ liệu và siêu dữ liệu Btrfs trực tuyến để phát hiện sớm sự hỏng hóc âm thầm—và tự động tự sửa chữa các khối bị hỏng trên các hồ sơ dự phòng (Metadata DUP / RAID1). Tính năng Sức khỏe Ổ đĩa S.M.A.R.T. tích hợp (do smartmontools cung cấp) hiển thị mức hao mòn, nhiệt độ và bộ đếm độ tin cậy NVMe/SATA của ổ đĩa mà không giả lập các con số không lành mạnh cho các trường không được hỗ trợ.</value>
+    <value>AnduinOS định kỳ xác minh các mã kiểm tra (checksum) dữ liệu và siêu dữ liệu Btrfs trực tuyến để phát hiện sớm sự hỏng hóc âm thầm—và tự động tự sửa chữa các khối bị hỏng trên các hồ sơ dự phòng (Metadata DUP / RAID1). Tính năng Sức khỏe Ổ đĩa S.M.A.R.T. tích hợp (do smartmontools cung cấp) hiển thị mức hao mòn, nhiệt độ và bộ đếm độ tin cậy NVMe/SATA của ổ đĩa mà không hiển thị số 0 giả báo tình trạng tốt cho các trường không được hỗ trợ.</value>
   </data>
   <data name="AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app features a zero-root Live Hardware Memory Map and per-app RSS/ZRAM/Swap monitor alongside ZRAM/Zswap controls, uresourced memory protection, stress testing, and hibernation readiness checks." xml:space="preserve">
     <value>AnduinOS cấu hình sẵn LZ4 ZRAM ở mức 50% RAM để nén trang nhớ ngay trong RAM trước, kết hợp phân vùng Swap ổ đĩa ưu tiên thấp hơn được tự động tính dung lượng khi cài đặt. Ứng dụng GTK4 Swap Control tích hợp sẵn bản đồ phần cứng bộ nhớ trực tiếp không cần quyền root và trình theo dõi RSS/ZRAM/Swap theo từng ứng dụng, cùng tùy chỉnh ZRAM/Zswap, bảo vệ bộ nhớ uresourced, kiểm thử tải nặng và kiểm tra khả năng ngủ đông.</value>
@@ -226,7 +225,7 @@
     <value>Trước khi APT cài đặt hoặc nâng cấp các gói hệ thống—and theo lịch trình bạn chọn—AnduinOS tạo một bản chụp Btrfs copy-on-write tức thời, ít tốn kém. Hệ điều hành của bạn nằm trong @root trong khi các tệp cá nhân nằm trong @home, vì vậy việc hoàn tác trên desktop (tạo bản chụp an toàn trước) sẽ khôi phục hệ điều hành khi khởi động lại mà không chạm đến tài liệu, ảnh hay tệp trên desktop.</value>
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>Trước khi APT cài đặt hoặc nâng cấp các gói hệ thống — và theo lịch trình bạn chọn — AnduinOS sẽ tạo một bản chụp Btrfs tức thì, ít tốn tài nguyên. Hệ điều hành của bạn nằm trong @root trong khi các tệp cá nhân nằm trong @home, nên việc hoàn tác để án (trước đó sẽ tạo một bản chụp an toàn) sẽ khôi phục hệ điều hành khi khởi động lại mà không ảnh hưởng đến tài liệu, ảnh hoặc tệp trên để án.</value>
+    <value>Trước khi APT cài đặt hoặc nâng cấp các gói hệ thống — và theo lịch trình bạn chọn — AnduinOS sẽ tạo một bản chụp Btrfs tức thì, ít tốn tài nguyên. Hệ điều hành của bạn nằm trong @root trong khi các tệp cá nhân nằm trong @home, nên việc hoàn tác hệ thống (trước đó sẽ tạo một bản chụp an toàn) sẽ khôi phục hệ điều hành khi khởi động lại mà không ảnh hưởng đến tài liệu, ảnh hoặc tệp trên màn hình nền.</value>
   </data>
   <data name="BitLocker-Safe Windows Dual-Boot" xml:space="preserve">
     <value>Khởi động kép Windows an toàn với BitLocker</value>
@@ -280,7 +279,7 @@
     <value>Khôi phục về mặc định nhà sản xuất tích hợp</value>
   </data>
   <data name="Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out." xml:space="preserve">
-    <value>Bảo vệ màn hình trắng tích hợp cho khởi động mã hóa: nếu phần mềm firmware của laptop đời cũ làm màn hình trắng xóa ở màn hình nhập mật khẩu đồ họa, chỉ cần khởi động lại một lần sẽ tự động chuyển sang chế độ văn bản sạch để bạn không bao giờ bị khóa ngoài.</value>
+    <value>Bảo vệ màn hình trống tích hợp cho khởi động mã hóa: nếu phần mềm firmware của laptop đời cũ làm màn hình trắng xóa ở màn hình nhập mật khẩu đồ họa, chỉ cần khởi động lại một lần sẽ tự động chuyển sang chế độ văn bản sạch để bạn không bao giờ bị khóa ngoài.</value>
   </data>
   <data name="Built-in device firmware updates, unified Secure Boot trust verification, and a clean hardware overview—all written to standard system files with full CLI equivalents in the docs." xml:space="preserve">
     <value>Cập nhật firmware thiết bị tích hợp sẵn, xác minh độ tin cậy Secure Boot thống nhất và tổng quan phần cứng rõ ràng — tất cả đều được ghi vào các tệp hệ thống tiêu chuẩn với đầy đủ tương đương CLI trong tài liệu.</value>
@@ -433,7 +432,7 @@
     <value>Khôi phục về mặc định nhà sản xuất yêu cầu các bản sao lưu gốc của Btrfs (không có sẵn trên ext4). Đây là công cụ phục hồi hệ thống, không phải công cụ xóa dữ liệu bằng mật mã để bán hoặc thanh lý thiết bị.</value>
   </data>
   <data name="Factory reset without an installation USB" xml:space="preserve">
-    <value>Đặt lại nhà máy mà không cần USB cài đặt</value>
+    <value>Khôi phục cài đặt gốc không cần USB cài đặt</value>
   </data>
   <data name="Familiar desktop UX tracking Ubuntu 26.04 LTS &amp; Linux 7.0 maintenance through April 2031." xml:space="preserve">
     <value>Giao diện người dùng máy tính để bàn quen thuộc, theo dõi bảo trì Ubuntu 26.04 LTS &amp; Linux 7.0 đến tháng 4 năm 2031.</value>
@@ -697,7 +696,7 @@
     <value>Trên thiết bị</value>
   </data>
   <data name="One coherent desktop across GTK, Qt, and Firefox" xml:space="preserve">
-    <value>Mặt bàn thống nhất trên GTK, Qt và Firefox</value>
+    <value>Một môi trường desktop thống nhất trên GTK, Qt và Firefox</value>
   </data>
   <data name="One native Driver Center for hardware &amp; system health" xml:space="preserve">
     <value>Một Trung tâm Driver bản địa cho phần cứng &amp; sức khỏe hệ thống</value>
@@ -796,7 +795,7 @@
     <value>Nhập liệu giọng nói ngoại tuyến riêng tư và AI cục bộ tùy chọn.</value>
   </data>
   <data name="Private voice dictation &amp; optional local AI—100% on your PC" xml:space="preserve">
-    <value>Đóng giọng riêng tư &amp; AI cục bộ tùy chọn — 100% trên PC của bạn</value>
+    <value>Nhập liệu giọng nói riêng tư &amp; AI cục bộ tùy chọn — 100% trên PC của bạn</value>
   </data>
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Phiên bản Pro &amp; Khôi phục an toàn</value>
@@ -940,7 +939,7 @@
     <value>Snap bị chặn vĩnh viễn; ứng dụng APT + Flathub bản địa, bản vá bảo mật ổn định &amp; nâng cấp khởi động lại ngoại tuyến.</value>
   </data>
   <data name="Snappier everyday responsiveness: low-latency kernel preemption, fixed writeback limits (64 / 256 MiB) to prevent USB copy freezes, per-drive I/O scheduling (NVMe, SSD, and HDD), and faster 10-second session shutdown." xml:space="preserve">
-    <value>Phản hồi hàng ngày nhanh nhẹn hơn: tiền xử lý kernel độ trễ thấp, giới hạn ghi lại cố định (64 / 256 MiB) để ngăn chặn tình trạng treo khi sao chép qua USB, lịch trình I/O theo từng ổ đĩa (NVMe, SSD và HDD), và tắt phiên nhanh hơn trong 10 giây.</value>
+    <value>Phản hồi hàng ngày nhanh nhẹn hơn: cơ chế ưu tiên ngắt (preemption) nhân độ trễ thấp, giới hạn ghi lại cố định (64 / 256 MiB) để ngăn chặn tình trạng treo khi sao chép qua USB, lịch trình I/O theo từng ổ đĩa (NVMe, SSD và HDD), và tắt phiên nhanh hơn trong 10 giây.</value>
   </data>
   <data name="Snapshots, File History &amp; Space Guard" xml:space="preserve">
     <value>Ảnh chụp tức thời, Lịch sử tệp &amp; Bảo vệ dung lượng</value>
@@ -1003,7 +1002,7 @@
     <value>Đây là một chính sách phần mềm mặc định có chủ đích, không phải là tuyên bố rằng mọi ứng dụng đều được đóng gói trên Flathub.</value>
   </data>
   <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub; power users who need Snap can still opt out cleanly." xml:space="preserve">
-    <value>Đây là một chính sách phần mềm mặc định có chủ đích, không phải là tuyên bố rằng mọi ứng dụng đều được đóng gói trên Flathub; người dùng nâng cao cần Snap vẫn có thể loại trừ một cách sạch sẽ.</value>
+    <value>Đây là một chính sách phần mềm mặc định có chủ đích, không phải là tuyên bố rằng mọi ứng dụng đều được đóng gói trên Flathub; người dùng nâng cao cần Snap vẫn có thể gỡ bỏ giới hạn này một cách gọn gàng.</value>
   </data>
   <data name="Three thoughtful YubiKey sign-in modes: defaults to Lock screen only (so your desktop login keyring still unlocks automatically), plus two-factor (password + key) and passwordless everywhere." xml:space="preserve">
     <value>Ba chế độ đăng nhập YubiKey được thiết kế chu đáo: mặc định chỉ dùng cho Màn hình khóa (để chuỗi khóa đăng nhập của bạn vẫn được mở khóa tự động), cùng với xác thực hai yếu tố (mật khẩu + khóa) và đăng nhập không mật khẩu ở mọi nơi.</value>
@@ -1048,13 +1047,13 @@
     <value>Bên trong hệ thống</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>Bên trong AnduinOS 2: AMD64 &amp; ARM64 bản địa, Wayland thuần túy với HDR &amp; VRR, khởi động trực tiếp &amp; đã cài đặt 100% bằng Dracut, trình cài đặt GTK4 khai báo, khởi động kép Windows an toàn với BitLocker, hoàn tác Btrfs &amp; lịch sử tệp, uresourced &amp; Swap Control, Trung tâm Trình điều khiển đồ họa, Gõ bằng giọng nói ngoại tuyến, không có Snap + Flatpak cài đặt sẵn, xây dựng khai báo Apkg, Secure Boot, Trung tâm Bảo mật YubiKey, không có telemetry hệ điều hành do bên thứ nhất, Firefox .deb không sửa đổi với quyền sử dụng thương hiệu của Mozilla, và các biểu hiện OSS.md công khai.</value>
+    <value>Bên trong AnduinOS 2: AMD64 &amp; ARM64 bản địa, Wayland thuần túy với HDR &amp; VRR, khởi động trực tiếp &amp; đã cài đặt 100% bằng Dracut, trình cài đặt GTK4 khai báo, khởi động kép Windows an toàn với BitLocker, hoàn tác Btrfs &amp; lịch sử tệp, uresourced &amp; Swap Control, Trung tâm Trình điều khiển đồ họa, Gõ bằng giọng nói ngoại tuyến, không cài sẵn Snap, tích hợp Flatpak, xây dựng khai báo Apkg, Secure Boot, Trung tâm Bảo mật YubiKey, không có telemetry hệ điều hành do bên thứ nhất, Firefox .deb không sửa đổi với quyền sử dụng thương hiệu của Mozilla, và các biểu hiện OSS.md công khai.</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>Bên trong AnduinOS 2: hỗ trợ bản địa AMD64 &amp; ARM64, Wayland thuần túy với HDR &amp; VRR, khởi động trực tiếp &amp; đã cài đặt 100% bằng Dracut, trình cài đặt GTK4 khai báo, hoàn tác &amp; lịch sử tệp Btrfs, uresourced &amp; Kiểm soát Swap, Trung tâm Driver đồ họa, không có Snap + Flatpak cài đặt sẵn, xây dựng khai báo Apkg, Secure Boot, không có telemetry hệ điều hành bên thứ nhất, Firefox .deb không chỉnh sửa với quyền sử dụng nhãn hiệu Mozilla, và các manifest OSS.md công khai.</value>
+    <value>Bên trong AnduinOS 2: hỗ trợ bản địa AMD64 &amp; ARM64, Wayland thuần túy với HDR &amp; VRR, khởi động trực tiếp &amp; đã cài đặt 100% bằng Dracut, trình cài đặt GTK4 khai báo, hoàn tác &amp; lịch sử tệp Btrfs, uresourced &amp; Kiểm soát Swap, Trung tâm Driver đồ họa, không cài sẵn Snap, tích hợp Flatpak, xây dựng khai báo Apkg, Secure Boot, không có telemetry hệ điều hành bên thứ nhất, Firefox .deb không chỉnh sửa với quyền sử dụng nhãn hiệu Mozilla, và các manifest OSS.md công khai.</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>Bên trong AnduinOS 2: hỗ trợ bản địa AMD64 &amp; ARM64, Wayland thuần túy với HDR &amp; VRR, giao diện GTK/Qt/Firefox thống nhất và bốn bố cục màn hình, trình cài đặt GTK4 khai báo, khởi động kép Windows an toàn với BitLocker, hoàn tác Btrfs &amp; lịch sử tệp, uresourced &amp; Swap Control, Trung tâm Driver đồ họa, Gõ phím bằng giọng nói ngoại tuyến, không có Snap + Flatpak cài đặt sẵn, xây dựng khai báo Apkg, Secure Boot, Trung tâm Bảo mật YubiKey, không có telemetry hệ điều hành bên thứ nhất, Firefox .deb không chỉnh sửa với quyền sử dụng thương hiệu Mozilla, và các tệp biểu hiện OSS.md công khai.</value>
+    <value>Bên trong AnduinOS 2: hỗ trợ bản địa AMD64 &amp; ARM64, Wayland thuần túy với HDR &amp; VRR, giao diện GTK/Qt/Firefox thống nhất và bốn bố cục màn hình, trình cài đặt GTK4 khai báo, khởi động kép Windows an toàn với BitLocker, hoàn tác Btrfs &amp; lịch sử tệp, uresourced &amp; Swap Control, Trung tâm Driver đồ họa, Gõ phím bằng giọng nói ngoại tuyến, không cài sẵn Snap, tích hợp Flatpak, xây dựng khai báo Apkg, Secure Boot, Trung tâm Bảo mật YubiKey, không có telemetry hệ điều hành bên thứ nhất, Firefox .deb không chỉnh sửa với quyền sử dụng thương hiệu Mozilla, và các danh mục OSS.md công khai.</value>
   </data>
   <data name="Under the hood." xml:space="preserve">
     <value>Bên trong hệ thống.</value>

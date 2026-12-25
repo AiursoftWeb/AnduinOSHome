@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -88,7 +87,7 @@
     <value>ISO AnduinOS 2.0 LTS ARM64</value>
   </data>
   <data name="AnduinOS 2.0 LTS builds a clean, familiar desktop experience on top of Ubuntu 26.04 LTS and its upstream Linux 7.0 kernel—keeping that foundation intact through installation and normal updates, tracking Ubuntu 26.04 LTS standard maintenance through April 2031 rather than maintaining an isolated kernel fork." xml:space="preserve">
-    <value>AnduinOS 2.0 LTS crée une expérience de bureau propre et familière sur la base d'Ubuntu 26.04 LTS et de son noyau Linux 7.0 en amont, en préservant cette base à travers l'installation et les mises à jour normales, et en suivant la maintenance standard d'Ubuntu 26.04 LTS jusqu'en avril 2031, plutôt que de maintenir une fourchette de noyau isolée.</value>
+    <value>AnduinOS 2.0 LTS crée une expérience de bureau propre et familière sur la base d'Ubuntu 26.04 LTS et de son noyau Linux 7.0 en amont, en préservant cette base à travers l'installation et les mises à jour normales, et en suivant la maintenance standard d'Ubuntu 26.04 LTS jusqu'en avril 2031, plutôt que de maintenir un fork isolé du noyau.</value>
   </data>
   <data name="AnduinOS 2.0.6 AMD64 ISO" xml:space="preserve">
     <value>ISO AnduinOS 2.0.6 AMD64</value>
@@ -157,7 +156,7 @@
     <value>AnduinOS préconfigure LZ4 ZRAM à 50 % de la RAM pour compresser d'abord les pages mémoire dans la RAM, avec une partition Swap disque dédiée de priorité inférieure, automatiquement dimensionnée lors de l'installation. L'application intégrée GTK4 Swap Control gère ZRAM et Zswap optionnel, ajuste la protection mémoire uresourced, exécute des tests de charge mémoire et valide les paramètres de veille prolongée (capacité, cible de reprise et décalages du fichier d'échange).</value>
   </data>
   <data name="AnduinOS replaces scattered legacy tools with a single native GTK4 Driver Center. It surfaces actionable hardware issues across graphics, audio, printing, controllers, device firmware, and Secure Boot—so you can fix them in one click without hunting through terminal commands." xml:space="preserve">
-    <value>AnduinOS remplace les outils hérités épars par un Centre pilote GTK4 natif unique. Il met en évidence les problèmes matériels actionnables dans les domaines de la graphismes, de l'audio, de l'impression, des manettes, du micrologiciel des périphériques et du Secure Boot, afin que vous puissiez les résoudre en un seul clic sans avoir à chercher parmi les commandes du terminal.</value>
+    <value>AnduinOS remplace les outils hérités épars par un Centre pilote GTK4 natif unique. Il met en évidence les problèmes matériels actionnables dans les domaines du graphisme, de l'audio, de l'impression, des manettes, du micrologiciel des périphériques et du Secure Boot, afin que vous puissiez les résoudre en un seul clic sans avoir à chercher parmi les commandes du terminal.</value>
   </data>
   <data name="AnduinOS ships unmodified upstream uresourced (0.5.5) wired into Linux cgroups v2—reserving 250 MiB of protected MemoryMin plus higher CPU and I/O priority for the active desktop session while boosting the focused window over background workloads. Scoped systemd-oomd drop-ins (80% PSI / 20s) target user app.slice and background.slice instead of tearing down your entire session, with GUI tuning inside Swap Control." xml:space="preserve">
     <value>AnduinOS intègre la version amont non modifiée de uresourced (0.5.5), connectée aux cgroups v2 de Linux, en réservant 250 Mo de mémoire protégée MemoryMin ainsi qu'une priorité CPU et E/S plus élevée pour la session de bureau active, tout en favorisant la fenêtre au premier plan par rapport aux charges de travail en arrière-plan. Des greffons systemd-oomd ciblés (80 % PSI / 20 s) visent user app.slice et background.slice plutôt que de mettre fin à toute votre session, avec un réglage de l'interface graphique au sein de Swap Control.</value>
@@ -232,7 +231,7 @@
     <value>Double amorçage Windows compatible avec BitLocker</value>
   </data>
   <data name="Blank-screen protection recovers from graphical bootloader failures on older UEFI laptops, but cannot fix hardware that fails before the bootloader loads. See the docs below for full signing, encryption, and display-mode architecture." xml:space="preserve">
-    <value>La protection contre l'écran blanc permet de récupérer des pannes du chargeur graphique sur les anciens portables UEFI, mais ne peut pas corriger le matériel qui échoue avant le chargement du chargeur. Consultez la documentation ci-dessous pour l'architecture complète de la signature, du chiffrement et des modes d'affichage.</value>
+    <value>La protection contre l'écran noir permet de récupérer des pannes du chargeur graphique sur les anciens portables UEFI, mais ne peut pas corriger le matériel qui échoue avant le chargement du chargeur. Consultez la documentation ci-dessous pour l'architecture complète de la signature, du chiffrement et des modes d'affichage.</value>
   </data>
   <data name="Blank-screen watchdog for encrypted UEFI boot: if older UEFI firmware (such as legacy Intel Haswell laptops) blanks out during graphical LUKS2 unlock, interrupting boot once automatically switches the next startup—including the post-unlock GRUB menu—to pure UEFI text mode via /boot/efi/EFI/AnduinOS/unlock-grubenv, with a one-shot Shift hotkey, European keyboard US-layout fallback hints, commit-on-success switching back to graphics, and unified Control Panel display controls." xml:space="preserve">
     <value>Watchdog d'écran vide pour le démarrage chiffré UEFI : si un ancien firmware UEFI (comme les portables Intel Haswell legacy) affiche un écran noir pendant le déverrouillage graphique LUKS2, l'interruption du démarrage bascule automatiquement le démarrage suivant — y compris le menu GRUB après déverrouillage — en mode texte UEFI pur via /boot/efi/EFI/AnduinOS/unlock-grubenv, avec une touche Shift à usage unique, des indications de repli vers la disposition US pour les claviers européens, un retour en mode graphique en cas de succès, et des contrôles d'affichage unifiés dans le Panneau de configuration.</value>
@@ -265,7 +264,7 @@
     <value>Btrfs par défaut, ext4 en option de premier choix</value>
   </data>
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4 roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
-    <value>Les instantanés Btrfs et la remise à zéro d'usine du nouveau système d'exploitation nécessitent l'installation Btrfs par défaut (sur les racines ext4, l'environnement de récupération n'affiche que les informations système en lecture seule et la redémarrage, sans retour en arrière par instantané). Les instantanés restent sur le même disque — conservez toujours des sauvegardes indépendantes hors appareil pour les fichiers irremplaçables.</value>
+    <value>Les instantanés Btrfs et la remise à zéro d'usine du nouveau système d'exploitation nécessitent l'installation Btrfs par défaut (sur les racines ext4, l'environnement de récupération n'affiche que les informations système en lecture seule et le redémarrage, sans retour en arrière par instantané). Les instantanés restent sur le même disque — conservez toujours des sauvegardes indépendantes hors appareil pour les fichiers irremplaçables.</value>
   </data>
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4, XFS, or F2FS roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
     <value>Les instantanés Btrfs et la réinitialisation d'usine du nouveau système d'exploitation nécessitent l'installation Btrfs par défaut (sur les racines ext4, XFS ou F2FS, l'Environnement de récupération n'affiche que les Informations système en lecture seule et le Redémarrage, sans retour aux instantanés). Les instantanés résident toujours sur le même disque : conservez toujours des sauvegardes indépendantes hors appareil pour les fichiers irremplaçables.</value>
@@ -340,7 +339,7 @@
     <value>Installateur déclaratif GTK4</value>
   </data>
   <data name="Declarative Packaging (Apkg)" xml:space="preserve">
-    <value>Emballage déclaratif (Apkg)</value>
+    <value>Empaquetage déclaratif (Apkg)</value>
   </data>
   <data name="Declarative installer tests" xml:space="preserve">
     <value>Tests déclaratifs de l'installateur</value>
@@ -349,7 +348,7 @@
     <value>Spécifications de packages déclaratives + chaîne d'outils Apkg sous licence MIT + générateur ISO public sous licence GPLv3.</value>
   </data>
   <data name="Declarative packaging &amp; public first-party ISO build pipeline" xml:space="preserve">
-    <value>Emballage déclaratif &amp; pipeline public de construction ISO de première partie</value>
+    <value>Empaquetage déclaratif &amp; pipeline public de construction ISO de première partie</value>
   </data>
   <data name="Default Btrfs" xml:space="preserve">
     <value>Btrfs par défaut</value>
@@ -376,7 +375,7 @@
     <value>Dictée dans n'importe quelle application sans envoyer l'audio vers le cloud : le Panneau de configuration inclut la Saisie vocale hors ligne intégrée avec une barre micro Wayland flottante qui ne vole jamais le focus de la fenêtre. Vous voulez aussi un assistant IA local ? Installez le package optionnel Why AI pour exécuter le modèle Gemma 4 E2B de Google DeepMind entièrement hors ligne via llama.cpp.</value>
   </data>
   <data name="Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side." xml:space="preserve">
-    <value>Gestionnaire d'instantsanés de disque : récupération système (@root) et fichiers personnels (@home) côte à côte.</value>
+    <value>Gestionnaire d'instantanés de disque : récupération système (@root) et fichiers personnels (@home) côte à côte.</value>
   </data>
   <data name="Download AnduinOS 2" xml:space="preserve">
     <value>Télécharger AnduinOS 2</value>
@@ -487,7 +486,7 @@
     <value>Centre de pilotes GTK4 pour NVIDIA, Intel, audio, impression, micrologiciels fwupd et vérifications Secure Boot.</value>
   </data>
   <data name="Gaming ready without 32-bit clutter: Control Panel → Gaming checks graphics, controllers, and kernel support in one place, installs sandboxed Flatpak Steam, Bottles, and ProtonUp-Qt without adding host i386 packages, manages Feral GameMode (preinstalled and ready out of the box on AnduinOS 2.1+), and offers a reversible Intel split-lock switch." xml:space="preserve">
-    <value>Prêt pour le jeu sans encombrement 32 bits : Panneau de configuration → Jeux vérifie la prise en charge de la graphisme, des manettes et du noyau en un seul endroit, installe Steam, Bottles et ProtonUp-Qt en Flatpak sandbox sans ajouter de paquets i386 hôte, gère Feral GameMode (préinstallé et prêt à l'emploi sur AnduinOS 2.1+) et propose un commutateur Intel split-lock réversible.</value>
+    <value>Prêt pour le jeu sans encombrement 32 bits : Panneau de configuration → Jeux vérifie la prise en charge graphique, des manettes et du noyau en un seul endroit, installe Steam, Bottles et ProtonUp-Qt en Flatpak sandbox sans ajouter de paquets i386 hôte, gère Feral GameMode (préinstallé et prêt à l'emploi sur AnduinOS 2.1+) et propose un commutateur Intel split-lock réversible.</value>
   </data>
   <data name="Graphical Driver Center" xml:space="preserve">
     <value>Centre graphique de pilotes</value>
@@ -595,7 +594,7 @@
     <value>Mentions légales et marques</value>
   </data>
   <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other's light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
-    <value>Les bureaux Linux sont souvent incohérents lorsque les applications GTK, les applications Qt, les icônes et les navigateurs ignorent le style clair ou sombre et la couleur d'accent des uns et des autres. AnduinOS Appearance vous permet de basculer entre quatre dispositions de bureau (Classique, Séparé, Centré et GNOME), le mode clair ou sombre, et neuf couleurs d'accent — en maintenant automatiquement la cohérence visuelle de la coquille du bureau, de GTK, de Qt, des icônes, des fonds d'écran et de Firefox, tout en développant chaque application propriétaire proprement sur les fondations natives GTK4 et Libadwaita.</value>
+    <value>Les bureaux Linux sont souvent incohérents lorsque les applications GTK, les applications Qt, les icônes et les navigateurs ignorent le style clair ou sombre et la couleur d'accent des uns et des autres. AnduinOS Appearance vous permet de basculer entre quatre dispositions de bureau (Classique, Séparé, Centré et GNOME), le mode clair ou sombre, et neuf couleurs d'accent — en maintenant automatiquement la cohérence visuelle de la l'environnement de bureau, de GTK, de Qt, des icônes, des fonds d'écran et de Firefox, tout en développant chaque application maison proprement sur les fondations natives GTK4 et Libadwaita.</value>
   </data>
   <data name="Live USB" xml:space="preserve">
     <value>USB Live</value>
@@ -622,7 +621,7 @@
     <value>Associe le fuseau horaire au code pays ISO pour les canaux 5/6 GHz, avec interface du Panneau de configuration et suppression APT propre.</value>
   </data>
   <data name="Memory compression does not replace physical RAM, and sufficient Swap space alone does not enable hibernation without compatible hardware and firmware resume support." xml:space="preserve">
-    <value>La compression de mémoire ne remplace pas la RAM physique, et un espace Swap suffisant à lui seul ne permet pas la hibernation sans matériel et micrologiciel compatibles prenant en charge la reprise.</value>
+    <value>La compression de mémoire ne remplace pas la RAM physique, et un espace Swap suffisant à lui seul ne permet pas l'hibernation sans matériel et micrologiciel compatibles prenant en charge la reprise.</value>
   </data>
   <data name="Memory, Drivers &amp; AI" xml:space="preserve">
     <value>Mémoire, pilotes &amp; IA</value>
@@ -637,7 +636,7 @@
     <value>Btrfs moderne par défaut, ou ext4 classique.</value>
   </data>
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
-    <value>Graphe GNOME 50 moderne avec HDR et VRR.</value>
+    <value>Graphismes GNOME 50 modernes avec HDR et VRR.</value>
   </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Natif ARM64 + AMD64</value>
@@ -712,7 +711,7 @@
     <value>Un pipeline de démarrage Dracut unifié pour le système installé et le Live USB.</value>
   </data>
   <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system's verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
-    <value>Restauration de la confiance Secure Boot en un clic après un changement de carte mère ou un réinitialisation du BIOS — réinscription du certificat de démarrage vérifié de votre système et restauration de son entrée de démarrage sans écriture sur le disque installé.</value>
+    <value>Restauration de la confiance Secure Boot en un clic après un changement de carte mère ou une réinitialisation du BIOS — réinscription du certificat de démarrage vérifié de votre système et restauration de son entrée de démarrage sans écriture sur le disque installé.</value>
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>Installation, mise à jour et réparation des modules du noyau manquants des pilotes NVIDIA recommandés en un clic, accompagnée de packages sélectionnés d'accélération vidéo/ calcul Intel et d'une réinitialisation sûre des paramètres GRUB.</value>
@@ -928,7 +927,7 @@
     <value>ZRAM intelligent + swap disque avec contrôles visuels.</value>
   </data>
   <data name="Smart retention &amp; 40 GiB floor: independent System and Home schedules organize history into recent, daily, weekly, monthly, and yearly buckets—automatically pausing scheduled snapshots below 40 GiB free space (configurable) while never blocking manual, pre-update, or pinned New OS baselines." xml:space="preserve">
-    <value>Conservation intelligente et seuil de 40 Go : des horaires indépendants pour le Système et l'Home organisent l'historique en buckets récents, quotidiens, hebdomadaires, mensuels et annuels — en suspendant automatiquement les instantanés planifiés en dessous de 40 Go d'espace libre (configurable) sans jamais bloquer les instantanés manuels, pré-mise à jour ou les bases de l'OS nouvellement installé épinglées.</value>
+    <value>Conservation intelligente et seuil de 40 Go : des horaires indépendants pour le Système et le dossier personnel (Home) organisent l'historique en groupes récents, quotidiens, hebdomadaires, mensuels et annuels — en suspendant automatiquement les instantanés planifiés en dessous de 40 Go d'espace libre (configurable) sans jamais bloquer les instantanés manuels, pré-mise à jour ou les bases de l'OS nouvellement installé épinglées.</value>
   </data>
   <data name="Smart time-bucket retention &amp; 40 GiB floor" xml:space="preserve">
     <value>Conservation intelligente par intervalles de temps et seuil de 40 Gio</value>
@@ -940,7 +939,7 @@
     <value>Snap définitivement bloqué ; applications natives APT + Flathub, correctifs de sécurité discrets et mises à jour hors ligne au redémarrage.</value>
   </data>
   <data name="Snappier everyday responsiveness: low-latency kernel preemption, fixed writeback limits (64 / 256 MiB) to prevent USB copy freezes, per-drive I/O scheduling (NVMe, SSD, and HDD), and faster 10-second session shutdown." xml:space="preserve">
-    <value>Réactivité quotidienne améliorée : préemption du noyau à faible latence, limites de réécriture fixes (64 / 256 Mio) pour éviter les gel lors des copies USB, planification de l'E/S par disque (NVMe, SSD et HDD) et arrêt de session plus rapide en 10 secondes.</value>
+    <value>Réactivité quotidienne améliorée : préemption du noyau à faible latence, limites de réécriture fixes (64 / 256 Mio) pour éviter les gels lors des copies USB, planification de l'E/S par disque (NVMe, SSD et HDD) et arrêt de session plus rapide en 10 secondes.</value>
   </data>
   <data name="Snapshots, File History &amp; Space Guard" xml:space="preserve">
     <value>Instantanés, historique des fichiers et garde-fou d'espace</value>
@@ -949,7 +948,7 @@
     <value>Les fonctionnalités graphiques spécifiques (telles que HDR, VRR ou l'accélération Wayland) dépendent de votre modèle exact de GPU et de votre série de pilotes. Les pilotes propriétaires NVIDIA facultatifs et les micrologiciels des périphériques sont des logiciels tiers régis par leurs licences respectives, et non par la GPLv3.</value>
   </data>
   <data name="Speech models and the optional Why AI package download only when you opt in; local speed depends on your CPU, GPU, and RAM. First-party code is GPL-3.0-or-later, while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE)." xml:space="preserve">
-    <value>Les modèles de parole et le package facultatif Why AI ne sont téléchargés que lorsque vous y optez ; la vitesse locale dépend de votre CPU, GPU et RAM. Le code propriétaire est sous licence GPL-3.0-or-later, tandis que le modèle Gemma 4 E2B inclus est licencié séparément sous Apache-2.0 (voir MODEL-NOTICE).</value>
+    <value>Les modèles de parole et le package facultatif Why AI ne sont téléchargés que lorsque vous choisissez de les activer ; la vitesse locale dépend de votre CPU, GPU et RAM. Notre code interne (first-party) est sous licence GPL-3.0-or-later, tandis que le modèle Gemma 4 E2B inclus est licencié séparément sous Apache-2.0 (voir MODEL-NOTICE).</value>
   </data>
   <data name="Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy." xml:space="preserve">
     <value>Les mises à jour système standard et les installations d'applications se connectent via HTTPS aux archives Ubuntu, à packages.anduinos.com ou à Flathub. Les applications en amont ou de tiers (y compris Mozilla Firefox préinstallé) disposent de leurs propres paramètres et politiques de confidentialité, comme détaillé dans notre Politique de confidentialité.</value>
@@ -1048,13 +1047,13 @@
     <value>Sous le capot</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>Sous le capot d'AnduinOS 2 : AMD64 et ARM64 natifs, Wayland pur avec HDR et VRR, démarrage live et installé 100 % Dracut, installateur GTK4 déclaratif, double démarrage Windows compatible BitLocker, rollback Btrfs et historique des fichiers, uresourced et contrôle du Swap, centre de pilotes graphique, saisie vocale hors ligne, aucun Snap ni Flatpak préinstallé, builds déclaratifs Apkg, Secure Boot, centre de sécurité YubiKey, télémétrie OS tierce nulle, .deb Firefox non modifié avec autorisation de la marque Mozilla, et manifests OSS.md publics.</value>
+    <value>Sous le capot d'AnduinOS 2 : AMD64 et ARM64 natifs, Wayland pur avec HDR et VRR, démarrage live et installé 100 % Dracut, installateur GTK4 déclaratif, double démarrage Windows compatible BitLocker, rollback Btrfs et historique des fichiers, uresourced et contrôle du Swap, centre de pilotes graphique, saisie vocale hors ligne, zéro Snap préinstallé + Flatpak, builds déclaratifs Apkg, Secure Boot, centre de sécurité YubiKey, télémétrie OS tierce nulle, .deb Firefox non modifié avec autorisation de la marque Mozilla, et manifests OSS.md publics.</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
     <value>Sous le capot d'AnduinOS 2 : AMD64 et ARM64 natifs, Wayland pur avec HDR et VRR, amorçage live et installé 100 % Dracut, installateur GTK4 déclaratif, restauration et historique des fichiers Btrfs, uresourced et contrôle du Swap, Centre de pilotes graphique, zéro Snap et Flatpak préinstallés, constructions déclaratives Apkg, Secure Boot, zéro télémétrie système d'exploitation de première partie, Firefox .deb non modifié avec l'autorisation de la marque de Mozilla, et manifestes OSS.md publics.</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>Sous le capot d'AnduinOS 2 : AMD64 &amp; ARM64 natifs, Wayland pur avec HDR &amp; VRR, thèmes unifiés GTK/Qt/Firefox et quatre dispositions de bureau, installateur déclaratif GTK4, double démarrage Windows compatible BitLocker, retour en arrière Btrfs &amp; historique des fichiers, uresourced &amp; contrôle du swap, centre de pilotes graphique, saisie vocale hors ligne, aucun Snap ni Flatpak préinstallé, builds déclaratifs Apkg, Secure Boot, centre de sécurité YubiKey, télémétrie OS tierce partie nulle, Firefox .deb non modifié avec autorisation de la marque Mozilla, et manifestes OSS.md publics.</value>
+    <value>Sous le capot d'AnduinOS 2 : AMD64 &amp; ARM64 natifs, Wayland pur avec HDR &amp; VRR, thèmes unifiés GTK/Qt/Firefox et quatre dispositions de bureau, installateur déclaratif GTK4, double démarrage Windows compatible BitLocker, retour en arrière Btrfs &amp; historique des fichiers, uresourced &amp; contrôle du swap, centre de pilotes graphique, saisie vocale hors ligne, zéro Snap préinstallé + Flatpak, builds déclaratifs Apkg, Secure Boot, centre de sécurité YubiKey, aucune télémétrie OS interne (first-party), Firefox .deb non modifié avec autorisation de la marque Mozilla, et manifestes OSS.md publics.</value>
   </data>
   <data name="Under the hood." xml:space="preserve">
     <value>Sous le capot.</value>

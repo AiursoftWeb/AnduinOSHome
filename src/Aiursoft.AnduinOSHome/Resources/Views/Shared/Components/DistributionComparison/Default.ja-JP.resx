@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -108,7 +107,7 @@ Dracut の dmsquash-live がイメージを読み込みます。AnduinOS Live La
     <value>AnduinOS のパッケージとソースコード</value>
   </data>
   <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
-    <value>AnduinOSはupstreamのuresourced (0.5.5)をパッケージ化し、デスクトップメタパッケージ内でそれを推奨しています。Linux cgroups v2を使用して、アクティブなデスクトップセッションに対して保護メモリ（MemoryMin、デフォルト250 MiB）およびより高いCPU・I/O優先度を確保し、フォーカスされたアプリケーションをバックグラウンドワークロードよりも優先的に処理します。
+    <value>AnduinOSはアップストリームの uresourced (0.5.5)をパッケージ化し、デスクトップメタパッケージ内でそれを推奨しています。Linux cgroups v2を使用して、アクティブなデスクトップセッションに対して保護メモリ（MemoryMin、デフォルト250 MiB）およびより高いCPU・I/O優先度を確保し、フォーカスされたアプリケーションをバックグラウンドワークロードよりも優先的に処理します。
 
 スコープ付きのsystemd-oomdドロップインは、ユーザーセッション全体を停止するのではなく、ユーザーアプリとバックグラウンドのスライスを監視します。また、Swap Controlには、これらの制限を切り替えたり調整したりするための「メモリ保護」タブが追加されています。リソースの予約により、デスクトップがより長時間応答性を保つようになりますが、物理RAMを増やすものでも、極端なワークロードがメモリ不足の制限に達するのを防ぐものではありません。</value>
   </data>
@@ -284,7 +283,7 @@ AnduinOSは、インストール済みシステムとLive USBの両方でDracut�
     <value>Ubuntu のメモリ管理を利用</value>
   </data>
   <data name="Free LUKS and TPM-backed encryption with Secure Boot" xml:space="preserve">
-    <value>Secure Boot対応の無料LUKSおよびTPMバックドの暗号化</value>
+    <value>Secure Boot対応の無料LUKSおよびTPM ベースの暗号化</value>
   </data>
   <data name="Free LUKS option; Secure Boot caveats" xml:space="preserve">
     <value>無料LUKSオプション; Secure Bootに関する注意点</value>
@@ -392,7 +391,7 @@ AnduinOSは、インストール済みシステムとLive USBの両方でDracut�
     <value>Linux Mint on GitHub</value>
   </data>
   <data name="Linux Mint publishes its desktop environment, applications, installer and package build tools (mint-dev-tools) openly on GitHub, and builds ISOs using Debian's open-source live-build toolset.\n\nWhile the upstream live-build software and Mint's packages are open source, the team's Docker orchestration and exact release-image assembly configuration are maintained internally rather than published as a public ISO builder repository." xml:space="preserve">
-    <value>Linux Mintは、デスクトップ環境、アプリケーション、インストーラー、パッケージビルドツール（mint-dev-tools）をGitHub上で公開しており、Debianのオープンソースlive-buildツールセットを使用してISOを構築しています。\n\nupstreamのlive-buildソフトウェアやMintのパッケージがオープンソースである一方で、チームのDockerオーケストレーションやリリースイメージの正確なアセンブリ設定は、公開されたISOビルダーリポジトリとして公開されるのではなく、内部で管理されています。</value>
+    <value>Linux Mintは、デスクトップ環境、アプリケーション、インストーラー、パッケージビルドツール（mint-dev-tools）をGitHub上で公開しており、Debianのオープンソースlive-buildツールセットを使用してISOを構築しています。\n\nアップストリームの live-buildソフトウェアやMintのパッケージがオープンソースである一方で、チームのDockerオーケストレーションやリリースイメージの正確なアセンブリ設定は、公開されたISOビルダーリポジトリとして公開されるのではなく、内部で管理されています。</value>
   </data>
   <data name="Live USB migrated to Dracut" xml:space="preserve">
     <value>Live USB も Dracut に移行済み</value>
@@ -678,7 +677,7 @@ Mintの公式インストールドキュメントでは、ディスク全体暗�
   <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
     <value>Ubuntu 26.04 LTSの無料デスクトップインストーラーでは、標準的なパスフレーズによるLUKS暗号化と、一般提供されているTPMバックドのハードウェアディスク暗号化の両方が利用可能であり、Secure Bootが必要です。
 
-TPMバックドの暗号化は、リカバリーキーおよびSecurity Centerと統合されていますが、互換性のあるUEFI/TPM 2.0ハードウェアが必要であり、現在、サポートされているNVIDIAドライバー以外のツリーアウトのDKMSカーネルモジュールが制限されています。</value>
+TPM ベースの暗号化は、リカバリーキーおよびSecurity Centerと統合されていますが、互換性のあるUEFI/TPM 2.0ハードウェアが必要であり、現在、サポート対象の NVIDIA ドライバー以外のアウトオブツリー（カーネルツリー外）DKMS カーネルモジュールが制限されます。</value>
   </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS は Linux 7.0 と5年間の標準 LTS メンテナンスを提供します。LTS は長期サポートの意味です。AnduinOS 2.0 LTS はこの Ubuntu リリースをベースにしています。</value>
@@ -728,7 +727,7 @@ uresourced が存在しない場合、Ubuntu はアクティブなデスクト�
     <value>Ubuntu のセキュアブート文書</value>
   </data>
   <data name="Ubuntu hardware-backed disk encryption" xml:space="preserve">
-    <value>Ubuntuのハードウェアバックドディスク暗号化</value>
+    <value>Ubuntuのハードウェアベースディスク暗号化</value>
   </data>
   <data name="Ubuntu image builder (ubuntu-cdimage)" xml:space="preserve">
     <value>Ubuntu イメージビルダー (ubuntu-cdimage)</value>
