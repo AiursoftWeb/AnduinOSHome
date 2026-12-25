@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -226,13 +225,13 @@
     <value>APT가 시스템 패키지를 설치하거나 업그레이드하기 전, 그리고 사용자가 선택한 일정대로 AnduinOS는 즉시 저비용의 Btrfs copy-on-write 스냅샷을 생성합니다. 운영체제는 @root에, 개인 파일은 @home에 저장되므로 데스크톱 롤백(먼저 안전 스냅샷을 생성)은 재부팅 시 운영체제를 복원하되 문서, 사진, 데스크톱 파일에는 영향을 주지 않습니다.</value>
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>APT가 시스템 패키지를 설치하거나 업그레이드하기 전—and 사용자가 선택한 일정대로—AnduinOS는 즉시 저오버헤드 Btrfs 스냅샷을 생성합니다. 운영체제는 @root에, 개인 파일은 @home에 저장되므로, 데스크톱 롤백(먼저 안전 스냅샷을 생성)은 문서, 사진, 데스크톱 파일에 영향을 주지 않고 재부팅 시 운영체제를 복원합니다.</value>
+    <value>APT가 시스템 패키지를 설치하거나 업그레이드하기 전, 그리고 사용자가 선택한 일정에 따라 AnduinOS는 즉시 저오버헤드 Btrfs 스냅샷을 생성합니다. 운영체제는 @root에, 개인 파일은 @home에 저장되므로, 데스크톱 롤백(먼저 안전 스냅샷을 생성)은 문서, 사진, 데스크톱 파일에 영향을 주지 않고 재부팅 시 운영체제를 복원합니다.</value>
   </data>
   <data name="BitLocker-Safe Windows Dual-Boot" xml:space="preserve">
     <value>BitLocker 안전 Windows 듀얼 부팅</value>
   </data>
   <data name="Blank-screen protection recovers from graphical bootloader failures on older UEFI laptops, but cannot fix hardware that fails before the bootloader loads. See the docs below for full signing, encryption, and display-mode architecture." xml:space="preserve">
-    <value>화면 백색화 보호 기능은 구형 UEFI 노트북에서 그래픽 부트로더 실패 시 복구하지만, 부트로더가 로드되기 전에 발생하는 하드웨어 오류를 수정할 수는 없습니다. 전체 서명, 암호화 및 디스플레이 모드 아키텍처에 대해서는 아래 문서를 참조하세요.</value>
+    <value>빈 화면 보호 기능은 구형 UEFI 노트북에서 그래픽 부트로더 실패 시 복구하지만, 부트로더가 로드되기 전에 발생하는 하드웨어 오류를 수정할 수는 없습니다. 전체 서명, 암호화 및 디스플레이 모드 아키텍처에 대해서는 아래 문서를 참조하세요.</value>
   </data>
   <data name="Blank-screen watchdog for encrypted UEFI boot: if older UEFI firmware (such as legacy Intel Haswell laptops) blanks out during graphical LUKS2 unlock, interrupting boot once automatically switches the next startup—including the post-unlock GRUB menu—to pure UEFI text mode via /boot/efi/EFI/AnduinOS/unlock-grubenv, with a one-shot Shift hotkey, European keyboard US-layout fallback hints, commit-on-success switching back to graphics, and unified Control Panel display controls." xml:space="preserve">
     <value>암호화된 UEFI 부팅용 흰 화면 감시 기능: 구형 UEFI 펌웨어(예: 레거시 Intel Haswell 노트북)에서 그래픽 LUKS2 잠금 해제 시 화면이 꺼져 부팅이 중단되면, 자동으로 다음 부팅 시 잠금 해제 후 GRUB 메뉴를 포함하여 /boot/efi/EFI/AnduinOS/unlock-grubenv를 통해 순수 UEFI 텍스트 모드로 전환됩니다. 이 기능에는 원샷 Shift 핫키, 유럽식 키보드 US 레이아웃 폴백 힌트, 성공 시 그래픽으로 전환하는 커밋, 그리고 통합된 제어판 디스플레이 컨트롤이 포함됩니다.</value>
@@ -280,7 +279,7 @@
     <value>내장된 공장 초기화</value>
   </data>
   <data name="Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out." xml:space="preserve">
-    <value>암호화 부팅용 내장된 백스크린(화면 꺼짐) 보호 기능: 구형 노트북 펌웨어에서 그래픽 비밀번호 프롬프트가 화면 꺼짐 현상을 일으키는 경우, 한 번 재시작하면 자동으로 깔끔한 텍스트 모드로 전환되어 잠금 해제되지 않는 상황이 발생하지 않습니다.</value>
+    <value>암호화 부팅용 내장된 빈 화면(검은 화면) 보호 기능: 구형 노트북 펌웨어에서 그래픽 비밀번호 프롬프트가 화면 꺼짐 현상을 일으키는 경우, 한 번 재시작하면 자동으로 깔끔한 텍스트 모드로 전환되어 잠금 해제되지 않는 상황이 발생하지 않습니다.</value>
   </data>
   <data name="Built-in device firmware updates, unified Secure Boot trust verification, and a clean hardware overview—all written to standard system files with full CLI equivalents in the docs." xml:space="preserve">
     <value>내장 장치 펌웨어 업데이트, 통합된 Secure Boot 신뢰성 검증, 깔끔한 하드웨어 개요—모두 표준 시스템 파일에 기록되며, 문서에는 완전한 CLI 대안 명령이 포함되어 있습니다.</value>
@@ -568,7 +567,7 @@
     <value>설치 프로그램, 저장 및 복구</value>
   </data>
   <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla's IP &amp; Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla's own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
-    <value>무단 리팩을 제공하거나 Snap 래퍼를 강제하는 대신, AnduinOS는 무료 배포와 예정된 Pro 오프라인 업데이트 번들(모든 사용자에게 무료 온라인 업데이트를 유지하면서)을 다루는 Mozilla의 IP 및 상표 변호사로부터의 서면 허가를 받아 수정되지 않은 업스트림 Mozilla Firefox .deb 바이너리(firefox-anduinos)를 배포합니다. 이 허가는 Mozilla의 공식 검토, 인증 또는 추전을 의미하지 않으며, Firefox는 Mozilla 자체의 개인 정보 설정을 유지하고, 엔터프라이즈 감사인은 leadership@aiursoft.com을 통해 허가 확인을 요청할 수 있습니다.</value>
+    <value>무단 리팩을 제공하거나 Snap 래퍼를 강제하는 대신, AnduinOS는 무료 배포와 예정된 Pro 오프라인 업데이트 번들(모든 사용자에게 무료 온라인 업데이트를 유지하면서)을 다루는 Mozilla의 IP 및 상표 변호사로부터의 서면 허가를 받아 수정되지 않은 업스트림 Mozilla Firefox .deb 바이너리(firefox-anduinos)를 배포합니다. 이 허가는 Mozilla의 공식 검토, 인증 또는 보증을 의미하지 않으며, Firefox는 Mozilla 자체의 개인 정보 설정을 유지하고, 엔터프라이즈 감사인은 leadership@aiursoft.com을 통해 허가 확인을 요청할 수 있습니다.</value>
   </data>
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4 roots." xml:space="preserve">
     <value>통합 Btrfs 스냅샷, 파일 히스토리, 및 New OS 공장 초기화는 기본 Btrfs 레이아웃이 필요하며 ext4 루트에서는 사용할 수 없습니다.</value>
@@ -622,7 +621,7 @@
     <value>5/6GHz 채널을 위해 시간대를 ISO 국가 코드로 매핑하며, 제어판 UI 및 깔끔한 APT 제거를 지원합니다.</value>
   </data>
   <data name="Memory compression does not replace physical RAM, and sufficient Swap space alone does not enable hibernation without compatible hardware and firmware resume support." xml:space="preserve">
-    <value>메모리 압축은 물리적 RAM을 대체하지 않으며, 충분한 Swap 공간만으로는 호환되는 하드웨어 및 펌웨어 복구(resume) 지원이 없면 절전 모드(hibernation)를 활성화할 수 없습니다.</value>
+    <value>메모리 압축은 물리적 RAM을 대체하지 않으며, 충분한 Swap 공간만으로는 호환되는 하드웨어 및 펌웨어 복구(resume) 지원이 없으면 절전 모드(hibernation)를 활성화할 수 없습니다.</value>
   </data>
   <data name="Memory, Drivers &amp; AI" xml:space="preserve">
     <value>메모리, 드라이버 &amp; AI</value>
@@ -754,7 +753,7 @@
     <value>선택 사항 Why AI 어시스턴트: 기본적으로 사전 설치되지 않아, 사용자가 설치할 때까지 기본 ISO가 가볍게 유지됩니다(약 2.4 GB).</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
-    <value>별도의 명시가 없는 한 당사자의 1차 코드는 GPLv3 라이선스에 따라 라이선스가 부여되며, 3자 구성 요소는 각각의 업스트림 라이선스를 유지합니다. OSS.md는 AnduinOS-Packages 릴리스 태그 및 .aosproj 소스 핀과 연결된 전체 프로덕션 ISO 패키지 매니페스트와 함께 3자 SPDX 라이선스 고지를 게시합니다. 법무, 보안 및 준수 팀은 leadership@aiursoft.com으로 AIURSOFT LIMITED에 연락할 수 있습니다.</value>
+    <value>별도의 명시가 없는 한 자체(퍼스트파티) 코드는 GPLv3 라이선스에 따라 라이선스가 부여되며, 서드파티 구성 요소는 각각의 업스트림 라이선스를 유지합니다. OSS.md는 AnduinOS-Packages 릴리스 태그 및 .aosproj 소스 핀과 연결된 전체 프로덕션 ISO 패키지 매니페스트와 함께 서드파티 SPDX 라이선스 고지를 게시합니다. 법무, 보안 및 준수 팀은 leadership@aiursoft.com으로 AIURSOFT LIMITED에 연락할 수 있습니다.</value>
   </data>
   <data name="Packages &amp; Build" xml:space="preserve">
     <value>패키지 및 빌드</value>
@@ -793,7 +792,7 @@
     <value>개인정보 처리방침</value>
   </data>
   <data name="Private offline dictation and optional local AI." xml:space="preserve">
-    <value>개인용 오프라인 독서 및 선택적 로컬 AI.</value>
+    <value>프라이버시가 보장되는 오프라인 음성 받아쓰기 및 선택형 로컬 AI.</value>
   </data>
   <data name="Private voice dictation &amp; optional local AI—100% on your PC" xml:space="preserve">
     <value>개인 음성 입력 &amp; 선택적 로컬 AI—100% 내 PC에서</value>
@@ -862,7 +861,7 @@
     <value>기존 software-properties 대화 상자를 대체하여, AnduinOS는 얇은 Glass Card 디자인 기준에 맞춰 스타일링된 네이티브 GTK4 + libadwaita 기반 Driver Center를 제공합니다. 그 System Health Spotlight는 NVIDIA 및 Intel 그래픽, 오디오, 인쇄, Xbox 컨트롤러, LVFS 장치 펌웨어(fwupd), 그리고 Secure Boot / MOK / DKMS 서명 전반에 걸쳐 조치 가능한 하드웨어 및 신뢰 문제를 우선시합니다—모든 과정은 표준 CLI 대안과 함께 제한적이고 감사 가능한 polkit 헬퍼를 통해 이루어집니다.</value>
   </data>
   <data name="Rescue Center Docs" xml:space="preserve">
-    <value>구급 센터 문서</value>
+    <value>복구 센터 문서</value>
   </data>
   <data name="Rescue Center never modifies the currently running root filesystem or Windows partitions. Guided boot repair supports standard UEFI single-root layouts; Btrfs snapshot rollback requires the default Btrfs subvolume layout." xml:space="preserve">
     <value>Rescue Center는 현재 실행 중인 루트 파일 시스템이나 Windows 파티션을 절대 수정하지 않습니다. 가이드 부팅 수리는 표준 UEFI 단일 루트 레이아웃을 지원하며, Btrfs 스냅샷 롤백에는 기본 Btrfs 서브볼륨 레이아웃이 필요합니다.</value>
@@ -919,7 +918,7 @@
     <value>보안, 개인정보 보호 및 규정 준수</value>
   </data>
   <data name="See how updates stay reversible." xml:space="preserve">
-    <value>업데이트가 어떻게 되돌릴 수 있는지 확인하세요.</value>
+    <value>업데이트를 어떻게 되돌릴 수 있는지 확인하세요.</value>
   </data>
   <data name="Setting up a hardware security key on Linux often breaks your desktop keyring or requires hand-editing auth files. AnduinOS preinstalls YubiKey Security Center alongside a native GTK4 Firewall—making FIDO2 sign-in, administrator approval, SSH keys, Git commit signing, and network protection straightforward out of the box." xml:space="preserve">
     <value>Linux에서 하드웨어 보안 키를 설정하면 데스크톱 키링이 손상되거나 인증 파일을 수동으로 편집해야 하는 경우가 많습니다. AnduinOS는 YubiKey Security Center와 네이티브 GTK4 방화벽을 사전 설치하여 FIDO2 로그인, 관리자 승인, SSH 키, Git 커밋 서명 및 네트워크 보호를 설치 직후부터 간편하게 사용할 수 있습니다.</value>
@@ -1048,16 +1047,16 @@
     <value>기술적 세부 정보</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>AnduinOS 2의 내부: 네이티브 AMD64 및 ARM64, HDR 및 VRR 지원 순수 Wayland, 100% Dracut 라이브 및 설치 부팅, 선언적 GTK4 설치 프로그램, BitLocker 안전 Windows 이중 부팅, Btrfs 롤백 및 파일 히스토리, uresourced 및 스왑 제어, 그래픽 드라이버 센터, 오프라인 음성 타이핑, 사전 설치된 Snap + Flatpak 제로, Apkg 선언적 빌드, Secure Boot, YubiKey 보안 센터, 제1자 OS 텔레메트리 제로, Mozilla 상표 사용 허가를 받은 수정되지 않은 Firefox .deb, 공개 OSS.md 매니페스트.</value>
+    <value>AnduinOS 2의 내부: 네이티브 AMD64 및 ARM64, HDR 및 VRR 지원 순수 Wayland, 100% Dracut 라이브 및 설치 부팅, 선언적 GTK4 설치 프로그램, BitLocker 안전 Windows 이중 부팅, Btrfs 롤백 및 파일 히스토리, uresourced 및 스왑 제어, 그래픽 드라이버 센터, 오프라인 음성 타이핑, 사전 설치된 Snap 제로 및 Flatpak 지원, Apkg 선언적 빌드, Secure Boot, YubiKey 보안 센터, 제1자 OS 텔레메트리 제로, Mozilla 상표 사용 허가를 받은 수정되지 않은 Firefox .deb, 공개 OSS.md 매니페스트.</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, 100% Dracut live &amp; installed boot, declarative GTK4 installer, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>AnduinOS 2의 내부 구조: 네이티브 AMD64 &amp; ARM64, HDR &amp; VRR 지원 순수 Wayland, 100% Dracut 라이브 및 설치 부팅, 선언적 GTK4 설치 프로그램, Btrfs 롤백 및 파일 히스토리, uresourced &amp; Swap Control, 그래픽 Driver Center, 사전 설치된 Snap + Flatpak 제로, Apkg 선언적 빌드, Secure Boot, 제1자 OS 텔레메트리 제로, Mozilla 상표권 허가를 받은 수정되지 않은 Firefox .deb, 공개 OSS.md 매니페스트.</value>
+    <value>AnduinOS 2의 내부 구조: 네이티브 AMD64 &amp; ARM64, HDR &amp; VRR 지원 순수 Wayland, 100% Dracut 라이브 및 설치 부팅, 선언적 GTK4 설치 프로그램, Btrfs 롤백 및 파일 히스토리, uresourced &amp; Swap Control, 그래픽 Driver Center, 사전 설치된 Snap 제로 및 Flatpak 지원, Apkg 선언적 빌드, Secure Boot, 제1자 OS 텔레메트리 제로, Mozilla 상표권 허가를 받은 수정되지 않은 Firefox .deb, 공개 OSS.md 매니페스트.</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>AnduinOS 2의 내부 구조: 네이티브 AMD64 &amp; ARM64, HDR &amp; VRR 지원 순수 Wayland, 통합 GTK/Qt/Firefox 테마 및 4가지 데스크톱 레이아웃, 선언적 GTK4 설치 프로그램, BitLocker 호환 Windows 듀얼 부팅, Btrfs 롤백 &amp; 파일 히스토리, uresourced &amp; Swap Control, 그래픽 기반 드라이버 센터, 오프라인 음성 입력, 사전 설치된 Snap + Flatpak 제로, Apkg 선언적 빌드, Secure Boot, YubiKey Security Center, 제1자 OS 텔레메트리 제로, Mozilla 상표 사용 허가를 받은 수정되지 않은 Firefox .deb, 공개 OSS.md 매니페스트.</value>
+    <value>AnduinOS 2의 내부 구조: 네이티브 AMD64 &amp; ARM64, HDR &amp; VRR 지원 순수 Wayland, 통합 GTK/Qt/Firefox 테마 및 4가지 데스크톱 레이아웃, 선언적 GTK4 설치 프로그램, BitLocker 호환 Windows 듀얼 부팅, Btrfs 롤백 &amp; 파일 히스토리, uresourced &amp; Swap Control, 그래픽 기반 드라이버 센터, 오프라인 음성 입력, 사전 설치된 Snap 제로 및 Flatpak 지원, Apkg 선언적 빌드, Secure Boot, YubiKey Security Center, 제1자 OS 텔레메트리 제로, Mozilla 상표 사용 허가를 받은 수정되지 않은 Firefox .deb, 공개 OSS.md 매니페스트.</value>
   </data>
   <data name="Under the hood." xml:space="preserve">
-    <value>호드 아래에서.</value>
+    <value>내부 구조를 투명하게.</value>
   </data>
   <data name="Unified Appearance, Layouts &amp; Theme Sync" xml:space="preserve">
     <value>통합된 외관, 레이아웃 및 테마 동기화</value>
@@ -1114,7 +1113,7 @@
     <value>가상 메모리 제어: 실시간 RAM, ZRAM, Swap, 절전 모드 준비 상태 및 스트레스 테스트를 하나의 네이티브 앱에서 제공</value>
   </data>
   <data name="Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral." xml:space="preserve">
-    <value>가상 머신 수용 테스트는 통합 회귀를 신뢰할 수 있게 감지하지만, 모든 물리적 노트북이나 주변기를 테스트하는 것을 대체할 수는 없습니다.</value>
+    <value>가상 머신 수용 테스트는 통합 회귀를 신뢰할 수 있게 감지하지만, 모든 물리적 노트북이나 주변기기를 테스트하는 것을 대체할 수는 없습니다.</value>
   </data>
   <data name="Wayland-only desktop session: GNOME runs on Wayland without a legacy Xorg session. Most X11 apps work via XWayland, but niche Xorg-only tools may not be supported." xml:space="preserve">
     <value>Wayland 전용 데스크톱 세션: GNOME은 레거시 Xorg 세션 없이 Wayland에서 실행됩니다. 대부분의 X11 앱은 XWayland을 통해 작동하지만, 특정 Xorg 전용 도구는 지원되지 않을 수 있습니다.</value>
@@ -1162,7 +1161,7 @@
     <value>제1자 OS 텔레메트리 제로 &amp; 투명한 활성화</value>
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
-    <value>단축키는 제로입니다.</value>
+    <value>타협은 없습니다.</value>
   </data>
   <data name="Zero-CSS Libadwaita resilience and 29 localized languages with strict AT-SPI end-to-end recovery coverage." xml:space="preserve">
     <value>Zero-CSS Libadwaita의 견고함과 29개 언어의 로컬라이제이션, 그리고 엄격한 AT-SPI 엔드투엔드 복구 커버리지.</value>

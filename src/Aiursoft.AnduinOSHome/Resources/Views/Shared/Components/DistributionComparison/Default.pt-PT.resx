@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -45,7 +44,7 @@ Isto difere do sistema Ubuntu instalado, que utiliza o Dracut por predefinição
     <value>AMD64 + ARM64</value>
   </data>
   <data name="APKG builds AnduinOS packages from .aosproj project files. Each project records supported releases and processors, dependencies, conflicts, files, services, AppStream app information and build checks. Metapackages group these packages into the system you install. This is mainly useful to contributors maintaining or rebuilding AnduinOS." xml:space="preserve">
-    <value>O APKG constrói pacotes AnduinOS a partir de projetos .aosproj. Cada projeto registra versões e processadores suportados, dependências, conflitos, ficheiros, serviços, informações AppStream e verificações de compilação. Metapacotes os agrupam no sistema instalável. Isso ajuda principalmente quem mantém ou reconstrói o AnduinOS.</value>
+    <value>O APKG constrói pacotes AnduinOS a partir de projetos .aosproj. Cada projeto regista versões e processadores suportados, dependências, conflitos, ficheiros, serviços, informações AppStream e verificações de compilação. Metapacotes os agrupam no sistema instalável. Isso ajuda principalmente quem mantém ou reconstrói o AnduinOS.</value>
   </data>
   <data name="APKG open-source toolchain" xml:space="preserve">
     <value>Cadeia de ferramentas open-source APKG</value>
@@ -110,13 +109,13 @@ Isto difere do sistema Ubuntu instalado, que utiliza o Dracut por predefinição
   <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>O AnduinOS inclui o pacote upstream uresourced (0.5.5) e recomenda-o no metapacote de ambiente desktop. Utilizando Linux cgroups v2, reserva memória protegida (MemoryMin, 250 MiB por omissão) e prioridade mais elevada de CPU e E/S para a sessão de ambiente desktop ativa, ao mesmo tempo que aumenta a prioridade da aplicação em foco em relação às cargas de trabalho em segundo plano.
 
-Os drop-ins de systemd-oomd com âmbito definido monitorizam as fatias de aplicações do utilizador e de segundo plano, em vez de encerrar toda a sessão do utilizador, e o Swap Control adiciona uma separação de Proteção de Memória para ativar ou ajustar estes limites. A reserva de recursos mantém o ambiente desktop responsivo por mais tempo; não adiciona RAM física nem impede que cargas de trabalho extremas atinjam os limites de falta de memória.</value>
+Os drop-ins de systemd-oomd com âmbito definido monitorizam as fatias de aplicações do utilizador e de segundo plano, em vez de encerrar toda a sessão do utilizador, e o Swap Control adiciona um separador de Proteção de Memória para ativar ou ajustar estes limites. A reserva de recursos mantém o ambiente desktop responsivo por mais tempo; não adiciona RAM física nem impede que cargas de trabalho extremas atinjam os limites de falta de memória.</value>
   </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>O AnduinOS oferece imagens AMD64 e ARM64. AMD64 inclui PCs Intel e AMD de 64 bits; ARM64 é outra família de processadores. O instalador, os ficheiros de arranque UEFI assinados e os testes automatizados cobrem ambas. Suporte a ARM64 não garante que a imagem inicie em qualquer dispositivo ARM.</value>
   </data>
   <data name="AnduinOS publishes its operating system packages, ISO builder (AnduinOS-2) and automated test scripts under GPLv3, alongside its APKG packaging and repository toolchain under the MIT license.\n\nAnyone can inspect the exact source code, package definitions and image assembly pipeline used to produce official AMD64 and ARM64 ISOs, or rebuild the distribution from scratch without relying on hidden internal build scripts." xml:space="preserve">
-    <value>A AnduinOS publica os seus pacotes de sistema operativo, o construtor de ISO (AnduinOS-2) e os scripts de teste automatizados sob a licença GPLv3, juntamente com a sua ferramenta de empacotamento e repositório APKG sob a licença MIT.\n\nQualquer pessoa pode inspecionar o código-fonte exato, as definições de pacotes e o pipeline de montagem de imagens utilizado para produzir os ISO oficiais AMD64 e ARM64, ou reconstruir a distribuição do zero sem depender de scripts de compilação internos ocultos.</value>
+    <value>O AnduinOS publica os seus pacotes de sistema operativo, o construtor de ISO (AnduinOS-2) e os scripts de teste automatizados sob a licença GPLv3, juntamente com a sua ferramenta de empacotamento e repositório APKG sob a licença MIT.\n\nQualquer pessoa pode inspecionar o código-fonte exato, as definições de pacotes e o pipeline de montagem de imagens utilizado para produzir os ISO oficiais AMD64 e ARM64, ou reconstruir a distribuição do zero sem depender de scripts de compilação internos ocultos.</value>
   </data>
   <data name="AnduinOS removes or blocks Ubuntu reporting components such as whoopsie and disables Canonical's online terminal news. These choices are applied through system packages. They concern operating-system components; separately installed apps and websites can have their own data-collection settings." xml:space="preserve">
     <value>O AnduinOS remove ou bloqueia componentes de relatórios Ubuntu como whoopsie e desativa notícias online do terminal Canonical. Isso é aplicado pelos pacotes do sistema. As escolhas dizem respeito ao sistema operativo; aplicações adicionais e sites podem ter as suas próprias configurações de recolha de dados.</value>
@@ -279,7 +278,7 @@ O AnduinOS utiliza o Dracut tanto no sistema instalado como na unidade USB Live.
     <value>Segue o GNOME do Ubuntu 24.04</value>
   </data>
   <data name="Follows Ubuntu memory management" xml:space="preserve">
-    <value>Segue o gestão de memória do Ubuntu</value>
+    <value>Segue a gestão de memória do Ubuntu</value>
   </data>
   <data name="Free LUKS and TPM-backed encryption with Secure Boot" xml:space="preserve">
     <value>Criptografia LUKS gratuita e com suporte de TPM com Secure Boot</value>
@@ -300,7 +299,7 @@ O AnduinOS utiliza o Dracut tanto no sistema instalado como na unidade USB Live.
     <value>Cifragem de disco completo mantendo o Secure Boot ativado</value>
   </data>
   <data name="GNOME 50 brings HDR screen sharing, updated color management, improved variable refresh rate and fractional scaling. HDR supports a wider brightness range; VRR adjusts refresh timing; fractional scaling makes content fit high-resolution screens. Availability depends on the display, graphics driver and application." xml:space="preserve">
-    <value>O GNOME 50 traz partilha de ecrã HDR, gestão de cores atualizado, taxa variável aprimorada e escala fracionária. HDR amplia a faixa de brilho; VRR ajusta a atualização; a escala adequa o tamanho do conteúdo em ecrãs de alta resolução. A disponibilidade depende da ecrã, do controlador e do aplicação.</value>
+    <value>O GNOME 50 traz partilha de ecrã HDR, gestão de cores atualizada, taxa variável aprimorada e escala fracionária. HDR amplia a faixa de brilho; VRR ajusta a atualização; a escala adequa o tamanho do conteúdo em ecrãs de alta resolução. A disponibilidade depende do ecrã, do controlador e da aplicação.</value>
   </data>
   <data name="GNOME 50 display features" xml:space="preserve">
     <value>Recursos de ecrã do GNOME 50</value>
@@ -372,13 +371,13 @@ O AnduinOS utiliza o Dracut tanto no sistema instalado como na unidade USB Live.
     <value>O Linux Mint 22.3 foi lançado com Linux 6.14. Também oferece imagens HWE testadas com Linux 7.0 para hardware mais recente. HWE indica suporte de hardware atualizado: confira a imagem escolhida, pois o kernel incluído pode ser diferente.</value>
   </data>
   <data name="Linux Mint 22.3 offers Cinnamon, MATE and Xfce images for 64-bit Intel and AMD processors. Its official desktop downloads do not offer an ARM64 edition." xml:space="preserve">
-    <value>O Linux Mint 22.3 oferece Cinnamon, MATE e Xfce para processadores Intel e AMD de 64 bits. Os transferências desktop oficiais não oferecem uma edição ARM64.</value>
+    <value>O Linux Mint 22.3 oferece Cinnamon, MATE e Xfce para processadores Intel e AMD de 64 bits. As transferências oficiais para desktop não oferecem uma edição ARM64.</value>
   </data>
   <data name="Linux Mint 22.3 release notes" xml:space="preserve">
     <value>Notas do Linux Mint 22.3</value>
   </data>
   <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
-    <value>O Linux Mint 22.3 recorre à agendamento padrão do Linux na sua base Ubuntu 24.04, sem o uresourced em pacote ou ativado por omissão. A documentação de lançamento revista não confirma a reserva de memória de sessão cgroup v2 integrada nem a priorização de aplicações em primeiro plano.</value>
+    <value>O Linux Mint 22.3 recorre ao escalonamento padrão do Linux na sua base Ubuntu 24.04, sem o uresourced em pacote ou ativado por omissão. A documentação de lançamento revista não confirma a reserva de memória de sessão cgroup v2 integrada nem a priorização de aplicações em primeiro plano.</value>
   </data>
   <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually." xml:space="preserve">
     <value>O Linux Mint 22.3 utiliza as predefinições padrão do Ubuntu 24.04 para kernel, E/S e manutenção em segundo plano. Os utilizadores podem configurar sysctl, udev ou região Wi-Fi manualmente.</value>
@@ -475,7 +474,7 @@ Embora o software live-build upstream e os pacotes do Mint sejam open source, a 
 A documentação oficial de instalação do Mint alerta para problemas conhecidos entre a criptografia de disco completo e alguns drivers da NVIDIA, refere que o pedido de desbloqueio utiliza por predefinição o layout de teclado en_US e lista a desativação do Secure Boot como alternativa em caso de violações do Secure Boot.</value>
   </data>
   <data name="More than a familiar desktop" xml:space="preserve">
-    <value>Mais que umo ambiente de trabalho familiar</value>
+    <value>Mais do que um ambiente de trabalho familiar</value>
   </data>
   <data name="NVIDIA drivers; Xorg available" xml:space="preserve">
     <value>Drivers NVIDIA; Xorg disponível</value>
@@ -502,7 +501,7 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
     <value>No Btrfs, snapshots pessoais mantêm o histórico da pasta pessoal separado do sistema. O gestor de snapshots e a integração com Ficheiros permitem explorar versões antigas e restaurar ficheiros selecionados sem reverter todo o sistema operativo. Mudanças após o último snapshot podem não estar guardadas; mantenha cópias de segurança externas contra falhas do disco.</value>
   </data>
   <data name="On Btrfs, hooks in APT create snapshots before and after installing, updating or removing system packages. Each snapshot records package state and follows the system's retention and recovery settings. This protects APT changes; it does not mean every Flatpak or personal-file change creates a system snapshot." xml:space="preserve">
-    <value>No Btrfs, hooks do APT criam snapshots antes e depois de instalar, atualizar ou remover pacotes do sistema. Cada snapshot registra o estado dos pacotes e segue as configurações de retenção e recuperação. Isso protege operações APT, não toda mudança Flatpak ou de ficheiros pessoais.</value>
+    <value>No Btrfs, hooks do APT criam snapshots antes e depois de instalar, atualizar ou remover pacotes do sistema. Cada snapshot regista o estado dos pacotes e segue as configurações de retenção e recuperação. Isso protege operações APT, não toda mudança Flatpak ou de ficheiros pessoais.</value>
   </data>
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>SO de código aberto, construtor de ISO e toolchain APKG</value>
@@ -538,7 +537,7 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
     <value>Preparação dos ficheiros necessários para iniciar</value>
   </data>
   <data name="Privacy-oriented defaults" xml:space="preserve">
-    <value>Predefinições voltados à privacidade</value>
+    <value>Predefinições voltadas para a privacidade</value>
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>Proteção durante mudanças de software</value>
@@ -565,7 +564,7 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
     <value>Voltar ao sistema recém-instalado</value>
   </data>
   <data name="Secure Boot" xml:space="preserve">
-    <value>Arranque segura</value>
+    <value>Arranque seguro</value>
   </data>
   <data name="Secure Boot checks signatures on startup software. AnduinOS includes configuration and status tools in the installer, first-run setup and Driver Center on AMD64 and ARM64. You can manage MOK keys, which authorize additional signing certificates, and check signatures on drivers built through DKMS." xml:space="preserve">
     <value>O arranque seguro verifica as assinaturas dos programas de arranque. O AnduinOS inclui ferramentas de configuração e estado no instalador, na configuração inicial e no Centro de Controladores, em AMD64 e ARM64. Pode gerir chaves MOK para autorizar certificados adicionais e verificar assinaturas de controladores compilados pelo DKMS.</value>
@@ -734,10 +733,10 @@ Sem o uresourced, o Ubuntu recorre aos valores predefinidos padrão dos slices d
     <value>Criador de imagens do Ubuntu (ubuntu-cdimage)</value>
   </data>
   <data name="Ubuntu includes diagnostic and online-service components whose controls depend on the release. Review the privacy options offered during setup and in system settings. These defaults differ from removing or blocking the components in AnduinOS." xml:space="preserve">
-    <value>O Ubuntu inclui componentes de diagnóstico e serviços online cujos controlos dependem da versão. Confira as opções de privacidade na configuração inicial e nas configurações do sistema. Esses predefinições diferem de remover ou bloquear os componentes, como faz o AnduinOS.</value>
+    <value>O Ubuntu inclui componentes de diagnóstico e serviços online cujos controlos dependem da versão. Confira as opções de privacidade na configuração inicial e nas configurações do sistema. Estas predefinições diferem de remover ou bloquear os componentes, como faz o AnduinOS.</value>
   </data>
   <data name="Ubuntu includes modern GNOME applications using GTK4 and libadwaita. Its installer and other Ubuntu-specific tools also use different technologies, so not every system interface is built with the same toolkit." xml:space="preserve">
-    <value>O Ubuntu inclui aplicações GNOME modernos com GTK4 e libadwaita. O instalador e outras ferramentas específicas também usam tecnologias diferentes, portanto nem toda interface do sistema se baseia na mesma biblioteca.</value>
+    <value>O Ubuntu inclui aplicações GNOME modernas com GTK4 e libadwaita. O instalador e outras ferramentas específicas também usam tecnologias diferentes, portanto nem toda interface do sistema se baseia na mesma biblioteca.</value>
   </data>
   <data name="Ubuntu offers backup applications and filesystem tools. The reviewed default desktop setup does not confirm the same integrated file-history feature in the file manager. Personal backups can still be configured separately." xml:space="preserve">
     <value>O Ubuntu oferece aplicações de cópia de segurança e ferramentas de sistemas de ficheiros. A configuração desktop consultada não confirma o mesmo histórico integrado ao gestor de ficheiros. Cópias de segurança pessoais podem ser configuradas separadamente.</value>
@@ -749,9 +748,9 @@ Sem o uresourced, o Ubuntu recorre aos valores predefinidos padrão dos slices d
     <value>O Ubuntu oferece as ferramentas de kernel e instalação necessárias para Swap. A configuração desktop consultada não confirma uma aplicação integrada que reúna dimensionamento de Swap e diagnóstico de hibernação. Confira o suporte do hardware e as configurações de retoma antes de depender dela.</value>
   </data>
   <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu's infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
-    <value>O Ubuntu publica os pacotes-fonte do seu arquivo, as sementes de sabor, os hooks de imagem do livecd-rootfs e o orquestrador de compilação ubuntu-cdimage publicamente no Launchpad, juntamente com registos de compilação públicos.
+    <value>O Ubuntu publica os pacotes-fonte do seu arquivo, as listas seed das variantes, os hooks de imagem do livecd-rootfs e o orquestrador de compilação ubuntu-cdimage publicamente no Launchpad, juntamente com registos de compilação públicos.
 
-Tanto o Ubuntu como o AnduinOS publicam abertamente os seus pipelines de construção de imagens, embora a infraestrutura do Ubuntu opere à escala de um arquivo multi-sabor, enquanto o AnduinOS utiliza o APKG e um repositório de construtor de ISO autónomo.</value>
+Tanto o Ubuntu como o AnduinOS publicam abertamente os seus pipelines de construção de imagens, embora a infraestrutura do Ubuntu opere à escala de um arquivo múltiplas variantes, enquanto o AnduinOS utiliza o APKG e um repositório de construtor de ISO autónomo.</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS's combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>O Ubuntu oferece memória e Swap Linux com configurações gerais para desktop. A sua configuração predefinida difere da combinação do AnduinOS de Zram pré-configurado, partição Swap dedicada e ferramenta gráfica de gestão.</value>
@@ -841,13 +840,13 @@ Tanto o Ubuntu como o AnduinOS publicam abertamente os seus pipelines de constru
     <value>O Zorin OS 18.1 herda as predefinições de kernel e E/S do Ubuntu 24.04 LTS. A documentação revista não confirma limites fixos de writeback de 64 / 256 MiB, regras udev de E/S por tipo de disco nem automatização da região Wi-Fi por fuso horário.</value>
   </data>
   <data name="Zorin OS 18.1 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
-    <value>O Zorin OS 18.1 oferece imagens desktop para processadores Intel e AMD de 64 bits, também chamados x86-64 ou AMD64. Seus transferências oficiais não listam uma imagem desktop ARM64.</value>
+    <value>O Zorin OS 18.1 oferece imagens desktop para processadores Intel e AMD de 64 bits, também chamados x86-64 ou AMD64. As suas transferências oficiais não listam uma imagem desktop ARM64.</value>
   </data>
   <data name="Zorin OS 18.1 uses Ubuntu 24.04 LTS and Linux 6.17. Its desktop and system software follow the Ubuntu 24.04 base; a newer kernel does not by itself bring the desktop features of Ubuntu 26.04 or GNOME 50." xml:space="preserve">
-    <value>O Zorin OS 18.1 usa Ubuntu 24.04 LTS e Linux 6.17. A ambiente de trabalho e os programas do sistema continuam seguindo a base Ubuntu 24.04. Um kernel mais novo não traz sozinho os recursos de desktop do Ubuntu 26.04 ou do GNOME 50.</value>
+    <value>O Zorin OS 18.1 usa Ubuntu 24.04 LTS e Linux 6.17. O ambiente de trabalho e os programas do sistema continuam seguindo a base Ubuntu 24.04. Um kernel mais novo não traz sozinho os recursos de desktop do Ubuntu 26.04 ou do GNOME 50.</value>
   </data>
   <data name="Zorin OS 18.1 uses Ubuntu 24.04's standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
-    <value>O Zorin OS 18.1 utiliza a agendamento e o tratamento de memória padrão do Linux do Ubuntu 24.04. Nem o uresourced nem uma interface integrada de reserva de memória do ambiente de trabalho foram confirmados nas especificações do Zorin analisadas.</value>
+    <value>O Zorin OS 18.1 utiliza o escalonamento e o tratamento de memória padrão do Linux do Ubuntu 24.04. Nem o uresourced nem uma interface integrada de reserva de memória do ambiente de trabalho foram confirmados nas especificações do Zorin analisadas.</value>
   </data>
   <data name="Zorin OS on GitHub" xml:space="preserve">
     <value>Zorin OS no GitHub</value>
@@ -870,7 +869,7 @@ No entanto, o construtor de ISO oficial e o pipeline automatizado de montagem de
     <value>O Zorin combina aplicações e extensões GNOME com as suas próprias ferramentas na base Ubuntu 24.04. Elas usam diversas tecnologias de interface, em vez de uma única base GTK4/libadwaita para todas as ferramentas do sistema.</value>
   </data>
   <data name="Zorin defaults to Wayland but also offers an Xorg session at login. Switching to Xorg can help with applications or graphics drivers that have trouble under Wayland, while allowing users to keep the newer session as their usual choice." xml:space="preserve">
-    <value>O Zorin usa Wayland por predefinição, mas também oferece uma sessão Xorg na ecrã de login. A troca pode ajudar com aplicações ou controladores gráficos que apresentam problemas no Wayland, mantendo o Wayland como escolha habitual.</value>
+    <value>O Zorin usa Wayland por predefinição, mas também oferece uma sessão Xorg no ecrã de início de sessão. A troca pode ajudar com aplicações ou controladores gráficos que apresentam problemas no Wayland, mantendo o Wayland como escolha habitual.</value>
   </data>
   <data name="Zorin installation guide" xml:space="preserve">
     <value>Guia de instalação do Zorin</value>

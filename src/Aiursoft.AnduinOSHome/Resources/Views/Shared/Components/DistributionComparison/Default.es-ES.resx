@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -110,7 +109,7 @@ Esto difiere del sistema Ubuntu instalado, que utiliza Dracut de forma predeterm
   <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>AnduinOS empaqueta uresourced (0.5.5) de la versión original y lo recomienda en el metapaquete de escritorio. Utilizando cgroups v2 de Linux, reserva memoria protegida (MemoryMin, 250 MiB por defecto) y una prioridad más alta de CPU y E/S para la sesión de escritorio activa, mientras mejora el rendimiento de la aplicación enfocada frente a las cargas de trabajo en segundo plano.
 
-Los fragmentos (drop-ins) de systemd-oomd con ámbito específico supervisan las rebanadas (slices) de aplicaciones de usuario y de segundo plano, en lugar de terminar con toda la sesión de usuario, y Swap Control añade una pestaña de Protección de Memoria para activar o ajustar estos límites. La reserva de recursos mantiene el escritorio receptivo durante más tiempo; no añade RAM física ni impide que las cargas de trabajo extremadas alcancen los límites de memoria insuficiente (out-of-memory).</value>
+Los fragmentos (drop-ins) de systemd-oomd con ámbito específico supervisan los slices de aplicaciones de usuario y de segundo plano, en lugar de terminar con toda la sesión de usuario, y Swap Control añade una pestaña de Protección de Memoria para activar o ajustar estos límites. La reserva de recursos mantiene el escritorio receptivo durante más tiempo; no añade RAM física ni impide que las cargas de trabajo extremas alcancen los límites de memoria insuficiente (out-of-memory).</value>
   </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS ofrece imágenes AMD64 y ARM64. AMD64 incluye los PC Intel y AMD de 64 bits; ARM64 es otra familia de procesadores. El instalador, los archivos de arranque UEFI firmados y las pruebas automatizadas cubren ambas. El soporte ARM64 no garantiza que la imagen arranque en cualquier dispositivo ARM.</value>
@@ -674,9 +673,9 @@ La documentación oficial de instalación de Mint advierte sobre problemas conoc
     <value>Ubuntu 24.04 · Linux 6.17</value>
   </data>
   <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS ofrece tanto la cifrado LUKS estándar con contraseña como la cifrado de disco por hardware respaldado por TPM, disponible de forma general, en su instalador de escritorio gratuito, requiriendo Secure Boot.
+    <value>Ubuntu 26.04 LTS ofrece tanto el cifrado LUKS estándar con contraseña como el cifrado de disco por hardware respaldado por TPM, disponible de forma general, en su instalador de escritorio gratuito, requiriendo Secure Boot.
 
-La cifrado respaldada por TPM se integra con las claves de recuperación y el Centro de seguridad, aunque requiere hardware UEFI/TPM 2.0 compatible y actualmente restringe los módulos de kernel DKMS fuera del árbol, excepto los controladores de NVIDIA admitidos.</value>
+El cifrado respaldado por TPM se integra con las claves de recuperación y el Centro de seguridad, aunque requiere hardware UEFI/TPM 2.0 compatible y actualmente restringe los módulos de kernel DKMS fuera del árbol, excepto los controladores de NVIDIA admitidos.</value>
   </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS incluye el kernel Linux 7.0 y cinco años de mantenimiento LTS estándar. LTS significa soporte a largo plazo. Es la versión de Ubuntu sobre la que se construye AnduinOS 2.</value>
@@ -687,7 +686,7 @@ La cifrado respaldada por TPM se integra con las claves de recuperación y el Ce
   <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
     <value>Ubuntu 26.04 LTS incluye systemd-oomd en el escritorio para responder a una presión de memoria severa, pero no empaqueta ni habilita uresourced de forma predeterminada.
 
-Sin uresourced, Ubuntu se basa en los valores predeterminados estándar de las rebanadas de systemd, en lugar de reservar MemoryMin de cgroup v2 para la sesión de escritorio activa y aumentar dinámicamente la prioridad de la ventana en foco.</value>
+Sin uresourced, Ubuntu se basa en los valores predeterminados estándar de los slices de systemd, en lugar de reservar MemoryMin de cgroup v2 para la sesión de escritorio activa y aumentar dinámicamente la prioridad de la ventana en foco.</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
@@ -747,9 +746,9 @@ Sin uresourced, Ubuntu se basa en los valores predeterminados estándar de las r
     <value>Ubuntu ofrece las herramientas del kernel y de instalación necesarias para Swap. La configuración de escritorio consultada no confirma una aplicación integrada que combine dimensionamiento y diagnóstico de hibernación. Comprueba el hardware y la configuración de reanudación antes de confiar en ella.</value>
   </data>
   <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu's infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
-    <value>Ubuntu publica sus paquetes fuente de archivo, semillas de sabor, ganchos de imagen de livecd-rootfs y el orquestador de compilación ubuntu-cdimage públicamente en Launchpad, junto con registros de compilación públicos.
+    <value>Ubuntu publica sus paquetes fuente de archivo, listas seed de variantes (flavors), ganchos de imagen de livecd-rootfs y el orquestador de compilación ubuntu-cdimage públicamente en Launchpad, junto con registros de compilación públicos.
 
-Tanto Ubuntu como AnduinOS publican sus pipelines de construcción de imágenes de forma abierta, aunque la infraestructura de Ubuntu opera a escala de archivo de múltiples sabores, mientras que AnduinOS utiliza APKG y un repositorio de constructor de ISO autocontenido.</value>
+Tanto Ubuntu como AnduinOS publican sus pipelines de construcción de imágenes de forma abierta, aunque la infraestructura de Ubuntu opera a escala de archivo de múltiples variantes, mientras que AnduinOS utiliza APKG y un repositorio de constructor de ISO autocontenido.</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS's combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>Ubuntu proporciona las funciones de memoria y Swap de Linux con valores generales para el escritorio. Su configuración predeterminada difiere de la combinación de Zram preconfigurado, partición Swap dedicada y herramienta gráfica de AnduinOS.</value>

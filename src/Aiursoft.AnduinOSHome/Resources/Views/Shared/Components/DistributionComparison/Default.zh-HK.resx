@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -410,7 +409,7 @@ AnduinOS 在已安裝的系統和 Live USB 上都使用 Dracut。其核心套件
     <value>記憶體管理</value>
   </data>
   <data name="Mint 22.3 uses the Ubuntu 24.04 generation of initramfs and Live tools. These prepare the drivers and files needed before the desktop starts. The reviewed sources do not describe a default migration to Dracut across both installed and Live systems." xml:space="preserve">
-    <value>Mint 22.3 使用 Ubuntu 24.04 的 initramfs 和 Live 工具，在進入桌面前準備所需驅動程式和檔案。目前的資料未說明其已預設將安裝後的系統與 Live 環境一並遷移至 Dracut。</value>
+    <value>Mint 22.3 使用 Ubuntu 24.04 的 initramfs 和 Live 工具，在進入桌面前準備所需驅動程式和檔案。目前的資料未說明其已預設將安裝後的系統與 Live 環境一併遷移至 Dracut。</value>
   </data>
   <data name="Mint Live USB environment" xml:space="preserve">
     <value>Mint Live USB 手指環境</value>
@@ -419,7 +418,7 @@ AnduinOS 在已安裝的系統和 Live USB 上都使用 Dracut。其核心套件
     <value>Mint Wayland 開發進展</value>
   </data>
   <data name="Mint defaults to ext4 but allows Btrfs. Timeshift can use Btrfs snapshots with a suitable layout. Choosing Btrfs alone does not set up the same separation of system files and recovery data used by AnduinOS." xml:space="preserve">
-    <value>Mint 預設使用 ext4，也允許選擇 Btrfs。採用合適的佈局時，Timeshift 可以使用 Btrfs 快照。不過，僅選擇 Btrfs 並不會自動獲得 AnduinOS 對系統檔案和恢複資料的相同劃分方式。</value>
+    <value>Mint 預設使用 ext4，也允許選擇 Btrfs。採用合適的佈局時，Timeshift 可以使用 Btrfs 快照。不過，僅選擇 Btrfs 並不會自動獲得 AnduinOS 對系統檔案和恢復資料的相同劃分方式。</value>
   </data>
   <data name="Mint describes privacy-oriented defaults. The reviewed sources do not establish the same package-by-package blocking rules used by AnduinOS. This comparison of implementation does not imply that Mint collects personal information." xml:space="preserve">
     <value>Mint 介紹了注重隱私的預設設定。目前的資料未說明它採用了與 AnduinOS 相同的逐包阻止規則。實現方式不同，並不意味著 Mint 會收集個人資訊。</value>
@@ -728,7 +727,7 @@ TPM 支援的加密可與復原金鑰及 Security Center 整合，但需要相�
     <value>Ubuntu 安全啓動文件</value>
   </data>
   <data name="Ubuntu hardware-backed disk encryption" xml:space="preserve">
-    <value>Ubuntu 硬體支援磁碟加密</value>
+    <value>Ubuntu 硬件支援磁碟加密</value>
   </data>
   <data name="Ubuntu image builder (ubuntu-cdimage)" xml:space="preserve">
     <value>Ubuntu 映像建置工具（ubuntu-cdimage）</value>
@@ -763,7 +762,7 @@ Ubuntu 與 AnduinOS 均公開其映像建置流程，惟 Ubuntu 的基礎設施�
     <value>Ubuntu 使用 APT 管理系統套件，並通過 Snap 提供部分預設應用程式。可以另行安裝 Flatpak，但它不是桌面預設提供的應用程式安裝途徑。</value>
   </data>
   <data name="Ubuntu uses a Microsoft-signed shim to start Canonical-signed GRUB and kernels on AMD64 and ARM64. MOK enrollment lets users trust additional certificates, and DKMS signing supports locally built drivers. These components form the chain checked during Secure Boot." xml:space="preserve">
-    <value>Ubuntu 在 AMD64 和 ARM64 上通過微軟簽名的 shim 啓動 Canonical 簽名的 GRUB 和核心。使用者可通過 MOK 注冊信任額外證書，並為 DKMS 本地建置的驅動程式簽名。這些元件共同完成安全啓動時的驗證。</value>
+    <value>Ubuntu 在 AMD64 和 ARM64 上通過微軟簽名的 shim 啓動 Canonical 簽名的 GRUB 和核心。使用者可通過 MOK 註冊信任額外證書，並為 DKMS 本地建置的驅動程式簽名。這些元件共同完成安全啓動時的驗證。</value>
   </data>
   <data name="Ubuntu uses seeds to select packages, metapackages to group dependencies, and archive infrastructure with automated tests. These organize and validate software across many images and devices. The tooling operates at a much larger scale than AnduinOS's package projects." xml:space="preserve">
     <value>Ubuntu 使用 seed 清單選擇套件，通過元套件組合依賴，並在軟件倉庫基礎設施中運行自動化測試。這些工具負責為大量映像檔和設備組織、驗證軟件，運作規模遠大於 AnduinOS 的套件項目。</value>

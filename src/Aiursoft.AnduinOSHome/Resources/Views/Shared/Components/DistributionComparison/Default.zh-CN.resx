@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -110,7 +109,7 @@ Dracut 的 dmsquash-live 负责加载镜像。AnduinOS Live Layers 会管理一�
   <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>AnduinOS 打包了上游的 uresourced（0.5.5），并在桌面元包中推荐安装。它利用 Linux cgroups v2，为当前活动的桌面会话保留受保护内存（MemoryMin，默认 250 MiB）以及更高的 CPU 和 I/O 优先级，同时提升焦点应用相对于后台工作负载的优先级。
 
-范围限定的 systemd-oomd 配置片段（drop-ins）监控用户应用和后台切片，而不是直接终止整个用户会话；Swap Control 还新增了一个“内存保护”选项卡，用于切换或调整这些限制。资源保留机制可让桌面保持更长时间的响应性；但它并不会增加物理内存，也无法阻止极端工作负载触发内存不足（OOM）限制。</value>
+按作用域划分的 systemd-oomd 扩展配置仅监控用户应用与后台服务组（slice），而不是直接终止整个用户会话；Swap Control 还新增了一个“内存保护”选项卡，用于切换或调整这些限制。资源保留机制可让桌面保持更长时间的响应性；但它并不会增加物理内存，也无法阻止极端工作负载触发内存不足（OOM）限制。</value>
   </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS 提供 AMD64 和 ARM64 安装镜像。AMD64 包括常见的 64 位 Intel、AMD 电脑，ARM64 则属于另一类处理器架构。安装程序、签名 UEFI 启动文件和自动化测试均覆盖这两种架构。支持 ARM64 不代表所有 ARM 设备都能启动该镜像。</value>
@@ -745,9 +744,9 @@ Mint 的官方安装文档警告了全盘加密与某些 NVIDIA 驱动之间的�
     <value>Ubuntu 提供 Swap 空间所需的内核和安装工具。目前查阅的桌面配置未确认其内置整合 Swap 空间分配和休眠诊断的应用。使用休眠前，需要检查硬件支持与恢复配置。</value>
   </data>
   <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu's infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
-    <value>Ubuntu 在 Launchpad 上公开发布了其归档源代码包、风味种子（flavor seeds）、livecd-rootfs 镜像钩子以及 ubuntu-cdimage 构建编排器，并附带公开的构建日志。
+    <value>Ubuntu 在 Launchpad 上公开发布了其软件仓库源码包、各衍生版软件清单（flavor seeds）、livecd-rootfs 镜像钩子以及 ubuntu-cdimage 构建编排器，并附带公开的构建日志。
 
-Ubuntu 和 AnduinOS 都公开了其镜像构建流水线，不过 Ubuntu 的基础设施运行在多风味归档规模上，而 AnduinOS 则使用 APKG 和一个自包含的 ISO 构建器仓库。</value>
+Ubuntu 和 AnduinOS 都公开了其镜像构建流水线，不过 Ubuntu 的基础设施运行在多衍生版软件仓库规模上，而 AnduinOS 则使用 APKG 和一个自包含的 ISO 构建器仓库。</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS's combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>Ubuntu 提供 Linux 内存和 Swap 空间功能，采用通用桌面默认设置。它与 AnduinOS 预配置 Zram、专用 Swap 分区和图形管理工具的组合有所不同。</value>

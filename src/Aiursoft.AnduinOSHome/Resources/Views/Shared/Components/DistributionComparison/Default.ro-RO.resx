@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -110,7 +109,7 @@ Acesta diferă de sistemul Ubuntu instalat, care folosește implicit Dracut. And
   <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>AnduinOS împachetează uresourced upstream (0.5.5) și îl recomandă în metapachetul desktop. Folosind cgroups v2 Linux, acesta rezervă memorie protejată (MemoryMin, 250 MiB implicit) și o prioritate mai mare pentru CPU și I/O pentru sesiunea desktop activă, în timp ce crește prioritatea aplicației focalizate în raport cu sarcinile de fundal.
 
-Fișierele drop-in pentru systemd-oomd cu domeniu limitat monitorizează secțiunile de aplicații de utilizator și de fundal, în loc să închidă întreaga sesiune de utilizator, iar Swap Control adaugă o filă Memory Protection pentru a comuta sau ajusta aceste limite. Rezervarea resurselor menține desktop-ul responsabil mai mult timp; nu adaugă RAM fizic și nu oprește sarcinile extreme să atingă limitele de memorie insuficientă.</value>
+Fișierele drop-in pentru systemd-oomd cu domeniu limitat monitorizează secțiunile de aplicații de utilizator și de fundal, în loc să închidă întreaga sesiune de utilizator, iar Swap Control adaugă o filă Memory Protection pentru a comuta sau ajusta aceste limite. Rezervarea resurselor menține desktopul reactiv mai mult timp; nu adaugă RAM fizic și nu oprește sarcinile extreme să atingă limitele de memorie insuficientă.</value>
   </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS oferă imagini AMD64 și ARM64. AMD64 acoperă PC-urile Intel și AMD pe 64 de biți; ARM64 este o altă familie de procesoare. Ambele sunt incluse în instalator, fișierele UEFI semnate și testele automate. Suportul ARM64 nu înseamnă că imaginea pornește pe orice dispozitiv ARM.</value>
@@ -676,7 +675,7 @@ Documentația oficială de instalare a Mint avertizează cu privire la probleme 
     <value>Ubuntu 24.04 · Linux 6.17</value>
   </data>
   <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS oferă atât criptarea LUKS standard cu frază de parolă, cât și criptarea hardware a discului bazată pe TPM, disponibilă general, în instalatorul său gratuit de desktop, necesitând Secure Boot.\n\nCriptarea bazată pe TPM se integrează cu cheile de recuperare și Security Center, deși necesită hardware UEFI/TPM 2.0 compatibil și restricționează în prezent modulele de nucleu DKMS din afara arborelui (out-of-tree), în afara driverelor NVIDIA susținuți.</value>
+    <value>Ubuntu 26.04 LTS oferă atât criptarea LUKS standard cu frază de parolă, cât și criptarea hardware a discului bazată pe TPM, disponibilă general, în instalatorul său gratuit de desktop, necesitând Secure Boot.\n\nCriptarea bazată pe TPM se integrează cu cheile de recuperare și Security Center, deși necesită hardware UEFI/TPM 2.0 compatibil și restricționează în prezent modulele de nucleu DKMS din afara arborelui (out-of-tree), în afara driverelor NVIDIA suportate.</value>
   </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS oferă nucleul Linux 7.0 și cinci ani de mentenanță LTS standard. LTS înseamnă suport pe termen lung. Aceasta este versiunea Ubuntu pe care se bazează AnduinOS 2.</value>
@@ -747,9 +746,9 @@ Fără uresourced, Ubuntu se bazează pe valorile implicite standard pentru feli
     <value>Ubuntu oferă funcțiile de nucleu și instrumentele de instalare necesare pentru Swap. Configurația desktop consultată nu confirmă o aplicație integrată care combină dimensionarea Swap și diagnosticarea hibernării. Verifică hardware-ul și configurarea reluării înainte să te bazezi pe hibernare.</value>
   </data>
   <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu's infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
-    <value>Ubuntu publichează pachetele sursă din arhivă, semințele de variante (flavor seeds), cârligele de imagine livecd-rootfs și orchestratorul de compilare ubuntu-cdimage public pe Launchpad, alături de jurnale publice de compilare.
+    <value>Ubuntu publică pachetele sursă din arhivă, semințele de variante (flavor seeds), cârligele de imagine livecd-rootfs și orchestratorul de compilare ubuntu-cdimage public pe Launchpad, alături de jurnale publice de compilare.
 
-Atât Ubuntu, cât și AnduinOS publichează deschis pipeline-urile lor de creare a imaginilor, deși infrastructura Ubuntu operează la scară de arhivă cu mai multe variante (multi-flavor), în timp ce AnduinOS utilizează APKG și un depozit auto-continut pentru constructorul de ISO.</value>
+Atât Ubuntu, cât și AnduinOS publică deschis pipeline-urile lor de creare a imaginilor, deși infrastructura Ubuntu operează la scară de arhivă cu mai multe variante (multi-flavor), în timp ce AnduinOS utilizează APKG și un depozit autonom pentru constructorul de ISO.</value>
   </data>
   <data name="Ubuntu supplies Linux memory management and Swap features with general desktop defaults. Its default setup differs from AnduinOS's combination of preconfigured Zram, a dedicated Swap partition and a graphical management tool." xml:space="preserve">
     <value>Ubuntu oferă funcțiile Linux de memorie și Swap cu setări desktop generale. Configurația implicită diferă de combinația AnduinOS de Zram preconfigurat, partiție Swap dedicată și instrument grafic de administrare.</value>
@@ -915,7 +914,7 @@ Atât Ubuntu, cât și AnduinOS publichează deschis pipeline-urile lor de crear
   <data name="Zorin's free installer includes guided LVM and LUKS full-disk encryption under Erase disk -&gt; Advanced features, using Ubuntu's signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning." xml:space="preserve">
     <value>Instalatorul gratuit Zorin include criptarea ghidată a întregului disc cu LVM și LUKS, sub Ștergere disc -&gt; Funcții avansate, folosind shim-ul semnat Secure Boot de la Ubuntu.
 
-Ghidurile oficiale de ajutor Zorin menționează că Secure Boot poate necesita dezactivarea atunci când driverele proprietare NVIDIA sau driverele Wi-Fi de la terți nu se încarcă, iar criptarea în dual-boot necesită partionare manuală.</value>
+Ghidurile oficiale de ajutor Zorin menționează că Secure Boot poate necesita dezactivarea atunci când driverele proprietare NVIDIA sau driverele Wi-Fi de la terți nu se încarcă, iar criptarea în dual-boot necesită partiționare manuală.</value>
   </data>
   <data name="Zram compresses data in RAM before lower-priority disk Swap is used. AnduinOS configures LZ4 Zram at 50% of RAM and sizes a disk Swap partition during installation. Swap Control manages Zram and optional Zswap, runs stress tests and checks hibernation settings. Compression does not replace physical RAM." xml:space="preserve">
     <value>Zram comprimă datele în RAM înainte de folosirea spațiului Swap de pe disc, cu prioritate mai mică. AnduinOS configurează Zram LZ4 la 50% din RAM și dimensionează o partiție Swap la instalare. Swap Control gestionează Zram și Zswap opțional, rulează teste de solicitare și verifică hibernarea. Compresia nu înlocuiește memoria RAM fizică.</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -163,7 +162,7 @@
     <value>AnduinOS จัดจำหน่าย uresourced (0.5.5) เวอร์ชัน upstream ที่ไม่ถูกแก้ไข ซึ่งเชื่อมต่อกับ Linux cgroups v2 โดยสงวนพื้นที่ MemoryMin ที่ได้รับการป้องกันขนาด 250 MiB รวมถึงลำดับความสำคัญ CPU และ I/O ที่สูงขึ้นสำหรับเซสชันเดสก์ท็อปที่กำลังใช้งานอยู่ พร้อมทั้งเพิ่มความเร็วให้หน้าต่างที่โฟกัสอยู่เหนืองานในพื้นหลัง drop-ins ของ systemd-oomd ที่กำหนดขอบเขต (PSI 80% / 20 วินาที) จะมุ่งเป้าไปที่ user app.slice และ background.slice แทนที่จะทำลายเซสชันทั้งหมดของคุณ โดยมีตัวเลือกปรับแต่งผ่าน GUI ใน Swap Control</value>
   </data>
   <data name="AnduinOS ships upstream uresourced wired into Linux cgroups to protect 250 MiB of desktop memory and give your active window higher CPU and I/O priority over heavy background tasks. When memory runs out, targeted out-of-memory handling stops only the runaway app instead of freezing your whole desktop—tunable anytime in Swap Control." xml:space="preserve">
-    <value>AnduinOS มาพร้อม uresourced จาก upstream ที่เชื่อมต่อเข้ากับ Linux cgroups เพื่อปกป้องหน่วยความจำของเดสก์ท็อป 250 MiB และให้หน้าต่างที่คุณกำลังใช้งานอยู่มีลำดับความสำคัญในการใช้ CPU และ I/O สูงกว่างานพื้นหลังที่หนัก เมื่อหน่วยความจำหมด ระบบจัดการ out-of-memory แบบเฉพาะจุดจะหยุดเฉพาะแอปที่ทำงานหนักเกินควบคุมเท่านั้น แทนที่จะทำให้เดสก์ท็อปทั้งหมดค้างของคุณ—สามารถปรับค่าได้ตลอดเวลาใน Swap Control</value>
+    <value>AnduinOS มาพร้อม uresourced จาก upstream ที่เชื่อมต่อเข้ากับ Linux cgroups เพื่อปกป้องหน่วยความจำของเดสก์ท็อป 250 MiB และให้หน้าต่างที่คุณกำลังใช้งานอยู่มีลำดับความสำคัญในการใช้ CPU และ I/O สูงกว่างานพื้นหลังที่หนัก เมื่อหน่วยความจำหมด ระบบจัดการ out-of-memory แบบเฉพาะจุดจะหยุดเฉพาะแอปที่ทำงานหนักเกินควบคุมเท่านั้น แทนที่จะทำให้เดสก์ท็อปทั้งหมดของคุณค้าง—สามารถปรับค่าได้ตลอดเวลาใน Swap Control</value>
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS จัดส่งแพ็กเกจ Snap ที่ติดตั้งล่วงหน้าไว้เป็นศูนย์ และบล็อก Snap ผ่านนโยบาย APT มาตรฐาน เพื่อให้การอัปเกรดระบบไม่ดึงกลับเข้ามาโดยไม่รู้ตัว แพ็กเกจระบบหลักยังคงเป็น .deb แบบเนทีฟผ่าน APT ที่ลงลายเซ็น ส่วนแอปเดสก์ท็อปกราฟิกติดตั้งแบบแซนด์บ็อกซ์จาก Flatpak &amp; Flathub พร้อมการควบคุมสิทธิ์</value>
@@ -223,10 +222,10 @@
     <value>ปลอดภัยต่อแบตเตอรี่</value>
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs copy-on-write snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>ก่อนที่ APT จะติดตั้งหรืออัปเกรดแพ็กเกจระบบ—and ตามกำหนดเวลาที่คุณเลือก—AnduinOS จะสร้าง Btrfs copy-on-write snapshot ทันทีที่ใช้ทรัพยากรน้อย ระบบปฏิบัติการของคุณอยู่ที่ @root ในขณะที่ไฟล์ส่วนตัวอยู่ที่ @home ดังนั้นการ rollback บนเดสก์ท็อป (ซึ่งจะสร้าง safety snapshot ก่อน) จะกู้คืนระบบปฏิบัติการเมื่อรีสตาร์ท โดยไม่กระทบกับเอกสาร รูปภาพ หรือไฟล์บนเดสก์ท็อป</value>
+    <value>ก่อนที่ APT จะติดตั้งหรืออัปเกรดแพ็กเกจระบบ—และตามกำหนดเวลาที่คุณเลือก—AnduinOS จะสร้าง Btrfs copy-on-write snapshot ทันทีที่ใช้ทรัพยากรน้อย ระบบปฏิบัติการของคุณอยู่ที่ @root ในขณะที่ไฟล์ส่วนตัวอยู่ที่ @home ดังนั้นการ rollback บนเดสก์ท็อป (ซึ่งจะสร้าง safety snapshot ก่อน) จะกู้คืนระบบปฏิบัติการเมื่อรีสตาร์ท โดยไม่กระทบกับเอกสาร รูปภาพ หรือไฟล์บนเดสก์ท็อป</value>
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>ก่อนที่ APT จะติดตั้งหรืออัปเกรดแพ็กเกจระบบ—and ตามกำหนดเวลาที่คุณเลือก—AnduinOS จะสร้าง Btrfs snapshot ทันทีด้วยความเร็วสูงและใช้ทรัพยากรน้อย ระบบปฏิบัติการของคุณอยู่ที่ @root ในขณะที่ไฟล์ส่วนตัวอยู่ที่ @home ดังนั้นการย้อนกลับเดสก์ท็อป (ซึ่งจะสร้าง snapshot ปลอดภัยก่อน) จะกู้คืนระบบปฏิบัติการเมื่อรีสตาร์ทโดยไม่แตะต้องเอกสาร รูปภาพ หรือไฟล์บนเดสก์ท็อป</value>
+    <value>ก่อนที่ APT จะติดตั้งหรืออัปเกรดแพ็กเกจระบบ—และตามกำหนดเวลาที่คุณเลือก—AnduinOS จะสร้าง Btrfs snapshot ทันทีด้วยความเร็วสูงและใช้ทรัพยากรน้อย ระบบปฏิบัติการของคุณอยู่ที่ @root ในขณะที่ไฟล์ส่วนตัวอยู่ที่ @home ดังนั้นการย้อนกลับเดสก์ท็อป (ซึ่งจะสร้าง snapshot ปลอดภัยก่อน) จะกู้คืนระบบปฏิบัติการเมื่อรีสตาร์ทโดยไม่แตะต้องเอกสาร รูปภาพ หรือไฟล์บนเดสก์ท็อป</value>
   </data>
   <data name="BitLocker-Safe Windows Dual-Boot" xml:space="preserve">
     <value>การบูตคู่กับ Windows ที่ปลอดภัยจาก BitLocker</value>
@@ -280,10 +279,10 @@
     <value>การรีเซ็ตโรงงานในตัว</value>
   </data>
   <data name="Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out." xml:space="preserve">
-    <value>ระบบป้องกันหน้าจอขาวสำหรับบูตแบบเข้ารหัส: หากเฟิร์มแวร์ของแล็ปท็อปรุ่นเก่าทำให้หน้าจอขาวเมื่อถึงหน้าป้อนรหัสผ่านแบบกราฟิก การรีสตาร์ทหนึ่งครั้งจะเปลี่ยนไปใช้โหมดข้อความที่เรียบง่ายโดยอัตโนมัติ เพื่อให้คุณไม่ต้องถูกล็อกเอาต์</value>
+    <value>ระบบป้องกันหน้าจอว่างเปล่าสำหรับบูตแบบเข้ารหัส: หากเฟิร์มแวร์ของแล็ปท็อปรุ่นเก่าทำให้หน้าจอขาวเมื่อถึงหน้าป้อนรหัสผ่านแบบกราฟิก การรีสตาร์ทหนึ่งครั้งจะเปลี่ยนไปใช้โหมดข้อความที่เรียบง่ายโดยอัตโนมัติ เพื่อให้คุณไม่ต้องถูกล็อกเอาต์</value>
   </data>
   <data name="Built-in device firmware updates, unified Secure Boot trust verification, and a clean hardware overview—all written to standard system files with full CLI equivalents in the docs." xml:space="preserve">
-    <value>การอัปเดตเฟิร์มแวร์ของอุปกรณ์แบบในตัว การตรวจสอบความน่าเชื่อถือของ Secure Boot แบบรวมศูนย์ และภาพรวมฮาร์ดแวร์ที่ชัดเจน—all เขียนลงในไฟล์ระบบมาตรฐานพร้อมคำสั่ง CLI ที่เทียบเท่าทั้งหมดในเอกสาร</value>
+    <value>การอัปเดตเฟิร์มแวร์ของอุปกรณ์แบบในตัว การตรวจสอบความน่าเชื่อถือของ Secure Boot แบบรวมศูนย์ และภาพรวมฮาร์ดแวร์ที่ชัดเจน—ทั้งหมดเขียนลงในไฟล์ระบบมาตรฐานพร้อมคำสั่ง CLI ที่เทียบเท่าทั้งหมดในเอกสาร</value>
   </data>
   <data name="Built-in file browser, password reset, and clean maintenance shell—available in 29 languages." xml:space="preserve">
     <value>เบราว์เซอร์ไฟล์ในตัว รีเซ็ตรหัสผ่าน และเชลล์บำรุงรักษาที่สะอาด—พร้อมใช้งานใน 29 ภาษา</value>
@@ -301,7 +300,7 @@
     <value>แยกการบูตอย่างสะอาด: ใช้พาร์ติชัน EFI เดิมร่วมกันโดยไม่เขียนทับ Windows Boot Manager หรือ WinRE คง AnduinOS เป็นค่าเริ่มต้น และรีสตาร์ตเข้า Windows ได้โดยไม่กระทบ Secure Boot หรือ TPM</value>
   </data>
   <data name="Clear about what AnduinOS is—and isn't—built for." xml:space="preserve">
-    <value>ชัดเจนว่า AnduinOS ถูกสร้างขึ้นเพื่ออะไร—and ไม่ได้ถูกสร้างเพื่ออะไร</value>
+    <value>ชัดเจนว่า AnduinOS ถูกสร้างขึ้นเพื่ออะไร—และ ไม่ได้ถูกสร้างเพื่ออะไร</value>
   </data>
   <data name="Click any row for specs, boundaries &amp; source" xml:space="preserve">
     <value>คลิกที่แถวใดก็ได้เพื่อดูสเปก ขอบเขต และแหล่งที่มา</value>
@@ -454,7 +453,7 @@
     <value>ISO UEFI ระดับพรีเมียมสำหรับสถาปัตยกรรมทั้งสอง</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
-    <value>เลย์เอาต์เดสก์ท็อปเชิงประกาศ 4 แบบ พร้อมการปรับขนาดแทสก์บาร์ สลับแทสก์บาร์สำหรับหลายจอภาพ และควบคุมไอคอนบนเดสก์ท็อป—all localized in 29 languages.</value>
+    <value>เลย์เอาต์เดสก์ท็อปเชิงประกาศ 4 แบบ พร้อมการปรับขนาดแทสก์บาร์ สลับแทสก์บาร์สำหรับหลายจอภาพ และควบคุมไอคอนบนเดสก์ท็อป—ทั้งหมดรองรับภาษาท้องถิ่นครบ 29 ภาษา</value>
   </data>
   <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64." xml:space="preserve">
     <value>AnduinOS 2 รุ่นฟรีมาพร้อมการสนับสนุน Secure Boot เต็มรูปแบบและการอัปเดตความปลอดภัยทันทีหลังติดตั้ง รองรับทั้ง AMD64 และ ARM64</value>
@@ -493,7 +492,7 @@
     <value>ศูนย์ควบคุมไดรเวอร์แบบกราฟิก</value>
   </data>
   <data name="Graphical Driver Center &amp; Hardware Health" xml:space="preserve">
-    <value>ศูนย์ไดรเวอร์กราฟิกและสถานะสุขภาพฮาร์ดแวร์</value>
+    <value>ศูนย์ไดรเวอร์แบบกราฟิกและสถานะสุขภาพฮาร์ดแวร์</value>
   </data>
   <data name="Graphical Driver Center &amp; NVIDIA" xml:space="preserve">
     <value>ศูนย์ไดรเวอร์กราฟิก &amp; NVIDIA</value>
@@ -919,7 +918,7 @@
     <value>ความปลอดภัย ความเป็นส่วนตัว และการปฏิบัติตามกฎระเบียบ</value>
   </data>
   <data name="See how updates stay reversible." xml:space="preserve">
-    <value>ดูว่าอัปเดตจะยังคงย้อนกลับได้ได้อย่างไร</value>
+    <value>ดูว่าอัปเดตจะยังคงย้อนกลับได้อย่างไร</value>
   </data>
   <data name="Setting up a hardware security key on Linux often breaks your desktop keyring or requires hand-editing auth files. AnduinOS preinstalls YubiKey Security Center alongside a native GTK4 Firewall—making FIDO2 sign-in, administrator approval, SSH keys, Git commit signing, and network protection straightforward out of the box." xml:space="preserve">
     <value>การตั้งค่าคีย์ความปลอดภัยฮาร์ดแวร์บน Linux มักทำให้ keyring ของเดสก์ท็อปเสียหาย หรือต้องแก้ไขไฟล์ auth ด้วยมือ AnduinOS ติดตั้ง YubiKey Security Center ไว้ล่วงหน้าพร้อมไฟร์วอลล์ GTK4 แบบเนทีฟ—ทำให้การเข้าสู่ระบบ FIDO2 การอนุมัติของผู้ดูแลระบบ คีย์ SSH การลงนามใน commit ของ Git และการป้องกันเครือข่ายเป็นเรื่องง่ายทันทีหลังติดตั้ง</value>
@@ -1003,7 +1002,7 @@
     <value>นี่คือนโยบายซอฟต์แวร์เริ่มต้นที่ตั้งใจออกแบบไว้ ไม่ใช่การอ้างว่าทุกแอปพลิเคชันถูกแพ็กเกจอยู่บน Flathub</value>
   </data>
   <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub; power users who need Snap can still opt out cleanly." xml:space="preserve">
-    <value>นี่คือนโยบายซอฟต์แวร์เริ่มต้นที่ตั้งใจกำหนดไว้ ไม่ใช่การอ้างว่าทุกแอปพลิเคชันถูกบรรจุอยู่ใน Flathub; ผู้ใช้ระดับสูงที่ต้องการใช้ Snap ยังคงสามารถเลือกออกได้อย่างชัดเจน</value>
+    <value>นี่คือนโยบายซอฟต์แวร์เริ่มต้นที่ตั้งใจกำหนดไว้ ไม่ใช่การอ้างว่าทุกแอปพลิเคชันถูกบรรจุอยู่ใน Flathub; ผู้ใช้ระดับสูงที่ต้องการใช้ Snap ยังคงสามารถยกเลิกนโยบายบล็อกนี้ได้อย่างสะอาด</value>
   </data>
   <data name="Three thoughtful YubiKey sign-in modes: defaults to Lock screen only (so your desktop login keyring still unlocks automatically), plus two-factor (password + key) and passwordless everywhere." xml:space="preserve">
     <value>โหมดการเข้าสู่ระบบด้วย YubiKey 3 แบบที่ออกแบบมาอย่างพิถีพิถัน: ค่าเริ่มต้นคือล็อกหน้าจอเท่านั้น (เพื่อให้คีย์ริงการเข้าสู่ระบบเดสก์ท็อปของคุณยังคงปลดล็อกโดยอัตโนมัติ) นอกจากนี้ยังมีระบบยืนยันตัวตนสองขั้นตอน (รหัสผ่าน + คีย์) และการเข้าสู่ระบบโดยไม่ต้องใช้รหัสผ่านในทุกที่</value>
@@ -1066,7 +1065,7 @@
     <value>ใช้ Dracut initramfs แบบรวมศูนย์ทั้งใน OS ที่ติดตั้งแล้วและ Live USB (ภาพ Live ของ Ubuntu 26.04 ใช้ Casper)</value>
   </data>
   <data name="Unified GTK4 design across Control Panel, Appearance, Driver Center, Swap Control, and Snapshot Manager." xml:space="preserve">
-    <value>การออกแบบ GTK4 ที่สอดคล้องกันทั่วทั้งแผงควบคุม การตั้งค่าลักษณะภายนอก ศูนย์ไดรเวอร์ การจัดการ Swap และผู้จัดการภาพหน้าจอ</value>
+    <value>การออกแบบ GTK4 ที่สอดคล้องกันทั่วทั้งแผงควบคุม การตั้งค่าลักษณะภายนอก ศูนย์ไดรเวอร์ การจัดการ Swap และตัวจัดการสแนปช็อต</value>
   </data>
   <data name="Unified Secure Boot trust checks (MOK certificate, enrollment, automatic DKMS signing, and AnduinOS bootloader) plus direct fwupd firmware updates and a privacy-safe About This Computer hardware overview." xml:space="preserve">
     <value>การตรวจสอบความน่าเชื่อถือของ Secure Boot แบบรวมศูนย์ (ใบรับรอง MOK, การลงทะเบียน, การลงนาม DKMS อัตโนมัติ และ AnduinOS bootloader) พร้อมการอัปเดตเฟิร์มแวร์ผ่าน fwupd โดยตรง และภาพรวมฮาร์ดแวร์ของ About This Computer ที่ปลอดภัยด้านความเป็นส่วนตัว</value>
@@ -1075,7 +1074,7 @@
     <value>การรวมเครื่องมือบูตสำหรับระบบที่ติดตั้งแล้วและ Live ไว้ภายใต้ Dracut ช่วยเพิ่มความน่าเชื่อถือ การวินิจฉัยปัญหา และการบำรุงรักษา; ไม่ใช่การอ้างว่า USB ทุกอันจะบูตเร็วขึ้น</value>
   </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its entire first-party build chain openly: every native package is defined declaratively across releases and AMD64/ARM64 architectures, built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
-    <value>แตกต่างจากการแจกจ่ายเดสก์ท็อปที่เผยแพร่แพ็กเกจรายตัวโดยยังคงกระบวนการประกอบ ISO เป็นความลับ AnduinOS เผยแพร่ห่วงโซ่การสร้างความร่วมมือทั้งหมดอย่างเปิดเผย: แพ็กเกจเนทีฟทั้งหมดถูกกำหนดอย่างประกาศนียบัตรข้ามเวอร์ชันและสถาปัตยกรรม AMD64/ARM64 สร้างด้วยเครื่องมือ Apkg ของเราที่ได้รับอนุญาตภายใต้ MIT และประกอบด้วยตัวสร้าง ISO ของเราที่ได้รับอนุญาตภายใต้ GPLv3 ที่เปิดเผยต่อสาธารณะ แพ็กเกจของบุคคลที่สาม  firmware ฮาร์ดแวร์ ไดรเวอร์ทางเลือก และบริการเว็บ/งานศิลปะ Pro แยกต่างหากยังคงอยู่ภายใต้ข้อกำหนดและใบอนุญาตของตนเอง</value>
+    <value>แตกต่างจากการแจกจ่ายเดสก์ท็อปที่เผยแพร่แพ็กเกจรายตัวโดยยังคงกระบวนการประกอบ ISO เป็นความลับ AnduinOS เผยแพร่ห่วงโซ่การสร้างของทีมหลักทั้งหมดอย่างเปิดเผย: แพ็กเกจเนทีฟทุกตัวถูกกำหนดแบบประกาศ (declarative)ข้ามเวอร์ชันและสถาปัตยกรรม AMD64/ARM64 สร้างด้วยเครื่องมือ Apkg ของเราที่ได้รับอนุญาตภายใต้ MIT และประกอบด้วยตัวสร้าง ISO ของเราที่ได้รับอนุญาตภายใต้ GPLv3 ที่เปิดเผยต่อสาธารณะ แพ็กเกจของบุคคลที่สาม  firmware ฮาร์ดแวร์ ไดรเวอร์ทางเลือก และบริการเว็บ/งานศิลปะ Pro แยกต่างหากยังคงอยู่ภายใต้ข้อกำหนดและใบอนุญาตของตนเอง</value>
   </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its first-party build chain openly: each native package is declared in an .aosproj file (target releases, AMD64/ARM64 architectures, dependencies, conflicts, services, AppStream metadata, and build checks), built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 AnduinOS-2 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
     <value>แตกต่างจากลินุกซ์เดสก์ท็อปที่เผยแพร่แพ็กเกจรายตัวแต่เก็บกระบวนการประกอบ ISO ไว้เป็นความลับ AnduinOS เผยแพร่สายการบิลด์ของฝ่ายแรกอย่างเปิดเผย: แพ็กเกจเนทีฟแต่ละตัวถูกประกาศในไฟล์ .aosproj (รุ่นเป้าหมาย สถาปัตยกรรม AMD64/ARM64 การพึ่งพา ความขัดแย้ง บริการ เมตาดาต้า AppStream และการตรวจสอบบิลด์) คอมไพล์ด้วยชุดเครื่องมือ Apkg ภายใต้ใบอนุญาต MIT และประกอบโดยเครื่องมือสร้าง ISO AnduinOS-2 ที่เปิดเผยภายใต้ GPLv3 ของเรา แพ็กเกจจากบุคคลที่สาม เฟิร์มแวร์ฮาร์ดแวร์ ไดรเวอร์ทางเลือก และบริการเว็บ/งานศิลปะ Pro แยกต่างหาก ยังคงอยู่ภายใต้ข้อกำหนดและใบอนุญาตของแต่ละรายการ</value>
@@ -1141,7 +1140,7 @@
     <value>ฟีเจอร์ YubiKey ต้องการคีย์ความปลอดภัยฮาร์ดแวร์ FIDO2 ที่เข้ากันได้; จดทะเบียนคีย์สำรองไว้เสมอหรือเก็บรหัสผ่านกู้คืนของคุณก่อนเปิดใช้งานการเข้าสู่ระบบแบบไม่ต้องใช้รหัสผ่าน</value>
   </data>
   <data name="Zero OS Telemetry &amp; Honest Activation" xml:space="preserve">
-    <value>การโทรเมทรีระบบปฏิบัติการเป็นศูนย์ และการเปิดใช้งานอย่างซื่อสัตย์</value>
+    <value>ไม่มีเทเลเมทรีในระบบปฏิบัติการ และการเปิดใช้งานอย่างซื่อสัตย์</value>
   </data>
   <data name="Zero Snap + Flatpak Ready" xml:space="preserve">
     <value>Zero Snap + พร้อมใช้งาน Flatpak</value>

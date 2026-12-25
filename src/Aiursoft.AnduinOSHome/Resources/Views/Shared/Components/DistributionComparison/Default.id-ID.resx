@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -110,7 +109,7 @@ Ini berbeda dari sistem Ubuntu yang sudah terinstal, yang secara default menggun
   <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
     <value>AnduinOS mengemas uresourced hulu (0.5.5) dan merekomendasikannya dalam metapaket desktop. Menggunakan Linux cgroups v2, komponen ini mencadangkan memori terlindungi (MemoryMin, 250 MiB secara bawaan) dan prioritas CPU serta I/O yang lebih tinggi untuk sesi desktop aktif, sekaligus meningkatkan kinerja aplikasi yang sedang difokuskan di atas beban kerja latar belakang.
 
-Drop-in systemd-oomd berskala memantau slice aplikasi pengguna dan latar belakang alih-alih meruntuhkan seluruh sesi pengguna, dan Swap Control menambahkan tab Proteksi Memori untuk mengaktifkan/menonaktifkan atau menyesuaikan batasan-batasan ini. Pencadangan sumber daya membuat desktop tetap responsif lebih lama; hal ini tidak menambah RAM fisik atau menghentikan beban kerja ekstrem dari mencapai batas kehabisan memori.</value>
+Drop-in systemd-oomd dengan cakupan terbatas memantau slice aplikasi pengguna dan latar belakang alih-alih meruntuhkan seluruh sesi pengguna, dan Swap Control menambahkan tab Proteksi Memori untuk mengaktifkan/menonaktifkan atau menyesuaikan batasan-batasan ini. Pencadangan sumber daya membuat desktop tetap responsif lebih lama; hal ini tidak menambah RAM fisik atau menghentikan beban kerja ekstrem dari mencapai batas kehabisan memori.</value>
   </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS menyediakan citra AMD64 dan ARM64. AMD64 mencakup PC Intel dan AMD 64-bit; ARM64 adalah keluarga prosesor lain. Pemasang, berkas boot UEFI bertanda tangan, dan pengujian otomatis mencakup keduanya. Dukungan ARM64 tidak menjamin citra dapat di-boot pada setiap perangkat ARM.</value>
@@ -288,7 +287,7 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
     <value>Opsi LUKS gratis; catatan Secure Boot</value>
   </data>
   <data name="Free LUKS option; driver and EFI caveats" xml:space="preserve">
-    <value>Opsi LUKS gratis; catatan pengemudi dan EFI</value>
+    <value>Opsi LUKS gratis; catatan driver dan EFI</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>Dari aplikasi sehari-hari hingga pemulihan sistem, bandingkan fitur yang membantu Anda cepat terbiasa dan tetap memegang kendali.</value>
@@ -747,7 +746,7 @@ Tanpa uresourced, Ubuntu mengandalkan nilai default slice systemd standar alih-a
     <value>Ubuntu menyediakan dukungan kernel dan alat pemasangan untuk Swap. Pengaturan desktop yang ditinjau belum mengonfirmasi aplikasi bawaan yang menyatukan penentuan ukuran Swap dan diagnosis hibernasi. Periksa perangkat keras dan konfigurasi resume sebelum mengandalkan hibernasi.</value>
   </data>
   <data name="Ubuntu publishes its archive source packages, flavor seeds, livecd-rootfs image hooks and the ubuntu-cdimage build orchestrator publicly on Launchpad, alongside public build logs.\n\nBoth Ubuntu and AnduinOS publish their image-building pipelines openly, though Ubuntu's infrastructure operates at multi-flavor archive scale while AnduinOS uses APKG and a self-contained ISO builder repository." xml:space="preserve">
-    <value>Ubuntu menerbitkan paket sumber arsipnya, benih varian, hook gambar livecd-rootfs, dan orkestrator build ubuntu-cdimage secara publik di Launchpad, bersama dengan log build publik.
+    <value>Ubuntu menerbitkan paket sumber arsipnya, daftar seed varian (flavor seeds), hook gambar livecd-rootfs, dan orkestrator build ubuntu-cdimage secara publik di Launchpad, bersama dengan log build publik.
 
 Baik Ubuntu maupun AnduinOS menerbitkan pipeline pembuatan gambar mereka secara terbuka, meskipun infrastruktur Ubuntu beroperasi pada skala arsip multi-varian sementara AnduinOS menggunakan APKG dan repositori pembuat ISO yang mandiri.</value>
   </data>

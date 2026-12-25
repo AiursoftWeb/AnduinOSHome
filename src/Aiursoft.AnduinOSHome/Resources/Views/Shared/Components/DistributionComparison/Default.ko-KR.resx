@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -378,7 +377,7 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
     <value>Linux Mint 22.3 릴리스 노트</value>
   </data>
   <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
-    <value>Linux Mint 22.3은 Ubuntu 24.04 기반에서 표준 Linux 스케줄링에 의존하며, uresourced는 기본으로 패키징되거나 활성화되지 않습니다. 검토된 릴리스 문서에는 cgroup v2 세션 메모리 예약 또는 전경 애플리케이션 부스트 기능이 내장되어 있는지 확인되지 않습니다.</value>
+    <value>Linux Mint 22.3은 Ubuntu 24.04 기반에서 표준 Linux 스케줄링에 의존하며, uresourced는 기본으로 패키징되거나 활성화되지 않습니다. 검토된 릴리스 문서에는 cgroup v2 세션 메모리 예약 또는 포그라운드 애플리케이션 부스트 기능이 내장되어 있는지 확인되지 않습니다.</value>
   </data>
   <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually." xml:space="preserve">
     <value>Linux Mint 22.3은 표준 Ubuntu 24.04 커널, I/O 및 백그라운드 유지보수 기본값을 사용합니다. 사용자는 sysctl, udev 또는 무선 규제 설정을 수동으로 구성할 수 있습니다.</value>
@@ -392,7 +391,7 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Linux Mint publishes its desktop environment, applications, installer and package build tools (mint-dev-tools) openly on GitHub, and builds ISOs using Debian's open-source live-build toolset.\n\nWhile the upstream live-build software and Mint's packages are open source, the team's Docker orchestration and exact release-image assembly configuration are maintained internally rather than published as a public ISO builder repository." xml:space="preserve">
     <value>Linux Mint는 데스크톱 환경, 애플리케이션, 설치 프로그램 및 패키지 빌드 도구(mint-dev-tools)를 GitHub에 공개적으로 게시하며, Debian의 오픈소스 live-build 툴셋을 사용하여 ISO를 빌드합니다.
 
-upstream live-build 소프트웨어와 Mint의 패키지는 오픈소스이지만, 팀의 Docker 오케스트레이션과 정확한 릴리스 이미지 조립 구성은 공개적인 ISO 빌더 저장소로 게시되는 대신 내부적으로 유지 관리됩니다.</value>
+업스트림 live-build 소프트웨어와 Mint의 패키지는 오픈소스이지만, 팀의 Docker 오케스트레이션과 정확한 릴리스 이미지 조립 구성은 공개적인 ISO 빌더 저장소로 게시되는 대신 내부적으로 유지 관리됩니다.</value>
   </data>
   <data name="Live USB migrated to Dracut" xml:space="preserve">
     <value>Live USB도 Dracut으로 전환</value>
@@ -678,7 +677,7 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
     <value>Ubuntu 26.04 LTS 무료 데스크톱 설치 프로그램에는 Secure Boot가 필요하며, 표준 패스프레이즈 LUKS 암호화와 일반적으로 사용 가능한 TPM 기반 하드웨어 디스크 암호화를 모두 제공합니다.
 
-TPM 기반 암호화는 복구 키 및 Security Center와 통합되지만, 호환되는 UEFI/TPM 2.0 하드웨어가 필요하며, 현재 지원되는 NVIDIA 드라이버를 제외한 트리 아웃 DKMS 커널 모듈을 제한합니다.</value>
+TPM 기반 암호화는 복구 키 및 Security Center와 통합되지만, 호환되는 UEFI/TPM 2.0 하드웨어가 필요하며, 현재 지원되는 NVIDIA 드라이버를 제외한 커널 트리 외부(out-of-tree) DKMS 커널 모듈을 제한합니다.</value>
   </data>
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS는 Linux 7.0 커널과 5년간의 표준 LTS 유지보수를 제공합니다. LTS는 장기 지원을 뜻합니다. AnduinOS 2.0 LTS는 이 Ubuntu 버전을 기반으로 합니다.</value>
@@ -784,7 +783,7 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
     <value>Ubuntu 기반 그래픽 설치 프로그램</value>
   </data>
   <data name="Upstream uresourced project" xml:space="preserve">
-    <value>upstream uresourced 프로젝트</value>
+    <value>업스트림 uresourced 프로젝트</value>
   </data>
   <data name="Uses Ubuntu Secure Boot" xml:space="preserve">
     <value>Ubuntu의 보안 부팅 사용</value>

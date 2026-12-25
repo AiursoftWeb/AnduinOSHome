@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -76,7 +75,7 @@
     <value>AnduinOS 2 ersätter generiska wrappers med en deklarativ, nativ GTK4 + libadwaita-installationsprogram. Det privilegiebegränsade gränssnittet validerar hårdvaran och genererar en starkt typad installationsplan; en separat privilegierad exekutor validerar om planen och bygger fasta kommandon — den accepterar aldrig godtyckliga skalksträngar eller råa sökvägar från gränssnittet.</value>
   </data>
   <data name="AnduinOS 2 replaces generic wrappers with a native GTK4 installer built from the ground up. It inspects your hardware read-only, builds a clear installation plan, and runs all disk writes through a strict, separate privileged step—never touching your drives until your final confirmation." xml:space="preserve">
-    <value>AnduinOS 2 byter ut generiska inläggningslådor mot en inhemsk GTK4-installationsprogram som byggts från grunden. Den inspekterar din hårdvara skrivskyddat, bygger en tydlig installationsplan och kör alla skrivningar till disken genom ett strikt, separat privilegierat steg — den rör aldrig dina diskar förrän vid din slutliga bekräftelse.</value>
+    <value>AnduinOS 2 byter ut generiska skal mot ett nativt GTK4-installationsprogram som byggts från grunden. Den inspekterar din hårdvara skrivskyddat, bygger en tydlig installationsplan och kör alla skrivningar till disken genom ett strikt, separat privilegierat steg — den rör aldrig dina diskar förrän vid din slutliga bekräftelse.</value>
   </data>
   <data name="AnduinOS 2.0 LTS AMD64 ISO" xml:space="preserve">
     <value>AnduinOS 2.0 LTS AMD64 ISO</value>
@@ -130,7 +129,7 @@
     <value>AnduinOS satsar helt på Wayland med GNOME 50 – med stöd för HDR-skärmar och HDR-skärmdelning, uppdaterad färghantering, variabel uppdateringshastighet (VRR) för jämn prestanda på skärmar med hög uppdateringshastighet samt optimerad fraktionell skalning för HiDPI-skärmar. Äldre X11-program fortsätter att köra sömlöst via XWayland.</value>
   </data>
   <data name="AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners." xml:space="preserve">
-    <value>AnduinOS är ett oberoende öppen källkodsprojekt som underhålls av AIURSOFT LIMITED (Hongkong SAR) och har inget samband med, sponsas inte av eller godkänns inte av Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google eller andra nämnda tredje parter. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak och alla andra tredje parts namn och varumärken är varumärken för respektive ägare.</value>
+    <value>AnduinOS är ett oberoende öppen källkodsprojekt som underhålls av AIURSOFT LIMITED (Hongkong SAR) och har inget samband med, sponsras inte av eller godkänns inte av Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google eller andra nämnda tredje parter. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak och alla andra tredje parts namn och varumärken är varumärken för respektive ägare.</value>
   </data>
   <data name="AnduinOS keeps the upstream Ubuntu generic/HWE kernel intact and pairs /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) with layered /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf sets 524,288 inotify limits, TCP BBR with fq pacing, TCP Fast Open, fixed 64 MiB / 256 MiB dirty-writeback ceilings (vm.dirty_background_bytes and vm.dirty_bytes) to eliminate large-RAM USB copy stalls, smoother memory reclaim (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 for modern games and containers, AppArmor user-namespace compatibility for Electron/AppImage, and a 10-second user-session stop timeout, while 70-anduinos-swap.conf preserves Zram swappiness=100 and 90-anduinos-swapcontrol.conf / 95-* user overrides always win." xml:space="preserve">
     <value>AnduinOS behåller den ursprungliga Ubuntu generic/HWE-kärnan oförändrad och kombinerar /etc/default/grub.d/99-anduinos-desktop.cfg (preempt=full) med lagerade /etc/sysctl.d/ drop-ins: 60-anduinos-tweaks.conf ställer in inotify-gränserna till 524 288, TCP BBR med fq-pacing, TCP Fast Open, fastsatta tak på 64 MiB / 256 MiB för smutsig skrivning (vm.dirty_background_bytes och vm.dirty_bytes) för att eliminera upphängningar vid USB-kopiering på system med stort RAM-minne, jämnare minnesåtervinning (vm.watermark_boost_factor=0, vm.watermark_scale_factor=125), vm.max_map_count=2147483642 för moderna spel och behållare, AppArmor-kompatibilitet med användarnamnrymder för Electron/AppImage, och en 10-sekunders stopptidsgräns för användarsessioner, medan 70-anduinos-swap.conf bevarar Zram swappiness=100 och användaröverskrivningar i 90-anduinos-swapcontrol.conf / 95-* alltid har företräde.</value>
@@ -271,7 +270,7 @@
     <value>Inbyggd fabriksåterställning</value>
   </data>
   <data name="Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out." xml:space="preserve">
-    <value>Inbyggd skydd mot tom skärm vid krypterad start: om äldre bärbara dators firmware visas tom vid den grafiska lösenordsfrågan, faller en omdstart automatiskt tillbaka till ren textläge så att du aldrig låses ute.</value>
+    <value>Inbyggt skydd mot tom skärm vid krypterad start: om äldre bärbara dators firmware visas tom vid den grafiska lösenordsfrågan, faller en omstart automatiskt tillbaka till rent textläge så att du aldrig låses ute.</value>
   </data>
   <data name="Built-in device firmware updates, unified Secure Boot trust verification, and a clean hardware overview—all written to standard system files with full CLI equivalents in the docs." xml:space="preserve">
     <value>Inbyggda enhetsfirmwareuppdateringar, enhetlig verifiering av Secure Boot-förtroende och en tydlig översikt över hårdvaran – allt skrivet till standard systemfiler med fullständiga CLI-ekvivalenter i dokumentationen.</value>
@@ -322,13 +321,13 @@
     <value>Kontrollpanel → Trådlöst område visar aktiv iw reg get-status, tidszonmappning, sökbar landsöverskrivning via en begränsad Polkit-hjälparkompONENT (/usr/libexec/anduinos-control-panel/wireless-region-helper) och automatisk upptäckt av firmware-självhanterade radioenheter.</value>
   </data>
   <data name="Cycle + 30-day initial grace" xml:space="preserve">
-    <value>Cykel + 30 dagars initial nåde</value>
+    <value>Cykel + 30 dagars inledande respitperiod</value>
   </data>
   <data name="Declarative .aosproj files + MIT-licensed Apkg toolchain + public GPLv3 ISO builder." xml:space="preserve">
     <value>Deklarativa .aosproj-filer + MIT-licensierad Apkg-verktygskedja + offentlig GPLv3 ISO-byggare.</value>
   </data>
   <data name="Declarative GTK4 Installer" xml:space="preserve">
-    <value>Deklarativ GTK4-installationsprogram</value>
+    <value>Deklarativt GTK4-installationsprogram</value>
   </data>
   <data name="Declarative Packaging (Apkg)" xml:space="preserve">
     <value>Declarativ paketisering (Apkg)</value>
@@ -364,10 +363,10 @@
     <value>Detaljer öppnas till höger →</value>
   </data>
   <data name="Dictate into any app without sending audio to the cloud: Control Panel includes built-in offline Voice Typing with a floating Wayland microphone bar that never steals window focus. Want a local AI assistant too? Install the optional Why AI package to run Google DeepMind's Gemma 4 E2B model completely offline via llama.cpp." xml:space="preserve">
-    <value>Diktera i valfri app utan att skicka ljud till molnet: Kontrollpanelen inkluderar inbyggd offline-rösttextning med en svävande Wayland-mikrofonfält som aldrig stjäler fönsterfokus. Vill du också ha en lokal AI-assistent? Installera det valfria Why AI-paketet för att köra Google DeepMinds Gemma 4 E2B-modell helt offline via llama.cpp.</value>
+    <value>Diktera i valfri app utan att skicka ljud till molnet: Kontrollpanelen inkluderar inbyggd offline-rösttextning med ett svävande Wayland-mikrofonfält som aldrig stjäl fönsterfokus. Vill du också ha en lokal AI-assistent? Installera det valfria Why AI-paketet för att köra Google DeepMinds Gemma 4 E2B-modell helt offline via llama.cpp.</value>
   </data>
   <data name="Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side." xml:space="preserve">
-    <value>Diskettögonhanterare: Systemåterställning (@root) och personliga filer (@home) sida vid sida.</value>
+    <value>Hanterare för diskögonblicksbilder: Systemåterställning (@root) och personliga filer (@home) sida vid sida.</value>
   </data>
   <data name="Download AnduinOS 2" xml:space="preserve">
     <value>Ladda ner AnduinOS 2</value>
@@ -412,16 +411,16 @@
     <value>Varje ISO publicerar SHA-256-kontrollsummor och varje AnduinOS-paket signeras och verifieras av APT. På nya 2.0.5+ Resolute-installationer (medan Live-USB:n startar via Ubuntu:s officiellt signerade bootladdare) kedjor Secure Boot uppströms Microsoft-signerad Ubuntu-shim → lokalt MOK-signerad AnduinOS GRUB (sbsign, efter guidad engångs MOK-registrering) → officiellt signerade Ubuntu-kärnor (med lokala DKMS-moduler signerade via samma MOK), stöttad av vår GTK4 Secure Boot Toolkit på AMD64 och ARM64. För det valfria AnduinOS 2 Pro (under utveckling, ej ännu tillgängligt för köp) är GRUB också utformat för att verifiera återställningsmiljön med OpenPGP (SHA256SUMS.sig) innan den startas.</value>
   </data>
   <data name="Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules." xml:space="preserve">
-    <value>Varje ISO publicerar SHA-256-kontrollsummor och varje AnduinOS-paket verifieras av signerad APT. Secure Boot bibehåller Microsoft-signerad Ubuntu-shim och officiellt signerade Ubuntu-kärnor intakta, med en engångsgenomguide maskinnyckel för att signera AnduinOS-bootladdaren och lokala drivrutinsmoduler.</value>
+    <value>Varje ISO publicerar SHA-256-kontrollsummor och varje AnduinOS-paket verifieras av signerad APT. Secure Boot bibehåller Microsoft-signerad Ubuntu-shim och officiellt signerade Ubuntu-kärnor intakta, med en guidad engångs- maskinnyckel för att signera AnduinOS-bootladdaren och lokala drivrutinsmoduler.</value>
   </data>
   <data name="Every core decision behind AnduinOS 2, in one place. Click any item to inspect." xml:space="preserve">
-    <value>All kärnbeslut bakom AnduinOS 2, samlade på ett ställe. Klicka på valfri post för att inspektera.</value>
+    <value>Alla kärnbeslut bakom AnduinOS 2, samlade på ett ställe. Klicka på valfri post för att inspektera.</value>
   </data>
   <data name="Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal." xml:space="preserve">
     <value>Återställning till fabriksinställningar och borttagning av ögonblicksbildshistorik är återställningsfunktioner, inte kryptografisk datarensning för enhetsavskrivning.</value>
   </data>
   <data name="Factory reset requires the original Btrfs baseline snapshots (not available on ext4). It is a system-recovery tool, not cryptographic data erasure for selling or disposing of a device." xml:space="preserve">
-    <value>Återställning till fabriksinställningar kräver de ursprungliga Btrfs-baseline-snapshots (ej tillgängliga på ext4). Det är ett verktyg för systemåterställning, inte kryptografisk datuerasure för att sälja eller avyttra en enhet.</value>
+    <value>Återställning till fabriksinställningar kräver de ursprungliga Btrfs-baseline-snapshots (ej tillgängliga på ext4). Det är ett verktyg för systemåterställning, inte kryptografisk dataradering för att sälja eller avyttra en enhet.</value>
   </data>
   <data name="Factory reset without an installation USB" xml:space="preserve">
     <value>Återställ till fabriksinställningar utan installations-USB</value>
@@ -454,7 +453,7 @@
     <value>Den fria versionen av AnduinOS 2 inkluderar fullt stöd för Secure Boot och säkerhetsuppdateringar direkt ur lådan.</value>
   </data>
   <data name="Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS's standard maintenance window and AnduinOS 2.0 LTS's target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11." xml:space="preserve">
-    <value>Gratis AnduinOS-mjukvara tillhandahålls "som den är" enligt de tillämpliga öppen källkodslicenserna; april 2031 speglar Ubuntu 26.04 LTS:s standardunderhållsfönster och AnduinOS 2.0 LTS:s målade livscykel, inte en villkorslös supportgaranti. Officiell kundsupport erbjuds separat enligt villkoren för användning, avsnitt 11.</value>
+    <value>Gratis AnduinOS-mjukvara tillhandahålls "som den är" enligt de tillämpliga öppen källkodslicenserna; april 2031 speglar Ubuntu 26.04 LTS:s standardunderhållsfönster och AnduinOS 2.0 LTS:s planerade livscykel, inte en villkorslös supportgaranti. Officiell kundsupport erbjuds separat enligt villkoren för användning, avsnitt 11.</value>
   </data>
   <data name="Full Dracut migration—including the Live USB" xml:space="preserve">
     <value>Fullständig Dracut-migrering – inklusive Live-USB</value>
@@ -511,7 +510,7 @@
     <value>Guidad Secure Boot och full diskkryptering anpassad för SSD.</value>
   </data>
   <data name="Guided boot diagnosis highlights missing EFI loaders or boot entries right up front with live repair output." xml:space="preserve">
-    <value>Vägd bootdiagnostik markerar saknade EFI-laddare eller bootposter direkt med live-reparationsutdata.</value>
+    <value>Guidad startdiagnostik markerar saknade EFI-laddare eller bootposter direkt med live-reparationsutdata.</value>
   </data>
   <data name="Guided choice" xml:space="preserve">
     <value>Väljning med vägledning</value>
@@ -526,10 +525,10 @@
     <value>Guidad lagringsinställning med tydligt val av Btrfs/ext4 och noll oväntade skrivningar.</value>
   </data>
   <data name="Hardware-key desktop security &amp; firewall without terminal guesswork" xml:space="preserve">
-    <value>Skrivbordssekuritet med hårdvarukort &amp; brandvägg utan terminalgissning</value>
+    <value>Skrivbordssäkerhet med hårdvarukort &amp; brandvägg utan terminalgissning</value>
   </data>
   <data name="Honest Engineering Limits" xml:space="preserve">
-    <value>Ärliga ingeniörsgränser</value>
+    <value>Ärliga ingenjörsgränser</value>
   </data>
   <data name="Honest engineering boundaries." xml:space="preserve">
     <value>Ärliga tekniska gränser.</value>
@@ -559,7 +558,7 @@
     <value>Installationsprogram, lagring och återställning</value>
   </data>
   <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla's IP &amp; Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla's own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
-    <value>Istället för att leverera en obehörig repackning eller tvinga på en Snap-inpakning, distribuerar AnduinOS omodifierade upstream Mozilla Firefox .deb-binärer (firefox-anduinos) med skriftlig tillstånd från Mozillas IP- och varumärkesjurister som täcker fri distribution och planerade Pro offline-uppdateringspaket (medan fria online-uppdateringar bibehålls för alla användare). Detta tillstånd innebär inte officiell Mozilla-granskning, certifiering eller rekommendation; Firefox behåller Mozillas egna sekretessinställningar, och företagsrevisorer kan begära verifiering av tillståndet via leadership@aiursoft.com.</value>
+    <value>Istället för att leverera en obehörig repackning eller tvinga på en Snap-inpakning, distribuerar AnduinOS omodifierade upstream Mozilla Firefox .deb-binärer (firefox-anduinos) med skriftligt tillstånd från Mozillas IP- och varumärkesjurister som täcker fri distribution och planerade Pro offline-uppdateringspaket (medan fria online-uppdateringar bibehålls för alla användare). Detta tillstånd innebär inte officiell Mozilla-granskning, certifiering eller rekommendation; Firefox behåller Mozillas egna sekretessinställningar, och företagsrevisorer kan begära verifiering av tillståndet via leadership@aiursoft.com.</value>
   </data>
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4 roots." xml:space="preserve">
     <value>Integrerade Btrfs-snapshots, filhistorik och fabriksåterställning av nytt OS kräver den standardiserade Btrfs-layouten och är inte tillgängliga på ext4-rotvolym.</value>
@@ -586,7 +585,7 @@
     <value>Juridiska och varumärkesmeddelanden</value>
   </data>
   <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other's light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
-    <value>Linux-skrivbordsmiljöer krockar ofta när GTK-applikationer, Qt-applikationer, ikoner och webbläsare ignorerar varandras ljusa eller mörka stil och accentfärg. AnduinOS Utseende låter dig växla mellan fyra skrivbordslayouter (Klassisk, Åtskild, Centrerad och GNOME), ljus eller mörk läge och nio accentfärger – samtidigt som skrivbordsskalet, GTK, Qt, ikoner, bakgrunder och Firefox automatiskt hålls visuellt konsistenta, medan varje egenutvecklade app byggs rent på nativ GTK4- och Libadwaita-grund.</value>
+    <value>Linux-skrivbordsmiljöer krockar ofta när GTK-applikationer, Qt-applikationer, ikoner och webbläsare ignorerar varandras ljusa eller mörka stil och accentfärg. AnduinOS Utseende låter dig växla mellan fyra skrivbordslayouter (Klassisk, Åtskild, Centrerad och GNOME), ljust eller mörkt läge och nio accentfärger – samtidigt som skrivbordsskalet, GTK, Qt, ikoner, bakgrunder och Firefox automatiskt hålls visuellt konsistenta, medan varje egenutvecklade app byggs rent på nativ GTK4- och Libadwaita-grund.</value>
   </data>
   <data name="Live USB" xml:space="preserve">
     <value>Live USB</value>
@@ -613,7 +612,7 @@
     <value>Mappar tidszon till ISO-landskod för 5/6 GHz-kanaler, med gränssnitt i Kontrollpanelen och ren APT-avinstallation.</value>
   </data>
   <data name="Memory compression does not replace physical RAM, and sufficient Swap space alone does not enable hibernation without compatible hardware and firmware resume support." xml:space="preserve">
-    <value>Minneskomprimering ersätter inte fysiskt RAM, och tillräckligt med Swap-utrymme räcker inte i sig för att aktivera viloläge utan kompatibelt hårdvara och firmware-stöd för återupptagning.</value>
+    <value>Minneskomprimering ersätter inte fysiskt RAM, och tillräckligt med Swap-utrymme räcker inte i sig för att aktivera viloläge utan kompatibel hårdvara och firmware-stöd för återupptagning.</value>
   </data>
   <data name="Memory, Drivers &amp; AI" xml:space="preserve">
     <value>Minne, drivrutiner &amp; AI</value>
@@ -628,7 +627,7 @@
     <value>Modernt Btrfs som standard, eller klassisk ext4.</value>
   </data>
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
-    <value>Modernt GNOME 50-grafik med HDR och VRR.</value>
+    <value>Modern GNOME 50-grafik med HDR och VRR.</value>
   </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Native ARM64 + AMD64</value>
@@ -700,7 +699,7 @@
     <value>En enhetlig Dracut-oppstartspipeline för både det installerade systemet och Live USB.</value>
   </data>
   <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system's verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
-    <value>Återställning av Secure Boot-litenskap med ett klick efter byte av moderkort eller BIOS-återställning – omregistrerar systemets verifierade startcertifikat och återställer dess startpost utan att skriva till den installerade disken.</value>
+    <value>Återställning av Secure Boot-förtroende med ett klick efter byte av moderkort eller BIOS-återställning – omregistrerar systemets verifierade startcertifikat och återställer dess startpost utan att skriva till den installerade disken.</value>
   </data>
   <data name="One-click recommended NVIDIA driver install, update, and missing-kernel-module repair alongside curated Intel video/compute acceleration packages and safe GRUB override reset." xml:space="preserve">
     <value>Enkelt klick för rekommenderad installation, uppdatering och reparation av saknade kärnmoduler för NVIDIA-drivrutiner, samt noggrant utvalda paket för Intels video- och beräkningsacceleration och säker återställning av GRUB-återskrivningar.</value>
@@ -736,13 +735,13 @@
     <value>Valfritt AnduinOS 2 Pro lägger till en signerad, oberoende återställningsmiljö vid uppstart när skrivbordet inte startar.</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security." xml:space="preserve">
-    <value>Valfritt AnduinOS 2 Pro lägger till vägledad LUKS2-hel diskkryptering med automatisk prestandaoptimering för SSD/NVMe och TRIM – vilket håller krypterade enheter snabba utan att svaga säkerheten.</value>
+    <value>Valfritt AnduinOS 2 Pro lägger till vägledad LUKS2-hel diskkryptering med automatisk prestandaoptimering för SSD/NVMe och TRIM – vilket håller krypterade enheter snabba utan att försvaga säkerheten.</value>
   </data>
   <data name="Optional Why AI assistant: not preinstalled by default, keeping the base ISO lean (~2.4 GB) until you choose to install it." xml:space="preserve">
     <value>Valfri Why AI-assistent: inte förinstallerad som standard, vilket håller den grundläggande ISO: n smal (~2,4 GB) tills du väljer att installera den.</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
-    <value>Vår förstapartskod är licensierad under GPLv3 såvida inget annat anges, medan tredjepartskomponenter behåller sina respektive uppströmslicenser. OSS.md publicerar tredjeparts SPDX-licensmeddelanden tillsammans med fullständiga produktions-ISO-paketsmanifestor länkade till våra AnduinOS-Packages-release-taggar och .aosproj-källspinnar. Juridik-, säkerhets- och efterlevnadsteam kan nå AIURSOFT LIMITED på leadership@aiursoft.com.</value>
+    <value>Vår förstapartskod är licensierad under GPLv3 såvida inget annat anges, medan tredjepartskomponenter behåller sina respektive uppströmslicenser. OSS.md publicerar tredjeparts SPDX-licensmeddelanden tillsammans med fullständiga produktions-ISO-paketmanifest länkade till våra AnduinOS-Packages-release-taggar och .aosproj-källspinnar. Juridik-, säkerhets- och efterlevnadsteam kan nå AIURSOFT LIMITED på leadership@aiursoft.com.</value>
   </data>
   <data name="Packages &amp; Build" xml:space="preserve">
     <value>Paket &amp; Bygg</value>
@@ -826,7 +825,7 @@
     <value>Skanna endast läsning innan en enda byte skrivs.</value>
   </data>
   <data name="Read-only single-file rescue: right-click any file or folder in Files ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier versions with no reboot." xml:space="preserve">
-    <value>Skriveresky för enskilda filer: högerklicka på en fil eller mapp i Filer ('Visa filhistorik…') eller öppna Disk Snapshots Manager för att inspektera och återställa tidigare versioner utan omstart.</value>
+    <value>Skrivskyddad räddning av enskilda filer: högerklicka på en fil eller mapp i Filer ('Visa filhistorik…') eller öppna Disk Snapshots Manager för att inspektera och återställa tidigare versioner utan omstart.</value>
   </data>
   <data name="Read-only single-file rescue: right-click any file or folder in Nautilus ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier @home versions with no reboot." xml:space="preserve">
     <value>Skådespelare enbart: högerklicka på valfri fil eller mapp i Nautilus ('Visa filhistorik…') eller öppna Disk Snapshots Manager för att inspektera och återställa tidigare @home-versioner utan omstart.</value>
@@ -841,7 +840,7 @@
     <value>Verkliga ISO-filer testas via UI-klick vid varje release.</value>
   </data>
   <data name="Reboot snapshots &amp; Live USB Rescue" xml:space="preserve">
-    <value>Startöverskott &amp; Live USB-beredskap</value>
+    <value>Omstartsögonblicksbilder &amp; Live USB-räddning</value>
   </data>
   <data name="Refund Policy" xml:space="preserve">
     <value>Återbetalningspolicy</value>
@@ -922,13 +921,13 @@
     <value>Snap permanent blockerad; inhemsk APT + Flathub-appar, lugna säkerhetsuppdateringar &amp; offline-omstartsuppdateringar.</value>
   </data>
   <data name="Snappier everyday responsiveness: low-latency kernel preemption, fixed writeback limits (64 / 256 MiB) to prevent USB copy freezes, per-drive I/O scheduling (NVMe, SSD, and HDD), and faster 10-second session shutdown." xml:space="preserve">
-    <value>Snabbare vardaglig responsivitet: låglätnadskärnpreemption, fasta writeback-gränser (64 / 256 MiB) för att förhindra USB-kopieringsfrysningar, per-enhets I/O-schemaläggning (NVMe, SSD och HDD) och snabbare 10-sekunders avslutning av sessioner.</value>
+    <value>Snabbare vardaglig responsivitet: kärnpreemption med låg latens, fasta writeback-gränser (64 / 256 MiB) för att förhindra USB-kopieringsfrysningar, per-enhets I/O-schemaläggning (NVMe, SSD och HDD) och snabbare 10-sekunders avslutning av sessioner.</value>
   </data>
   <data name="Snapshots, File History &amp; Space Guard" xml:space="preserve">
-    <value>Snarbilder, filhistorik &amp; utrymnesskydd</value>
+    <value>Ögonblicksbilder, filhistorik &amp; utrymmesskydd</value>
   </data>
   <data name="Specific graphics features (such as HDR, VRR, or Wayland acceleration) depend on your exact GPU model and driver series. Optional proprietary NVIDIA drivers and device firmware are third-party software governed by their respective vendor licenses, not GPLv3." xml:space="preserve">
-    <value>Specifika grafikfunktioner (såsom HDR, VRR eller Wayland-beskyllning) beror på din exakta GPU-modell och drivrutinsserie. Valbara proprietära NVIDIA-drivrutiner och enhetsfirmware är tredjepartsmjukvara som styrs av respektive leverantörs licenser, inte GPLv3.</value>
+    <value>Specifika grafikfunktioner (såsom HDR, VRR eller Wayland-acceleration) beror på din exakta GPU-modell och drivrutinsserie. Valbara proprietära NVIDIA-drivrutiner och enhetsfirmware är tredjepartsmjukvara som styrs av respektive leverantörs licenser, inte GPLv3.</value>
   </data>
   <data name="Speech models and the optional Why AI package download only when you opt in; local speed depends on your CPU, GPU, and RAM. First-party code is GPL-3.0-or-later, while the bundled Gemma 4 E2B model is licensed separately under Apache-2.0 (see MODEL-NOTICE)." xml:space="preserve">
     <value>Talspråksmodeller och det valfria paketet Why AI laddas bara ner när du väljer att aktivera dem; den lokala hastigheten beror på din CPU, GPU och RAM. Förstapartskod är GPL-3.0-or-later, medan den medföljande modellen Gemma 4 E2B har separat licens enligt Apache-2.0 (se MODEL-NOTICE).</value>
@@ -940,7 +939,7 @@
     <value>Genom att börja AnduinOS drop-ins på 60- förhindras uppströmsfiler i /usr/lib/sysctl.d/ (som 30-localsearch.conf eller 55-bufferbloat.conf) från att tyst återställa max_user_watches till 65 536 eller default_qdisc till fq_codel vid start.</value>
   </data>
   <data name="Stock Ubuntu kernel, tuned for real-world desktop work" xml:space="preserve">
-    <value>Ubuntu-kärna, anpassad för verklig desktoparbete</value>
+    <value>Ubuntu-kärna, anpassad för verkligt skrivbordsarbete</value>
   </data>
   <data name="Strict privilege boundary: unprivileged UI planner + fixed privileged executor." xml:space="preserve">
     <value>Strikt privilegiegräns: icke-privilegierad gränssnittsplannerare + fast privilegierad exekutor.</value>
@@ -979,13 +978,13 @@
     <value>Det finns ingen äldre Xorg-skrivbordssession att byta tillbaka till, så nischade Xorg-ensamma verktyg stöds kanske inte. Tillgängligheten för HDR och VRR beror också på kompatibla monitorer, grafikdrivrutiner och program.</value>
   </data>
   <data name="Third-party apps that bundle custom toolkits or ignore standard desktop color-scheme portals may not follow system theme or accent changes automatically." xml:space="preserve">
-    <value>Tredjepartappar som buntar in egna verktygspaket eller ignorerar standardportaler för skrivbordsfärgscheman kan automatiskt följa med i systemets tema- eller accentfärgsändringar.</value>
+    <value>Tredjepartappar som buntar in egna verktygspaket eller ignorerar standardportaler för skrivbordsfärgscheman följer kanske inte automatiskt systemets tema- eller accentfärgsändringar.</value>
   </data>
   <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub." xml:space="preserve">
     <value>Detta är en medveten standard mjukvarupolicy, inte ett påstående om att varje applikation är packagerad på Flathub.</value>
   </data>
   <data name="This is a deliberate default software policy, not a claim that every application is packaged on Flathub; power users who need Snap can still opt out cleanly." xml:space="preserve">
-    <value>Detta är en medveten standardmjukvarupolicy, inte ett påstående om att varje applikation är paketerad på Flathub; avancerade användare som behöver Snap kan fortfarande välja bort den utan problem.</value>
+    <value>Detta är en medveten standardmjukvarupolicy, inte ett påstående om att varje applikation är paketerad på Flathub; avancerade användare som behöver Snap kan fortfarande välja bort denna blockering utan problem.</value>
   </data>
   <data name="Three thoughtful YubiKey sign-in modes: defaults to Lock screen only (so your desktop login keyring still unlocks automatically), plus two-factor (password + key) and passwordless everywhere." xml:space="preserve">
     <value>Tre genomtänkta inloggningslägen för YubiKey: standardinställningen är endast låsskärm (så att din skrivbordsinloggningssäkringsring fortfarande låses upp automatiskt), samt tvåfaktorsautentisering (lösenord + nyckel) och lösenordsfri inloggning överallt.</value>
@@ -1042,7 +1041,7 @@
     <value>Under huven.</value>
   </data>
   <data name="Unified Appearance, Layouts &amp; Theme Sync" xml:space="preserve">
-    <value>Enhetligt utseende, layouter och temasyntonisering</value>
+    <value>Enhetligt utseende, layouter och temasynkronisering</value>
   </data>
   <data name="Unified Dracut initramfs across installed OS &amp; Live USB (Ubuntu 26.04 Live images use Casper)." xml:space="preserve">
     <value>Enhetlig Dracut-initramfs för både installerat OS och Live USB (Ubuntu 26.04 Live-images använder Casper).</value>
@@ -1057,10 +1056,10 @@
     <value>Att sammanfoga installations- och Live-startverktyg under Dracut förbättrar tillförlitlighet, diagnos och underhåll; det är inte ett påstående om att varje USB-minne startar snabbare.</value>
   </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its entire first-party build chain openly: every native package is defined declaratively across releases and AMD64/ARM64 architectures, built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
-    <value>Till skillnad från skrivbordsdistributioner som publicerar enskilda paket medan de håller sin ISO-sammansättningspipeline privat, publicerar AnduinOS sin hela förstapartiskedjekaedja öppet: varje inbyggt paket definieras deklarativt över versioner och AMD64/ARM64-arkitekturer, byggs med vår MIT-licensierade Apkg-verktygskedja och sätts samman av vår publika GPLv3 ISO-byggare. Tredjepartspaket, hårdvarufirmware, valfria drivrutiner och separata Pro-webbtjänster/illustrationer förblir styrda av sina egna villkor och licenser.</value>
+    <value>Till skillnad från skrivbordsdistributioner som publicerar enskilda paket medan de håller sin ISO-sammansättningspipeline privat, publicerar AnduinOS sin hela förstaparts-byggkedja öppet: varje inbyggt paket definieras deklarativt över versioner och AMD64/ARM64-arkitekturer, byggs med vår MIT-licensierade Apkg-verktygskedja och sätts samman av vår publika GPLv3 ISO-byggare. Tredjepartspaket, hårdvarufirmware, valfria drivrutiner och separata Pro-webbtjänster/illustrationer förblir styrda av sina egna villkor och licenser.</value>
   </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its first-party build chain openly: each native package is declared in an .aosproj file (target releases, AMD64/ARM64 architectures, dependencies, conflicts, services, AppStream metadata, and build checks), built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 AnduinOS-2 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
-    <value>Till skillnad från skrivbordsdistributioner som publicerar enskilda paket medan de håller sin ISO-sammansättningspipeline privat, publicerar AnduinOS sin förstapartiskedjekaedja öppet: varje nativa paket deklareras i en .aosproj-fil (målreleaser, AMD64/ARM64-arkitekturer, beroenden, konflikter, tjänster, AppStream-metadata och byggkontroller), byggs med vår MIT-licensierade Apkg-verktygskedja och sätts samman av vår offentliga GPLv3 AnduinOS-2 ISO-byggare. Tredjepartspaket, hårdvarufirmware, valfria drivrutiner och separata Pro-webbtjänster/graphics förblir reglerade av sina egna villkor och licenser.</value>
+    <value>Till skillnad från skrivbordsdistributioner som publicerar enskilda paket medan de håller sin ISO-sammansättningspipeline privat, publicerar AnduinOS sin förstaparts-byggkedja öppet: varje nativa paket deklareras i en .aosproj-fil (målreleaser, AMD64/ARM64-arkitekturer, beroenden, konflikter, tjänster, AppStream-metadata och byggkontroller), byggs med vår MIT-licensierade Apkg-verktygskedja och sätts samman av vår offentliga GPLv3 AnduinOS-2 ISO-byggare. Tredjepartspaket, hårdvarufirmware, valfria drivrutiner och separata Pro-webbtjänster/graphics förblir reglerade av sina egna villkor och licenser.</value>
   </data>
   <data name="Unmodified Firefox .deb with written Mozilla trademark permission" xml:space="preserve">
     <value>Omodifierad Firefox .deb med skriftlig varumärkesbehörighet från Mozilla</value>
@@ -1099,7 +1098,7 @@
     <value>Virtuella maskiners mottagningstester fångar integrationsregressioner tillförlitligt, men kan inte ersätta testning av varje fysisk bärbar dator eller periferi.</value>
   </data>
   <data name="Wayland-only desktop session: GNOME runs on Wayland without a legacy Xorg session. Most X11 apps work via XWayland, but niche Xorg-only tools may not be supported." xml:space="preserve">
-    <value>Endast Wayland-baserad skrivbords_session: GNOME körs på Wayland utan en äldre Xorg-session. De flesta X11-appar fungerar via XWayland, men nischade Xorg-endast-verktyg stöds kanske inte.</value>
+    <value>Endast Wayland-baserad skrivbordssession: GNOME körs på Wayland utan en äldre Xorg-session. De flesta X11-appar fungerar via XWayland, men nischade Xorg-endast-verktyg stöds kanske inte.</value>
   </data>
   <data name="Wi-Fi Regulatory Domain Docs" xml:space="preserve">
     <value>Dokumentation för Wi-Fi-regelområde</value>
@@ -1108,7 +1107,7 @@
     <value>Wi-Fi, spel &amp; utvecklar redo: offline tidzonematchning för Wi-Fi-region för 5/6 GHz-kanaler (justerbart när som helst i Kontrollpanelen → Trådlös region), generösa gränser för filbevakning och minnesmappning, BBR-nätverk, AppImage-kompatibilitet och automatiskt stöd för Linux ntsync för Wine, Proton och Windows EXE Runner.</value>
   </data>
   <data name="Your desktop stays smooth when builds run wild." xml:space="preserve">
-    <value>Din skrivbord förblir smidig även när kompileringar kör amok.</value>
+    <value>Ditt skrivbord förblir smidigt även när kompileringar kör amok.</value>
   </data>
   <data name="YubiKey Security Center &amp; Firewall" xml:space="preserve">
     <value>YubiKey Security Center &amp; brandvägg</value>
@@ -1129,7 +1128,7 @@
     <value>Noll Snap + Flatpak redo</value>
   </data>
   <data name="Zero Snap by design, Flatpak &amp; calm updates" xml:space="preserve">
-    <value>Noll Snap i designet, Flatpak &amp; lugna uppdateringar</value>
+    <value>Noll Snap genom design, Flatpak &amp; lugna uppdateringar</value>
   </data>
   <data name="Zero Snap by design, Flatpak out of the box" xml:space="preserve">
     <value>Noll Snap enligt design, Flatpak ur boxen</value>
