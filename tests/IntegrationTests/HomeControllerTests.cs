@@ -881,6 +881,31 @@ public class HomeControllerTests : TestBase
         Assert.Contains("(&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;).", refundMeta.Groups[1].Value, StringComparison.Ordinal);
     }
 
+    [TestMethod]
+    [DataRow("/Hardware", "https://www.anduinos.com/Hardware", SocialPreviewImageUrl)]
+    [DataRow("/Container.html", "https://www.anduinos.com/Container.html", SocialPreviewImageUrl)]
+    [DataRow("/HistoryBuilds.html", "https://www.anduinos.com/HistoryBuilds.html", SocialPreviewImageUrl)]
+    [DataRow("/pro/offline-update-package", "https://www.anduinos.com/pro/offline-update-package", ProSocialPreviewImageUrl)]
+    [DataRow("/MigrateFrom1x.html", "https://www.anduinos.com/MigrateFrom1x.html", SocialPreviewImageUrl)]
+    public async Task PublicSecondaryPagesRenderCompletePngOpenGraphAndTwitterCards(
+        string route,
+        string expectedUrl,
+        string expectedImageUrl)
+    {
+        var response = await Http.GetAsync(route);
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        Assert.Contains($"<meta property=\"og:url\" content=\"{expectedUrl}\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:type\" content=\"website\">", html, StringComparison.Ordinal);
+        Assert.Contains($"<meta property=\"og:image\" content=\"{expectedImageUrl}\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:type\" content=\"image/png\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:width\" content=\"1200\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:height\" content=\"630\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta name=\"twitter:card\" content=\"summary_large_image\">", html, StringComparison.Ordinal);
+        Assert.Contains($"<meta name=\"twitter:image\" content=\"{expectedImageUrl}\">", html, StringComparison.Ordinal);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(
