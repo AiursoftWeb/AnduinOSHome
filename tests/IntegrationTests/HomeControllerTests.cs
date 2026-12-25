@@ -846,6 +846,27 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("Documented kernel signing", trustHtml, StringComparison.Ordinal);
     }
 
+    [TestMethod]
+    public async Task LegalPagesProperlyHtmlEncodeQuotesInMetaDescription()
+    {
+        var termsHtml = await (await Http.GetAsync("/terms.html")).Content.ReadAsStringAsync();
+        var termsMeta = System.Text.RegularExpressions.Regex.Match(
+            termsHtml,
+            @"<meta\s+name=""description""\s+content=""([^""]+)""\s*>",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        Assert.IsTrue(termsMeta.Success, "Expected intact meta description on /terms.html.");
+        Assert.Contains("(&quot;Website&quot;)", termsMeta.Groups[1].Value, StringComparison.Ordinal);
+        Assert.Contains("Terms of Service (&quot;Terms&quot;).", termsMeta.Groups[1].Value, StringComparison.Ordinal);
+
+        var refundHtml = await (await Http.GetAsync("/refund.html")).Content.ReadAsStringAsync();
+        var refundMeta = System.Text.RegularExpressions.Regex.Match(
+            refundHtml,
+            @"<meta\s+name=""description""\s+content=""([^""]+)""\s*>",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        Assert.IsTrue(refundMeta.Success, "Expected intact meta description on /refund.html.");
+        Assert.Contains("(&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;).", refundMeta.Groups[1].Value, StringComparison.Ordinal);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(
