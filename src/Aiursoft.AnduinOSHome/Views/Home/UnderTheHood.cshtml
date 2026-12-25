@@ -300,7 +300,7 @@
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Smart retention & 40 GiB floor: independent System and Home schedules organize history into recent, daily, weekly, monthly, and yearly buckets—automatically pausing scheduled snapshots below 40 GiB free space (configurable) while never blocking manual, pre-update, or pinned New OS baselines."]</li>
                         <li>@Localizer["Read-only single-file rescue: right-click any file or folder in Files ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier versions with no reboot."]</li>
-                        <li>@Localizer["Optional AnduinOS 2 Pro (in development) adds a signed independent boot-time Recovery Environment when the desktop won't start."]</li>
+                        <li>@Localizer["Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won't start."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
@@ -402,16 +402,16 @@
                 </div>
 
                 <div class="sc-group-gallery">
-                    <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="drivers">
-                        <img src="~/images/showcase/driver-center-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy"
+                    <button type="button" class="sc-shot-btn sc-shot-btn--compact sc-shot-btn--contain" data-detail-id="drivers">
+                        <img src="~/images/home-suite/driver-center.webp" asp-append-version="true" width="1300" height="860" loading="lazy"
                              alt="@Localizer["AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status"]">
                         <div class="sc-shot-meta">
                             <strong>@Localizer["Graphical Driver Center"]</strong>
                             <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                         </div>
                     </button>
-                    <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="swap">
-                        <img src="~/images/showcase/swap-control-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy"
+                    <button type="button" class="sc-shot-btn sc-shot-btn--compact sc-shot-btn--contain" data-detail-id="swap">
+                        <img src="~/images/home-suite/virtual-memory.webp" asp-append-version="true" width="1330" height="770" loading="lazy"
                              alt="@Localizer["AnduinOS Virtual Memory Control dashboard showing RAM, ZRAM, and Swap overview"]">
                         <div class="sc-shot-meta">
                             <strong>@Localizer["Virtual Memory & Swap Control"]</strong>
@@ -465,9 +465,9 @@
                 </button>
                 <div class="sc-drawer-payload" data-payload-id="swap" data-category="@Localizer["Memory, Drivers & Local AI"]" data-scope="@Localizer["On by default"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Tiered memory compression, auto-sized Swap & GUI diagnostics"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app manages ZRAM and optional Zswap, tunes uresourced memory protection, runs memory stress tests, and validates hibernation readiness."]</p>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS preconfigures LZ4 ZRAM at 50% of RAM to compress memory pages in RAM first, backed by a lower-priority dedicated disk Swap partition automatically sized during installation. The built-in GTK4 Swap Control app features a zero-root Live Hardware Memory Map and per-app RSS/ZRAM/Swap monitor alongside ZRAM/Zswap controls, uresourced memory protection, stress testing, and hibernation readiness checks."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/swap-control-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Virtual Memory Control dashboard showing RAM, ZRAM, and Swap overview"]">
+                        <img src="~/images/home-suite/virtual-memory.webp" asp-append-version="true" width="1330" height="770" loading="lazy" alt="@Localizer["AnduinOS Virtual Memory Control dashboard showing RAM, ZRAM, and Swap overview"]">
                         <figcaption>@Localizer["Virtual Memory Control: live RAM, ZRAM, Swap, hibernation readiness, and stress testing in one native app."]</figcaption>
                     </figure>
                     <div class="sc-drawer-boundary">
@@ -522,11 +522,11 @@
                     <h2 class="sc-drawer-title">@Localizer["One native Driver Center for hardware & system health"]</h2>
                     <p class="sc-drawer-lead">@Localizer["AnduinOS replaces scattered legacy tools with a single native GTK4 Driver Center. It surfaces actionable hardware issues across graphics, audio, printing, controllers, device firmware, and Secure Boot—so you can fix them in one click without hunting through terminal commands."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/driver-center-overview.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status"]">
+                        <img src="~/images/home-suite/driver-center.webp" asp-append-version="true" width="1300" height="860" loading="lazy" alt="@Localizer["AnduinOS Driver Center showing GPU drivers, audio, printing, Secure Boot, and device firmware status"]">
                         <figcaption>@Localizer["AnduinOS Driver Center: graphics drivers, audio, printing, controllers, Secure Boot trust, and device firmware in one glance."]</figcaption>
                     </figure>
                     <ul class="sc-drawer-list">
-                        <li>@Localizer["One-click recommended NVIDIA driver setup and repair, curated Intel media acceleration, and automatic right-click discrete-GPU launch on dual-GPU laptops."]</li>
+                        <li>@Localizer["One-click recommended NVIDIA driver setup, repair, and offline switch to open-source drivers, curated Intel media acceleration, non-GPU hardware support (Intel IPU6/IPU7 webcams, Wi-Fi/Ethernet, VM guests, and OEM packages), and automatic right-click discrete-GPU launch on dual-GPU laptops."]</li>
                         <li>@Localizer["Plug-and-play game controller support for PlayStation, Nintendo Switch, and Flatpak Steam out of the box, alongside one-click installation for the optional Xbox Bluetooth controller driver."]</li>
                         <li>@Localizer["Built-in device firmware updates, unified Secure Boot trust verification, and a clean hardware overview—all written to standard system files with full CLI equivalents in the docs."]</li>
                     </ul>
@@ -675,7 +675,7 @@
                     <p class="sc-drawer-lead">@Localizer["Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules."]</p>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64."]</li>
-                        <li>@Localizer["Optional AnduinOS 2 Pro (in development) adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security."]</li>
+                        <li>@Localizer["Optional AnduinOS 2 Pro adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security."]</li>
                         <li>@Localizer["Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
@@ -704,7 +704,7 @@
                     <h2 class="sc-drawer-title">@Localizer["Hardware-key desktop security & firewall without terminal guesswork"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Setting up a hardware security key on Linux often breaks your desktop keyring or requires hand-editing auth files. AnduinOS preinstalls YubiKey Security Center alongside a native GTK4 Firewall—making FIDO2 sign-in, administrator approval, SSH keys, Git commit signing, and network protection straightforward out of the box."]</p>
                     <figure class="sc-drawer-figure">
-                        <img src="~/images/showcase/yubikey-security-center.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS YubiKey Security Center showing sign-in, sudo, SSH keys, and Git commit signing status"]">
+                        <img src="~/images/home-suite/yubikey.webp" asp-append-version="true" width="1124" height="706" loading="lazy" alt="@Localizer["AnduinOS YubiKey Security Center showing sign-in, sudo, SSH keys, and Git commit signing status"]">
                         <figcaption>@Localizer["YubiKey Security Center: sign-in modes, administrator access, SSH keys, and Git signing in one native app."]</figcaption>
                     </figure>
                     <ul class="sc-drawer-list">
@@ -733,7 +733,7 @@
                 </button>
                 <div class="sc-drawer-payload" data-payload-id="telemetry" data-category="@Localizer["Security, Privacy & Compliance"]" data-scope="@Localizer["On by default"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Zero first-party OS telemetry & transparent activation"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["Automated CI checks block upstream crash-reporting, usage-statistics, Snap, and Ubuntu Pro promotional packages along with terminal ads—and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro (in development), activation is a user-initiated, one-time online step against licenses.anduinos.com transmitting only the device identifiers and one-way hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license."]</p>
+                    <p class="sc-drawer-lead">@Localizer["Automated CI checks block upstream crash-reporting, usage-statistics, Snap, and Ubuntu Pro promotional packages along with terminal ads—and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro, activation is a user-initiated, one-time online step against licenses.anduinos.com transmitting only the device identifiers and one-way hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license."]</p>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
                         @Localizer["Standard system updates and app installs connect over HTTPS to Ubuntu archives, packages.anduinos.com, or Flathub. Upstream or third-party applications (including preinstalled Mozilla Firefox) have their own privacy settings and policies as detailed in our Privacy Policy."]
@@ -785,7 +785,7 @@
         <aside class="sc-legal-notice" aria-label="@Localizer["Legal & trademark notices"]">
             <p>@Localizer["AnduinOS is an independent open-source project maintained by AIURSOFT LIMITED (Hong Kong SAR) and is not affiliated with, sponsored by, or endorsed by Canonical, Mozilla, Microsoft, NVIDIA, GNOME, Docker, Google, or other named third parties. Ubuntu, Firefox, Linux, GNOME, NVIDIA, Docker, Intel, AMD, Microsoft, Flatpak, and all other third-party names and marks are trademarks of their respective owners."]</p>
             <p>
-                @Localizer["Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided \"as is\" under its applicable open-source licenses; optional AnduinOS 2 Pro features remain in development and are not yet available for purchase."]
+                @Localizer["Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided \"as is\" under its applicable open-source licenses; optional AnduinOS 2 Pro licenses and official support are governed by the Terms of Service."]
                 <a asp-controller="Home" asp-action="Terms">@Localizer["Terms of Service"]</a> ·
                 <a asp-controller="Home" asp-action="Privacy">@Localizer["Privacy Policy"]</a> ·
                 <a asp-controller="Home" asp-action="Refund">@Localizer["Refund Policy"]</a>
@@ -846,11 +846,14 @@
     <meta property="og:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
     <meta property="og:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
     <meta property="og:url" content="https://www.anduinos.com/under-the-hood">
-    <meta property="og:image" content="https://www.anduinos.com/images/showcase/installer-welcome.png">
+    <meta property="og:image" content="https://www.anduinos.com/images/og/og-home.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
     <meta name="twitter:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
-    <meta name="twitter:image" content="https://www.anduinos.com/images/showcase/installer-welcome.png">
+    <meta name="twitter:image" content="https://www.anduinos.com/images/og/og-home.png">
     <link rel="stylesheet" href="~/css/showcase.css" asp-append-version="true">
 }
 

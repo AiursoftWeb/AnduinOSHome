@@ -127,14 +127,19 @@ public class HomeControllerTests : TestBase
                 Assert.Contains($"data-key=\"{key}\"", catalog, StringComparison.Ordinal);
             }
         }
-        Assert.AreEqual(24, CountOccurrences(html, "data-comparison-row=\""));
-        Assert.AreEqual(16, CountOccurrences(html, "comparison-row--extra"));
+        Assert.AreEqual(25, CountOccurrences(html, "data-comparison-row=\""));
+        Assert.AreEqual(17, CountOccurrences(html, "comparison-row--extra"));
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""disk-encryption""[^>]*\bhidden\b"));
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""uresourced""[^>]*\bhidden\b"));
+        Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""desktop-tuning""[^>]*\bhidden\b"));
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""open-source""[^>]*\bhidden\b"));
         Assert.AreEqual(3, CountOccurrences(html, "data-comparison-select=\""));
-        Assert.AreEqual(96, CountOccurrences(html, "data-comparison-detail=\""));
-        Assert.AreEqual(96, CountOccurrences(html, "<template id=\"comparison-detail-"));
+        Assert.AreEqual(100, CountOccurrences(html, "data-comparison-detail=\""));
+        Assert.AreEqual(100, CountOccurrences(html, "<template id=\"comparison-detail-"));
+        Assert.Contains("data-comparison-row=\"desktop-tuning\"", html, StringComparison.Ordinal);
+        Assert.Contains("comparison-detail-desktop-tuning-anduinos", html, StringComparison.Ordinal);
+        Assert.Contains("Tuned writeback, per-drive I/O, ntsync and Wi-Fi", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("currently in development", html, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("data-comparison-row=\"disk-encryption\"", html, StringComparison.Ordinal);
         Assert.Contains("comparison-detail-disk-encryption-anduinos", html, StringComparison.Ordinal);
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<button\b[^>]*class=""comparison-status comparison-status--supported""[^>]*data-comparison-detail=""comparison-detail-disk-encryption-anduinos"""));
@@ -674,9 +679,17 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/LUKS2-Disk-Encryption-Performance.html", html, StringComparison.Ordinal);
         Assert.Contains("snapshots-overview.png", html, StringComparison.Ordinal);
         Assert.Contains("snapshots-scheduled.png", html, StringComparison.Ordinal);
-        Assert.Contains("driver-center-overview.png", html, StringComparison.Ordinal);
-        Assert.Contains("swap-control-overview.png", html, StringComparison.Ordinal);
-        Assert.Contains("yubikey-security-center.png", html, StringComparison.Ordinal);
+        Assert.Contains("home-suite/driver-center.webp", html, StringComparison.Ordinal);
+        Assert.Contains("home-suite/virtual-memory.webp", html, StringComparison.Ordinal);
+        Assert.Contains("home-suite/yubikey.webp", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("driver-center-overview.png", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("swap-control-overview.png", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("yubikey-security-center.png", html, StringComparison.Ordinal);
+        Assert.Contains("property=\"og:image\" content=\"https://www.anduinos.com/images/og/og-home.png\"", html, StringComparison.Ordinal);
+        Assert.Contains("Live Hardware Memory Map", decoded, StringComparison.Ordinal);
+        Assert.Contains("IPU6/IPU7", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("not yet available for purchase", decoded, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("(in development)", decoded, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("40 GiB", decoded, StringComparison.Ordinal);
         Assert.Contains("50 MiB/s", decoded, StringComparison.Ordinal);
         Assert.Contains("free space", decoded, StringComparison.Ordinal);
