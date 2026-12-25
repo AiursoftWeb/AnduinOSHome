@@ -1,21 +1,21 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
 
-        </xs:element>
-    </xs:schema>
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
     <resheader name="version">
-        <value>1.3</value>
+        <value>2.0</value>
     </resheader>
     <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
   <data name="A Live USB lets you try the desktop without installing it on your disk. It needs a startup environment to load the compressed system image. AnduinOS now builds this with Dracut, the same tool used by the installed system.  Dracut's dmsquash-live loads the image. AnduinOS Live Layers manages a writable layer for your changes, either temporary or saved on the USB for later use. It also keeps the installation files available and supports repair of expanded USB layouts. Using one boot tool helps maintain and troubleshoot both environments; it is not a claim that every USB starts faster." xml:space="preserve">
     <value>Live USB로 디스크에 설치하지 않고 데스크톱을 체험할 수 있습니다. 압축된 시스템 이미지를 읽을 시작 환경이 필요하며, AnduinOS는 설치 후와 같은 Dracut으로 이를 만듭니다.
@@ -217,8 +217,11 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Default filesystem" xml:space="preserve">
     <value>기본 파일 시스템</value>
   </data>
-  <data name="Desktop performance &amp; I/O tuning" xml:space="preserve">
-    <value>데스크톱 성능 및 I/O 튜닝</value>
+  <data name="Desktop performance &amp; responsiveness" xml:space="preserve">
+    <value>데스크톱 성능 및 반응성</value>
+  </data>
+  <data name="Desktop performance &amp; tuning docs" xml:space="preserve">
+    <value>데스크톱 성능 및 최적화 문서</value>
   </data>
   <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
     <value>데스크톱 응답성 (uresourced)</value>
@@ -249,6 +252,9 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   </data>
   <data name="Driver setup and Wayland support" xml:space="preserve">
     <value>드라이버 설정과 Wayland 지원</value>
+  </data>
+  <data name="Everyday speed, smooth file copies, Wi-Fi and gaming" xml:space="preserve">
+    <value>일상 속도, 끊김 없는 파일 복사, Wi-Fi 및 게임</value>
   </data>
   <data name="Explore {0} more features" xml:space="preserve">
     <value>기능 {0}개 더 보기</value>
@@ -361,8 +367,8 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Installing applications" xml:space="preserve">
     <value>앱 설치</value>
   </data>
-  <data name="Keeping the stock Ubuntu kernel untouched, AnduinOS layers documented desktop defaults: fixed 64 / 256 MiB dirty writeback ceilings to prevent high-RAM USB copy stalls, per-medium I/O schedulers (none on NVMe, mq-deadline on SSDs, bfq on HDDs), deprioritized background APT maintenance, automatic mainline ntsync and steam-devices controller rules, and timezone-based Wi-Fi 6E/7 regulatory domain configuration.\n\nEvery tweak lives in standard, inspectable configuration files that power users can override or remove anytime." xml:space="preserve">
-    <value>Ubuntu 순정 커널을 건드리지 않고 문서화된 데스크톱 기본값을 얹었습니다. 대용량 RAM PC에서 USB 복사 멈춤을 방지하는 고정 64 / 256 MiB dirty writeback 상한, 저장장치 매체별 I/O 스케줄러(NVMe: none, SSD: mq-deadline, HDD: bfq), 낮은 우선순위의 백그라운드 APT 유지보수, 메인라인 ntsync 및 steam-devices 자동 적용, 시간대 기반 Wi-Fi 6E/7 규제 도메인 설정을 제공합니다.\n\n모든 설정은 표준 구성 파일에 담겨 있어 고급 사용자가 언제든 확인·수정·제거할 수 있습니다.</value>
+  <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
+    <value>공식 Ubuntu 커널을 그대로 유지하면서 실용적인 데스크톱 최적화를 기본 적용했습니다. 대용량 USB 파일 복사가 99%에서 멈추지 않고 부드럽게 진행되며, NVMe·SSD·HDD에 맞는 저장장치 설정이 자동 적용되고, 작업 중에는 백그라운드 업데이트가 방해하지 않도록 양보합니다. 지역에 맞는 고속 5/6 GHz Wi-Fi 대역도 자동 설정되며 게임 컨트롤러와 최신 게임 동기화도 바로 작동합니다.\n\n모든 설정은 문서화된 표준 구성 파일에 들어 있어 고급 사용자가 언제든 확인, 수정 또는 해제할 수 있습니다.</value>
   </data>
   <data name="Learn more" xml:space="preserve">
     <value>자세히 알아보기</value>
@@ -379,8 +385,8 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
     <value>Linux Mint 22.3은 Ubuntu 24.04 기반에서 표준 Linux 스케줄링에 의존하며, uresourced는 기본으로 패키징되거나 활성화되지 않습니다. 검토된 릴리스 문서에는 cgroup v2 세션 메모리 예약 또는 포그라운드 애플리케이션 부스트 기능이 내장되어 있는지 확인되지 않습니다.</value>
   </data>
-  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually." xml:space="preserve">
-    <value>Linux Mint 22.3은 표준 Ubuntu 24.04 커널, I/O 및 백그라운드 유지보수 기본값을 사용합니다. 사용자는 sysctl, udev 또는 무선 규제 설정을 수동으로 구성할 수 있습니다.</value>
+  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually." xml:space="preserve">
+    <value>Linux Mint 22.3은 표준 Ubuntu 24.04 데스크톱 기본값을 사용합니다. 파일 복사, 저장장치 또는 무선 지역 설정을 바꾸고 싶다면 수동으로 구성할 수 있습니다.</value>
   </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Linux Mint 22.3은 기본으로 X11 기반 Cinnamon을 사용하며, Wayland 세션은 아직 시험 단계입니다. 다음 Cinnamon 버전에서는 X11과 Wayland를 모두 정식 지원할 예정이지만, 이는 22.3에 이미 포함된 지원과는 다릅니다.</value>
@@ -530,6 +536,9 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="Planning and installing your system" xml:space="preserve">
     <value>구성을 정하고 시스템 설치</value>
   </data>
+  <data name="Pre-tuned for smooth everyday use" xml:space="preserve">
+    <value>매끄러운 일상 사용을 위해 사전 최적화</value>
+  </data>
   <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
     <value>GUI 컨트롤이 포함된 사전 구성 uresourced</value>
   </data>
@@ -632,9 +641,6 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="System telemetry components disabled" xml:space="preserve">
     <value>시스템 정보 전송 구성 요소 비활성화</value>
   </data>
-  <data name="System tweaks and sysctl docs" xml:space="preserve">
-    <value>System Tweaks &amp; Sysctl 문서</value>
-  </data>
   <data name="The Installer, Control Panel, Appearance app, first-run setup, Driver Center, Secure Boot Toolkit, Swap Control and Snapshot Manager share GTK4 and libadwaita. These interface libraries help keep controls and resizing behavior consistent. This applies to AnduinOS's own graphical system tools, not every third-party application." xml:space="preserve">
     <value>설치 프로그램, 제어판, 모양 설정, 첫 실행 설정, 드라이버 센터, Secure Boot Toolkit, Swap Control, 스냅샷 관리자가 GTK4와 libadwaita를 함께 사용합니다. 같은 화면 라이브러리로 조작 방식과 창 크기 변경 동작을 일관되게 유지합니다. 이는 AnduinOS 자체 그래픽 시스템 도구에 대한 설명이며 모든 외부 앱에 해당하지는 않습니다.</value>
   </data>
@@ -662,9 +668,6 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>설치하지 않고 데스크톱 체험</value>
   </data>
-  <data name="Tuned writeback, per-drive I/O, ntsync and Wi-Fi" xml:space="preserve">
-    <value>Writeback, 드라이브별 I/O, ntsync 및 Wi-Fi 최적화</value>
-  </data>
   <data name="Ubuntu 24.04 startup tools" xml:space="preserve">
     <value>Ubuntu 24.04의 시작 도구</value>
   </data>
@@ -682,8 +685,8 @@ TPM 기반 암호화는 복구 키 및 Security Center와 통합되지만, 호�
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS는 Linux 7.0 커널과 5년간의 표준 LTS 유지보수를 제공합니다. LTS는 장기 지원을 뜻합니다. AnduinOS 2.0 LTS는 이 Ubuntu 버전을 기반으로 합니다.</value>
   </data>
-  <data name="Ubuntu 26.04 LTS ships general-purpose kernel, dirty-page writeback and background maintenance defaults designed across desktop and broader workloads rather than desktop-specific writeback ceilings, per-medium udev I/O rules or automatic timezone Wi-Fi region tuning." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS는 데스크톱 전용 writeback 상한, 매체별 udev I/O 규칙 또는 자동 시간대 Wi-Fi 지역 튜닝 대신 다양한 워크로드를 아우르는 범용 커널·writeback·백그라운드 유지보수 기본값을 제공합니다.</value>
+  <data name="Ubuntu 26.04 LTS ships general-purpose defaults designed across servers, workstations and desktops rather than desktop-specific file-copy limits, per-drive storage rules or automatic regional Wi-Fi tuning." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS는 서버·워크스테이션·데스크톱 전반을 위한 범용 기본값을 제공하며, 데스크톱 전용 복사 제한, 드라이브별 저장장치 규칙, 지역별 Wi-Fi 자동 최적화는 기본 포함하지 않습니다.</value>
   </data>
   <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
     <value>Ubuntu 26.04 LTS는 심각한 메모리 압력에 대응하기 위해 데스크톱에 systemd-oomd를 기본 제공하지만, uresourced를 기본적으로 패키징하거나 활성화하지 않습니다.
@@ -821,11 +824,8 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
   <data name="What's new in GNOME 50" xml:space="preserve">
     <value>GNOME 50의 새로운 기능</value>
   </data>
-  <data name="Wi-Fi regulatory domain docs" xml:space="preserve">
-    <value>Wi-Fi 규제 도메인 문서</value>
-  </data>
-  <data name="Writeback limits, per-drive I/O, Wi-Fi and gaming defaults" xml:space="preserve">
-    <value>Writeback 제한, 드라이브별 I/O, Wi-Fi 및 게이밍 기본값</value>
+  <data name="Wi-Fi region setup docs" xml:space="preserve">
+    <value>Wi-Fi 지역 설정 문서</value>
   </data>
   <data name="X11 by default; Wayland experimental" xml:space="preserve">
     <value>기본은 X11, Wayland는 시험 단계</value>
@@ -836,8 +836,8 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
   <data name="Zorin NVIDIA driver help" xml:space="preserve">
     <value>Zorin NVIDIA 드라이버 도움말</value>
   </data>
-  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS kernel and I/O defaults. The reviewed documentation does not establish fixed 64 / 256 MiB writeback ceilings, per-medium udev I/O scheduler rules or timezone-driven Wi-Fi regulatory domain automation out of the box." xml:space="preserve">
-    <value>Zorin OS 18.1은 Ubuntu 24.04 LTS의 커널 및 I/O 기본값을 따릅니다. 검토한 문서에서는 고정 64 / 256 MiB writeback 상한, 매체별 udev I/O 스케줄러 규칙, 시간대 기반 Wi-Fi 규제 도메인 자동화가 확인되지 않았습니다.</value>
+  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box." xml:space="preserve">
+    <value>Zorin OS 18.1은 Ubuntu 24.04 LTS 기본값을 따릅니다. 검토한 공식 문서에서는 USB 복사 멈춤 방지, 드라이브별 저장장치 최적화, 지역별 Wi-Fi 대역 자동 설정의 기본 제공 여부가 확인되지 않습니다.</value>
   </data>
   <data name="Zorin OS 18.1 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
     <value>Zorin OS 18.1은 64비트 Intel·AMD 프로세서용 데스크톱 이미지를 제공합니다. 이를 x86-64 또는 AMD64라고도 부릅니다. 공식 다운로드 목록에는 ARM64 데스크톱 이미지가 없습니다.</value>
