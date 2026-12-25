@@ -993,6 +993,80 @@ public class HomeControllerTests : TestBase
             $"Found unreferenced image files in wwwroot/images: {string.Join(", ", unreferenced)}");
     }
 
+    [TestMethod]
+    public async Task AllRenderedPublicPagesAndClientAssetsHaveZeroBrokenImages()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Aiursoft.AnduinOSHome.sln")))
+        {
+            dir = dir.Parent;
+        }
+        Assert.IsNotNull(dir, "Could not locate repository root containing Aiursoft.AnduinOSHome.sln.");
+        var wwwroot = Path.Combine(dir.FullName, "src", "Aiursoft.AnduinOSHome", "wwwroot");
+        Assert.IsTrue(Directory.Exists(wwwroot), $"wwwroot directory not found: {wwwroot}");
+
+        var imagePathRegex = new System.Text.RegularExpressions.Regex(
+            @"(?:https://www\.anduinos\.com)?(/images/[A-Za-z0-9._/\-]+\.(?:png|webp|jpg|jpeg|gif|svg|ico))(?:\?[^""'\s)>]*)?",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+        var routes = new[]
+        {
+            "/",
+            "/thankyou.html",
+            "/under-the-hood",
+            "/press",
+            "/pro",
+            "/trust",
+            "/Compare.html",
+            "/privacy.html",
+            "/terms.html",
+            "/refund.html"
+        };
+
+        var missing = new List<string>();
+        var checkedPaths = new HashSet<string>(StringComparer.Ordinal);
+
+        void VerifyImageRefs(string sourceName, string content)
+        {
+            foreach (System.Text.RegularExpressions.Match match in imagePathRegex.Matches(content))
+            {
+                var relUrl = match.Groups[1].Value;
+                checkedPaths.Add(relUrl);
+                var diskPath = Path.Combine(wwwroot, relUrl.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+                if (!File.Exists(diskPath) || new FileInfo(diskPath).Length == 0)
+                {
+                    missing.Add($"{sourceName} -> {relUrl}");
+                }
+            }
+        }
+
+        foreach (var route in routes)
+        {
+            var response = await Http.GetAsync(route);
+            response.EnsureSuccessStatusCode();
+            var html = await response.Content.ReadAsStringAsync();
+            VerifyImageRefs(route, html);
+        }
+
+        foreach (var assetDir in new[] { Path.Combine(wwwroot, "js"), Path.Combine(wwwroot, "css") })
+        {
+            if (!Directory.Exists(assetDir))
+            {
+                continue;
+            }
+            foreach (var assetFile in Directory.EnumerateFiles(assetDir, "*", SearchOption.AllDirectories))
+            {
+                VerifyImageRefs(Path.GetRelativePath(wwwroot, assetFile), File.ReadAllText(assetFile));
+            }
+        }
+
+        Assert.IsTrue(checkedPaths.Count >= 20, $"Expected at least 20 distinct /images/* references across public pages, found {checkedPaths.Count}.");
+        Assert.AreEqual(
+            0,
+            missing.Count,
+            $"Broken image references detected: {string.Join("; ", missing.Distinct(StringComparer.Ordinal))}");
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(
