@@ -8,7 +8,8 @@ public class HomeControllerTests : TestBase
 {
     private const string Amd64ChecksumUrl = "https://cf.anduinos.com/AnduinOS-2.0.7-amd64.sha256";
     private const string Arm64ChecksumUrl = "https://cf.anduinos.com/AnduinOS-2.0.7-arm64.sha256";
-    private const string SocialPreviewImageUrl = "https://www.anduinos.com/sc.webp";
+    private const string SocialPreviewImageUrl = "https://www.anduinos.com/images/og/og-home.png";
+    private const string ProSocialPreviewImageUrl = "https://www.anduinos.com/images/og/og-pro.png";
     private const string SocialPreviewTitle = "Familiar &amp; Easy-to-Use Linux Desktop";
     private const string SocialPreviewDescription = "AnduinOS is a custom Ubuntu-based Linux distribution that offers a familiar and easy-to-use experience for anyone moving to Linux — open-source, clean, and ready out of the box.";
     private const string ReadyToUseText = "The ISO is just 2.42 GB in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations.";
@@ -51,11 +52,17 @@ public class HomeControllerTests : TestBase
         Assert.Contains("<meta property=\"og:description\"", html, StringComparison.Ordinal);
         Assert.Contains($"content=\"{SocialPreviewDescription}\">", html, StringComparison.Ordinal);
         Assert.Contains($"<meta property=\"og:image\" content=\"{SocialPreviewImageUrl}\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:type\" content=\"image/png\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:width\" content=\"1200\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:height\" content=\"630\">", html, StringComparison.Ordinal);
         Assert.Contains("<meta property=\"og:image:alt\" content=\"AnduinOS Main screenshot\">", html, StringComparison.Ordinal);
         Assert.Contains("<meta name=\"twitter:card\" content=\"summary_large_image\">", html, StringComparison.Ordinal);
         Assert.Contains($"<meta name=\"twitter:title\" content=\"{SocialPreviewTitle}\">", html, StringComparison.Ordinal);
         Assert.Contains($"<meta name=\"twitter:image\" content=\"{SocialPreviewImageUrl}\">", html, StringComparison.Ordinal);
         Assert.Contains("<meta name=\"twitter:image:alt\" content=\"AnduinOS Main screenshot\">", html, StringComparison.Ordinal);
+        using var homeOgImg = await Http.GetAsync("/images/og/og-home.png");
+        homeOgImg.EnsureSuccessStatusCode();
+        Assert.AreEqual("image/png", homeOgImg.Content.Headers.ContentType?.MediaType);
         Assert.Contains("<span class=\"badge bg-success\">Recommended</span>", html, StringComparison.Ordinal);
         Assert.Contains("Short-term preview with newer components.", html, StringComparison.Ordinal);
         Assert.DoesNotContain("data-share-download-url", html, StringComparison.Ordinal);
@@ -549,7 +556,15 @@ public class HomeControllerTests : TestBase
         Assert.Contains("id=\"pro-support-details\"", html, StringComparison.Ordinal);
         Assert.Contains("About support", decoded, StringComparison.Ordinal);
         Assert.Contains("/images/pro/support-portal-preview.webp", html, StringComparison.Ordinal);
+        Assert.Contains($"<meta property=\"og:image\" content=\"{ProSocialPreviewImageUrl}\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:type\" content=\"image/png\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:width\" content=\"1200\">", html, StringComparison.Ordinal);
+        Assert.Contains("<meta property=\"og:image:height\" content=\"630\">", html, StringComparison.Ordinal);
+        Assert.Contains($"<meta name=\"twitter:image\" content=\"{ProSocialPreviewImageUrl}\">", html, StringComparison.Ordinal);
         Assert.Contains("href=\"https://licenses.anduinos.com/MySupport\"", html, StringComparison.Ordinal);
+        using var proOgImg = await Http.GetAsync("/images/og/og-pro.png");
+        proOgImg.EnsureSuccessStatusCode();
+        Assert.AreEqual("image/png", proOgImg.Content.Headers.ContentType?.MediaType);
         Assert.Contains("Open support portal", decoded, StringComparison.Ordinal);
         Assert.Contains("25 min", decoded, StringComparison.Ordinal);
         Assert.Contains("24 hr", decoded, StringComparison.Ordinal);
