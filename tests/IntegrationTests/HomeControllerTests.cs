@@ -230,11 +230,22 @@ public class HomeControllerTests : TestBase
         Assert.Contains("press.css", html, StringComparison.Ordinal);
         Assert.Contains("press.js", html, StringComparison.Ordinal);
         Assert.Contains("<link rel=\"canonical\" href=\"https://www.anduinos.com/press\">", html, StringComparison.Ordinal);
+        Assert.Contains("property=\"og:image\" content=\"https://www.anduinos.com/images/og/og-home.png\"", html, StringComparison.Ordinal);
+        Assert.Contains("name=\"twitter:card\" content=\"summary_large_image\"", html, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2.0.7 LTS", html, StringComparison.Ordinal);
         Assert.Contains("AnduinOS 2.1.1", html, StringComparison.Ordinal);
         Assert.Contains("anduinos-logo-1024.png", html, StringComparison.Ordinal);
         Assert.Contains("installer-6grid.webp", html, StringComparison.Ordinal);
+        Assert.Contains("driver-center.webp", html, StringComparison.Ordinal);
+        Assert.Contains("appearance.webp", html, StringComparison.Ordinal);
+        Assert.Contains("virtual-memory.webp", html, StringComparison.Ordinal);
+        Assert.Contains("snapshots.webp", html, StringComparison.Ordinal);
+        Assert.Contains("firewall.webp", html, StringComparison.Ordinal);
+        Assert.Contains("yubikey.webp", html, StringComparison.Ordinal);
+        Assert.Contains("support-portal-preview.webp", html, StringComparison.Ordinal);
         Assert.Contains("offline-updater-pro.png", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"reviewer-guide\"", html, StringComparison.Ordinal);
+        Assert.Contains("Rufus (dd mode)", html, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", html, StringComparison.Ordinal);
 
         var sitemap = await Http.GetStringAsync("/sitemap.xml");
