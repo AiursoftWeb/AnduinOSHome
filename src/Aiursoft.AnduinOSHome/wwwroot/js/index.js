@@ -165,6 +165,7 @@ function initPageInteractions() {
         const railHome = sec11Root.querySelector('[data-sec11-rail-home]');
         const headSys = sec11Root.querySelector('[data-sec11-head-sys]');
         const headHome = sec11Root.querySelector('[data-sec11-head-home]');
+        const dotsPattern = sec11Root.querySelector('[data-sec11-dots]');
         const fxLayer = sec11Root.querySelector('[data-sec11-fx-layer]');
         const nodesLayer = sec11Root.querySelector('[data-sec11-nodes-layer]');
 
@@ -173,7 +174,7 @@ function initPageInteractions() {
             const Y_HOME = 322;
             const PLAYHEAD_X = 460;
             const STEP = 112;
-            const ACT_DUR = 8.8;
+            const ACT_DUR = 15.0;
             const TOTAL_DUR = ACT_DUR * 2;
             const ANOMALY_LIFT = 46;
 
@@ -239,7 +240,7 @@ function initPageInteractions() {
 
             fxLayer.append(safeAura, warnAura, spikePath, healLine, rewindArc, rewindArrow, sonarRing, warnGroup);
 
-            // Pool of 16 green checkmark node groups (8 upper + 8 lower) so DOM stays allocation-free at 60fps
+            // Pool of 16 green checkmark node groups (8 upper + 8 lower) so DOM stays allocation-free at 60/120fps
             const makeCheckNode = (isHome) => {
                 const g = svgEl('g', { opacity: 0 });
                 g.append(
@@ -266,24 +267,49 @@ function initPageInteractions() {
             const sysPool = Array.from({ length: 8 }, () => makeCheckNode(false));
             const homePool = Array.from({ length: 8 }, () => makeCheckNode(true));
 
-            // Map local act time (0..8.8s) to continuous beat camera position (0..5 beats):
-            // 0.0-3.0s: cruise 0->3 beats (stamps 3 green checks)
-            // 3.0-4.0s: ease-out 3->4 beats into anomaly peak
-            // 4.0-6.5s: PAUSED at beat 4 while rewind arc sweeps & amber anomaly vanishes
-            // 6.5-8.8s: smooth resume 4->5 beats (stamps fresh green check & cruises seamlessly into next act)
+            // Exact C2-continuous camera position over ACT_DUR = 15.0s (5.0 beats total, calm V = 0.50 beats/s = 56 px/s):
+            // 0.0-6.6s:   steady constant cruise at 0.50 beats/s (0 -> 3.30 beats; stamps 3 calm green checks every 2.0s)
+            // 6.6-9.4s:   cosine ease-out decel 0.50 -> 0 beats/s (3.30 -> 4.00 beats, zero jerk into stop)
+            // 9.4-12.2s:  calm pause at beat 4.00 while rewind arc sweeps & amber anomaly dissolves cleanly
+            // 12.2-13.8s: cosine ease-in accel 0 -> 0.50 beats/s (4.00 -> 4.40 beats)
+            // 13.8-15.0s: steady constant cruise at 0.50 beats/s (4.40 -> 5.00 beats; seamless C2 wrap into next act!)
             function actBeatPosition(lt) {
-                if (lt <= 3.0) {
-                    return lt;
+                if (lt <= 6.6) {
+                    return 0.5 * lt;
                 }
-                if (lt <= 4.0) {
-                    const p = lt - 3.0;
-                    return 3.0 + (1 - Math.pow(1 - p, 2.2));
+                if (lt <= 9.4) {
+                    const u = (lt - 6.6) / 2.8;
+                    return 3.3 + 1.4 * (0.5 * u + Math.sin(Math.PI * u) / (2 * Math.PI));
                 }
-                if (lt <= 6.5) {
+                if (lt <= 12.2) {
                     return 4.0;
                 }
-                const p = (lt - 6.5) / 2.3;
-                return 4.0 + p * p * (3 - 2 * p);
+                if (lt <= 13.8) {
+                    const u = (lt - 12.2) / 1.6;
+                    return 4.0 + 0.8 * (0.5 * u - Math.sin(Math.PI * u) / (2 * Math.PI));
+                }
+                return 4.4 + 0.5 * (lt - 13.8);
+            }
+
+            // Exact De Casteljau cubic Bezier prefix [0..p] where x control points are uniformly spaced,
+            // guaranteeing the growing curve tip is pixel-locked to PLAYHEAD_X with zero dasharray drift.
+            function partialSCurve(x0, y0, x3, y3, p) {
+                const x1 = x0 + (x3 - x0) / 3;
+                const x2 = x0 + (2 * (x3 - x0)) / 3;
+                const y1 = y0;
+                const y2 = y3;
+                const lerp = (a, b, t) => a + (b - a) * t;
+                const ax = lerp(x0, x1, p), ay = lerp(y0, y1, p);
+                const bx = lerp(x1, x2, p), by = lerp(y1, y2, p);
+                const cx = lerp(x2, x3, p), cy = lerp(y2, y3, p);
+                const dx = lerp(ax, bx, p), dy = lerp(ay, by, p);
+                const ex = lerp(bx, cx, p), ey = lerp(by, cy, p);
+                const fx = lerp(dx, ex, p), fy = lerp(dy, ey, p);
+                return {
+                    d: `M ${x0.toFixed(3)} ${y0.toFixed(3)} C ${ax.toFixed(3)} ${ay.toFixed(3)}, ${dx.toFixed(3)} ${dy.toFixed(3)}, ${fx.toFixed(3)} ${fy.toFixed(3)}`,
+                    tipX: fx,
+                    tipY: fy,
+                };
             }
 
             let activeAct = -1;
@@ -318,6 +344,12 @@ function initPageInteractions() {
 
                 syncActUi(act, lt / ACT_DUR);
 
+                // Gently pan the subtle background dot grid in lockstep with camera motion
+                if (dotsPattern) {
+                    const dotShift = -((act * 5 * STEP + camWorldX) % 24);
+                    dotsPattern.setAttribute('patternTransform', `translate(${dotShift.toFixed(3)}, 0)`);
+                }
+
                 const targetY = act === 0 ? Y_SYS : Y_HOME;
                 const warnY = targetY - ANOMALY_LIFT;
                 const targetRail = act === 0 ? railSys : railHome;
@@ -327,28 +359,28 @@ function initPageInteractions() {
                 const targetBadge = act === 0 ? badgeSys : badgeHome;
                 const calmBadge = act === 0 ? badgeHome : badgeSys;
 
-                // Drama phases during beat 3->4 and the pause window (lt 3.0..6.5s)
-                const spikeGrow = smoothstep(3.0, 3.95, lt);
-                const arcDraw = smoothstep(4.25, 5.15, lt);
-                const warnFade = 1 - smoothstep(5.05, 5.8, lt);
-                const healGrow = smoothstep(5.75, 6.35, lt);
-                const arcFade = 1 - smoothstep(5.95, 6.45, lt);
-                const sonarP = clamp01((lt - 5.1) / 1.15);
+                // Pixel-locked spike climb (beatPos 3.0..4.0), then calm pause choreography (lt 9.4..12.2s)
+                const spikeGrow = clamp01(beatPos - 3.0);
+                const arcDraw = smoothstep(9.75, 10.75, lt);
+                const warnFade = 1 - smoothstep(10.65, 11.4, lt);
+                const healGrow = smoothstep(11.3, 12.0, lt);
+                const arcFade = 1 - smoothstep(11.55, 12.15, lt);
+                const sonarP = clamp01((lt - 10.7) / 1.25);
 
-                const inAnomalyWindow = lt >= 3.0 && lt < 6.45;
-                const anomalyActive = inAnomalyWindow && warnFade > 0.02;
-                const beat4Healed = lt >= 6.2;
+                const inAnomalyWindow = beatPos >= 3.0 && lt < 12.15;
+                const anomalyActive = inAnomalyWindow && warnFade > 0.01 && spikeGrow > 0.001;
+                const beat4Healed = lt >= 11.85;
 
                 // Update lane badge subtle status glow
                 if (calmBadge) {
                     calmBadge.classList.remove('is-warn', 'is-recovered');
                 }
                 if (targetBadge) {
-                    targetBadge.classList.toggle('is-warn', lt >= 3.45 && lt < 5.3);
-                    targetBadge.classList.toggle('is-recovered', lt >= 5.3 && lt < 7.2);
+                    targetBadge.classList.toggle('is-warn', lt >= 8.2 && lt < 10.85);
+                    targetBadge.classList.toggle('is-recovered', lt >= 10.85 && lt < 13.4);
                 }
 
-                // Screen x of beat 3 (safe checkpoint) and beat 4 (anomaly point)
+                // Exact subpixel screen x of beat 3 (safe checkpoint) and beat 4 (anomaly point)
                 const b3X = PLAYHEAD_X + (3 * STEP - camWorldX);
                 const b4X = PLAYHEAD_X + (4 * STEP - camWorldX);
 
@@ -358,64 +390,58 @@ function initPageInteractions() {
                     calmHead.setAttribute('cx', String(PLAYHEAD_X));
                     calmHead.setAttribute('cy', String(act === 0 ? Y_HOME : Y_SYS));
                     calmHead.setAttribute('fill', act === 0 ? '#34d399' : '#38bdf8');
-                }
-
-                // Affected track rail stops at beat 3 while anomaly is active (or while healing smoothly back to beat 4)
-                let targetRailEnd = PLAYHEAD_X;
-                if (lt >= 3.0 && lt < 5.75) {
-                    targetRailEnd = Math.min(PLAYHEAD_X, b3X);
-                } else if (lt >= 5.75 && lt < 6.35) {
-                    targetRailEnd = b3X + (b4X - b3X) * healGrow;
-                }
-                if (targetRail) targetRail.setAttribute('x2', String(targetRailEnd));
-
-                // Leading dot on affected track follows spike tip during climb, fades cleanly behind amber '!' node, then returns to rail
-                if (targetHead) {
-                    if (lt >= 3.0 && lt < 5.25) {
-                        const headX = b3X + (b4X - b3X) * spikeGrow;
-                        const headY = targetY - ANOMALY_LIFT * smoothstep(0.1, 0.95, spikeGrow);
-                        const hideBehindWarn = 1 - smoothstep(3.45, 3.8, lt);
-                        targetHead.setAttribute('cx', headX.toFixed(1));
-                        targetHead.setAttribute('cy', headY.toFixed(1));
-                        targetHead.setAttribute('fill', '#f59e0b');
-                        targetHead.setAttribute('opacity', hideBehindWarn.toFixed(3));
-                    } else {
-                        targetHead.setAttribute('cx', String(Math.min(PLAYHEAD_X, targetRailEnd)));
-                        targetHead.setAttribute('cy', String(targetY));
-                        targetHead.setAttribute('fill', '#34d399');
-                        targetHead.setAttribute('opacity', '1');
-                    }
-                }
-                if (calmHead) {
-                    const nearCalmBeat4 = lt >= 3.7 && lt < 6.75;
+                    const nearCalmBeat4 = beatPos >= 3.8 && lt < 12.55;
                     calmHead.setAttribute('opacity', nearCalmBeat4 ? '0' : '1');
                 }
 
+                // Affected track rail stops cleanly at beat 3 while anomaly is active, then heals smoothly to beat 4
+                let targetRailEnd = PLAYHEAD_X;
+                if (beatPos >= 3.0 && lt < 11.3) {
+                    targetRailEnd = Math.min(PLAYHEAD_X, b3X);
+                } else if (lt >= 11.3 && lt < 12.0) {
+                    targetRailEnd = b3X + (b4X - b3X) * healGrow;
+                }
+                if (targetRail) targetRail.setAttribute('x2', targetRailEnd.toFixed(3));
+
                 // Render anomaly curve, amber node, rewind arc, and sonar pulse
                 if (anomalyActive) {
-                    const dSpike = `M ${b3X.toFixed(1)} ${targetY} C ${(b3X + 42).toFixed(1)} ${targetY}, ${(b3X + 68).toFixed(1)} ${warnY}, ${b4X.toFixed(1)} ${warnY}`;
-                    spikePath.setAttribute('d', dSpike);
-                    const approxLen = 140;
-                    spikePath.setAttribute('stroke-dasharray', String(approxLen));
-                    spikePath.setAttribute('stroke-dashoffset', String((1 - spikeGrow) * approxLen));
+                    const seg = partialSCurve(b3X, targetY, b4X, warnY, spikeGrow);
+                    spikePath.setAttribute('d', seg.d);
+                    spikePath.removeAttribute('stroke-dasharray');
+                    spikePath.removeAttribute('stroke-dashoffset');
                     spikePath.setAttribute('opacity', (warnFade * 0.96).toFixed(3));
 
-                    const warnPop = easeOutCubic(smoothstep(3.55, 4.05, lt));
-                    const warnScale = warnPop * (0.7 + 0.3 * warnFade);
-                    warnGroup.setAttribute('transform', `translate(${b4X.toFixed(1)}, ${warnY.toFixed(1)}) scale(${warnScale.toFixed(3)})`);
+                    const warnPop = easeOutCubic(smoothstep(0.82, 1.0, spikeGrow));
+                    const warnScale = warnPop * (0.72 + 0.28 * warnFade);
+                    warnGroup.setAttribute('transform', `translate(${b4X.toFixed(3)}, ${warnY.toFixed(3)}) scale(${warnScale.toFixed(3)})`);
                     warnGroup.setAttribute('opacity', (warnPop * warnFade).toFixed(3));
 
-                    warnAura.setAttribute('cx', b4X.toFixed(1));
-                    warnAura.setAttribute('cy', warnY.toFixed(1));
+                    warnAura.setAttribute('cx', b4X.toFixed(3));
+                    warnAura.setAttribute('cy', warnY.toFixed(3));
                     warnAura.setAttribute('opacity', (warnPop * warnFade * 0.95).toFixed(3));
+
+                    if (targetHead) {
+                        const hideBehindWarn = 1 - smoothstep(0.75, 0.94, spikeGrow);
+                        targetHead.setAttribute('cx', seg.tipX.toFixed(3));
+                        targetHead.setAttribute('cy', seg.tipY.toFixed(3));
+                        targetHead.setAttribute('fill', '#f59e0b');
+                        targetHead.setAttribute('opacity', (hideBehindWarn * warnFade).toFixed(3));
+                    }
                 } else {
                     spikePath.setAttribute('opacity', '0');
                     warnGroup.setAttribute('opacity', '0');
                     warnAura.setAttribute('opacity', '0');
+                    if (targetHead) {
+                        const hideDuringHealDone = lt >= 11.85 && lt < 12.55;
+                        targetHead.setAttribute('cx', Math.min(PLAYHEAD_X, targetRailEnd).toFixed(3));
+                        targetHead.setAttribute('cy', String(targetY));
+                        targetHead.setAttribute('fill', '#34d399');
+                        targetHead.setAttribute('opacity', hideDuringHealDone ? '0' : '1');
+                    }
                 }
 
                 // Rewind arc sweeping back from amber node to safe beat 3 checkpoint
-                if (arcDraw > 0.01 && arcFade > 0.01) {
+                if (arcDraw > 0.005 && arcFade > 0.005) {
                     const ax1 = b4X;
                     const ay1 = warnY;
                     const ax2 = b3X + 8;
@@ -424,14 +450,14 @@ function initPageInteractions() {
                     const cy1 = warnY - 46;
                     const cx2 = b3X + 34;
                     const cy2 = warnY - 42;
-                    rewindArc.setAttribute('d', `M ${ax1.toFixed(1)} ${ay1.toFixed(1)} C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${ax2.toFixed(1)} ${ay2.toFixed(1)}`);
+                    rewindArc.setAttribute('d', `M ${ax1.toFixed(3)} ${ay1.toFixed(3)} C ${cx1.toFixed(3)} ${cy1.toFixed(3)}, ${cx2.toFixed(3)} ${cy2.toFixed(3)}, ${ax2.toFixed(3)} ${ay2.toFixed(3)}`);
                     const arcLen = 185;
                     rewindArc.setAttribute('stroke-dasharray', String(arcLen));
-                    rewindArc.setAttribute('stroke-dashoffset', ((1 - arcDraw) * arcLen).toFixed(1));
+                    rewindArc.setAttribute('stroke-dashoffset', ((1 - arcDraw) * arcLen).toFixed(2));
                     rewindArc.setAttribute('opacity', arcFade.toFixed(3));
 
                     const arrOp = smoothstep(0.82, 1.0, arcDraw) * arcFade;
-                    rewindArrow.setAttribute('d', `M ${(ax2 - 8).toFixed(1)} ${(ay2 - 9).toFixed(1)} L ${ax2.toFixed(1)} ${ay2.toFixed(1)} L ${(ax2 + 10).toFixed(1)} ${(ay2 - 6).toFixed(1)}`);
+                    rewindArrow.setAttribute('d', `M ${(ax2 - 8).toFixed(3)} ${(ay2 - 9).toFixed(3)} L ${ax2.toFixed(3)} ${ay2.toFixed(3)} L ${(ax2 + 10).toFixed(3)} ${(ay2 - 6).toFixed(3)}`);
                     rewindArrow.setAttribute('opacity', arrOp.toFixed(3));
                 } else {
                     rewindArc.setAttribute('opacity', '0');
@@ -439,14 +465,14 @@ function initPageInteractions() {
                 }
 
                 // Expanding emerald sonar pulse + safe aura around beat 3 checkpoint
-                if (lt >= 5.05 && lt < 6.45) {
-                    safeAura.setAttribute('cx', b3X.toFixed(1));
+                if (lt >= 10.65 && lt < 12.15) {
+                    safeAura.setAttribute('cx', b3X.toFixed(3));
                     safeAura.setAttribute('cy', String(targetY));
-                    safeAura.setAttribute('opacity', (Math.sin(clamp01((lt - 5.05) / 1.35) * Math.PI) * 0.95).toFixed(3));
+                    safeAura.setAttribute('opacity', (Math.sin(clamp01((lt - 10.65) / 1.45) * Math.PI) * 0.95).toFixed(3));
 
-                    sonarRing.setAttribute('cx', b3X.toFixed(1));
+                    sonarRing.setAttribute('cx', b3X.toFixed(3));
                     sonarRing.setAttribute('cy', String(targetY));
-                    sonarRing.setAttribute('r', (14 + sonarP * 32).toFixed(1));
+                    sonarRing.setAttribute('r', (14 + sonarP * 32).toFixed(2));
                     sonarRing.setAttribute('opacity', ((1 - sonarP) * 0.9).toFixed(3));
                 } else {
                     safeAura.setAttribute('opacity', '0');
@@ -454,10 +480,10 @@ function initPageInteractions() {
                 }
 
                 // Fresh emerald heal line connecting beat 3 -> beat 4
-                if (lt >= 5.75 && lt < 6.45) {
-                    healLine.setAttribute('x1', b3X.toFixed(1));
+                if (lt >= 11.3 && lt < 12.15) {
+                    healLine.setAttribute('x1', b3X.toFixed(3));
                     healLine.setAttribute('y1', String(targetY));
-                    healLine.setAttribute('x2', (b3X + (b4X - b3X) * healGrow).toFixed(1));
+                    healLine.setAttribute('x2', (b3X + (b4X - b3X) * healGrow).toFixed(3));
                     healLine.setAttribute('y2', String(targetY));
                     healLine.setAttribute('opacity', '1');
                 } else {
@@ -469,8 +495,8 @@ function initPageInteractions() {
                 for (let slot = 0; slot < sysPool.length; slot++) {
                     const beatIdx = firstBeat + slot;
                     const screenX = PLAYHEAD_X + (beatIdx * STEP - camWorldX);
-                    const reached = beatPos >= beatIdx - 0.22;
-                    const pop = reached ? easeOutCubic(clamp01((beatPos - (beatIdx - 0.22)) / 0.24)) : 0;
+                    const reached = beatPos >= beatIdx - 0.16;
+                    const pop = reached ? easeOutCubic(clamp01((beatPos - (beatIdx - 0.16)) / 0.18)) : 0;
 
                     const placeNode = (el, y, hideForAnomaly, healPop) => {
                         if (!reached || screenX < -30 || screenX > PLAYHEAD_X + 18 || hideForAnomaly) {
@@ -479,13 +505,13 @@ function initPageInteractions() {
                         }
                         const sc = 0.65 + 0.35 * (healPop !== null ? healPop : pop);
                         const op = healPop !== null ? healPop : pop;
-                        el.setAttribute('transform', `translate(${screenX.toFixed(1)}, ${y}) scale(${sc.toFixed(3)})`);
+                        el.setAttribute('transform', `translate(${screenX.toFixed(3)}, ${y}) scale(${sc.toFixed(3)})`);
                         el.setAttribute('opacity', op.toFixed(3));
                     };
 
                     const sysIsBeat4 = act === 0 && beatIdx === 4;
                     const homeIsBeat4 = act === 1 && beatIdx === 4;
-                    const healNodePop = smoothstep(6.05, 6.42, lt);
+                    const healNodePop = smoothstep(11.75, 12.12, lt);
 
                     placeNode(
                         sysPool[slot],
@@ -511,7 +537,7 @@ function initPageInteractions() {
             function tick(ts) {
                 rafId = null;
                 if (lastTs !== null) {
-                    elapsed = (elapsed + Math.min(0.08, (ts - lastTs) / 1000)) % TOTAL_DUR;
+                    elapsed = (elapsed + Math.min(0.05, (ts - lastTs) / 1000)) % TOTAL_DUR;
                 }
                 lastTs = ts;
                 renderTimeline(elapsed);
@@ -537,13 +563,13 @@ function initPageInteractions() {
             tabs.forEach((tab) => {
                 tab.addEventListener('click', () => {
                     const targetAct = Number(tab.dataset.sec11ActTab) === 1 ? 1 : 0;
-                    elapsed = targetAct * ACT_DUR + (prefersReduced ? 5.1 : 0.01);
+                    elapsed = targetAct * ACT_DUR + (prefersReduced ? 10.65 : 0.01);
                     renderTimeline(elapsed);
                 });
             });
 
             if (prefersReduced) {
-                elapsed = 5.1;
+                elapsed = 10.65;
                 renderTimeline(elapsed);
             } else if ('IntersectionObserver' in window) {
                 const observer = new IntersectionObserver((entries) => {
