@@ -691,11 +691,12 @@ public class HomeControllerTests : TestBase
         Assert.Contains("SSD/NVMe performance tuning and TRIM", decoded, StringComparison.Ordinal);
         Assert.Contains("blank-screen protection", decoded, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/LUKS2-Disk-Encryption-Performance.html", html, StringComparison.Ordinal);
-        Assert.Contains("snapshots-overview.png", html, StringComparison.Ordinal);
+        Assert.Contains("home-suite/snapshots.webp", html, StringComparison.Ordinal);
         Assert.Contains("snapshots-scheduled.png", html, StringComparison.Ordinal);
         Assert.Contains("home-suite/driver-center.webp", html, StringComparison.Ordinal);
         Assert.Contains("home-suite/virtual-memory.webp", html, StringComparison.Ordinal);
         Assert.Contains("home-suite/yubikey.webp", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("snapshots-overview.png", html, StringComparison.Ordinal);
         Assert.DoesNotContain("driver-center-overview.png", html, StringComparison.Ordinal);
         Assert.DoesNotContain("swap-control-overview.png", html, StringComparison.Ordinal);
         Assert.DoesNotContain("yubikey-security-center.png", html, StringComparison.Ordinal);
@@ -904,6 +905,92 @@ public class HomeControllerTests : TestBase
         Assert.Contains("<meta property=\"og:image:height\" content=\"630\">", html, StringComparison.Ordinal);
         Assert.Contains("<meta name=\"twitter:card\" content=\"summary_large_image\">", html, StringComparison.Ordinal);
         Assert.Contains($"<meta name=\"twitter:image\" content=\"{expectedImageUrl}\">", html, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public void WwwrootImagesHaveNoExactDuplicatesAndAreReferenced()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Aiursoft.AnduinOSHome.sln")))
+        {
+            dir = dir.Parent;
+        }
+        Assert.IsNotNull(dir, "Could not locate repository root containing Aiursoft.AnduinOSHome.sln.");
+        var repoRoot = dir.FullName;
+        var imagesRoot = Path.Combine(repoRoot, "src", "Aiursoft.AnduinOSHome", "wwwroot", "images");
+        Assert.IsTrue(Directory.Exists(imagesRoot), $"Images directory not found: {imagesRoot}");
+
+        var imageExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ".png", ".webp", ".jpg", ".jpeg", ".gif"
+        };
+
+        var imageFiles = Directory.EnumerateFiles(imagesRoot, "*", SearchOption.AllDirectories)
+            .Where(path => imageExtensions.Contains(Path.GetExtension(path)))
+            .OrderBy(path => path, StringComparer.Ordinal)
+            .ToList();
+        Assert.IsTrue(imageFiles.Count > 0, "Expected image assets under wwwroot/images.");
+
+        var byHash = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        foreach (var file in imageFiles)
+        {
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(file)));
+            var rel = Path.GetRelativePath(repoRoot, file).Replace('\\', '/');
+            if (!byHash.TryGetValue(hash, out var list))
+            {
+                list = [];
+                byHash[hash] = list;
+            }
+            list.Add(rel);
+        }
+
+        // Public Aiursoft ecosystem gallery endpoint (hotlinked by Template & FMC as
+        // https://www.anduinos.com/images/screenshot.png); must stay present and never be pruned.
+        var ecosystemGalleryScreenshot = Path.Combine(imagesRoot, "screenshot.png");
+        Assert.IsTrue(File.Exists(ecosystemGalleryScreenshot), "Expected public ecosystem gallery image wwwroot/images/screenshot.png.");
+
+        var duplicates = byHash.Values.Where(list => list.Count > 1).ToList();
+        Assert.AreEqual(
+            0,
+            duplicates.Count,
+            $"Found duplicate image files in wwwroot/images: {string.Join("; ", duplicates.Select(g => string.Join(" == ", g)))}");
+
+        var srcRoot = Path.Combine(repoRoot, "src");
+        var sourceContents = Directory.EnumerateFiles(srcRoot, "*", SearchOption.AllDirectories)
+            .Where(path =>
+            {
+                var ext = Path.GetExtension(path);
+                return ext.Equals(".cshtml", StringComparison.OrdinalIgnoreCase)
+                    || ext.Equals(".cs", StringComparison.OrdinalIgnoreCase)
+                    || ext.Equals(".js", StringComparison.OrdinalIgnoreCase)
+                    || ext.Equals(".css", StringComparison.OrdinalIgnoreCase);
+            })
+            .Select(File.ReadAllText)
+            .ToList();
+
+        var externalContractFileNames = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "screenshot.png"
+        };
+
+        var unreferenced = new List<string>();
+        foreach (var file in imageFiles)
+        {
+            var fileName = Path.GetFileName(file);
+            if (externalContractFileNames.Contains(fileName))
+            {
+                continue;
+            }
+            if (!sourceContents.Any(text => text.Contains(fileName, StringComparison.Ordinal)))
+            {
+                unreferenced.Add(Path.GetRelativePath(repoRoot, file).Replace('\\', '/'));
+            }
+        }
+
+        Assert.AreEqual(
+            0,
+            unreferenced.Count,
+            $"Found unreferenced image files in wwwroot/images: {string.Join(", ", unreferenced)}");
     }
 
     private static string GetAnchorHrefById(string html, string id)
