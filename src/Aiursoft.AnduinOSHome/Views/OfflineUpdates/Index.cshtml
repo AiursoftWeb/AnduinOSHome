@@ -63,7 +63,20 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <meta name="description" content="@Localizer["Download cumulative AnduinOS offline update packages with SHA-256 verification for computers without a live internet connection."]">
+    <meta name="description" content="@Localizer["Download cumulative AnduinOS offline update packages with SHA-256 verification for computers without a live internet connection."].Value">
     <link rel="canonical" href="https://www.anduinos.com/pro/offline-update-package">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AnduinOS">
+    <meta property="og:url" content="https://www.anduinos.com/pro/offline-update-package">
+    <meta property="og:title" content="@Localizer["Stay up to date. Even offline."].Value | AnduinOS">
+    <meta property="og:description" content="@Localizer["Download cumulative AnduinOS offline update packages with SHA-256 verification for computers without a live internet connection."].Value">
+    <meta property="og:image" content="https://www.anduinos.com/images/og/og-pro.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@Localizer["Stay up to date. Even offline."].Value | AnduinOS">
+    <meta name="twitter:description" content="@Localizer["Download cumulative AnduinOS offline update packages with SHA-256 verification for computers without a live internet connection."].Value">
+    <meta name="twitter:image" content="https://www.anduinos.com/images/og/og-pro.png">
     <link rel="stylesheet" href="~/css/offline-downloads.css" asp-append-version="true" />
 }
