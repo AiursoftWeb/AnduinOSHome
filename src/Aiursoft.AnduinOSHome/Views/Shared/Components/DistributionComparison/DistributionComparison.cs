@@ -13,6 +13,8 @@ public class DistributionComparison : ViewComponent
     private const string SnapshotDesign = AnduinPackages + "/tree/master/anduinos-btrfs-snapshots-manager";
     private const string SnapshotRecoveryScope = AnduinPackages + "/blob/master/anduinos-btrfs-snapshots-manager/docs/RECOVERY-SCOPE.md";
     private const string UresourcedDesign = AnduinPackages + "/blob/master/anduinos-uresourced/ARCHITECTURE.md";
+    private const string SystemTweaksDocs = "https://docs.anduinos.com/Skills/System-Management/System-Tweaks-and-Sysctl.html";
+    private const string WifiRegDocs = "https://docs.anduinos.com/Skills/System-Management/Wi-Fi-Regulatory-Domain.html";
     private const string AnduinPro = "https://www.anduinos.com/pro";
     private const string AnduinSecureBootDocs = "https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html";
     private const string UresourcedUpstream = "https://gitlab.freedesktop.org/benzea/uresourced";
@@ -250,7 +252,7 @@ public class DistributionComparison : ViewComponent
             new ComparisonItem(
                 "disk-encryption", "lock-keyhole", "Disk encryption", "Full-disk encryption while keeping Secure Boot enabled", false,
                 Cell(ComparisonLevel.Supported, "AnduinOS 2 Pro feature",
-                    "Full-disk encryption under Secure Boot is a paid AnduinOS 2 Pro feature (one-time purchase, currently in development), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro is designed to encrypt system files, personal files and disk swap with LUKS2 while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, but users who want guided full-disk encryption out of the box should know it requires Pro.",
+                    "Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature ($29 USD one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system files, personal files and disk swap with LUKS2 (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro.",
                     Source("AnduinOS 2 Pro", AnduinPro), Source("AnduinOS Secure Boot architecture", AnduinSecureBootDocs)),
                 Cell(ComparisonLevel.DefaultProvided, "Free LUKS option; Secure Boot caveats",
                     "Zorin's free installer includes guided LVM and LUKS full-disk encryption under Erase disk -> Advanced features, using Ubuntu's signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning.",
@@ -366,6 +368,21 @@ public class DistributionComparison : ViewComponent
                 Cell(ComparisonLevel.DefaultProvided, "systemd-oomd by default; no uresourced",
                     "Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window.",
                     Source("Ubuntu 26.04 release notes", UbuntuRelease), Source("Upstream uresourced project", UresourcedUpstream))),
+
+            new ComparisonItem(
+                "desktop-tuning", "sliders-horizontal", "Desktop performance & I/O tuning", "Writeback limits, per-drive I/O, Wi-Fi and gaming defaults", false,
+                Cell(ComparisonLevel.FirstClass, "Tuned writeback, per-drive I/O, ntsync and Wi-Fi",
+                    "Keeping the stock Ubuntu kernel untouched, AnduinOS layers documented desktop defaults: fixed 64 / 256 MiB dirty writeback ceilings to prevent high-RAM USB copy stalls, per-medium I/O schedulers (none on NVMe, mq-deadline on SSDs, bfq on HDDs), deprioritized background APT maintenance, automatic mainline ntsync and steam-devices controller rules, and timezone-based Wi-Fi 6E/7 regulatory domain configuration.\n\nEvery tweak lives in standard, inspectable configuration files that power users can override or remove anytime.",
+                    Source("System tweaks and sysctl docs", SystemTweaksDocs), Source("Wi-Fi regulatory domain docs", WifiRegDocs)),
+                Cell(ComparisonLevel.DefaultProvided, "Follows Ubuntu 24.04 desktop defaults",
+                    "Zorin OS 18.1 inherits Ubuntu 24.04 LTS kernel and I/O defaults. The reviewed documentation does not establish fixed 64 / 256 MiB writeback ceilings, per-medium udev I/O scheduler rules or timezone-driven Wi-Fi regulatory domain automation out of the box.",
+                    Source("Zorin OS specifications", ZorinDetails)),
+                Cell(ComparisonLevel.DefaultProvided, "Standard Ubuntu 24.04 desktop defaults",
+                    "Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually.",
+                    Source("Linux Mint 22.3 release notes", MintRelease)),
+                Cell(ComparisonLevel.DefaultProvided, "General-purpose Ubuntu 26.04 defaults",
+                    "Ubuntu 26.04 LTS ships general-purpose kernel, dirty-page writeback and background maintenance defaults designed across desktop and broader workloads rather than desktop-specific writeback ceilings, per-medium udev I/O rules or automatic timezone Wi-Fi region tuning.",
+                    Source("Ubuntu 26.04 release notes", UbuntuRelease))),
 
             new ComparisonItem(
                 "app-model", "boxes", "Installing applications", "APT, Flatpak and Snap defaults", false,
