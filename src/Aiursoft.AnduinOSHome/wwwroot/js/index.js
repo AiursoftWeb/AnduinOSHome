@@ -170,13 +170,13 @@ function initPageInteractions() {
         const nodesLayer = sec11Root.querySelector('[data-sec11-nodes-layer]');
 
         if (fxLayer && nodesLayer) {
-            const Y_SYS = 148;
-            const Y_HOME = 322;
+            const Y_SYS = 98;
+            const Y_HOME = 236;
             const PLAYHEAD_X = 460;
             const STEP = 112;
             const ACT_DUR = 15.0;
             const TOTAL_DUR = ACT_DUR * 2;
-            const ANOMALY_LIFT = 46;
+            const ANOMALY_LIFT = 36;
 
             const svgEl = (tag, attrs) => {
                 const el = document.createElementNS(SVG_NS, tag);
@@ -445,13 +445,13 @@ function initPageInteractions() {
                     const ax1 = b4X;
                     const ay1 = warnY;
                     const ax2 = b3X + 8;
-                    const ay2 = targetY - 15;
+                    const ay2 = targetY - 14;
                     const cx1 = b4X - 24;
-                    const cy1 = warnY - 46;
+                    const cy1 = warnY - 36;
                     const cx2 = b3X + 34;
-                    const cy2 = warnY - 42;
+                    const cy2 = warnY - 34;
                     rewindArc.setAttribute('d', `M ${ax1.toFixed(3)} ${ay1.toFixed(3)} C ${cx1.toFixed(3)} ${cy1.toFixed(3)}, ${cx2.toFixed(3)} ${cy2.toFixed(3)}, ${ax2.toFixed(3)} ${ay2.toFixed(3)}`);
-                    const arcLen = 185;
+                    const arcLen = 172;
                     rewindArc.setAttribute('stroke-dasharray', String(arcLen));
                     rewindArc.setAttribute('stroke-dashoffset', ((1 - arcDraw) * arcLen).toFixed(2));
                     rewindArc.setAttribute('opacity', arcFade.toFixed(3));

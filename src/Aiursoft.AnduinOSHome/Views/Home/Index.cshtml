@@ -1419,7 +1419,7 @@
                         <span>@Localizer["Your personal files"]</span>
                     </span>
 
-                    <svg class="sec11-art-svg" data-sec11-svg viewBox="0 0 640 390" fill="none" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="@Localizer["Interactive preview"]">
+                    <svg class="sec11-art-svg" data-sec11-svg viewBox="0 0 640 278" fill="none" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="@Localizer["Interactive preview"]">
                         <defs>
                             <radialGradient id="sec11GlowSafe" cx="50%" cy="50%" r="50%">
                                 <stop offset="0%" stop-color="#34d399" stop-opacity="0.42" />
@@ -1429,17 +1429,17 @@
                                 <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
                                 <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
                             </radialGradient>
-                            <linearGradient id="sec11SysLine" gradientUnits="userSpaceOnUse" x1="0" y1="148" x2="640" y2="148">
+                            <linearGradient id="sec11SysLine" gradientUnits="userSpaceOnUse" x1="0" y1="98" x2="640" y2="98">
                                 <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
                                 <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.9" />
                                 <stop offset="100%" stop-color="#34d399" stop-opacity="1" />
                             </linearGradient>
-                            <linearGradient id="sec11HomeLine" gradientUnits="userSpaceOnUse" x1="0" y1="322" x2="640" y2="322">
+                            <linearGradient id="sec11HomeLine" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="640" y2="236">
                                 <stop offset="0%" stop-color="#34d399" stop-opacity="0.18" />
                                 <stop offset="45%" stop-color="#34d399" stop-opacity="0.92" />
                                 <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95" />
                             </linearGradient>
-                            <linearGradient id="sec11PlayheadGrad" gradientUnits="userSpaceOnUse" x1="460" y1="24" x2="460" y2="366">
+                            <linearGradient id="sec11PlayheadGrad" gradientUnits="userSpaceOnUse" x1="460" y1="14" x2="460" y2="264">
                                 <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
                                 <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
                                 <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
@@ -1451,7 +1451,7 @@
                                 <stop offset="100%" stop-color="#000" />
                             </linearGradient>
                             <mask id="sec11EdgeMask">
-                                <rect x="0" y="0" width="640" height="390" fill="url(#sec11EdgeMaskGrad)" />
+                                <rect x="0" y="0" width="640" height="278" fill="url(#sec11EdgeMaskGrad)" />
                             </mask>
                             <pattern id="sec11Dots" data-sec11-dots x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
                                 <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.16)" />
@@ -1459,22 +1459,22 @@
                         </defs>
 
                         @* Subtle dot grid background *@
-                        <rect x="0" y="0" width="640" height="390" rx="22" fill="rgba(15, 23, 42, 0.56)" />
-                        <rect x="1" y="1" width="638" height="388" rx="21" fill="url(#sec11Dots)" />
+                        <rect x="0" y="0" width="640" height="278" rx="22" fill="rgba(15, 23, 42, 0.56)" />
+                        <rect x="1" y="1" width="638" height="276" rx="21" fill="url(#sec11Dots)" />
 
                         @* Subtle lane divider & live playhead scanline *@
-                        <line x1="28" y1="202" x2="612" y2="202" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6" />
-                        <line x1="460" y1="24" x2="460" y2="366" stroke="url(#sec11PlayheadGrad)" stroke-width="1.5" />
+                        <line x1="28" y1="139" x2="612" y2="139" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6" />
+                        <line x1="460" y1="14" x2="460" y2="264" stroke="url(#sec11PlayheadGrad)" stroke-width="1.5" />
 
                         @* Subtle baseline guide tracks extending to the right (future time) *@
-                        <line x1="28" y1="148" x2="612" y2="148" stroke="rgba(148,163,184,0.12)" stroke-width="2" stroke-dasharray="4 7" />
-                        <line x1="28" y1="322" x2="612" y2="322" stroke="rgba(148,163,184,0.12)" stroke-width="2" stroke-dasharray="4 7" />
+                        <line x1="28" y1="98" x2="612" y2="98" stroke="rgba(148,163,184,0.12)" stroke-width="2" stroke-dasharray="4 7" />
+                        <line x1="28" y1="236" x2="612" y2="236" stroke="rgba(148,163,184,0.12)" stroke-width="2" stroke-dasharray="4 7" />
 
                         @* Masked scrolling world layer driven at 60fps by index.js *@
                         <g mask="url(#sec11EdgeMask)">
                             @* Active rails up to live playhead *@
-                            <line data-sec11-rail-sys x1="0" y1="148" x2="460" y2="148" stroke="url(#sec11SysLine)" stroke-width="3.2" stroke-linecap="round" />
-                            <line data-sec11-rail-home x1="0" y1="322" x2="460" y2="322" stroke="url(#sec11HomeLine)" stroke-width="3.2" stroke-linecap="round" />
+                            <line data-sec11-rail-sys x1="0" y1="98" x2="460" y2="98" stroke="url(#sec11SysLine)" stroke-width="3.2" stroke-linecap="round" />
+                            <line data-sec11-rail-home x1="0" y1="236" x2="460" y2="236" stroke="url(#sec11HomeLine)" stroke-width="3.2" stroke-linecap="round" />
 
                             @* Dynamically positioned timeline nodes & anomaly/rewind FX *@
                             <g data-sec11-fx-layer></g>
@@ -1482,8 +1482,8 @@
                         </g>
 
                         @* Leading playhead dots *@
-                        <circle data-sec11-head-sys cx="460" cy="148" r="4.5" fill="#38bdf8" />
-                        <circle data-sec11-head-home cx="460" cy="322" r="4.5" fill="#34d399" />
+                        <circle data-sec11-head-sys cx="460" cy="98" r="4.5" fill="#38bdf8" />
+                        <circle data-sec11-head-home cx="460" cy="236" r="4.5" fill="#34d399" />
                     </svg>
                 </div>
             </div>
