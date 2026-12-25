@@ -1,21 +1,21 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
 
-        </xs:element>
-    </xs:schema>
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
     <resheader name="version">
-        <value>1.3</value>
+        <value>2.0</value>
     </resheader>
     <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
   <data name="A Live USB lets you try the desktop without installing it on your disk. It needs a startup environment to load the compressed system image. AnduinOS now builds this with Dracut, the same tool used by the installed system.  Dracut's dmsquash-live loads the image. AnduinOS Live Layers manages a writable layer for your changes, either temporary or saved on the USB for later use. It also keeps the installation files available and supports repair of expanded USB layouts. Using one boot tool helps maintain and troubleshoot both environments; it is not a claim that every USB starts faster." xml:space="preserve">
     <value>USB Live cho phép bạn dùng thử giao diện máy tính mà không cần cài đặt lên ổ đĩa. USB cần một môi trường khởi động để tải ảnh hệ thống đã nén. AnduinOS hiện tạo môi trường này bằng Dracut, cùng công cụ được dùng cho hệ thống đã cài đặt.
@@ -217,8 +217,11 @@ AnduinOS sử dụng Dracut cho cả hệ thống đã cài đặt lẫn Live US
   <data name="Default filesystem" xml:space="preserve">
     <value>Hệ thống tệp mặc định</value>
   </data>
-  <data name="Desktop performance &amp; I/O tuning" xml:space="preserve">
-    <value>Hiệu năng desktop &amp; tinh chỉnh I/O</value>
+  <data name="Desktop performance &amp; responsiveness" xml:space="preserve">
+    <value>Hiệu năng và độ mượt của desktop</value>
+  </data>
+  <data name="Desktop performance &amp; tuning docs" xml:space="preserve">
+    <value>Tài liệu hiệu năng &amp; tinh chỉnh desktop</value>
   </data>
   <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
     <value>Độ phản hồi của Desktop (uresourced)</value>
@@ -249,6 +252,9 @@ AnduinOS sử dụng Dracut cho cả hệ thống đã cài đặt lẫn Live US
   </data>
   <data name="Driver setup and Wayland support" xml:space="preserve">
     <value>Thiết lập trình điều khiển và hỗ trợ Wayland</value>
+  </data>
+  <data name="Everyday speed, smooth file copies, Wi-Fi and gaming" xml:space="preserve">
+    <value>Tốc độ hằng ngày, chép tệp mượt mà, Wi-Fi và chơi game</value>
   </data>
   <data name="Explore {0} more features" xml:space="preserve">
     <value>Khám phá thêm {0} tính năng</value>
@@ -361,8 +367,8 @@ AnduinOS sử dụng Dracut cho cả hệ thống đã cài đặt lẫn Live US
   <data name="Installing applications" xml:space="preserve">
     <value>Cài đặt ứng dụng</value>
   </data>
-  <data name="Keeping the stock Ubuntu kernel untouched, AnduinOS layers documented desktop defaults: fixed 64 / 256 MiB dirty writeback ceilings to prevent high-RAM USB copy stalls, per-medium I/O schedulers (none on NVMe, mq-deadline on SSDs, bfq on HDDs), deprioritized background APT maintenance, automatic mainline ntsync and steam-devices controller rules, and timezone-based Wi-Fi 6E/7 regulatory domain configuration.\n\nEvery tweak lives in standard, inspectable configuration files that power users can override or remove anytime." xml:space="preserve">
-    <value>Giữ nguyên nhân Ubuntu gốc không chỉnh sửa, AnduinOS bổ sung các thiết lập mặc định có tài liệu rõ ràng cho máy tính để bàn: giới hạn writeback cố định 64 / 256 MiB ngăn hiện tượng kẹt sao chép USB trên máy RAM lớn, bộ lập lịch I/O theo loại ổ (none trên NVMe, mq-deadline trên SSD, bfq trên HDD), hạ ưu tiên bảo trì APT nền, tự động nạp ntsync cùng quy tắc tay cầm steam-devices và cấu hình vùng tần số Wi-Fi 6E/7 theo múi giờ.\n\nMọi tinh chỉnh đều nằm trong các tệp cấu hình tiêu chuẩn, người dùng nâng cao có thể kiểm tra, ghi đè hoặc gỡ bỏ bất cứ lúc nào.</value>
+  <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
+    <value>Giữ nguyên nhân Ubuntu chính thức, AnduinOS tích hợp sẵn các tinh chỉnh thiết thực cho máy tính để bàn: chép tệp lớn ra USB diễn ra mượt mà thay vì đứng ở 99%, ổ NVMe, SSD hay HDD dùng thiết lập phù hợp từng loại, cập nhật nền tự nhường tài nguyên khi bạn đang làm việc, băng tần Wi-Fi 5/6 GHz tốc độ cao tự khớp theo khu vực, và tay cầm chơi game cùng cơ chế đồng bộ game hiện đại hoạt động ngay.\n\nMọi điều chỉnh đều nằm trong các tệp cấu hình chuẩn có tài liệu rõ ràng để người dùng nâng cao kiểm tra, thay đổi hoặc gỡ bỏ bất cứ lúc nào.</value>
   </data>
   <data name="Learn more" xml:space="preserve">
     <value>Tìm hiểu thêm</value>
@@ -379,8 +385,8 @@ AnduinOS sử dụng Dracut cho cả hệ thống đã cài đặt lẫn Live US
   <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
     <value>Linux Mint 22.3 dựa vào lịch trình Linux tiêu chuẩn trên nền tảng Ubuntu 24.04 của nó mà không có uresourced được đóng gói hoặc kích hoạt theo mặc định. Tài liệu phát hành đã xem xét không xác nhận việc đặt trước bộ nhớ phiên cgroup v2 tích hợp sẵn hoặc tăng tốc ứng dụng nền trước.</value>
   </data>
-  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually." xml:space="preserve">
-    <value>Linux Mint 22.3 dựa trên mặc định nhân, I/O và bảo trì nền tiêu chuẩn của Ubuntu 24.04. Người dùng có thể tự cấu hình sysctl, udev hoặc vùng tần số Wi-Fi thủ công.</value>
+  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually." xml:space="preserve">
+    <value>Linux Mint 22.3 sử dụng thiết lập desktop mặc định chuẩn của Ubuntu 24.04. Người dùng muốn tùy chỉnh sao chép tệp, lưu trữ hoặc khu vực không dây có thể tự cấu hình thủ công.</value>
   </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Linux Mint 22.3 mặc định sử dụng Cinnamon trên X11. Phiên Wayland trong phiên bản này vẫn đang ở giai đoạn thử nghiệm. Mint đã công bố hỗ trợ đầy đủ cả X11 lẫn Wayland trong bản phát hành Cinnamon tiếp theo; điều đó không có nghĩa là hỗ trợ này đã có trong phiên bản 22.3.</value>
@@ -528,6 +534,9 @@ Tài liệu cài đặt chính thức của Mint cảnh báo về các vấn đ�
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Lên kế hoạch và cài đặt hệ thống của bạn</value>
   </data>
+  <data name="Pre-tuned for smooth everyday use" xml:space="preserve">
+    <value>Tinh chỉnh sẵn cho trải nghiệm mượt hằng ngày</value>
+  </data>
   <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
     <value>uresourced được cấu hình sẵn với các điều khiển GUI</value>
   </data>
@@ -630,9 +639,6 @@ Tài liệu cài đặt chính thức của Mint cảnh báo về các vấn đ�
   <data name="System telemetry components disabled" xml:space="preserve">
     <value>Các thành phần đo từ xa của hệ thống đã bị vô hiệu hóa</value>
   </data>
-  <data name="System tweaks and sysctl docs" xml:space="preserve">
-    <value>Tài liệu System Tweaks &amp; Sysctl</value>
-  </data>
   <data name="The Installer, Control Panel, Appearance app, first-run setup, Driver Center, Secure Boot Toolkit, Swap Control and Snapshot Manager share GTK4 and libadwaita. These interface libraries help keep controls and resizing behavior consistent. This applies to AnduinOS's own graphical system tools, not every third-party application." xml:space="preserve">
     <value>Trình cài đặt, Bảng điều khiển, ứng dụng Giao diện, phần thiết lập lần đầu, Trung tâm trình điều khiển, Bộ công cụ Secure Boot, Công cụ quản lý Swap và Trình quản lý ảnh chụp nhanh đều sử dụng GTK4 và libadwaita. Các thư viện giao diện này giúp các nút điều khiển và cách thay đổi kích thước nhất quán hơn. Điều này chỉ áp dụng cho các công cụ hệ thống có giao diện đồ họa của AnduinOS, không áp dụng cho mọi ứng dụng bên thứ ba.</value>
   </data>
@@ -660,9 +666,6 @@ Tài liệu cài đặt chính thức của Mint cảnh báo về các vấn đ�
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>Dùng thử giao diện máy tính mà không cần cài đặt</value>
   </data>
-  <data name="Tuned writeback, per-drive I/O, ntsync and Wi-Fi" xml:space="preserve">
-    <value>Tinh chỉnh writeback, I/O theo ổ đĩa, ntsync &amp; Wi-Fi</value>
-  </data>
   <data name="Ubuntu 24.04 startup tools" xml:space="preserve">
     <value>Các công cụ khởi động của Ubuntu 24.04</value>
   </data>
@@ -678,8 +681,8 @@ Tài liệu cài đặt chính thức của Mint cảnh báo về các vấn đ�
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS cung cấp nhân Linux 7.0 và năm năm bảo trì LTS tiêu chuẩn. LTS có nghĩa là hỗ trợ dài hạn. Đây là bản phát hành Ubuntu làm nền tảng cho AnduinOS 2.</value>
   </data>
-  <data name="Ubuntu 26.04 LTS ships general-purpose kernel, dirty-page writeback and background maintenance defaults designed across desktop and broader workloads rather than desktop-specific writeback ceilings, per-medium udev I/O rules or automatic timezone Wi-Fi region tuning." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS dùng các mặc định nhân, writeback và bảo trì nền đa dụng cho nhiều loại tác vụ thay vì giới hạn writeback riêng cho desktop, quy tắc udev I/O theo loại ổ hay tự động chọn vùng Wi-Fi.</value>
+  <data name="Ubuntu 26.04 LTS ships general-purpose defaults designed across servers, workstations and desktops rather than desktop-specific file-copy limits, per-drive storage rules or automatic regional Wi-Fi tuning." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS cung cấp thiết lập mặc định đa dụng cho máy chủ, máy trạm và desktop, thay vì giới hạn chép tệp riêng cho desktop, quy tắc theo từng loại ổ hay tự động tinh chỉnh Wi-Fi theo khu vực.</value>
   </data>
   <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
     <value>Ubuntu 26.04 LTS cung cấp systemd-oomd trên môi trường desktop để phản hồi với áp lực bộ nhớ nghiêm trọng, nhưng không đóng gói hoặc kích hoạt uresourced theo mặc định.
@@ -817,11 +820,8 @@ Cả Ubuntu và AnduinOS đều công bố công khai các pipeline xây dựng 
   <data name="What's new in GNOME 50" xml:space="preserve">
     <value>Có gì mới trong GNOME 50</value>
   </data>
-  <data name="Wi-Fi regulatory domain docs" xml:space="preserve">
-    <value>Tài liệu Vùng Quản Lý Wi-Fi</value>
-  </data>
-  <data name="Writeback limits, per-drive I/O, Wi-Fi and gaming defaults" xml:space="preserve">
-    <value>Giới hạn writeback, I/O theo ổ đĩa, Wi-Fi &amp; mặc định chơi game</value>
+  <data name="Wi-Fi region setup docs" xml:space="preserve">
+    <value>Tài liệu thiết lập khu vực Wi-Fi</value>
   </data>
   <data name="X11 by default; Wayland experimental" xml:space="preserve">
     <value>Mặc định dùng X11; Wayland vẫn đang thử nghiệm</value>
@@ -832,8 +832,8 @@ Cả Ubuntu và AnduinOS đều công bố công khai các pipeline xây dựng 
   <data name="Zorin NVIDIA driver help" xml:space="preserve">
     <value>Trợ giúp về trình điều khiển NVIDIA trên Zorin</value>
   </data>
-  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS kernel and I/O defaults. The reviewed documentation does not establish fixed 64 / 256 MiB writeback ceilings, per-medium udev I/O scheduler rules or timezone-driven Wi-Fi regulatory domain automation out of the box." xml:space="preserve">
-    <value>Zorin OS 18.1 kế thừa mặc định nhân và I/O từ Ubuntu 24.04 LTS. Tài liệu đã xem xét không xác nhận sẵn giới hạn writeback cố định 64 / 256 MiB, quy tắc udev I/O theo loại ổ hay tự động cấu hình vùng Wi-Fi theo múi giờ.</value>
+  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box." xml:space="preserve">
+    <value>Zorin OS 18.1 kế thừa thiết lập mặc định của Ubuntu 24.04 LTS. Tài liệu đã xem xét không xác nhận có sẵn cơ chế chống khựng khi chép USB, tinh chỉnh theo từng loại ổ đĩa hay tự động thiết lập băng tần Wi-Fi theo khu vực.</value>
   </data>
   <data name="Zorin OS 18.1 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
     <value>Zorin OS 18.1 cung cấp các ảnh cài đặt máy tính để bàn dành cho bộ xử lý Intel và AMD 64-bit, còn được gọi là x86-64 hoặc AMD64. Các bản tải xuống chính thức không có ảnh máy tính để bàn ARM64.</value>

@@ -370,18 +370,18 @@ public class DistributionComparison : ViewComponent
                     Source("Ubuntu 26.04 release notes", UbuntuRelease), Source("Upstream uresourced project", UresourcedUpstream))),
 
             new ComparisonItem(
-                "desktop-tuning", "sliders-horizontal", "Desktop performance & I/O tuning", "Writeback limits, per-drive I/O, Wi-Fi and gaming defaults", false,
-                Cell(ComparisonLevel.FirstClass, "Tuned writeback, per-drive I/O, ntsync and Wi-Fi",
-                    "Keeping the stock Ubuntu kernel untouched, AnduinOS layers documented desktop defaults: fixed 64 / 256 MiB dirty writeback ceilings to prevent high-RAM USB copy stalls, per-medium I/O schedulers (none on NVMe, mq-deadline on SSDs, bfq on HDDs), deprioritized background APT maintenance, automatic mainline ntsync and steam-devices controller rules, and timezone-based Wi-Fi 6E/7 regulatory domain configuration.\n\nEvery tweak lives in standard, inspectable configuration files that power users can override or remove anytime.",
-                    Source("System tweaks and sysctl docs", SystemTweaksDocs), Source("Wi-Fi regulatory domain docs", WifiRegDocs)),
+                "desktop-tuning", "sliders-horizontal", "Desktop performance & responsiveness", "Everyday speed, smooth file copies, Wi-Fi and gaming", false,
+                Cell(ComparisonLevel.FirstClass, "Pre-tuned for smooth everyday use",
+                    "Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime.",
+                    Source("Desktop performance & tuning docs", SystemTweaksDocs), Source("Wi-Fi region setup docs", WifiRegDocs)),
                 Cell(ComparisonLevel.DefaultProvided, "Follows Ubuntu 24.04 desktop defaults",
-                    "Zorin OS 18.1 inherits Ubuntu 24.04 LTS kernel and I/O defaults. The reviewed documentation does not establish fixed 64 / 256 MiB writeback ceilings, per-medium udev I/O scheduler rules or timezone-driven Wi-Fi regulatory domain automation out of the box.",
+                    "Zorin OS 18.1 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box.",
                     Source("Zorin OS specifications", ZorinDetails)),
                 Cell(ComparisonLevel.DefaultProvided, "Standard Ubuntu 24.04 desktop defaults",
-                    "Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually.",
+                    "Linux Mint 22.3 relies on standard Ubuntu 24.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually.",
                     Source("Linux Mint 22.3 release notes", MintRelease)),
                 Cell(ComparisonLevel.DefaultProvided, "General-purpose Ubuntu 26.04 defaults",
-                    "Ubuntu 26.04 LTS ships general-purpose kernel, dirty-page writeback and background maintenance defaults designed across desktop and broader workloads rather than desktop-specific writeback ceilings, per-medium udev I/O rules or automatic timezone Wi-Fi region tuning.",
+                    "Ubuntu 26.04 LTS ships general-purpose defaults designed across servers, workstations and desktops rather than desktop-specific file-copy limits, per-drive storage rules or automatic regional Wi-Fi tuning.",
                     Source("Ubuntu 26.04 release notes", UbuntuRelease))),
 
             new ComparisonItem(

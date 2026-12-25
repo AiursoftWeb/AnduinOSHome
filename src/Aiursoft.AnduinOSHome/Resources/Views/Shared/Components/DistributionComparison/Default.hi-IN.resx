@@ -1,21 +1,21 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
 
-        </xs:element>
-    </xs:schema>
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
     <resheader name="version">
-        <value>1.3</value>
+        <value>2.0</value>
     </resheader>
     <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
   <data name="A Live USB lets you try the desktop without installing it on your disk. It needs a startup environment to load the compressed system image. AnduinOS now builds this with Dracut, the same tool used by the installed system.  Dracut's dmsquash-live loads the image. AnduinOS Live Layers manages a writable layer for your changes, either temporary or saved on the USB for later use. It also keeps the installation files available and supports repair of expanded USB layouts. Using one boot tool helps maintain and troubleshoot both environments; it is not a claim that every USB starts faster." xml:space="preserve">
     <value>Live USB आपको डिस्क पर इंस्टॉल किए बिना डेस्कटॉप आज़माने देता है। संपीड़ित सिस्टम इमेज लोड करने के लिए इसे एक स्टार्टअप वातावरण की आवश्यकता होती है। AnduinOS अब इसे Dracut से बनाता है—यह वही टूल है जिसका उपयोग इंस्टॉल किए गए सिस्टम में होता है।
@@ -217,8 +217,11 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Default filesystem" xml:space="preserve">
     <value>डिफ़ॉल्ट फ़ाइल सिस्टम</value>
   </data>
-  <data name="Desktop performance &amp; I/O tuning" xml:space="preserve">
-    <value>डेस्कटॉप प्रदर्शन व I/O ट्यूनिंग</value>
+  <data name="Desktop performance &amp; responsiveness" xml:space="preserve">
+    <value>डेस्कटॉप प्रदर्शन और फुर्ती</value>
+  </data>
+  <data name="Desktop performance &amp; tuning docs" xml:space="preserve">
+    <value>डेस्कटॉप प्रदर्शन व ट्यूनिंग दस्तावेज़</value>
   </data>
   <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
     <value>डेस्कटॉप प्रतिक्रियाशीलता (uresourced)</value>
@@ -249,6 +252,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   </data>
   <data name="Driver setup and Wayland support" xml:space="preserve">
     <value>ड्राइवर सेटअप और Wayland समर्थन</value>
+  </data>
+  <data name="Everyday speed, smooth file copies, Wi-Fi and gaming" xml:space="preserve">
+    <value>रोज़मर्रा की रफ़्तार, बिना अटके फ़ाइल कॉपी, Wi-Fi और गेमिंग</value>
   </data>
   <data name="Explore {0} more features" xml:space="preserve">
     <value>{0} और सुविधाएँ देखें</value>
@@ -361,8 +367,8 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Installing applications" xml:space="preserve">
     <value>एप्लिकेशन इंस्टॉल करना</value>
   </data>
-  <data name="Keeping the stock Ubuntu kernel untouched, AnduinOS layers documented desktop defaults: fixed 64 / 256 MiB dirty writeback ceilings to prevent high-RAM USB copy stalls, per-medium I/O schedulers (none on NVMe, mq-deadline on SSDs, bfq on HDDs), deprioritized background APT maintenance, automatic mainline ntsync and steam-devices controller rules, and timezone-based Wi-Fi 6E/7 regulatory domain configuration.\n\nEvery tweak lives in standard, inspectable configuration files that power users can override or remove anytime." xml:space="preserve">
-    <value>मूल Ubuntu कर्नेल को बदले बिना, AnduinOS प्रलेखित डेस्कटॉप डिफ़ॉल्ट जोड़ता है: अधिक RAM वाले PC पर USB कॉपी अटकने से रोकने हेतु निश्चित 64 / 256 MiB writeback सीमा, माध्यम-आधारित I/O शेड्यूलर (NVMe पर none, SSD पर mq-deadline, HDD पर bfq), कम प्राथमिकता वाला बैकग्राउंड APT रखरखाव, स्वचालित मेनलाइन ntsync व steam-devices नियम, और टाइमज़ोन आधारित Wi-Fi 6E/7 नियामक डोमेन।\n\nप्रत्येक सेटिंग मानक कॉन्फ़िगरेशन फ़ाइलों में होती है जिसे उन्नत उपयोगकर्ता कभी भी बदल या हटा सकते हैं।</value>
+  <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
+    <value>आधिकारिक Ubuntu कर्नेल को बिना छेड़े, AnduinOS शुरू से ही व्यावहारिक डेस्कटॉप ट्यूनिंग देता है: बड़ी USB फ़ाइल कॉपी 99% पर अटकने के बजाय सुचारू चलती है, NVMe, SSD और HDD ड्राइव के अनुसार उपयुक्त सेटिंग्स लागू होती हैं, आपके काम करते समय बैकग्राउंड अपडेट रास्ता देते हैं, तेज़ 5/6 GHz Wi-Fi बैंड आपके क्षेत्र के अनुसार अपने-आप सेट हो जाते हैं, और गेम कंट्रोलर व आधुनिक गेम सिंक तुरंत काम करते हैं।\n\nहर बदलाव मानक और प्रलेखित कॉन्फ़िगरेशन फ़ाइलों में रहता है जिन्हें उन्नत उपयोगकर्ता कभी भी देख, बदल या हटा सकते हैं।</value>
   </data>
   <data name="Learn more" xml:space="preserve">
     <value>और जानें</value>
@@ -379,8 +385,8 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
     <value>Linux Mint 22.3 अपने Ubuntu 24.04 आधार पर मानक Linux शेड्यूलिंग पर निर्भर करता है, जहाँ uresourced डिफ़ॉल्ट रूप से पैकेज्ड या सक्षम नहीं होता है। समीक्षित रिलीज़ दस्तावेज़ीकरण में बिल्ट-इन cgroup v2 सेशन मेमोरी रिज़र्वेशन या फ़ॉरग्राउंड-एप्लिकेशन बूस्टिंग की पुष्टि नहीं होती है।</value>
   </data>
-  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually." xml:space="preserve">
-    <value>Linux Mint 22.3 मानक Ubuntu 24.04 कर्नेल, I/O और बैकग्राउंड रखरखाव डिफ़ॉल्ट पर निर्भर करता है। उपयोगकर्ता कस्टम sysctl, udev या Wi-Fi क्षेत्र नियम मैन्युअल रूप से सेट कर सकते हैं।</value>
+  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually." xml:space="preserve">
+    <value>Linux Mint 22.3 मानक Ubuntu 24.04 डेस्कटॉप डिफ़ॉल्ट पर चलता है। कस्टम फ़ाइल कॉपी, स्टोरेज या वायरलेस क्षेत्र सेटिंग्स चाहने वाले उपयोगकर्ता इन्हें मैन्युअल रूप से सेट कर सकते हैं।</value>
   </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Linux Mint 22.3 में डिफ़ॉल्ट रूप से Cinnamon, X11 पर चलता है। इस संस्करण में इसका Wayland सत्र अभी भी प्रायोगिक है। Mint ने अगले Cinnamon रिलीज़ में X11 और Wayland, दोनों के लिए पूर्ण समर्थन की घोषणा की है; इसका अर्थ यह नहीं है कि यह समर्थन 22.3 में पहले से उपलब्ध है।</value>
@@ -530,6 +536,9 @@ Mint की आधिकारिक इंस्टॉलेशन दस्त
   <data name="Planning and installing your system" xml:space="preserve">
     <value>अपने सिस्टम की योजना बनाना और उसे इंस्टॉल करना</value>
   </data>
+  <data name="Pre-tuned for smooth everyday use" xml:space="preserve">
+    <value>सुचारू रोज़मर्रा उपयोग के लिए पहले से ट्यून किया गया</value>
+  </data>
   <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
     <value>पूर्व-संरचित uresourced GUI नियंत्रणों के साथ</value>
   </data>
@@ -632,9 +641,6 @@ Mint की आधिकारिक इंस्टॉलेशन दस्त
   <data name="System telemetry components disabled" xml:space="preserve">
     <value>सिस्टम टेलीमेट्री घटक अक्षम</value>
   </data>
-  <data name="System tweaks and sysctl docs" xml:space="preserve">
-    <value>System Tweaks और Sysctl दस्तावेज़</value>
-  </data>
   <data name="The Installer, Control Panel, Appearance app, first-run setup, Driver Center, Secure Boot Toolkit, Swap Control and Snapshot Manager share GTK4 and libadwaita. These interface libraries help keep controls and resizing behavior consistent. This applies to AnduinOS's own graphical system tools, not every third-party application." xml:space="preserve">
     <value>इंस्टॉलर, कंट्रोल पैनल, अपीयरेंस ऐप, पहली बार का सेटअप, ड्राइवर सेंटर, सिक्योर बूट टूलकिट, Swap Control और स्नैपशॉट मैनेजर GTK4 और libadwaita का उपयोग करते हैं। ये इंटरफ़ेस लाइब्रेरीज़ नियंत्रणों और विंडो का आकार बदलने के व्यवहार को एकसमान बनाए रखने में मदद करती हैं। यह बात AnduinOS के अपने ग्राफ़िकल सिस्टम टूल्स पर लागू होती है, हर तृतीय-पक्ष ऐप्लिकेशन पर नहीं।</value>
   </data>
@@ -662,9 +668,6 @@ Mint की आधिकारिक इंस्टॉलेशन दस्त
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>इंस्टॉल किए बिना डेस्कटॉप आज़माना</value>
   </data>
-  <data name="Tuned writeback, per-drive I/O, ntsync and Wi-Fi" xml:space="preserve">
-    <value>ट्यून किया गया writeback, प्रति-ड्राइव I/O, ntsync व Wi-Fi</value>
-  </data>
   <data name="Ubuntu 24.04 startup tools" xml:space="preserve">
     <value>Ubuntu 24.04 के स्टार्टअप टूल</value>
   </data>
@@ -682,8 +685,8 @@ TPM-आधारित एन्क्रिप्शन रिकवरी क�
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS में Linux 7.0 कर्नेल और मानक LTS रखरखाव के पाँच वर्ष शामिल हैं। LTS का अर्थ है दीर्घकालिक समर्थन। AnduinOS 2.0 LTS इसी Ubuntu रिलीज़ पर आधारित है।</value>
   </data>
-  <data name="Ubuntu 26.04 LTS ships general-purpose kernel, dirty-page writeback and background maintenance defaults designed across desktop and broader workloads rather than desktop-specific writeback ceilings, per-medium udev I/O rules or automatic timezone Wi-Fi region tuning." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS डेस्कटॉप-विशिष्ट writeback सीमा, माध्यम-आधारित udev I/O नियम या स्वचालित टाइमज़ोन Wi-Fi क्षेत्र के बजाय सामान्य-उद्देश्य कर्नेल, writeback और बैकग्राउंड रखरखाव डिफ़ॉल्ट प्रदान करता है।</value>
+  <data name="Ubuntu 26.04 LTS ships general-purpose defaults designed across servers, workstations and desktops rather than desktop-specific file-copy limits, per-drive storage rules or automatic regional Wi-Fi tuning." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS सर्वर, वर्कस्टेशन और डेस्कटॉप सभी के लिए सामान्य डिफ़ॉल्ट देता है, न कि डेस्कटॉप-विशिष्ट फ़ाइल कॉपी सीमा, ड्राइव-वार स्टोरेज नियम या स्वचालित क्षेत्रीय Wi-Fi ट्यूनिंग।</value>
   </data>
   <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
     <value>Ubuntu 26.04 LTS डेस्कटॉप पर गंभीर मेमोरी दबाव के जवाब में systemd-oomd शिप करता है, लेकिन डिफ़ॉल्ट रूप से uresourced को पैकेज या सक्षम नहीं करता है।
@@ -821,11 +824,8 @@ uresourced के बिना, Ubuntu सक्रिय डेस्कटॉ�
   <data name="What's new in GNOME 50" xml:space="preserve">
     <value>GNOME 50 में नया क्या है</value>
   </data>
-  <data name="Wi-Fi regulatory domain docs" xml:space="preserve">
-    <value>Wi-Fi नियामक क्षेत्र दस्तावेज़</value>
-  </data>
-  <data name="Writeback limits, per-drive I/O, Wi-Fi and gaming defaults" xml:space="preserve">
-    <value>Writeback सीमा, प्रति-ड्राइव I/O, Wi-Fi व गेमिंग डिफ़ॉल्ट</value>
+  <data name="Wi-Fi region setup docs" xml:space="preserve">
+    <value>Wi-Fi क्षेत्र सेटअप दस्तावेज़</value>
   </data>
   <data name="X11 by default; Wayland experimental" xml:space="preserve">
     <value>डिफ़ॉल्ट रूप से X11; Wayland प्रायोगिक</value>
@@ -836,8 +836,8 @@ uresourced के बिना, Ubuntu सक्रिय डेस्कटॉ�
   <data name="Zorin NVIDIA driver help" xml:space="preserve">
     <value>Zorin NVIDIA ड्राइवर सहायता</value>
   </data>
-  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS kernel and I/O defaults. The reviewed documentation does not establish fixed 64 / 256 MiB writeback ceilings, per-medium udev I/O scheduler rules or timezone-driven Wi-Fi regulatory domain automation out of the box." xml:space="preserve">
-    <value>Zorin OS 18.1 को Ubuntu 24.04 LTS के कर्नेल और I/O डिफ़ॉल्ट विरासत में मिलते हैं। समीक्षित दस्तावेज़ डिफ़ॉल्ट रूप से निश्चित 64 / 256 MiB writeback सीमा, ड्राइव-आधारित udev I/O नियम या स्वचालित Wi-Fi क्षेत्र सेटिंग की पुष्टि नहीं करते।</value>
+  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box." xml:space="preserve">
+    <value>Zorin OS 18.1, Ubuntu 24.04 LTS के डिफ़ॉल्ट अपनाता है। जाँचे गए दस्तावेज़ों में USB कॉपी अटकने से बचाव, ड्राइव-वार स्टोरेज ट्यूनिंग या स्वचालित क्षेत्रीय Wi-Fi बैंड सेटअप के डिफ़ॉल्ट रूप से शामिल होने की पुष्टि नहीं मिलती।</value>
   </data>
   <data name="Zorin OS 18.1 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
     <value>Zorin OS 18.1, 64-बिट Intel और AMD प्रोसेसरों के लिए डेस्कटॉप इमेज उपलब्ध कराता है, जिन्हें x86-64 या AMD64 भी कहा जाता है। इसके आधिकारिक डाउनलोड में ARM64 डेस्कटॉप इमेज सूचीबद्ध नहीं है।</value>

@@ -1,21 +1,21 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
 
-        </xs:element>
-    </xs:schema>
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
     <resheader name="version">
-        <value>1.3</value>
+        <value>2.0</value>
     </resheader>
     <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
   <data name="A Live USB lets you try the desktop without installing it on your disk. It needs a startup environment to load the compressed system image. AnduinOS now builds this with Dracut, the same tool used by the installed system.  Dracut's dmsquash-live loads the image. AnduinOS Live Layers manages a writable layer for your changes, either temporary or saved on the USB for later use. It also keeps the installation files available and supports repair of expanded USB layouts. Using one boot tool helps maintain and troubleshoot both environments; it is not a claim that every USB starts faster." xml:space="preserve">
     <value>Canlı USB, diskinize kurulum yapmadan masaüstünü denemenizi sağlar. Sıkıştırılmış sistem imajını yüklemek için bir başlangıç ortamına ihtiyaç duyar. AnduinOS artık bu ortamı, kurulu sistemde de kullanılan Dracut ile oluşturuyor.
@@ -219,8 +219,11 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Default filesystem" xml:space="preserve">
     <value>Varsayılan dosya sistemi</value>
   </data>
-  <data name="Desktop performance &amp; I/O tuning" xml:space="preserve">
-    <value>Masaüstü performansı ve I/O ayarı</value>
+  <data name="Desktop performance &amp; responsiveness" xml:space="preserve">
+    <value>Masaüstü performansı ve akıcılık</value>
+  </data>
+  <data name="Desktop performance &amp; tuning docs" xml:space="preserve">
+    <value>Masaüstü performans ve ayar belgeleri</value>
   </data>
   <data name="Desktop responsiveness (uresourced)" xml:space="preserve">
     <value>Masaüstü tepkisi (uresourced)</value>
@@ -251,6 +254,9 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   </data>
   <data name="Driver setup and Wayland support" xml:space="preserve">
     <value>Sürücü kurulumu ve Wayland desteği</value>
+  </data>
+  <data name="Everyday speed, smooth file copies, Wi-Fi and gaming" xml:space="preserve">
+    <value>Günlük hız, akıcı dosya kopyalama, Wi-Fi ve oyun</value>
   </data>
   <data name="Explore {0} more features" xml:space="preserve">
     <value>{0} özelliği daha keşfet</value>
@@ -363,8 +369,8 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Installing applications" xml:space="preserve">
     <value>Uygulamaların yüklenmesi</value>
   </data>
-  <data name="Keeping the stock Ubuntu kernel untouched, AnduinOS layers documented desktop defaults: fixed 64 / 256 MiB dirty writeback ceilings to prevent high-RAM USB copy stalls, per-medium I/O schedulers (none on NVMe, mq-deadline on SSDs, bfq on HDDs), deprioritized background APT maintenance, automatic mainline ntsync and steam-devices controller rules, and timezone-based Wi-Fi 6E/7 regulatory domain configuration.\n\nEvery tweak lives in standard, inspectable configuration files that power users can override or remove anytime." xml:space="preserve">
-    <value>Standart Ubuntu çekirdeğine dokunmadan AnduinOS belgelenmiş masaüstü varsayılanları ekler: yüksek RAM'li PC'lerde USB kopyalama takılmalarını önleyen sabit 64 / 256 MiB writeback üst sınırları, medya türüne göre I/O zamanlayıcıları (NVMe'de none, SSD'de mq-deadline, HDD'de bfq), düşük öncelikli arka plan APT bakımı, otomatik ana hat ntsync ve steam-devices kuralları ile saat dilimine dayalı Wi-Fi 6E/7 düzenleyici alan ayarı.\n\nHer ayar, ileri düzey kullanıcıların dilediği zaman inceleyip değiştirebileceği veya kaldırabileceği standart yapılandırma dosyalarındadır.</value>
+  <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
+    <value>Resmi Ubuntu çekirdeğine dokunmadan AnduinOS kutudan çıktığı anda pratik masaüstü iyileştirmeleri sunar: büyük USB dosya kopyalamaları %99'da takılmadan akıcı ilerler, NVMe, SSD ve HDD sürücüler donanımına uygun ayarları kullanır, siz çalışırken arka plan güncellemeleri geri çekilir, hızlı 5/6 GHz Wi-Fi bantları bölgenize otomatik uyarlanır, oyun kumandaları ve modern oyun senkronizasyonu hemen çalışır.\n\nHer ayar, ileri düzey kullanıcıların istediği zaman inceleyip değiştirebileceği veya kaldırabileceği standart, belgelenmiş yapılandırma dosyalarında yer alır.</value>
   </data>
   <data name="Learn more" xml:space="preserve">
     <value>Daha fazla bilgi edin</value>
@@ -381,8 +387,8 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
     <value>Linux Mint 22.3, Ubuntu 24.04 tabanında standart Linux zamanlamasına dayanmakta olup uresourced varsayılan olarak paketlenmemiş veya etkinleştirilmemiştir. İncelenen sürüm belgeleri, yerleşik cgroup v2 oturum bellek ayırma veya ön plan uygulaması önceliklendirme özelliklerini onaylamamaktadır.</value>
   </data>
-  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 kernel, I/O and background maintenance defaults. Users can configure custom sysctl, udev or wireless regulatory settings manually." xml:space="preserve">
-    <value>Linux Mint 22.3, standart Ubuntu 24.04 çekirdek, I/O ve arka plan bakım varsayılanlarına dayanır. Kullanıcılar özel sysctl, udev veya kablosuz bölge ayarlarını elle yapılandırabilir.</value>
+  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually." xml:space="preserve">
+    <value>Linux Mint 22.3 standart Ubuntu 24.04 masaüstü varsayılanlarına dayanır. Özel dosya kopyalama, depolama veya kablosuz bölge ayarları isteyen kullanıcılar bunları elle yapılandırabilir.</value>
   </data>
   <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
     <value>Linux Mint 22.3, varsayılan olarak Cinnamon’ı X11 üzerinde kullanır. Bu sürümde Wayland oturumu deneysel olmayı sürdürür. Mint, bir sonraki Cinnamon sürümünde hem X11 hem de Wayland için tam destek sunacağını duyurdu; ancak bu, söz konusu desteğin 22.3’te zaten sunulduğu anlamına gelmez.</value>
@@ -532,6 +538,9 @@ Mint'in resmi kurulum belgeleri, tüm disk şifrelemesi ile bazı NVIDIA sürüc
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Sisteminizi planlama ve kurma</value>
   </data>
+  <data name="Pre-tuned for smooth everyday use" xml:space="preserve">
+    <value>Akıcı günlük kullanım için önceden ayarlı</value>
+  </data>
   <data name="Preconfigured uresourced with GUI controls" xml:space="preserve">
     <value>Grafiksel kullanıcı arayüzü kontrollerine sahip önceden yapılandırılmış uresourced</value>
   </data>
@@ -634,9 +643,6 @@ Mint'in resmi kurulum belgeleri, tüm disk şifrelemesi ile bazı NVIDIA sürüc
   <data name="System telemetry components disabled" xml:space="preserve">
     <value>Sistem telemetri bileşenleri devre dışı</value>
   </data>
-  <data name="System tweaks and sysctl docs" xml:space="preserve">
-    <value>System Tweaks ve Sysctl Belgeleri</value>
-  </data>
   <data name="The Installer, Control Panel, Appearance app, first-run setup, Driver Center, Secure Boot Toolkit, Swap Control and Snapshot Manager share GTK4 and libadwaita. These interface libraries help keep controls and resizing behavior consistent. This applies to AnduinOS's own graphical system tools, not every third-party application." xml:space="preserve">
     <value>Yükleyici, Denetim Merkezi, Görünüm uygulaması, ilk açılış kurulumu, Sürücü Merkezi, Secure Boot Toolkit, Swap Control ve Anlık Görüntü Yöneticisi, GTK4 ve libadwaita kullanır. Bu arayüz kütüphaneleri, denetimlerin ve pencere boyutlandırma davranışının tutarlı olmasını sağlar. Bu, AnduinOS'un kendi grafik sistem araçları için geçerlidir; tüm üçüncü taraf uygulamalar için değil.</value>
   </data>
@@ -664,9 +670,6 @@ Mint'in resmi kurulum belgeleri, tüm disk şifrelemesi ile bazı NVIDIA sürüc
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>Kuruluma gerek kalmadan masaüstünü deneme</value>
   </data>
-  <data name="Tuned writeback, per-drive I/O, ntsync and Wi-Fi" xml:space="preserve">
-    <value>Ayarlı writeback, diske göre I/O, ntsync ve Wi-Fi</value>
-  </data>
   <data name="Ubuntu 24.04 startup tools" xml:space="preserve">
     <value>Ubuntu 24.04 başlangıç araçları</value>
   </data>
@@ -684,8 +687,8 @@ TPM tabanlı şifreleme, kurtarma anahtarları ve Güvenlik Merkezi ile entegre 
   <data name="Ubuntu 26.04 LTS provides the Linux 7.0 kernel and five years of standard LTS maintenance. LTS means long-term support. It is the Ubuntu release on which AnduinOS 2.0 LTS is based." xml:space="preserve">
     <value>Ubuntu 26.04 LTS, Linux 7.0 çekirdeğini ve beş yıl boyunca standart LTS bakımını sunar. LTS, uzun süreli destek anlamına gelir. AnduinOS 2.0 LTS'nin temel aldığı Ubuntu sürümü budur.</value>
   </data>
-  <data name="Ubuntu 26.04 LTS ships general-purpose kernel, dirty-page writeback and background maintenance defaults designed across desktop and broader workloads rather than desktop-specific writeback ceilings, per-medium udev I/O rules or automatic timezone Wi-Fi region tuning." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS, masaüstüne özel writeback sınırları, ortama göre udev I/O kuralları veya otomatik saat dilimi Wi-Fi bölgesi yerine geniş iş yüklerine yönelik genel amaçlı çekirdek, writeback ve arka plan bakım varsayılanları sunar.</value>
+  <data name="Ubuntu 26.04 LTS ships general-purpose defaults designed across servers, workstations and desktops rather than desktop-specific file-copy limits, per-drive storage rules or automatic regional Wi-Fi tuning." xml:space="preserve">
+    <value>Ubuntu 26.04 LTS, masaüstüne özel dosya kopyalama sınırları, sürücü türüne göre depolama kuralları veya otomatik bölgesel Wi-Fi ayarı yerine sunucular, iş istasyonları ve masaüstleri için genel amaçlı varsayılanlar sunar.</value>
   </data>
   <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
     <value>Ubuntu 26.04 LTS, masaüstünde ciddi bellek baskısına yanıt vermek için systemd-oomd ile birlikte gelir, ancak uresourced'u varsayılan olarak paketlemez veya etkinleştirmez.
@@ -823,11 +826,8 @@ Hem Ubuntu hem de AnduinOS, görüntü oluşturma hatlarını açıkça yayımla
   <data name="What's new in GNOME 50" xml:space="preserve">
     <value>GNOME 50'deki yenilikler</value>
   </data>
-  <data name="Wi-Fi regulatory domain docs" xml:space="preserve">
-    <value>Wi-Fi Düzenleyici Bölge Belgeleri</value>
-  </data>
-  <data name="Writeback limits, per-drive I/O, Wi-Fi and gaming defaults" xml:space="preserve">
-    <value>Writeback sınırları, diske göre I/O, Wi-Fi ve oyun varsayılanları</value>
+  <data name="Wi-Fi region setup docs" xml:space="preserve">
+    <value>Wi-Fi bölge kurulum belgeleri</value>
   </data>
   <data name="X11 by default; Wayland experimental" xml:space="preserve">
     <value>Varsayılan olarak X11; Wayland deneysel</value>
@@ -838,8 +838,8 @@ Hem Ubuntu hem de AnduinOS, görüntü oluşturma hatlarını açıkça yayımla
   <data name="Zorin NVIDIA driver help" xml:space="preserve">
     <value>Zorin NVIDIA sürücüsü yardımı</value>
   </data>
-  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS kernel and I/O defaults. The reviewed documentation does not establish fixed 64 / 256 MiB writeback ceilings, per-medium udev I/O scheduler rules or timezone-driven Wi-Fi regulatory domain automation out of the box." xml:space="preserve">
-    <value>Zorin OS 18.1, Ubuntu 24.04 LTS çekirdek ve I/O varsayılanlarını devralır. İncelenen belgeler kutudan çıktığı hâliyle sabit 64 / 256 MiB writeback sınırları, sürücü türüne göre udev I/O kuralları veya saat dilimine bağlı otomatik Wi-Fi bölgesi doğrulamamaktadır.</value>
+  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box." xml:space="preserve">
+    <value>Zorin OS 18.1, Ubuntu 24.04 LTS varsayılanlarını devralır. İncelenen belgeler kutudan çıktığı haliyle USB kopyalama takılmalarına karşı yerleşik koruma, sürücü türüne göre depolama ayarı veya otomatik bölgesel Wi-Fi bant kurulumunu doğrulamıyor.</value>
   </data>
   <data name="Zorin OS 18.1 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
     <value>Zorin OS 18.1, 64 bit Intel ve AMD işlemciler için, x86-64 veya AMD64 olarak da adlandırılan masaüstü imajları sunar. Resmî indirme seçeneklerinde ARM64 masaüstü imajı yer almaz.</value>

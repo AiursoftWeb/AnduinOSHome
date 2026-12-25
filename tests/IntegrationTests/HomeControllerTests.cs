@@ -138,7 +138,7 @@ public class HomeControllerTests : TestBase
         Assert.AreEqual(100, CountOccurrences(html, "<template id=\"comparison-detail-"));
         Assert.Contains("data-comparison-row=\"desktop-tuning\"", html, StringComparison.Ordinal);
         Assert.Contains("comparison-detail-desktop-tuning-anduinos", html, StringComparison.Ordinal);
-        Assert.Contains("Tuned writeback, per-drive I/O, ntsync and Wi-Fi", html, StringComparison.Ordinal);
+        Assert.Contains("Pre-tuned for smooth everyday use", html, StringComparison.Ordinal);
         Assert.DoesNotContain("currently in development", html, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("data-comparison-row=\"disk-encryption\"", html, StringComparison.Ordinal);
         Assert.Contains("comparison-detail-disk-encryption-anduinos", html, StringComparison.Ordinal);
@@ -250,8 +250,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("support-portal-preview.webp", html, StringComparison.Ordinal);
         Assert.Contains("offline-updater-pro.png", html, StringComparison.Ordinal);
         Assert.Contains("id=\"reviewer-guide\"", html, StringComparison.Ordinal);
-        Assert.Contains("Declarative Ubuntu LTS Base", html, StringComparison.Ordinal);
-        Assert.Contains("Performance & System Tuning", html, StringComparison.Ordinal);
+        Assert.Contains("Clean Ubuntu LTS Foundation", html, StringComparison.Ordinal);
+        Assert.Contains("Everyday Speed & System Tools", html, StringComparison.Ordinal);
         Assert.Contains("Rufus (dd mode)", html, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", html, StringComparison.Ordinal);
 
