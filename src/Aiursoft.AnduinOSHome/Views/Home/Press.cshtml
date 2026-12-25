@@ -1,4 +1,5 @@
 @model Aiursoft.AnduinOSHome.Models.HomeViewModels.PressViewModel
+@using System.Globalization
 @using Aiursoft.AnduinOSHome.Models.HomeViewModels
 @{
     var lts = VersionData.Resolute;
@@ -242,14 +243,14 @@
                     <div class="press-stat-card">
                         <span class="press-stat-label">@Localizer["LTS Release"]</span>
                         <strong class="press-stat-value">AnduinOS @lts.LatestPatch LTS</strong>
-                        <span class="press-stat-sub">Ubuntu @lts.UbuntuBase · @lts.SupportEndLabel</span>
+                        <span class="press-stat-sub">Ubuntu @lts.UbuntuBase · @lts.FormatSupportEndMonth(CultureInfo.CurrentUICulture)</span>
                     </div>
                 </div>
                 <div class="col-6 col-lg-4">
                     <div class="press-stat-card">
                         <span class="press-stat-label">@Localizer["Current Release"]</span>
                         <strong class="press-stat-value">AnduinOS @latest.LatestPatch</strong>
-                        <span class="press-stat-sub">Ubuntu @latest.UbuntuBase · @latest.SupportEndLabel</span>
+                        <span class="press-stat-sub">Ubuntu @latest.UbuntuBase · @latest.FormatSupportEndMonth(CultureInfo.CurrentUICulture)</span>
                     </div>
                 </div>
                 <div class="col-6 col-lg-4">
