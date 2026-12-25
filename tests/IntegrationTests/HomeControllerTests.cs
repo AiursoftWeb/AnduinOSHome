@@ -245,6 +245,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("support-portal-preview.webp", html, StringComparison.Ordinal);
         Assert.Contains("offline-updater-pro.png", html, StringComparison.Ordinal);
         Assert.Contains("id=\"reviewer-guide\"", html, StringComparison.Ordinal);
+        Assert.Contains("Declarative Ubuntu LTS Base", html, StringComparison.Ordinal);
+        Assert.Contains("Performance & System Tuning", html, StringComparison.Ordinal);
         Assert.Contains("Rufus (dd mode)", html, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", html, StringComparison.Ordinal);
 
