@@ -1360,8 +1360,8 @@
     </div>
 </section>
 
-@* Section 11: Undoable updates & always-ready system *@
-<section id="sec11-undo-updates" class="sec11-undo-editorial position-relative overflow-hidden" data-sec11-root>
+@* Section 11: Undoable updates & automatic personal file snapshots (2-act auto-playing dual-track cinema) *@
+<section id="sec11-undo-updates" class="sec11-undo-editorial position-relative overflow-hidden" data-sec11-root data-sec11-active-act="0">
     <svg class="sec11-undo-waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0,180 C340,95 680,255 1040,170 C1240,125 1360,150 1440,190 L1440,360 L0,360 Z" fill="rgba(52, 211, 153, 0.07)" />
         <path d="M0,255 C310,195 620,310 980,245 C1210,205 1350,235 1440,260 L1440,360 L0,360 Z" fill="rgba(56, 189, 248, 0.08)" />
@@ -1369,126 +1369,121 @@
 
     <div class="container position-relative z-2">
         <div class="row g-5 align-items-center">
-            @* Left: Minimal editorial copy (matches Section 10 breathing room) *@
+            @* Left: Minimal 2-act editorial copy (auto-synced to the dual-track timeline, zero layout shift) *@
             <div class="col-lg-5">
-                <h2 class="sec11-undo-title text-white mb-4">
-                    @Localizer["Updates you can undo. <span class='sec11-undo-accent'>A system that stays ready.</span>"]
-                </h2>
-                <p class="sec11-undo-lead mb-4">
-                    @Localizer["Before major updates, AnduinOS quietly saves a restore point—so if an update or driver ever feels off, you can step back in one click without touching a single personal file."]
-                </p>
-
-                <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
-                    <button type="button"
-                            class="sec11-undo-btn"
-                            data-undo-toggle
-                            aria-pressed="false"
-                            data-label-undo="@Localizer["Undo this update"]"
-                            data-label-reset="@Localizer["Try again"]">
-                        <svg class="sec11-undo-btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M4.5 8.5H12a4.5 4.5 0 1 1 0 9H9" />
-                            <path d="M8 5L4.5 8.5 8 12" />
-                        </svg>
-                        <span data-undo-btn-text>@Localizer["Undo this update"]</span>
+                <div class="sec11-story-nav mb-4" role="tablist" aria-label="@Localizer["Protection highlights"]">
+                    <button type="button" class="sec11-story-tab is-active" data-sec11-act-tab="0" role="tab" aria-selected="true" aria-controls="sec11-slide-0">
+                        <span class="sec11-story-tab-label">01 · @Localizer["System"]</span>
+                        <span class="sec11-story-bar" aria-hidden="true"><span class="sec11-story-bar-fill" data-sec11-bar="0"></span></span>
                     </button>
+                    <button type="button" class="sec11-story-tab" data-sec11-act-tab="1" role="tab" aria-selected="false" aria-controls="sec11-slide-1">
+                        <span class="sec11-story-tab-label">02 · @Localizer["Your personal files"]</span>
+                        <span class="sec11-story-bar" aria-hidden="true"><span class="sec11-story-bar-fill" data-sec11-bar="1"></span></span>
+                    </button>
+                </div>
 
-                    <span class="sec11-undo-pill"
-                          data-sec11-pill
-                          aria-live="polite"
-                          data-label-updated="@Localizer["Update applied"]"
-                          data-label-restored="@Localizer["Restored · Ready to work"]">
-                        <span class="sec11-undo-pill-dot" aria-hidden="true"></span>
-                        <span data-sec11-pill-text>@Localizer["Update applied"]</span>
-                    </span>
+                <div class="sec11-copy-stage mb-4">
+                    <div id="sec11-slide-0" class="sec11-copy-slide is-active" data-sec11-slide="0" role="tabpanel">
+                        <h2 class="sec11-undo-title text-white mb-4">
+                            @Localizer["Updates you can undo. <span class='sec11-undo-accent'>A system that stays ready.</span>"]
+                        </h2>
+                        <p class="sec11-undo-lead mb-0">
+                            @Localizer["Before major updates, AnduinOS quietly saves a restore point—so if an update or driver ever feels off, you can step back in one click without touching a single personal file."]
+                        </p>
+                    </div>
+
+                    <div id="sec11-slide-1" class="sec11-copy-slide" data-sec11-slide="1" role="tabpanel" aria-hidden="true">
+                        <h2 class="sec11-undo-title text-white mb-4">
+                            @Localizer["Never fear deleting a file. <span class='sec11-undo-accent'>Time travel file history.</span>"]
+                        </h2>
+                        <p class="sec11-undo-lead mb-0">
+                            @Localizer["AnduinOS quietly saves rolling versions of your personal files—so if you accidentally delete or overwrite a document, you can step back to an earlier version without even restarting."]
+                        </p>
+                    </div>
                 </div>
 
                 <a href="/under-the-hood#uth-storage" class="sec11-undo-link">
-                    @Localizer["See how rollback works"]
+                    @Localizer["See how recovery works"]
                 </a>
             </div>
 
-            @* Right: Minimal abstract dual-track SVG (System rolls back; personal files stay untouched) *@
+            @* Right: Auto-playing continuous dual-track SVG cinema *@
             <div class="col-lg-7">
-                <div class="sec11-svg-wrap">
-                    <svg class="sec11-art-svg" viewBox="0 0 640 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="@Localizer["Interactive preview"]">
+                <div class="sec11-cinema-card" data-sec11-cinema>
+                    <span class="sec11-lane-badge sec11-lane-badge-sys" data-sec11-badge="sys">
+                        <span class="sec11-lane-dot" aria-hidden="true"></span>
+                        <span>@Localizer["System"]</span>
+                    </span>
+                    <span class="sec11-lane-badge sec11-lane-badge-home" data-sec11-badge="home">
+                        <span class="sec11-lane-dot" aria-hidden="true"></span>
+                        <span>@Localizer["Your personal files"]</span>
+                    </span>
+
+                    <svg class="sec11-art-svg" data-sec11-svg viewBox="0 0 640 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="@Localizer["Interactive preview"]">
                         <defs>
                             <radialGradient id="sec11GlowSafe" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#34d399" stop-opacity="0.35" />
+                                <stop offset="0%" stop-color="#34d399" stop-opacity="0.42" />
                                 <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
                             </radialGradient>
                             <radialGradient id="sec11GlowWarn" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" />
+                                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
                                 <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
                             </radialGradient>
-                            <linearGradient id="sec11SysLine" gradientUnits="userSpaceOnUse" x1="52" y1="175" x2="290" y2="175">
-                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
-                                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.95" />
+                            <linearGradient id="sec11SysLine" gradientUnits="userSpaceOnUse" x1="0" y1="148" x2="640" y2="148">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+                                <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.9" />
                                 <stop offset="100%" stop-color="#34d399" stop-opacity="1" />
                             </linearGradient>
-                            <linearGradient id="sec11UndoArc" gradientUnits="userSpaceOnUse" x1="495" y1="122" x2="294" y2="156">
-                                <stop offset="0%" stop-color="#38bdf8" />
-                                <stop offset="100%" stop-color="#34d399" />
+                            <linearGradient id="sec11HomeLine" gradientUnits="userSpaceOnUse" x1="0" y1="322" x2="640" y2="322">
+                                <stop offset="0%" stop-color="#34d399" stop-opacity="0.18" />
+                                <stop offset="45%" stop-color="#34d399" stop-opacity="0.92" />
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95" />
                             </linearGradient>
-                            <linearGradient id="sec11FilesLine" gradientUnits="userSpaceOnUse" x1="52" y1="308" x2="588" y2="308">
-                                <stop offset="0%" stop-color="#34d399" stop-opacity="0.22" />
-                                <stop offset="50%" stop-color="#34d399" stop-opacity="0.95" />
-                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.5" />
+                            <linearGradient id="sec11PlayheadGrad" gradientUnits="userSpaceOnUse" x1="460" y1="24" x2="460" y2="366">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
+                                <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
                             </linearGradient>
+                            <linearGradient id="sec11EdgeMaskGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="0">
+                                <stop offset="0%" stop-color="#000" />
+                                <stop offset="11%" stop-color="#fff" />
+                                <stop offset="91%" stop-color="#fff" />
+                                <stop offset="100%" stop-color="#000" />
+                            </linearGradient>
+                            <mask id="sec11EdgeMask">
+                                <rect x="0" y="0" width="640" height="390" fill="url(#sec11EdgeMaskGrad)" />
+                            </mask>
                             <pattern id="sec11Dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
                                 <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.16)" />
                             </pattern>
                         </defs>
 
-                        @* Subtle dot grid *@
-                        <rect x="0" y="0" width="640" height="390" rx="22" fill="rgba(15, 23, 42, 0.56)" stroke="rgba(255,255,255,0.10)" />
+                        @* Subtle dot grid background *@
+                        <rect x="0" y="0" width="640" height="390" rx="22" fill="rgba(15, 23, 42, 0.56)" />
                         <rect x="1" y="1" width="638" height="388" rx="21" fill="url(#sec11Dots)" />
 
-                        @* Ambient aura behind nodes *@
-                        <circle class="sec11-art-aura-safe" cx="290" cy="175" r="88" fill="url(#sec11GlowSafe)" />
-                        <circle class="sec11-art-aura-warn" cx="495" cy="122" r="76" fill="url(#sec11GlowWarn)" />
+                        @* Subtle lane divider & live playhead scanline *@
+                        <line x1="28" y1="202" x2="612" y2="202" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6" />
+                        <line x1="460" y1="24" x2="460" y2="366" stroke="url(#sec11PlayheadGrad)" stroke-width="1.5" />
 
-                        @* Upper System Track: calm flow up to safe checkpoint *@
-                        <path d="M52 175 C130 175, 200 175, 290 175" stroke="url(#sec11SysLine)" stroke-width="3.5" stroke-linecap="round" />
+                        @* Subtle baseline guide tracks extending to the right (future time) *@
+                        <line x1="28" y1="148" x2="612" y2="148" stroke="rgba(148,163,184,0.12)" stroke-width="2" stroke-dasharray="4 7" />
+                        <line x1="28" y1="322" x2="612" y2="322" stroke="rgba(148,163,184,0.12)" stroke-width="2" stroke-dasharray="4 7" />
 
-                        @* Upper System Track: update anomaly spike (dims & dashes when restored) *@
-                        <path class="sec11-art-spike" d="M290 175 C355 175, 395 178, 430 148 C455 126, 472 122, 495 122 C530 122, 558 158, 590 164"
-                              stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                        @* Masked scrolling world layer driven at 60fps by index.js *@
+                        <g mask="url(#sec11EdgeMask)">
+                            @* Active rails up to live playhead *@
+                            <line data-sec11-rail-sys x1="0" y1="148" x2="460" y2="148" stroke="url(#sec11SysLine)" stroke-width="3.2" stroke-linecap="round" />
+                            <line data-sec11-rail-home x1="0" y1="322" x2="460" y2="322" stroke="url(#sec11HomeLine)" stroke-width="3.2" stroke-linecap="round" />
 
-                        @* Luminous emerald rewind arc sweeping back to checkpoint on undo *@
-                        <path class="sec11-art-arc" d="M495 122 C445 48, 345 52, 294 156"
-                              stroke="url(#sec11UndoArc)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" />
-                        <path class="sec11-art-arrow" d="M286 144 L293 158 L307 151"
-                              stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-
-                        @* Expanding sonar pulse around checkpoint when restored *@
-                        <circle class="sec11-art-pulse" cx="290" cy="175" r="16" stroke="#34d399" stroke-width="2" />
-
-                        @* Earlier calm checkpoint dot *@
-                        <circle cx="145" cy="175" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" opacity="0.7" />
-
-                        @* Safe Checkpoint Node *@
-                        <circle class="sec11-art-node-safe" cx="290" cy="175" r="14" fill="#0d262b" stroke="#34d399" stroke-width="3" />
-                        <path d="M284.5 175.3 L288.2 179 L295.8 171.2" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-
-                        @* Update Anomaly Node *@
-                        <g class="sec11-art-node-warn">
-                            <circle cx="495" cy="122" r="13" fill="#2a1d0d" stroke="#f59e0b" stroke-width="2.8" />
-                            <path d="M495 116.5 V123.5" stroke="#fcd34d" stroke-width="2.4" stroke-linecap="round" />
-                            <circle cx="495" cy="127.5" r="1.3" fill="#fcd34d" />
+                            @* Dynamically positioned timeline nodes & anomaly/rewind FX *@
+                            <g data-sec11-fx-layer></g>
+                            <g data-sec11-nodes-layer></g>
                         </g>
 
-                        @* Divider hairline *@
-                        <line x1="52" y1="252" x2="588" y2="252" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6" />
-
-                        @* Lower Personal Files Track: dead straight, unbroken emerald rail *@
-                        <path d="M52 308 L588 308" stroke="url(#sec11FilesLine)" stroke-width="3.5" stroke-linecap="round" />
-                        <circle cx="290" cy="308" r="13" fill="#0b2420" stroke="#34d399" stroke-width="2.5" />
-                        <path d="M290 301.8 L295.2 304 V307.8 C295.2 310.9 293 313.2 290 314.2 C287 313.2 284.8 310.9 284.8 307.8 V304 L290 301.8 Z"
-                              stroke="#6ee7b7" stroke-width="1.6" fill="none" stroke-linejoin="round" />
-
-                        @* Minimal localized track labels *@
-                        <text class="sec11-art-label sec11-art-label-sys" x="52" y="148" fill="rgba(148,163,184,0.8)" font-size="11.5" font-weight="600">@Localizer["System"]</text>
-                        <text class="sec11-art-label sec11-art-label-files" x="52" y="290" fill="rgba(110,231,183,0.88)" font-size="11.5" font-weight="600">@Localizer["Your personal files"]</text>
+                        @* Leading playhead dots *@
+                        <circle data-sec11-head-sys cx="460" cy="148" r="4.5" fill="#38bdf8" />
+                        <circle data-sec11-head-home cx="460" cy="322" r="4.5" fill="#34d399" />
                     </svg>
                 </div>
             </div>

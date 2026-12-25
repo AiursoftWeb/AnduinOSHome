@@ -149,29 +149,416 @@ function initPageInteractions() {
         }
     }
 
-    // Section 11: Interactive Undoable Updates dual-track SVG toggle
+    // Section 11: Auto-playing 2-act dual-track SVG cinema (System rollback -> Personal file auto-snapshots)
     const sec11Root = document.querySelector('[data-sec11-root]');
     if (sec11Root) {
-        const toggleBtn = sec11Root.querySelector('[data-undo-toggle]');
-        const btnText = sec11Root.querySelector('[data-undo-btn-text]');
-        const pill = sec11Root.querySelector('[data-sec11-pill]');
-        const pillText = sec11Root.querySelector('[data-sec11-pill-text]');
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const tabs = Array.from(sec11Root.querySelectorAll('[data-sec11-act-tab]'));
+        const slides = Array.from(sec11Root.querySelectorAll('[data-sec11-slide]'));
+        const bars = [
+            sec11Root.querySelector('[data-sec11-bar="0"]'),
+            sec11Root.querySelector('[data-sec11-bar="1"]'),
+        ];
+        const badgeSys = sec11Root.querySelector('[data-sec11-badge="sys"]');
+        const badgeHome = sec11Root.querySelector('[data-sec11-badge="home"]');
+        const railSys = sec11Root.querySelector('[data-sec11-rail-sys]');
+        const railHome = sec11Root.querySelector('[data-sec11-rail-home]');
+        const headSys = sec11Root.querySelector('[data-sec11-head-sys]');
+        const headHome = sec11Root.querySelector('[data-sec11-head-home]');
+        const fxLayer = sec11Root.querySelector('[data-sec11-fx-layer]');
+        const nodesLayer = sec11Root.querySelector('[data-sec11-nodes-layer]');
 
-        if (toggleBtn) {
-            toggleBtn.addEventListener('click', () => {
-                const restored = sec11Root.classList.toggle('is-restored');
-                toggleBtn.setAttribute('aria-pressed', restored ? 'true' : 'false');
-                if (btnText) {
-                    btnText.textContent = restored
-                        ? (toggleBtn.dataset.labelReset || '')
-                        : (toggleBtn.dataset.labelUndo || '');
+        if (fxLayer && nodesLayer) {
+            const Y_SYS = 148;
+            const Y_HOME = 322;
+            const PLAYHEAD_X = 460;
+            const STEP = 112;
+            const ACT_DUR = 8.8;
+            const TOTAL_DUR = ACT_DUR * 2;
+            const ANOMALY_LIFT = 46;
+
+            const svgEl = (tag, attrs) => {
+                const el = document.createElementNS(SVG_NS, tag);
+                for (const [k, v] of Object.entries(attrs)) {
+                    el.setAttribute(k, String(v));
                 }
-                if (pill && pillText) {
-                    pillText.textContent = restored
-                        ? (pill.dataset.labelRestored || '')
-                        : (pill.dataset.labelUpdated || '');
-                }
+                return el;
+            };
+
+            const clamp01 = (v) => Math.max(0, Math.min(1, v));
+            const smoothstep = (a, b, x) => {
+                const t = clamp01((x - a) / (b - a));
+                return t * t * (3 - 2 * t);
+            };
+            const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+
+            // Build reusable FX elements (anomaly curve, amber node, aura, rewind arc, arrow, sonar pulse, heal segment)
+            const safeAura = svgEl('circle', { r: 72, fill: 'url(#sec11GlowSafe)', opacity: 0 });
+            const warnAura = svgEl('circle', { r: 64, fill: 'url(#sec11GlowWarn)', opacity: 0 });
+            const spikePath = svgEl('path', {
+                stroke: '#f59e0b',
+                'stroke-width': 3.4,
+                'stroke-linecap': 'round',
+                fill: 'none',
+                opacity: 0,
             });
+            const healLine = svgEl('line', {
+                stroke: '#34d399',
+                'stroke-width': 3.4,
+                'stroke-linecap': 'round',
+                opacity: 0,
+            });
+            const rewindArc = svgEl('path', {
+                stroke: '#34d399',
+                'stroke-width': 3.2,
+                'stroke-linecap': 'round',
+                fill: 'none',
+                opacity: 0,
+            });
+            const rewindArrow = svgEl('path', {
+                stroke: '#6ee7b7',
+                'stroke-width': 3,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+                fill: 'none',
+                opacity: 0,
+            });
+            const sonarRing = svgEl('circle', {
+                r: 14,
+                stroke: '#34d399',
+                'stroke-width': 2.2,
+                fill: 'none',
+                opacity: 0,
+            });
+            const warnGroup = svgEl('g', { opacity: 0 });
+            warnGroup.append(
+                svgEl('circle', { cx: 0, cy: 0, r: 13.5, fill: '#2a1d0d', stroke: '#f59e0b', 'stroke-width': 2.8 }),
+                svgEl('path', { d: 'M0 -5.5 V1.5', stroke: '#fcd34d', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+                svgEl('circle', { cx: 0, cy: 5.5, r: 1.4, fill: '#fcd34d' })
+            );
+
+            fxLayer.append(safeAura, warnAura, spikePath, healLine, rewindArc, rewindArrow, sonarRing, warnGroup);
+
+            // Pool of 16 green checkmark node groups (8 upper + 8 lower) so DOM stays allocation-free at 60fps
+            const makeCheckNode = (isHome) => {
+                const g = svgEl('g', { opacity: 0 });
+                g.append(
+                    svgEl('circle', {
+                        cx: 0,
+                        cy: 0,
+                        r: 12.5,
+                        fill: isHome ? '#0b2420' : '#0d262b',
+                        stroke: '#34d399',
+                        'stroke-width': 2.6,
+                    }),
+                    svgEl('path', {
+                        d: 'M-5 0.4 L-1.5 3.9 L5.6 -3.5',
+                        stroke: '#6ee7b7',
+                        'stroke-width': 2.3,
+                        'stroke-linecap': 'round',
+                        'stroke-linejoin': 'round',
+                        fill: 'none',
+                    })
+                );
+                nodesLayer.append(g);
+                return g;
+            };
+            const sysPool = Array.from({ length: 8 }, () => makeCheckNode(false));
+            const homePool = Array.from({ length: 8 }, () => makeCheckNode(true));
+
+            // Map local act time (0..8.8s) to continuous beat camera position (0..5 beats):
+            // 0.0-3.0s: cruise 0->3 beats (stamps 3 green checks)
+            // 3.0-4.0s: ease-out 3->4 beats into anomaly peak
+            // 4.0-6.5s: PAUSED at beat 4 while rewind arc sweeps & amber anomaly vanishes
+            // 6.5-8.8s: smooth resume 4->5 beats (stamps fresh green check & cruises seamlessly into next act)
+            function actBeatPosition(lt) {
+                if (lt <= 3.0) {
+                    return lt;
+                }
+                if (lt <= 4.0) {
+                    const p = lt - 3.0;
+                    return 3.0 + (1 - Math.pow(1 - p, 2.2));
+                }
+                if (lt <= 6.5) {
+                    return 4.0;
+                }
+                const p = (lt - 6.5) / 2.3;
+                return 4.0 + p * p * (3 - 2 * p);
+            }
+
+            let activeAct = -1;
+            function syncActUi(actIndex, actProgress) {
+                if (actIndex !== activeAct) {
+                    activeAct = actIndex;
+                    sec11Root.setAttribute('data-sec11-active-act', String(actIndex));
+                    tabs.forEach((tab, idx) => {
+                        const active = idx === actIndex;
+                        tab.classList.toggle('is-active', active);
+                        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    slides.forEach((slide, idx) => {
+                        const active = idx === actIndex;
+                        slide.classList.toggle('is-active', active);
+                        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+                    });
+                }
+                bars.forEach((bar, idx) => {
+                    if (!bar) return;
+                    const fill = idx === actIndex ? clamp01(actProgress) : 0;
+                    bar.style.transform = `scaleX(${fill.toFixed(4)})`;
+                });
+            }
+
+            function renderTimeline(tSec) {
+                const cycleT = ((tSec % TOTAL_DUR) + TOTAL_DUR) % TOTAL_DUR;
+                const act = cycleT < ACT_DUR ? 0 : 1;
+                const lt = act === 0 ? cycleT : cycleT - ACT_DUR;
+                const beatPos = actBeatPosition(lt); // 0..5 within this act
+                const camWorldX = beatPos * STEP;
+
+                syncActUi(act, lt / ACT_DUR);
+
+                const targetY = act === 0 ? Y_SYS : Y_HOME;
+                const warnY = targetY - ANOMALY_LIFT;
+                const targetRail = act === 0 ? railSys : railHome;
+                const calmRail = act === 0 ? railHome : railSys;
+                const targetHead = act === 0 ? headSys : headHome;
+                const calmHead = act === 0 ? headHome : headSys;
+                const targetBadge = act === 0 ? badgeSys : badgeHome;
+                const calmBadge = act === 0 ? badgeHome : badgeSys;
+
+                // Drama phases during beat 3->4 and the pause window (lt 3.0..6.5s)
+                const spikeGrow = smoothstep(3.0, 3.95, lt);
+                const arcDraw = smoothstep(4.25, 5.15, lt);
+                const warnFade = 1 - smoothstep(5.05, 5.8, lt);
+                const healGrow = smoothstep(5.75, 6.35, lt);
+                const arcFade = 1 - smoothstep(5.95, 6.45, lt);
+                const sonarP = clamp01((lt - 5.1) / 1.15);
+
+                const inAnomalyWindow = lt >= 3.0 && lt < 6.45;
+                const anomalyActive = inAnomalyWindow && warnFade > 0.02;
+                const beat4Healed = lt >= 6.2;
+
+                // Update lane badge subtle status glow
+                if (calmBadge) {
+                    calmBadge.classList.remove('is-warn', 'is-recovered');
+                }
+                if (targetBadge) {
+                    targetBadge.classList.toggle('is-warn', lt >= 3.45 && lt < 5.3);
+                    targetBadge.classList.toggle('is-recovered', lt >= 5.3 && lt < 7.2);
+                }
+
+                // Screen x of beat 3 (safe checkpoint) and beat 4 (anomaly point)
+                const b3X = PLAYHEAD_X + (3 * STEP - camWorldX);
+                const b4X = PLAYHEAD_X + (4 * STEP - camWorldX);
+
+                // Calm track rail always reaches cleanly to playhead
+                if (calmRail) calmRail.setAttribute('x2', String(PLAYHEAD_X));
+                if (calmHead) {
+                    calmHead.setAttribute('cx', String(PLAYHEAD_X));
+                    calmHead.setAttribute('cy', String(act === 0 ? Y_HOME : Y_SYS));
+                    calmHead.setAttribute('fill', act === 0 ? '#34d399' : '#38bdf8');
+                }
+
+                // Affected track rail stops at beat 3 while anomaly is active (or while healing smoothly back to beat 4)
+                let targetRailEnd = PLAYHEAD_X;
+                if (lt >= 3.0 && lt < 5.75) {
+                    targetRailEnd = Math.min(PLAYHEAD_X, b3X);
+                } else if (lt >= 5.75 && lt < 6.35) {
+                    targetRailEnd = b3X + (b4X - b3X) * healGrow;
+                }
+                if (targetRail) targetRail.setAttribute('x2', String(targetRailEnd));
+
+                // Leading dot on affected track follows spike tip during climb, fades cleanly behind amber '!' node, then returns to rail
+                if (targetHead) {
+                    if (lt >= 3.0 && lt < 5.25) {
+                        const headX = b3X + (b4X - b3X) * spikeGrow;
+                        const headY = targetY - ANOMALY_LIFT * smoothstep(0.1, 0.95, spikeGrow);
+                        const hideBehindWarn = 1 - smoothstep(3.45, 3.8, lt);
+                        targetHead.setAttribute('cx', headX.toFixed(1));
+                        targetHead.setAttribute('cy', headY.toFixed(1));
+                        targetHead.setAttribute('fill', '#f59e0b');
+                        targetHead.setAttribute('opacity', hideBehindWarn.toFixed(3));
+                    } else {
+                        targetHead.setAttribute('cx', String(Math.min(PLAYHEAD_X, targetRailEnd)));
+                        targetHead.setAttribute('cy', String(targetY));
+                        targetHead.setAttribute('fill', '#34d399');
+                        targetHead.setAttribute('opacity', '1');
+                    }
+                }
+                if (calmHead) {
+                    const nearCalmBeat4 = lt >= 3.7 && lt < 6.75;
+                    calmHead.setAttribute('opacity', nearCalmBeat4 ? '0' : '1');
+                }
+
+                // Render anomaly curve, amber node, rewind arc, and sonar pulse
+                if (anomalyActive) {
+                    const dSpike = `M ${b3X.toFixed(1)} ${targetY} C ${(b3X + 42).toFixed(1)} ${targetY}, ${(b3X + 68).toFixed(1)} ${warnY}, ${b4X.toFixed(1)} ${warnY}`;
+                    spikePath.setAttribute('d', dSpike);
+                    const approxLen = 140;
+                    spikePath.setAttribute('stroke-dasharray', String(approxLen));
+                    spikePath.setAttribute('stroke-dashoffset', String((1 - spikeGrow) * approxLen));
+                    spikePath.setAttribute('opacity', (warnFade * 0.96).toFixed(3));
+
+                    const warnPop = easeOutCubic(smoothstep(3.55, 4.05, lt));
+                    const warnScale = warnPop * (0.7 + 0.3 * warnFade);
+                    warnGroup.setAttribute('transform', `translate(${b4X.toFixed(1)}, ${warnY.toFixed(1)}) scale(${warnScale.toFixed(3)})`);
+                    warnGroup.setAttribute('opacity', (warnPop * warnFade).toFixed(3));
+
+                    warnAura.setAttribute('cx', b4X.toFixed(1));
+                    warnAura.setAttribute('cy', warnY.toFixed(1));
+                    warnAura.setAttribute('opacity', (warnPop * warnFade * 0.95).toFixed(3));
+                } else {
+                    spikePath.setAttribute('opacity', '0');
+                    warnGroup.setAttribute('opacity', '0');
+                    warnAura.setAttribute('opacity', '0');
+                }
+
+                // Rewind arc sweeping back from amber node to safe beat 3 checkpoint
+                if (arcDraw > 0.01 && arcFade > 0.01) {
+                    const ax1 = b4X;
+                    const ay1 = warnY;
+                    const ax2 = b3X + 8;
+                    const ay2 = targetY - 15;
+                    const cx1 = b4X - 24;
+                    const cy1 = warnY - 46;
+                    const cx2 = b3X + 34;
+                    const cy2 = warnY - 42;
+                    rewindArc.setAttribute('d', `M ${ax1.toFixed(1)} ${ay1.toFixed(1)} C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${ax2.toFixed(1)} ${ay2.toFixed(1)}`);
+                    const arcLen = 185;
+                    rewindArc.setAttribute('stroke-dasharray', String(arcLen));
+                    rewindArc.setAttribute('stroke-dashoffset', ((1 - arcDraw) * arcLen).toFixed(1));
+                    rewindArc.setAttribute('opacity', arcFade.toFixed(3));
+
+                    const arrOp = smoothstep(0.82, 1.0, arcDraw) * arcFade;
+                    rewindArrow.setAttribute('d', `M ${(ax2 - 8).toFixed(1)} ${(ay2 - 9).toFixed(1)} L ${ax2.toFixed(1)} ${ay2.toFixed(1)} L ${(ax2 + 10).toFixed(1)} ${(ay2 - 6).toFixed(1)}`);
+                    rewindArrow.setAttribute('opacity', arrOp.toFixed(3));
+                } else {
+                    rewindArc.setAttribute('opacity', '0');
+                    rewindArrow.setAttribute('opacity', '0');
+                }
+
+                // Expanding emerald sonar pulse + safe aura around beat 3 checkpoint
+                if (lt >= 5.05 && lt < 6.45) {
+                    safeAura.setAttribute('cx', b3X.toFixed(1));
+                    safeAura.setAttribute('cy', String(targetY));
+                    safeAura.setAttribute('opacity', (Math.sin(clamp01((lt - 5.05) / 1.35) * Math.PI) * 0.95).toFixed(3));
+
+                    sonarRing.setAttribute('cx', b3X.toFixed(1));
+                    sonarRing.setAttribute('cy', String(targetY));
+                    sonarRing.setAttribute('r', (14 + sonarP * 32).toFixed(1));
+                    sonarRing.setAttribute('opacity', ((1 - sonarP) * 0.9).toFixed(3));
+                } else {
+                    safeAura.setAttribute('opacity', '0');
+                    sonarRing.setAttribute('opacity', '0');
+                }
+
+                // Fresh emerald heal line connecting beat 3 -> beat 4
+                if (lt >= 5.75 && lt < 6.45) {
+                    healLine.setAttribute('x1', b3X.toFixed(1));
+                    healLine.setAttribute('y1', String(targetY));
+                    healLine.setAttribute('x2', (b3X + (b4X - b3X) * healGrow).toFixed(1));
+                    healLine.setAttribute('y2', String(targetY));
+                    healLine.setAttribute('opacity', '1');
+                } else {
+                    healLine.setAttribute('opacity', '0');
+                }
+
+                // Position pooled green checkmark nodes for visible integer beats [-4 .. +5]
+                const firstBeat = Math.floor(beatPos) - 4;
+                for (let slot = 0; slot < sysPool.length; slot++) {
+                    const beatIdx = firstBeat + slot;
+                    const screenX = PLAYHEAD_X + (beatIdx * STEP - camWorldX);
+                    const reached = beatPos >= beatIdx - 0.22;
+                    const pop = reached ? easeOutCubic(clamp01((beatPos - (beatIdx - 0.22)) / 0.24)) : 0;
+
+                    const placeNode = (el, y, hideForAnomaly, healPop) => {
+                        if (!reached || screenX < -30 || screenX > PLAYHEAD_X + 18 || hideForAnomaly) {
+                            el.setAttribute('opacity', '0');
+                            return;
+                        }
+                        const sc = 0.65 + 0.35 * (healPop !== null ? healPop : pop);
+                        const op = healPop !== null ? healPop : pop;
+                        el.setAttribute('transform', `translate(${screenX.toFixed(1)}, ${y}) scale(${sc.toFixed(3)})`);
+                        el.setAttribute('opacity', op.toFixed(3));
+                    };
+
+                    const sysIsBeat4 = act === 0 && beatIdx === 4;
+                    const homeIsBeat4 = act === 1 && beatIdx === 4;
+                    const healNodePop = smoothstep(6.05, 6.42, lt);
+
+                    placeNode(
+                        sysPool[slot],
+                        Y_SYS,
+                        sysIsBeat4 && !beat4Healed,
+                        sysIsBeat4 && beat4Healed ? healNodePop : null
+                    );
+                    placeNode(
+                        homePool[slot],
+                        Y_HOME,
+                        homeIsBeat4 && !beat4Healed,
+                        homeIsBeat4 && beat4Healed ? healNodePop : null
+                    );
+                }
+            }
+
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let elapsed = 0;
+            let lastTs = null;
+            let rafId = null;
+            let inView = true;
+
+            function tick(ts) {
+                rafId = null;
+                if (lastTs !== null) {
+                    elapsed = (elapsed + Math.min(0.08, (ts - lastTs) / 1000)) % TOTAL_DUR;
+                }
+                lastTs = ts;
+                renderTimeline(elapsed);
+                if (inView && !prefersReduced) {
+                    rafId = requestAnimationFrame(tick);
+                }
+            }
+
+            function startLoop() {
+                if (prefersReduced || rafId !== null) return;
+                lastTs = null;
+                rafId = requestAnimationFrame(tick);
+            }
+
+            function stopLoop() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                lastTs = null;
+            }
+
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const targetAct = Number(tab.dataset.sec11ActTab) === 1 ? 1 : 0;
+                    elapsed = targetAct * ACT_DUR + (prefersReduced ? 5.1 : 0.01);
+                    renderTimeline(elapsed);
+                });
+            });
+
+            if (prefersReduced) {
+                elapsed = 5.1;
+                renderTimeline(elapsed);
+            } else if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    inView = entries.some((e) => e.isIntersecting);
+                    if (inView) {
+                        startLoop();
+                    } else {
+                        stopLoop();
+                    }
+                }, { threshold: 0.1 });
+                observer.observe(sec11Root);
+                renderTimeline(0);
+            } else {
+                startLoop();
+            }
         }
     }
 }

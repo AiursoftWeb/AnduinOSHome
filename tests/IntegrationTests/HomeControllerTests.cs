@@ -1087,10 +1087,14 @@ public class HomeControllerTests : TestBase
         var sec11Html = html[sec11Idx..sec11End];
 
         Assert.Contains("Updates you can undo.", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("Never fear deleting a file.", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("Time travel file history.", sec11Html, StringComparison.Ordinal);
         Assert.Contains("data-sec11-root", sec11Html, StringComparison.Ordinal);
-        Assert.Contains("data-undo-toggle", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("data-sec11-act-tab=\"0\"", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("data-sec11-act-tab=\"1\"", sec11Html, StringComparison.Ordinal);
         Assert.Contains("class=\"sec11-art-svg\"", sec11Html, StringComparison.Ordinal);
         Assert.Contains("href=\"/under-the-hood#uth-storage\"", sec11Html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-undo-toggle", sec11Html, StringComparison.Ordinal);
         Assert.DoesNotContain("sec11-preview-bar", sec11Html, StringComparison.Ordinal);
         Assert.DoesNotContain("Btrfs", sec11Html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("@root", sec11Html, StringComparison.OrdinalIgnoreCase);
