@@ -1111,6 +1111,52 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("initrd", sec11Html, StringComparison.OrdinalIgnoreCase);
     }
 
+    [TestMethod]
+    public async Task HomePageRendersConsumerPerformanceSectionBetweenNativeToolsAndMedia()
+    {
+        var response = await Http.GetAsync("/");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        var sec10Idx = html.IndexOf("id=\"sec10-showcase\"", StringComparison.Ordinal);
+        var sec12Idx = html.IndexOf("id=\"sec12-perf-smooth\"", StringComparison.Ordinal);
+        var mediaIdx = html.IndexOf("Windows Central", StringComparison.Ordinal);
+
+        Assert.IsGreaterThan(0, sec10Idx, "Expected #sec10-showcase on homepage.");
+        Assert.IsGreaterThan(sec10Idx, sec12Idx, "Expected #sec12-perf-smooth after #sec10-showcase.");
+        Assert.IsGreaterThan(sec12Idx, mediaIdx, "Expected #sec12-perf-smooth before Media Reviews.");
+        Assert.Contains("aos-dark-canvas--sapphire", html, StringComparison.Ordinal);
+        Assert.Contains("aos-dark-canvas--emerald", html, StringComparison.Ordinal);
+        Assert.Contains("aos-canvas-divider", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("sec10-editorial-waves", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("sec12-perf-waves", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("sec11-undo-waves", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("aos-bg-preview-dock", html, StringComparison.Ordinal);
+        Assert.Contains("What the press is saying", html, StringComparison.Ordinal);
+        Assert.Contains("Tom's Hardware", html, StringComparison.Ordinal);
+        Assert.Contains("CHIP", html, StringComparison.Ordinal);
+        Assert.Contains("Clubic", html, StringComparison.Ordinal);
+        Assert.Contains("Genbeta", html, StringComparison.Ordinal);
+        Assert.Contains("i-tried-anduinos-2-0-easiest-way-to-ditch-windows-for-linux", html, StringComparison.Ordinal);
+
+        var sec12End = html.IndexOf("</section>", sec12Idx, StringComparison.Ordinal);
+        Assert.IsGreaterThan(sec12Idx, sec12End);
+        var sec12Html = html[sec12Idx..sec12End];
+
+        Assert.Contains("Busy in the background.", sec12Html, StringComparison.Ordinal);
+        Assert.Contains("More apps open.", sec12Html, StringComparison.Ordinal);
+        Assert.Contains("Zero sudden freezes.", sec12Html, StringComparison.Ordinal);
+        Assert.Contains("data-sec12-root", sec12Html, StringComparison.Ordinal);
+        Assert.Contains("data-sec12-act-tab=\"0\"", sec12Html, StringComparison.Ordinal);
+        Assert.Contains("data-sec12-act-tab=\"1\"", sec12Html, StringComparison.Ordinal);
+        Assert.Contains("class=\"sec12-art-svg\"", sec12Html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/under-the-hood#uth-perf\"", sec12Html, StringComparison.Ordinal);
+        Assert.DoesNotContain("uresourced", sec12Html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("cgroups", sec12Html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("ZRAM", sec12Html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("dirty_bytes", sec12Html, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(
