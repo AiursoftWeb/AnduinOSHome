@@ -1130,6 +1130,12 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("sec12-perf-waves", html, StringComparison.Ordinal);
         Assert.DoesNotContain("sec11-undo-waves", html, StringComparison.Ordinal);
         Assert.DoesNotContain("aos-bg-preview-dock", html, StringComparison.Ordinal);
+        Assert.Contains("What the press is saying", html, StringComparison.Ordinal);
+        Assert.Contains("Tom's Hardware", html, StringComparison.Ordinal);
+        Assert.Contains("CHIP", html, StringComparison.Ordinal);
+        Assert.Contains("Clubic", html, StringComparison.Ordinal);
+        Assert.Contains("Genbeta", html, StringComparison.Ordinal);
+        Assert.Contains("i-tried-anduinos-2-0-easiest-way-to-ditch-windows-for-linux", html, StringComparison.Ordinal);
 
         var sec12End = html.IndexOf("</section>", sec12Idx, StringComparison.Ordinal);
         Assert.IsGreaterThan(sec12Idx, sec12End);
