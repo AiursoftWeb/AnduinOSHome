@@ -666,7 +666,14 @@ public class HomeControllerTests : TestBase
         Assert.Contains("data-detail-id=\"factory-reset\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"btrfs-rollback\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"btrfs-scrub\"", html, StringComparison.Ordinal);
-        Assert.Contains("25 Engineering Decisions", decoded, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"exe-runner\"", html, StringComparison.Ordinal);
+        Assert.Contains("26 Engineering Decisions", decoded, StringComparison.Ordinal);
+        Assert.Contains("Windows EXE Runner (415+ Rules)", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://docs.anduinos.com/Applications/System/Windows-EXE-Runner/Windows-EXE-Runner.html", html, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-exe-runner", html, StringComparison.Ordinal);
+        Assert.Contains("only base-files overrides an upstream Ubuntu package", decoded, StringComparison.Ordinal);
+        Assert.Contains("Pure Dracut initramfs", decoded, StringComparison.Ordinal);
+        Assert.Contains("Real Windows 10 dual-boot stress tests", decoded, StringComparison.Ordinal);
         Assert.Contains("64 / 256 MiB", decoded, StringComparison.Ordinal);
         Assert.Contains("ntsync", decoded, StringComparison.Ordinal);
         Assert.Contains("1 GB", decoded, StringComparison.Ordinal);

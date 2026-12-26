@@ -67,7 +67,7 @@
 
     <main class="sc-container">
         <div class="sc-ledger-hint">
-            <span><strong>@Localizer["25 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
+            <span><strong>@Localizer["26 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
             <span>@Localizer["Details open on the right →"]</span>
         </div>
 
@@ -168,6 +168,7 @@
                     <p class="sc-drawer-lead">@Localizer["Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other's light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations."]</p>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages."]</li>
+                        <li>@Localizer["Built cleanly on native GTK4 and Libadwaita foundations so every first-party app stays readable and fully usable even with default system styles—never relying on fragile desktop hacks."]</li>
                         <li>@Localizer["Automated QEMU tests verify light and dark theme switching across GNOME Shell, GTK, Qt 6, and Firefox before every release."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
@@ -572,7 +573,7 @@
             <section class="sc-ledger-group" id="uth-build" aria-labelledby="uth-g-build" data-showcase-reveal>
                 <div class="sc-ledger-head">
                     <h2 id="uth-g-build">@Localizer["Packages, Apps & Build Chain"]</h2>
-                    <span>4</span>
+                    <span>5</span>
                 </div>
 
                 <button type="button" class="sc-ledger-row" data-detail-id="no-snap" aria-expanded="false">
@@ -600,6 +601,31 @@
                     </div>
                 </div>
 
+                <button type="button" class="sc-ledger-row" data-detail-id="exe-runner" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Windows EXE Runner (415+ Rules)"]</span>
+                    <span class="sc-row-brief">@Localizer["Guides Windows installers to native apps or sandboxed Bottles."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["On by default"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="exe-runner" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["On by default"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Smart Windows installer guidance—without host Wine bloat"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["Double-clicking a Windows .exe or .msi on Linux usually leads to cryptic errors or a cluttered host Wine install. AnduinOS ships Windows EXE Runner, matching 415+ curated rules covering over 500 popular Windows installers across 29 languages—pointing directly to verified native Linux packages on Flathub or official downloads first, and guiding sandboxed Bottles setup when a Windows program is genuinely needed."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Zero host Wine or 32-bit multiarch clutter: keeps the base operating system clean by using sandboxed Flatpak Bottles only when you opt in."]</li>
+                        <li>@Localizer["Covers everyday switches: 3D printing and CAD tools, creative suites, developer apps, game launchers, and regional software—all localized across 29 languages."]</li>
+                    </ul>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["Matching is based on installer filenames and curated rules rather than executing untrusted binaries; specialized Windows software with kernel-level anti-cheat or hardware-specific drivers may still require Windows."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Applications/System/Windows-EXE-Runner/Windows-EXE-Runner.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["Windows EXE Runner Docs"]</a>
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-exe-runner" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-exe-runner</a>
+                    </div>
+                </div>
+
                 <button type="button" class="sc-ledger-row" data-detail-id="apkg" aria-expanded="false">
                     <span class="sc-row-title">@Localizer["Declarative Packaging (Apkg)"]</span>
                     <span class="sc-row-brief">@Localizer["Open, reproducible packaging and ISO builds."]</span>
@@ -611,6 +637,10 @@
                 <div class="sc-drawer-payload" data-payload-id="apkg" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["Open Pipeline"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Declarative packaging & public first-party ISO build pipeline"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its entire first-party build chain openly: every native package is defined declaratively across releases and AMD64/ARM64 architectures, built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Minimal upstream override footprint: across ~96 modular declarative packages, only base-files overrides an upstream Ubuntu package by the same name—keeping routine Ubuntu security updates clean and conflict-free."]</li>
+                        <li>@Localizer["No forked kernel or patched core libraries: every tweak ships in an independent, inspectable package that power users can audit or remove."]</li>
+                    </ul>
                     <div class="sc-drawer-sources">
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/Apkg" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>Apkg (MIT)</a>
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-2" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>AnduinOS-2 (GPLv3)</a>
@@ -629,6 +659,10 @@
                 <div class="sc-drawer-payload" data-payload-id="qa" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["Public CI"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["End-to-end QEMU install, boot & desktop verification"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly."]</p>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Dual-architecture QEMU matrix: validates both AMD64 and ARM64 across BIOS, UEFI, Secure Boot, LUKS2 encryption, online, offline, Wi-Fi, and offline recovery scenarios."]</li>
+                        <li>@Localizer["Real Windows 10 dual-boot stress tests: runs guided alongside-Windows installation on copy-on-write clones of real Windows 10 disk images to verify intact NTFS partitions, untouched Windows Boot Manager, and clean firmware BootNext handoff."]</li>
+                    </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
                         @Localizer["Virtual-machine acceptance testing catches integration regressions reliably, but cannot substitute for testing every physical laptop or peripheral."]
@@ -675,6 +709,7 @@
                     <p class="sc-drawer-lead">@Localizer["Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules."]</p>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64."]</li>
+                        <li>@Localizer["Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as upstream GRUB drops Btrfs support."]</li>
                         <li>@Localizer["Optional AnduinOS 2 Pro adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security."]</li>
                         <li>@Localizer["Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out."]</li>
                     </ul>
@@ -839,7 +874,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <meta name="description" content="@Localizer["Under the hood of AnduinOS 2: native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback & file history, uresourced & Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Apkg declarative builds, Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests."]">
+    <meta name="description" content="@Localizer["Under the hood of AnduinOS 2: native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback & file history, uresourced & Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Windows EXE Runner (415+ rules), Apkg declarative builds, Dracut & Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests."]">
     <link rel="canonical" href="https://www.anduinos.com/under-the-hood">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AnduinOS">
