@@ -1183,8 +1183,8 @@ public class HomeControllerTests : TestBase
         }
 
         Assert.Contains("Is AnduinOS free, and is Pro worth buying?", faqHtml, StringComparison.Ordinal);
-        Assert.Contains("US$29 plus applicable taxes", faqHtml, StringComparison.Ordinal);
-        Assert.Contains("25-minute initial response target", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("US$29 purchase plus applicable taxes", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("25-min target", faqHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"/pro\"", faqHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"/under-the-hood#uth-storage\"", faqHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"/privacy.html\"", faqHtml, StringComparison.Ordinal);
