@@ -71,28 +71,36 @@ public static class SeoStructuredDataBuilder
         var faq = BuildFaqPage(
         [
             (
-                "Is it free to use AnduinOS?",
-                "Yes, AnduinOS is free to use. Our code is licensed under GPLv3 unless otherwise stated. Third-party components retain their respective licenses, which govern their use, modification, and redistribution. It's free and will always be free."
+                "Is AnduinOS free, and is Pro worth buying?",
+                "Yes—AnduinOS 2 is free, open-source (GPLv3), and complete on its own. Without buying Pro, you still get the full desktop, all built-in visual tools, full security updates, automatic pre-update Btrfs snapshots, ongoing maintenance, and community support. AnduinOS 2 Pro is an optional one-time purchase of US$29 plus applicable taxes (not a subscription, covering the 2.x series on up to 7 active PCs). It adds full-disk encryption, an independent offline recovery environment when the desktop won't boot, offline update packages, extra wallpapers, and one year of official private ticket support (up to 4 Urgent 24/7 tickets with a 25-minute initial response target and 25 Standard tickets with a 24-hour target). Both editions share the same free ISO, so you can start free and upgrade anytime without reinstalling."
             ),
             (
-                "What kind of applications can I run on AnduinOS?",
-                "AnduinOS is based on Ubuntu's package base. Most software that runs on Ubuntu also runs on AnduinOS. You can run a variety of applications, including Linux apps, web apps, and Windows apps via Wine. AnduinOS uses Flatpak (Flathub) for graphical apps alongside standard APT packages, so you can install software through the Software Center or familiar apt commands."
+                "What apps and games can I run on AnduinOS?",
+                "AnduinOS is built on Ubuntu LTS, so most Linux software that runs on Ubuntu works right away. You can install everyday browsers, office suites, and developer tools from the Software Center (Flatpak / Flathub) or standard APT packages. Gaming is supported through Steam and Proton, and NVIDIA graphics drivers can be installed in one click from Driver Center. Note that some Windows-exclusive apps (such as Adobe Creative Cloud) and games that rely on kernel-level anti-cheat are not natively supported on Linux."
             ),
             (
-                "How can I search for solutions to problems?",
-                "Start with the official AnduinOS documentation and GitHub Discussions for AnduinOS-specific features. Because AnduinOS is Ubuntu-based, most general Linux and APT troubleshooting guides for Ubuntu apply here as well."
+                "Can I try AnduinOS without erasing Windows, or dual-boot?",
+                "Yes. Booting from a USB drive lets you test-drive the full desktop in live mode without changing a single file on your PC. You can also install AnduinOS To Go onto an external drive and carry your system anywhere. When you are ready to install, AnduinOS supports installing alongside Windows for dual-boot as well as UEFI Secure Boot on supported hardware. As with any OS installation, back up important files first."
             ),
             (
-                "Is there any support included?",
-                "Community support is available via GitHub Discussions. Visit https://github.com/Anduin2017/AnduinOS/discussions to ask questions or share feedback."
+                "What if an update breaks something—will I lose my personal files?",
+                "Free AnduinOS 2 automatically takes Btrfs snapshots before major updates and keeps rolling snapshots of your personal files—so if an update or driver ever causes trouble, you can undo it without touching your documents. If a broken update ever prevents your desktop from starting at all, AnduinOS 2 Pro adds an independent recovery environment that lets you roll back without needing a USB stick, while keeping your personal files intact."
             ),
             (
-                "Who is behind AnduinOS?",
-                "AnduinOS is developed and maintained by AIURSOFT LIMITED, founded by Anduin."
+                "Does AnduinOS collect my data, show ads, or require an account?",
+                "No. AnduinOS has zero ads, zero tracking telemetry, and no forced account sign-in. You can download the ISO and use AnduinOS every day completely anonymously, and our packaging and scripts are open-source for anyone to audit. An AIURSOFT account is only needed if you choose to buy or manage an AnduinOS 2 Pro license or submit private official support tickets."
             ),
             (
-                "How can I contact the AnduinOS team?",
-                "Please contact us by email at leadership@aiursoft.com for any questions, or join our Discord channel at https://discord.gg/YGBzvmyBrR for community support."
+                "How do I get help or contact the AnduinOS team?",
+                "For free and community help, start with the official documentation at https://docs.anduinos.com/, GitHub Discussions at https://github.com/Anduin2017/AnduinOS/discussions, or our Discord server at https://discord.gg/YGBzvmyBrR. Because AnduinOS is Ubuntu-based, most general Ubuntu and APT troubleshooting guides apply here as well. AnduinOS 2 Pro owners get one year of private official ticket support through the Licensing Center at https://licenses.anduinos.com/MySupport, where you can privately attach diagnostic logs and screenshots. For business, press, or partnership inquiries, email leadership@aiursoft.com."
+            ),
+            (
+                "Who is behind AnduinOS, and is it built to last?",
+                "AnduinOS is developed and maintained by AIURSOFT LIMITED, founded by Anduin. It is built on an Ubuntu LTS foundation with clear release lifecycles, reproducible builds, and transparent security practices. Optional AnduinOS 2 Pro purchases fund ongoing engineering, infrastructure, and official support—giving the project a sustainable business model instead of relying on ads or burnout."
+            ),
+            (
+                "I'm already on AnduinOS 1.x—how do I upgrade to 2.0?",
+                "If you are running AnduinOS 1.3.x or 1.4.x, update to the latest 1.3.9 or 1.4.2 release first, back up your important data, and then run do_anduinos_upgrade inside tmux as described in our step-by-step migration guide at https://www.anduinos.com/MigrateFrom1x.html."
             )
         ]);
 

@@ -1750,96 +1750,171 @@
             <div class="col-md-9 col-lg-8 mx-auto">
                 <div class="accordion" id="accordionFaq">
                     <div class="card border mb-3 shadow-none">
-                        <div class="card-header cursor-pointer" id="faqZero" data-bs-toggle="collapse"
-                             data-bs-target="#collapseZero" aria-expanded="true" aria-controls="collapseZero">
-                            <h6 class="mb-0">
-                                @Localizer["Is it free to use AnduinOS?"]
-                            </h6>
+                        <div class="card-header p-0" id="faq0">
+                            <h3 class="mb-0">
+                                <button type="button" class="faq-trigger collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFaq0" aria-expanded="false" aria-controls="collapseFaq0">
+                                    <span>@Localizer["Is AnduinOS free, and is Pro worth buying?"]</span>
+                                    <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
                         </div>
-                        <div id="collapseZero" class="collapse" aria-labelledby="faqOne"
-                             data-bs-parent="#accordionFaq">
-                            <div class="card-body py-3">
-                                @Localizer["Yes, AnduinOS is free to use. Our code is licensed under GPLv3 unless otherwise stated. Third-party components retain their respective licenses, which govern their use, modification, and redistribution. It's free and will always be free."]
+                        <div id="collapseFaq0" class="collapse" aria-labelledby="faq0" data-bs-parent="#accordionFaq">
+                            <div class="card-body">
+                                <p class="mb-2">@Localizer["Yes—AnduinOS 2 is free, open-source (GPLv3), and complete on its own. Without buying Pro, you still get the full desktop, all built-in visual tools, full security updates, automatic pre-update Btrfs snapshots, ongoing maintenance, and community support."]</p>
+                                <p class="mb-0">@Localizer["AnduinOS 2 Pro is an optional one-time purchase of US$29 plus applicable taxes (not a subscription, covering the 2.x series on up to 7 active PCs). It adds full-disk encryption, an independent offline recovery environment when the desktop won't boot, offline update packages, extra wallpapers, and one year of official private ticket support (up to 4 Urgent 24/7 tickets with a 25-minute initial response target and 25 Standard tickets with a 24-hour target). Both editions share the same free ISO, so you can start free and upgrade anytime without reinstalling."]</p>
+                                <div class="faq-links">
+                                    <a asp-controller="Home" asp-action="Pro">@Localizer["Explore AnduinOS 2 Pro"] <span class="faq-link-arrow" aria-hidden="true">→</span></a>
+                                </div>
                             </div>
                         </div>
                     </div>
+
                     <div class="card border mb-3 shadow-none">
-                        <div class="card-header cursor-pointer" id="faqOne" data-bs-toggle="collapse"
-                             data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                            <h6 class="mb-0">
-                                @Localizer["What kind of applications can I run on AnduinOS?"]
-                            </h6>
+                        <div class="card-header p-0" id="faq1">
+                            <h3 class="mb-0">
+                                <button type="button" class="faq-trigger collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFaq1" aria-expanded="false" aria-controls="collapseFaq1">
+                                    <span>@Localizer["What apps and games can I run on AnduinOS?"]</span>
+                                    <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
                         </div>
-                        <div id="collapseOne" class="collapse" aria-labelledby="faqOne"
-                             data-bs-parent="#accordionFaq">
-                            <div class="card-body py-3">
-                                @Localizer["AnduinOS is based on Ubuntu's package base. Most software that runs on Ubuntu also runs on AnduinOS. You can run a variety of applications, including Linux apps, web apps, and Windows apps via Wine."]
-                                <br><br>
-                                @Localizer["AnduinOS uses Flatpak (Flathub) for graphical apps alongside standard APT packages, so you can install software through the Software Center or familiar apt commands."]
+                        <div id="collapseFaq1" class="collapse" aria-labelledby="faq1" data-bs-parent="#accordionFaq">
+                            <div class="card-body">
+                                <p class="mb-2">@Localizer["AnduinOS is built on Ubuntu LTS, so most Linux software that runs on Ubuntu works right away. You can install everyday browsers, office suites, and developer tools from the Software Center (Flatpak / Flathub) or standard APT packages."]</p>
+                                <p class="mb-0">@Localizer["Gaming is supported through Steam and Proton, and NVIDIA graphics drivers can be installed in one click from Driver Center. Note that some Windows-exclusive apps (such as Adobe Creative Cloud) and games that rely on kernel-level anti-cheat are not natively supported on Linux."]</p>
                             </div>
                         </div>
                     </div>
+
                     <div class="card border mb-3 shadow-none">
-                        <div class="card-header cursor-pointer" id="faqTwo" data-bs-toggle="collapse"
-                             data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
-                            <h6 class="mb-0">
-                                @Localizer["How can I search for solutions to problems?"]
-                            </h6>
+                        <div class="card-header p-0" id="faq2">
+                            <h3 class="mb-0">
+                                <button type="button" class="faq-trigger collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFaq2" aria-expanded="false" aria-controls="collapseFaq2">
+                                    <span>@Localizer["Can I try AnduinOS without erasing Windows, or dual-boot?"]</span>
+                                    <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
                         </div>
-                        <div id="collapseTwo" class="collapse" aria-labelledby="faqTwo"
-                             data-bs-parent="#accordionFaq">
-                            <div class="card-body py-3">
-                                @Localizer["Start with the official AnduinOS documentation and GitHub Discussions for AnduinOS-specific features. Because AnduinOS is Ubuntu-based, most general Linux and APT troubleshooting guides for Ubuntu apply here as well."]
+                        <div id="collapseFaq2" class="collapse" aria-labelledby="faq2" data-bs-parent="#accordionFaq">
+                            <div class="card-body">
+                                <p class="mb-2">@Localizer["Yes. Booting from a USB drive lets you test-drive the full desktop in live mode without changing a single file on your PC. You can also install AnduinOS To Go onto an external drive and carry your system anywhere."]</p>
+                                <p class="mb-0">@Localizer["When you are ready to install, AnduinOS supports installing alongside Windows for dual-boot as well as UEFI Secure Boot on supported hardware. As with any OS installation, back up important files first."]</p>
+                                <div class="faq-links">
+                                    <a href="https://docs.anduinos.com/Install/System-Requirements.html" target="_blank" rel="noopener noreferrer">@Localizer["Installation guide"] <span class="faq-link-arrow" aria-hidden="true">↗</span></a>
+                                </div>
                             </div>
                         </div>
                     </div>
+
                     <div class="card border mb-3 shadow-none">
-                        <div class="card-header cursor-pointer" id="faqThree" data-bs-toggle="collapse"
-                             data-bs-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
-                            <h6 class="mb-0">
-                                @Localizer["Is there any support included?"]
-                            </h6>
+                        <div class="card-header p-0" id="faq3">
+                            <h3 class="mb-0">
+                                <button type="button" class="faq-trigger collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFaq3" aria-expanded="false" aria-controls="collapseFaq3">
+                                    <span>@Localizer["What if an update breaks something—will I lose my personal files?"]</span>
+                                    <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
                         </div>
-                        <div id="collapseThree" class="collapse" aria-labelledby="faqThree"
-                             data-bs-parent="#accordionFaq">
-                            <div class="card-body py-3">
-                                @Localizer["Community support is available via GitHub Discussions. Visit"] <a
-                                    href="https://github.com/Anduin2017/AnduinOS/discussions">@Localizer["AnduinOS Discussions"]</a>
-                                @Localizer["to ask questions or share feedback."]
+                        <div id="collapseFaq3" class="collapse" aria-labelledby="faq3" data-bs-parent="#accordionFaq">
+                            <div class="card-body">
+                                <p class="mb-2">@Localizer["Free AnduinOS 2 automatically takes Btrfs snapshots before major updates and keeps rolling snapshots of your personal files—so if an update or driver ever causes trouble, you can undo it without touching your documents."]</p>
+                                <p class="mb-0">@Localizer["If a broken update ever prevents your desktop from starting at all, AnduinOS 2 Pro adds an independent recovery environment that lets you roll back without needing a USB stick, while keeping your personal files intact."]</p>
+                                <div class="faq-links">
+                                    <a asp-controller="Home" asp-action="UnderTheHood" asp-fragment="uth-storage">@Localizer["See how recovery works"] <span class="faq-link-arrow" aria-hidden="true">→</span></a>
+                                </div>
                             </div>
                         </div>
                     </div>
+
                     <div class="card border mb-3 shadow-none">
-                        <div class="card-header cursor-pointer" id="faqFour" data-bs-toggle="collapse"
-                             data-bs-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
-                            <h6 class="mb-0">
-                                @Localizer["Who is behind AnduinOS?"]
-                            </h6>
+                        <div class="card-header p-0" id="faq4">
+                            <h3 class="mb-0">
+                                <button type="button" class="faq-trigger collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFaq4" aria-expanded="false" aria-controls="collapseFaq4">
+                                    <span>@Localizer["Does AnduinOS collect my data, show ads, or require an account?"]</span>
+                                    <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
                         </div>
-                        <div id="collapseFour" class="collapse" aria-labelledby="faqFour"
-                             data-bs-parent="#accordionFaq">
-                            <div class="card-body py-3">
-                                @Localizer["AnduinOS is developed and maintained by AIURSOFT LIMITED, founded by Anduin."]
-                                <a href="https://news.aiursoft.com/post/2025/5/6/story-behind-anduinos-a-letter-from-anduin"
-                                   target="_blank">@Localizer["Read more"]</a>
+                        <div id="collapseFaq4" class="collapse" aria-labelledby="faq4" data-bs-parent="#accordionFaq">
+                            <div class="card-body">
+                                <p class="mb-2">@Localizer["No. AnduinOS has zero ads, zero tracking telemetry, and no forced account sign-in. You can download the ISO and use AnduinOS every day completely anonymously, and our packaging and scripts are open-source for anyone to audit."]</p>
+                                <p class="mb-0">@Localizer["An AIURSOFT account is only needed if you choose to buy or manage an AnduinOS 2 Pro license or submit private official support tickets."]</p>
+                                <div class="faq-links">
+                                    <a asp-controller="Home" asp-action="Privacy">@Localizer["Privacy Policy"] <span class="faq-link-arrow" aria-hidden="true">→</span></a>
+                                    <a asp-controller="Home" asp-action="Trust">@Localizer["Trust Center"] <span class="faq-link-arrow" aria-hidden="true">→</span></a>
+                                </div>
                             </div>
                         </div>
                     </div>
+
                     <div class="card border mb-3 shadow-none">
-                        <div class="card-header cursor-pointer" id="faqFive" data-bs-toggle="collapse"
-                             data-bs-target="#collapseFive" aria-expanded="true" aria-controls="collapseFive">
-                            <h6 class="mb-0">
-                                @Localizer["How can I contact the AnduinOS team?"]
-                            </h6>
+                        <div class="card-header p-0" id="faq5">
+                            <h3 class="mb-0">
+                                <button type="button" class="faq-trigger collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFaq5" aria-expanded="false" aria-controls="collapseFaq5">
+                                    <span>@Localizer["How do I get help or contact the AnduinOS team?"]</span>
+                                    <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
                         </div>
-                        <div id="collapseFive" class="collapse" aria-labelledby="faqFive"
-                             data-bs-parent="#accordionFaq">
-                            <div class="card-body py-3">
-                                @Localizer["Please contact us by email at"] <a
-                                    href="mailto:leadership@aiursoft.com">leadership@aiursoft.com</a>
-                                @Localizer["for any questions. Please join our"] <a
-                                    href="https://discord.gg/YGBzvmyBrR">@Localizer["Discord channel"]</a>
-                                @Localizer["for community support."]
+                        <div id="collapseFaq5" class="collapse" aria-labelledby="faq5" data-bs-parent="#accordionFaq">
+                            <div class="card-body">
+                                <p class="mb-2">@Localizer["For free and community help, start with the official documentation, GitHub Discussions, or our Discord server. Because AnduinOS is Ubuntu-based, most general Ubuntu and APT troubleshooting guides apply here as well."]</p>
+                                <p class="mb-0">@Localizer["AnduinOS 2 Pro owners get one year of private official ticket support through the Licensing Center, where you can privately attach diagnostic logs and screenshots. For business, press, or partnership inquiries, email leadership@aiursoft.com."]</p>
+                                <div class="faq-links">
+                                    <a href="https://docs.anduinos.com/" target="_blank" rel="noopener noreferrer">@Localizer["Documentation"] <span class="faq-link-arrow" aria-hidden="true">↗</span></a>
+                                    <a href="https://github.com/Anduin2017/AnduinOS/discussions" target="_blank" rel="noopener noreferrer">@Localizer["GitHub Discussions"] <span class="faq-link-arrow" aria-hidden="true">↗</span></a>
+                                    <a href="https://discord.gg/YGBzvmyBrR" target="_blank" rel="noopener noreferrer">Discord <span class="faq-link-arrow" aria-hidden="true">↗</span></a>
+                                    <a href="https://licenses.anduinos.com/MySupport" target="_blank" rel="noopener noreferrer">@Localizer["Pro Support Portal"] <span class="faq-link-arrow" aria-hidden="true">↗</span></a>
+                                    <a href="mailto:leadership@aiursoft.com">leadership@aiursoft.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border mb-3 shadow-none">
+                        <div class="card-header p-0" id="faq6">
+                            <h3 class="mb-0">
+                                <button type="button" class="faq-trigger collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFaq6" aria-expanded="false" aria-controls="collapseFaq6">
+                                    <span>@Localizer["Who is behind AnduinOS, and is it built to last?"]</span>
+                                    <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                        </div>
+                        <div id="collapseFaq6" class="collapse" aria-labelledby="faq6" data-bs-parent="#accordionFaq">
+                            <div class="card-body">
+                                <p class="mb-2">@Localizer["AnduinOS is developed and maintained by AIURSOFT LIMITED, founded by Anduin. It is built on an Ubuntu LTS foundation with clear release lifecycles, reproducible builds, and transparent security practices."]</p>
+                                <p class="mb-0">@Localizer["Optional AnduinOS 2 Pro purchases fund ongoing engineering, infrastructure, and official support—giving the project a sustainable business model instead of relying on ads or burnout."]</p>
+                                <div class="faq-links">
+                                    <a href="https://news.aiursoft.com/post/2025/5/6/story-behind-anduinos-a-letter-from-anduin" target="_blank" rel="noopener noreferrer">@Localizer["Read Anduin's letter"] <span class="faq-link-arrow" aria-hidden="true">↗</span></a>
+                                    <a asp-controller="Home" asp-action="Trust">@Localizer["Trust Center"] <span class="faq-link-arrow" aria-hidden="true">→</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border mb-3 shadow-none">
+                        <div class="card-header p-0" id="faq7">
+                            <h3 class="mb-0">
+                                <button type="button" class="faq-trigger collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFaq7" aria-expanded="false" aria-controls="collapseFaq7">
+                                    <span>@Localizer["I'm already on AnduinOS 1.x—how do I upgrade to 2.0?"]</span>
+                                    <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                        </div>
+                        <div id="collapseFaq7" class="collapse" aria-labelledby="faq7" data-bs-parent="#accordionFaq">
+                            <div class="card-body">
+                                <p class="mb-0">@Localizer["If you are running AnduinOS 1.3.x or 1.4.x, update to the latest 1.3.9 or 1.4.2 release first, back up your important data, and then run do_anduinos_upgrade inside tmux as described in our step-by-step migration guide."]</p>
+                                <div class="faq-links">
+                                    <a asp-controller="Home" asp-action="MigrateFrom1x">@Localizer["Read the 1.x to 2.0 migration guide"] <span class="faq-link-arrow" aria-hidden="true">→</span></a>
+                                </div>
                             </div>
                         </div>
                     </div>

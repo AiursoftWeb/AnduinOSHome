@@ -885,20 +885,82 @@ nav.navbar{
     border-radius: 0.8rem;
     border-color: rgba(15, 23, 42, 0.08) !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
 }
 #accordionFaq .card:hover {
     border-color: rgba(59, 130, 246, 0.28) !important;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
 }
 #accordionFaq .card-header {
-    padding: 1.15rem 1.4rem;
     background: transparent;
     border-bottom: 0;
 }
+#accordionFaq .faq-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.15rem 1.4rem;
+    background: transparent;
+    border: 0;
+    text-align: start;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #0f172a;
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+#accordionFaq .faq-trigger:hover {
+    color: #1d4ed8;
+}
+#accordionFaq .faq-trigger:focus-visible {
+    outline: 2px solid rgba(59, 130, 246, 0.55);
+    outline-offset: -2px;
+    border-radius: 0.78rem;
+}
+#accordionFaq .faq-chevron {
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    transition: transform 0.22s ease, color 0.2s ease;
+}
+#accordionFaq .faq-trigger:not(.collapsed) .faq-chevron {
+    transform: rotate(180deg);
+    color: #2563eb;
+}
 #accordionFaq .card-body {
-    padding: 0 1.4rem 1.25rem;
+    padding: 0 1.4rem 1.3rem;
     color: #475569;
-    line-height: 1.7;
+    line-height: 1.72;
+}
+#accordionFaq .faq-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+    margin-top: 0.9rem;
+    padding-top: 0.72rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.07);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+#accordionFaq .faq-links a {
+    color: #2563eb;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+#accordionFaq .faq-links a:hover {
+    text-decoration: underline;
+}
+#accordionFaq .faq-link-arrow {
+    display: inline-block;
+    font-size: 0.9em;
+}
+[dir="rtl"] #accordionFaq .faq-link-arrow {
+    transform: scaleX(-1);
 }
 
 :lang(ja) .sec10-ed-title,

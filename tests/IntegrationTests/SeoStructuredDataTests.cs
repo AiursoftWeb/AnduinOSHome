@@ -43,7 +43,9 @@ public class SeoStructuredDataTests : TestBase
         var faqRoot = docs[1].RootElement;
         Assert.AreEqual("FAQPage", faqRoot.GetProperty("@type").GetString());
         var questions = faqRoot.GetProperty("mainEntity").EnumerateArray().ToList();
-        Assert.AreEqual(6, questions.Count);
+        Assert.AreEqual(8, questions.Count);
+        Assert.AreEqual("Is AnduinOS free, and is Pro worth buying?", questions[0].GetProperty("name").GetString());
+        Assert.AreEqual("I'm already on AnduinOS 1.x—how do I upgrade to 2.0?", questions[7].GetProperty("name").GetString());
         Assert.IsTrue(questions.All(q =>
             q.GetProperty("@type").GetString() == "Question" &&
             !string.IsNullOrWhiteSpace(q.GetProperty("name").GetString()) &&
