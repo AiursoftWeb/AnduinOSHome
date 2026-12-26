@@ -1360,6 +1360,137 @@
     </div>
 </section>
 
+@* Section 11: Undoable updates & automatic personal file snapshots (2-act auto-playing dual-track cinema) *@
+<section id="sec11-undo-updates" class="sec11-undo-editorial position-relative overflow-hidden" data-sec11-root data-sec11-active-act="0">
+    <svg class="sec11-undo-waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,180 C340,95 680,255 1040,170 C1240,125 1360,150 1440,190 L1440,360 L0,360 Z" fill="rgba(52, 211, 153, 0.07)" />
+        <path d="M0,255 C310,195 620,310 980,245 C1210,205 1350,235 1440,260 L1440,360 L0,360 Z" fill="rgba(56, 189, 248, 0.08)" />
+    </svg>
+
+    <div class="container position-relative z-2">
+        <div class="row g-5 align-items-center">
+            @* Left: Minimal 2-act editorial copy (auto-synced to the dual-track timeline, zero layout shift) *@
+            <div class="col-lg-5">
+                <div class="sec11-story-nav mb-4" role="tablist" aria-label="@Localizer["Protection highlights"]">
+                    <button type="button" class="sec11-story-tab is-active" data-sec11-act-tab="0" role="tab" aria-selected="true" aria-controls="sec11-slide-0">
+                        <span class="sec11-story-tab-label">01 · @Localizer["System"]</span>
+                        <span class="sec11-story-bar" aria-hidden="true"><span class="sec11-story-bar-fill" data-sec11-bar="0"></span></span>
+                    </button>
+                    <button type="button" class="sec11-story-tab" data-sec11-act-tab="1" role="tab" aria-selected="false" aria-controls="sec11-slide-1">
+                        <span class="sec11-story-tab-label">02 · @Localizer["Your personal files"]</span>
+                        <span class="sec11-story-bar" aria-hidden="true"><span class="sec11-story-bar-fill" data-sec11-bar="1"></span></span>
+                    </button>
+                </div>
+
+                <div class="sec11-copy-stage mb-4">
+                    <div id="sec11-slide-0" class="sec11-copy-slide is-active" data-sec11-slide="0" role="tabpanel">
+                        <h2 class="sec11-undo-title text-white mb-4">
+                            @Localizer["Updates you can undo. <span class='sec11-undo-accent'>A system that stays ready.</span>"]
+                        </h2>
+                        <p class="sec11-undo-lead mb-0">
+                            @Localizer["Before major updates, AnduinOS quietly saves a restore point—so if an update or driver ever feels off, you can step back in one click without touching a single personal file."]
+                        </p>
+                    </div>
+
+                    <div id="sec11-slide-1" class="sec11-copy-slide" data-sec11-slide="1" role="tabpanel" aria-hidden="true">
+                        <h2 class="sec11-undo-title text-white mb-4">
+                            @Localizer["Never fear deleting a file. <span class='sec11-undo-accent'>Time travel file history.</span>"]
+                        </h2>
+                        <p class="sec11-undo-lead mb-0">
+                            @Localizer["AnduinOS quietly snapshots your files—so if you accidentally delete or overwrite a document, you can step back to an earlier version without even restarting."]
+                        </p>
+                    </div>
+                </div>
+
+                <a href="/under-the-hood#uth-storage" class="sec11-undo-link">
+                    @Localizer["See how recovery works"]
+                </a>
+            </div>
+
+            @* Right: Auto-playing continuous dual-track SVG cinema *@
+            <div class="col-lg-7">
+                <div class="sec11-cinema-card" data-sec11-cinema>
+                    <span class="sec11-lane-badge sec11-lane-badge-sys" data-sec11-badge="sys">
+                        <span class="sec11-lane-dot" aria-hidden="true"></span>
+                        <span>@Localizer["System"]</span>
+                    </span>
+                    <span class="sec11-lane-badge sec11-lane-badge-home" data-sec11-badge="home">
+                        <span class="sec11-lane-dot" aria-hidden="true"></span>
+                        <span>@Localizer["Your personal files"]</span>
+                    </span>
+
+                    <svg class="sec11-art-svg" data-sec11-svg viewBox="0 0 640 278" fill="none" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="@Localizer["Interactive preview"]">
+                        <defs>
+                            <radialGradient id="sec11GlowSafe" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#34d399" stop-opacity="0.42" />
+                                <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                            </radialGradient>
+                            <radialGradient id="sec11GlowWarn" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+                                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                            </radialGradient>
+                            <linearGradient id="sec11SysLine" gradientUnits="userSpaceOnUse" x1="0" y1="98" x2="640" y2="98">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+                                <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.9" />
+                                <stop offset="100%" stop-color="#34d399" stop-opacity="1" />
+                            </linearGradient>
+                            <linearGradient id="sec11HomeLine" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="640" y2="236">
+                                <stop offset="0%" stop-color="#34d399" stop-opacity="0.18" />
+                                <stop offset="45%" stop-color="#34d399" stop-opacity="0.92" />
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95" />
+                            </linearGradient>
+                            <linearGradient id="sec11PlayheadGrad" gradientUnits="userSpaceOnUse" x1="460" y1="14" x2="460" y2="264">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
+                                <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="sec11EdgeMaskGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="0">
+                                <stop offset="0%" stop-color="#000" />
+                                <stop offset="11%" stop-color="#fff" />
+                                <stop offset="91%" stop-color="#fff" />
+                                <stop offset="100%" stop-color="#000" />
+                            </linearGradient>
+                            <mask id="sec11EdgeMask">
+                                <rect x="0" y="0" width="640" height="278" fill="url(#sec11EdgeMaskGrad)" />
+                            </mask>
+                            <pattern id="sec11Dots" data-sec11-dots x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+                                <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.16)" />
+                            </pattern>
+                        </defs>
+
+                        @* Subtle dot grid background *@
+                        <rect x="0" y="0" width="640" height="278" rx="22" fill="rgba(15, 23, 42, 0.56)" />
+                        <rect x="1" y="1" width="638" height="276" rx="21" fill="url(#sec11Dots)" />
+
+                        @* Subtle lane divider & live playhead scanline *@
+                        <line x1="28" y1="139" x2="612" y2="139" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6" />
+                        <line x1="460" y1="14" x2="460" y2="264" stroke="url(#sec11PlayheadGrad)" stroke-width="1.5" />
+
+                        @* Subtle baseline guide tracks extending to the right (future time) *@
+                        <line x1="28" y1="98" x2="612" y2="98" stroke="rgba(148,163,184,0.12)" stroke-width="2" stroke-dasharray="4 7" />
+                        <line x1="28" y1="236" x2="612" y2="236" stroke="rgba(148,163,184,0.12)" stroke-width="2" stroke-dasharray="4 7" />
+
+                        @* Masked scrolling world layer driven at 60fps by index.js *@
+                        <g mask="url(#sec11EdgeMask)">
+                            @* Active rails up to live playhead *@
+                            <line data-sec11-rail-sys x1="0" y1="98" x2="460" y2="98" stroke="url(#sec11SysLine)" stroke-width="3.2" stroke-linecap="round" />
+                            <line data-sec11-rail-home x1="0" y1="236" x2="460" y2="236" stroke="url(#sec11HomeLine)" stroke-width="3.2" stroke-linecap="round" />
+
+                            @* Dynamically positioned timeline nodes & anomaly/rewind FX *@
+                            <g data-sec11-fx-layer></g>
+                            <g data-sec11-nodes-layer></g>
+                        </g>
+
+                        @* Leading playhead dots *@
+                        <circle data-sec11-head-sys cx="460" cy="98" r="4.5" fill="#38bdf8" />
+                        <circle data-sec11-head-home cx="460" cy="236" r="4.5" fill="#34d399" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 @* FAQ section *@
 <vc:recommended-hardware></vc:recommended-hardware>
 

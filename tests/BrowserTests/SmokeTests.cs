@@ -181,6 +181,47 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
+    public async Task UndoableUpdatesPreviewTogglesStateWithoutOverflow()
+    {
+        var pageErrors = new List<string>();
+        Page.PageError += (_, error) => pageErrors.Add(error);
+
+        foreach (var viewport in new[] { new ViewportSize { Width = 1440, Height = 900 }, new ViewportSize { Width = 390, Height = 844 } })
+        {
+            await Page.SetViewportSizeAsync(viewport.Width, viewport.Height);
+            await NavigateAsync("/");
+
+            var root = Page.Locator("[data-sec11-root]");
+            var tab0 = root.Locator("[data-sec11-act-tab='0']");
+            var tab1 = root.Locator("[data-sec11-act-tab='1']");
+            var slide0 = root.Locator("[data-sec11-slide='0']");
+            var slide1 = root.Locator("[data-sec11-slide='1']");
+            var artwork = root.Locator(".sec11-art-svg");
+
+            await root.ScrollIntoViewIfNeededAsync();
+            await Expect(artwork).ToBeVisibleAsync();
+            await Expect(tab0).ToBeVisibleAsync();
+            await Expect(tab1).ToBeVisibleAsync();
+            await Expect(slide0).ToHaveClassAsync(new Regex(@"\bis-active\b"));
+
+            await tab1.ClickAsync();
+            await Expect(root).ToHaveAttributeAsync("data-sec11-active-act", "1");
+            await Expect(tab1).ToHaveAttributeAsync("aria-selected", "true");
+            await Expect(slide1).ToHaveClassAsync(new Regex(@"\bis-active\b"));
+
+            await tab0.ClickAsync();
+            await Expect(root).ToHaveAttributeAsync("data-sec11-active-act", "0");
+            await Expect(tab0).ToHaveAttributeAsync("aria-selected", "true");
+            await Expect(slide0).ToHaveClassAsync(new Regex(@"\bis-active\b"));
+
+            var overflow = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");
+            Assert.IsLessThanOrEqualTo(0, overflow, $"Horizontal overflow ({overflow}px) on / at {viewport.Width}x{viewport.Height}.");
+        }
+
+        Assert.AreEqual(0, pageErrors.Count, $"Page errors: {string.Join("; ", pageErrors)}");
+    }
+
+    [TestMethod]
     public async Task LocalLoginGrantsAccessToProtectedPage()
     {
         await SignInThroughBrowserAsync();
