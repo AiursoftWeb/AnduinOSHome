@@ -291,6 +291,41 @@ public class SmokeTests : BrowserTestBase
         await ExpectCurrentAvatarAsync("replacement-avatar.png");
     }
 
+    [TestMethod]
+    public async Task HomePageFaqAccordionExpandsItemsWithoutOverflow()
+    {
+        var pageErrors = new List<string>();
+        Page.PageError += (_, error) => pageErrors.Add(error);
+
+        var viewports = new[]
+        {
+            new ViewportSize { Width = 1440, Height = 900 },
+            new ViewportSize { Width = 390, Height = 844 }
+        };
+
+        foreach (var viewport in viewports)
+        {
+            await Page.SetViewportSizeAsync(viewport.Width, viewport.Height);
+            await NavigateAsync("/");
+
+            var triggers = Page.Locator("#accordionFaq .faq-trigger");
+            await Expect(triggers).ToHaveCountAsync(8);
+
+            await triggers.Nth(0).ClickAsync();
+            await Expect(triggers.Nth(0)).ToHaveAttributeAsync("aria-expanded", "true");
+            await Expect(Page.Locator("#collapseFaq0 a[href='/pro']")).ToBeVisibleAsync();
+
+            await triggers.Nth(7).ClickAsync();
+            await Expect(triggers.Nth(7)).ToHaveAttributeAsync("aria-expanded", "true");
+            await Expect(Page.Locator("#collapseFaq7 a[href='/MigrateFrom1x.html']")).ToBeVisibleAsync();
+
+            var overflow = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");
+            Assert.IsLessThanOrEqualTo(0, overflow, $"Horizontal overflow ({overflow}px) on FAQ at {viewport.Width}x{viewport.Height}.");
+        }
+
+        Assert.AreEqual(0, pageErrors.Count, $"Page errors: {string.Join("; ", pageErrors)}");
+    }
+
     private async Task SignInThroughBrowserAsync()
     {
         await NavigateAsync("/Manage/Index");

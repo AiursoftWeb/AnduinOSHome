@@ -1161,6 +1161,39 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("dirty_bytes", sec12Html, StringComparison.OrdinalIgnoreCase);
     }
 
+    [TestMethod]
+    public async Task HomePageRendersRefactoredEightItemFaqWithProValueAndMigrationGuide()
+    {
+        var response = await Http.GetAsync("/");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        var faqIdx = html.IndexOf("id=\"accordionFaq\"", StringComparison.Ordinal);
+        Assert.IsGreaterThan(0, faqIdx, "Expected #accordionFaq on homepage.");
+        var faqEnd = html.IndexOf("</section>", faqIdx, StringComparison.Ordinal);
+        Assert.IsGreaterThan(faqIdx, faqEnd);
+        var faqHtml = html[faqIdx..faqEnd];
+
+        Assert.AreEqual(8, CountOccurrences(faqHtml, "class=\"faq-trigger collapsed\""));
+        for (var i = 0; i < 8; i++)
+        {
+            Assert.Contains($"id=\"faq{i}\"", faqHtml, StringComparison.Ordinal);
+            Assert.Contains($"id=\"collapseFaq{i}\"", faqHtml, StringComparison.Ordinal);
+            Assert.Contains($"aria-labelledby=\"faq{i}\"", faqHtml, StringComparison.Ordinal);
+        }
+
+        Assert.Contains("Is AnduinOS free, and is Pro worth buying?", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("US$29 purchase plus applicable taxes", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("25-min target", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/pro\"", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/under-the-hood#uth-storage\"", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/privacy.html\"", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/trust\"", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://licenses.anduinos.com/MySupport\"", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/MigrateFrom1x.html\"", faqHtml, StringComparison.Ordinal);
+        Assert.Contains("do_anduinos_upgrade", faqHtml, StringComparison.Ordinal);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(
