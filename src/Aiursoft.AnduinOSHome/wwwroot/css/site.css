@@ -348,10 +348,28 @@ nav.navbar{
 
 .app-wall-container {
     position: relative;
-    height: 650px;
+    height: 700px;
     overflow: hidden;
-    background-color: #feffff;
-    border-radius: 1rem;
+    background-color: #ffffff;
+    border-radius: 0;
+}
+.app-wall-container::before,
+.app-wall-container::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 112px;
+    pointer-events: none;
+    z-index: 6;
+}
+.app-wall-container::before {
+    top: 0;
+    background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+.app-wall-container::after {
+    bottom: 0;
+    background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .app-wall-scroller {
@@ -410,8 +428,8 @@ nav.navbar{
 
 /* 1. 区域设置 */
 .ai-section {
-    background-color: #161a27; /* 深蓝黑背景 */
-    min-height: 800px; /* 给足够的高度展示背景图 */
+    background-color: #070c18; /* 统一曜石深空底色 */
+    min-height: 820px; /* 给足够的高度展示背景图 */
     position: relative;
 }
 
@@ -660,9 +678,29 @@ nav.navbar{
     transform: rotate(180deg);
 }
 
+/* ── Cohesive Deep-Space Specs & To-Go Dark Canvas ── */
+.home-specs-canvas {
+    background:
+        radial-gradient(ellipse 68% 36% at 50% 0%, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.05) 48%, transparent 76%),
+        linear-gradient(180deg, #050811 0%, #091020 55%, #070c18 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.home-specs-canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0 14% auto 14%;
+    height: 1px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.55) 50%, transparent);
+}
+
 /* ── AnduinOS To Go Interactive 3D Laptop Stage ── */
 .togo-3d-section {
-    background: radial-gradient(ellipse 55% 60% at 28% 50%, rgba(14, 165, 233, 0.11), transparent 72%), #161a27;
+    background:
+        radial-gradient(ellipse 56% 58% at 28% 50%, rgba(14, 165, 233, 0.13), transparent 72%),
+        linear-gradient(180deg, #080d1a 0%, #0b1324 52%, #070c18 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .togo-3d-stage {
@@ -719,14 +757,61 @@ nav.navbar{
 }
 @media (min-width: 992px) {
     .home-band {
-        padding-top: 6.75rem;
-        padding-bottom: 6.75rem;
+        padding-top: 7.25rem;
+        padding-bottom: 7.25rem;
     }
+}
+
+/* Editorial press quotes strip */
+.media-quote-item {
+    padding-inline-start: 1.25rem;
+    border-inline-start: 2px solid rgba(59, 130, 246, 0.22);
+    transition: border-color 0.2s ease;
+}
+.media-quote-item:hover {
+    border-inline-start-color: #2563eb;
+}
+.media-quote-outlet {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.media-quote-outlet a {
+    text-decoration: none;
+}
+.media-quote-outlet a:hover {
+    text-decoration: underline;
+}
+.media-quote-body {
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: #475569;
+}
+
+/* Refined FAQ disclosure cards */
+#accordionFaq .card {
+    border-radius: 0.8rem;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#accordionFaq .card:hover {
+    border-color: rgba(59, 130, 246, 0.28) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+}
+#accordionFaq .card-header {
+    padding: 1.15rem 1.4rem;
+    background: transparent;
+    border-bottom: 0;
+}
+#accordionFaq .card-body {
+    padding: 0 1.4rem 1.25rem;
+    color: #475569;
+    line-height: 1.7;
 }
 
 /* ── Section 10 Option 4 v2: Editorial Minimalist Stacked Native Windows ── */
 .sec10-editorial {
-    padding: 8.5rem 0 7.25rem;
+    padding: 9rem 0 8rem;
     background: transparent;
 }
 .sec10-ed-title {
@@ -924,7 +1009,7 @@ nav.navbar{
 
 /* ── Section 11: Undoable updates & automatic personal file snapshots (2-act cinema) ── */
 .sec11-undo-editorial {
-    padding: 8.25rem 0 8.5rem;
+    padding: 9rem 0 9rem;
 }
 .sec11-story-nav {
     display: flex;
@@ -1033,8 +1118,8 @@ nav.navbar{
     width: 100%;
     border-radius: 1.35rem;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.52);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 28px 68px rgba(0, 0, 0, 0.62);
 }
 .sec11-art-svg {
     display: block;
@@ -1118,7 +1203,7 @@ nav.navbar{
 
 /* ── Section 12: Everyday smoothness & smart memory (2-act pure SVG cinema) ── */
 .sec12-perf-editorial {
-    padding: 7.25rem 0 8.5rem;
+    padding: 8rem 0 9rem;
     background: transparent;
 }
 
@@ -1134,21 +1219,21 @@ nav.navbar{
     height: 1px;
     pointer-events: none;
     z-index: 1;
-    background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.72) 50%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.78) 50%, transparent);
 }
 .aos-dark-canvas--sapphire {
     background:
-        radial-gradient(ellipse 70% 24% at 50% 0%, rgba(96, 165, 250, 0.24), rgba(99, 102, 241, 0.08) 46%, transparent 76%),
-        radial-gradient(ellipse 60% 24% at 50% 54%, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.05) 50%, transparent 74%),
+        radial-gradient(ellipse 72% 24% at 50% 0%, rgba(96, 165, 250, 0.25), rgba(99, 102, 241, 0.08) 46%, transparent 76%),
+        radial-gradient(ellipse 68% 24% at 50% 51.5%, rgba(96, 165, 250, 0.16), rgba(99, 102, 241, 0.05) 48%, transparent 74%),
         linear-gradient(180deg, #050811 0%, #080e1d 50%, #050811 100%);
 }
 .aos-dark-canvas--emerald {
     background:
-        radial-gradient(ellipse 72% 48% at 50% 0%, rgba(52, 211, 153, 0.22), rgba(56, 189, 248, 0.07) 46%, transparent 76%),
+        radial-gradient(ellipse 72% 48% at 50% 0%, rgba(52, 211, 153, 0.24), rgba(56, 189, 248, 0.07) 46%, transparent 76%),
         linear-gradient(180deg, #050b10 0%, #07131c 50%, #050b10 100%);
 }
 .aos-dark-canvas--emerald::before {
-    background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.72) 50%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.78) 50%, transparent);
 }
 .aos-canvas-divider {
     position: relative;
@@ -1156,7 +1241,7 @@ nav.navbar{
     width: min(84%, 1140px);
     height: 1px;
     margin: 0 auto;
-    background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.18) 50%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.34) 50%, transparent);
 }
 .sec12-story-nav {
     display: flex;
@@ -1263,8 +1348,8 @@ nav.navbar{
     width: 100%;
     border-radius: 1.35rem;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 28px 68px rgba(0, 0, 0, 0.65);
 }
 .sec12-art-svg {
     display: block;
