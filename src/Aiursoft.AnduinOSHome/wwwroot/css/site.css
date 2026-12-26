@@ -712,19 +712,27 @@ nav.navbar{
     }
 }
 
+/* ── Generous vertical editorial rhythm across homepage bands ── */
+.home-band {
+    padding-top: 4.75rem;
+    padding-bottom: 4.75rem;
+}
+@media (min-width: 992px) {
+    .home-band {
+        padding-top: 6.75rem;
+        padding-bottom: 6.75rem;
+    }
+}
+
 /* ── Section 10 Option 4 v2: Editorial Minimalist Stacked Native Windows ── */
 .sec10-editorial {
-    padding: 6.25rem 0 4.5rem;
-    background:
-        radial-gradient(ellipse 56% 48% at 74% 34%, rgba(56, 189, 248, 0.16), transparent 66%),
-        radial-gradient(ellipse 48% 44% at 16% 24%, rgba(99, 102, 241, 0.15), transparent 64%),
-        linear-gradient(180deg, #0b1326 0%, #12203f 56%, #101b36 100%);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 8.5rem 0 7.25rem;
+    background: transparent;
 }
 .sec10-ed-title {
     font-size: clamp(2.35rem, 4.2vw, 3.5rem);
     font-weight: 600;
-    line-height: 1.08;
+    line-height: 1.12;
     letter-spacing: -0.03em;
     text-wrap: balance;
 }
@@ -738,7 +746,7 @@ nav.navbar{
 }
 .sec10-ed-lead {
     font-size: 1.15rem;
-    line-height: 1.65;
+    line-height: 1.72;
     color: rgba(226, 232, 240, 0.82);
     max-width: 28rem;
 }
@@ -893,7 +901,7 @@ nav.navbar{
 
 @media (max-width: 991.98px) {
     .sec10-editorial {
-        padding: 4.5rem 0;
+        padding: 5.5rem 0 4.5rem;
     }
     .sec10-stage-root,
     .sec10-stack-stage {
@@ -916,22 +924,7 @@ nav.navbar{
 
 /* ── Section 11: Undoable updates & automatic personal file snapshots (2-act cinema) ── */
 .sec11-undo-editorial {
-    padding: 4.75rem 0 5.25rem;
-    background:
-        radial-gradient(ellipse 58% 54% at 78% 36%, rgba(52, 211, 153, 0.16), transparent 70%),
-        radial-gradient(ellipse 52% 48% at 18% 72%, rgba(56, 189, 248, 0.13), transparent 68%),
-        linear-gradient(155deg, #09131d 0%, #0e1d2b 52%, #0a1622 100%);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.sec11-undo-waves {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 44%;
-    pointer-events: none;
-    z-index: 0;
+    padding: 8.25rem 0 8.5rem;
 }
 .sec11-story-nav {
     display: flex;
@@ -1001,7 +994,7 @@ nav.navbar{
 .sec11-undo-title {
     font-size: clamp(2.2rem, 3.85vw, 3.25rem);
     font-weight: 600;
-    line-height: 1.09;
+    line-height: 1.12;
     letter-spacing: -0.03em;
     text-wrap: balance;
 }
@@ -1015,7 +1008,7 @@ nav.navbar{
 }
 .sec11-undo-lead {
     font-size: 1.12rem;
-    line-height: 1.65;
+    line-height: 1.72;
     color: rgba(226, 232, 240, 0.82);
     max-width: 28rem;
 }
@@ -1101,7 +1094,7 @@ nav.navbar{
 
 @media (max-width: 991.98px) {
     .sec11-undo-editorial {
-        padding: 4.5rem 0;
+        padding: 5.25rem 0 5.5rem;
     }
 }
 @media (max-width: 575.98px) {
@@ -1125,22 +1118,45 @@ nav.navbar{
 
 /* ── Section 12: Everyday smoothness & smart memory (2-act pure SVG cinema) ── */
 .sec12-perf-editorial {
-    margin-top: -2px;
-    padding: calc(4.5rem + 2px) 0 5.75rem;
-    background:
-        radial-gradient(ellipse 54% 48% at 76% 56%, rgba(99, 102, 241, 0.18), transparent 66%),
-        radial-gradient(ellipse 48% 44% at 18% 72%, rgba(56, 189, 248, 0.14), transparent 64%),
-        linear-gradient(180deg, #101b36 0%, #121735 50%, #0b1024 100%);
+    padding: 7.25rem 0 8.5rem;
+    background: transparent;
+}
+
+/* ── Unified Deep-Space Top Spotlight Canvas (zero waves, zero inter-section seam) ── */
+.aos-dark-canvas {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
-.sec12-perf-waves {
+.aos-dark-canvas::before {
+    content: "";
     position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 44%;
+    inset: 0 12% auto 12%;
+    height: 1px;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.72) 50%, transparent);
+}
+.aos-dark-canvas--sapphire {
+    background:
+        radial-gradient(ellipse 70% 24% at 50% 0%, rgba(96, 165, 250, 0.24), rgba(99, 102, 241, 0.08) 46%, transparent 76%),
+        radial-gradient(ellipse 60% 24% at 50% 54%, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.05) 50%, transparent 74%),
+        linear-gradient(180deg, #050811 0%, #080e1d 50%, #050811 100%);
+}
+.aos-dark-canvas--emerald {
+    background:
+        radial-gradient(ellipse 72% 48% at 50% 0%, rgba(52, 211, 153, 0.22), rgba(56, 189, 248, 0.07) 46%, transparent 76%),
+        linear-gradient(180deg, #050b10 0%, #07131c 50%, #050b10 100%);
+}
+.aos-dark-canvas--emerald::before {
+    background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.72) 50%, transparent);
+}
+.aos-canvas-divider {
+    position: relative;
+    z-index: 2;
+    width: min(84%, 1140px);
+    height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.18) 50%, transparent);
 }
 .sec12-story-nav {
     display: flex;
@@ -1210,7 +1226,7 @@ nav.navbar{
 .sec12-perf-title {
     font-size: clamp(2.2rem, 3.85vw, 3.25rem);
     font-weight: 600;
-    line-height: 1.09;
+    line-height: 1.12;
     letter-spacing: -0.03em;
     text-wrap: balance;
 }
@@ -1224,7 +1240,7 @@ nav.navbar{
 }
 .sec12-perf-lead {
     font-size: 1.12rem;
-    line-height: 1.65;
+    line-height: 1.72;
     color: rgba(226, 232, 240, 0.82);
     max-width: 28rem;
 }
@@ -1332,7 +1348,7 @@ nav.navbar{
 }
 @media (max-width: 991.98px) {
     .sec12-perf-editorial {
-        padding: 4.25rem 0;
+        padding: 4.5rem 0 5.5rem;
     }
 }
 @media (max-width: 575.98px) {

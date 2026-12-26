@@ -1123,7 +1123,13 @@ public class HomeControllerTests : TestBase
         Assert.IsGreaterThan(0, sec10Idx, "Expected #sec10-showcase on homepage.");
         Assert.IsGreaterThan(sec10Idx, sec12Idx, "Expected #sec12-perf-smooth after #sec10-showcase.");
         Assert.IsGreaterThan(sec12Idx, mediaIdx, "Expected #sec12-perf-smooth before Media Reviews.");
+        Assert.Contains("aos-dark-canvas--sapphire", html, StringComparison.Ordinal);
+        Assert.Contains("aos-dark-canvas--emerald", html, StringComparison.Ordinal);
+        Assert.Contains("aos-canvas-divider", html, StringComparison.Ordinal);
         Assert.DoesNotContain("sec10-editorial-waves", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("sec12-perf-waves", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("sec11-undo-waves", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("aos-bg-preview-dock", html, StringComparison.Ordinal);
 
         var sec12End = html.IndexOf("</section>", sec12Idx, StringComparison.Ordinal);
         Assert.IsGreaterThan(sec12Idx, sec12End);

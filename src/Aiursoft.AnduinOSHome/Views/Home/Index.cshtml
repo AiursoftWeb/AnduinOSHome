@@ -263,15 +263,15 @@
 </section>
 
 @* Features section *@
-<section class="py-6">
+<section class="home-band">
     <div class="container">
-        <div class="mb-5 text-center">
+        <div class="mb-5 pb-lg-2 text-center">
             <span class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Reasons"]</span>
             <h2 class="h1">@Localizer["Why choose AnduinOS?"]</h2>
             <p class="text-muted fs-lg">@Localizer["Smaller image, friendly interface, unbeatable performance, safe and secure."]
             </p>
         </div>
-        <div class="row text-start">
+        <div class="row text-start gy-3 gy-lg-4">
             <div class="col-12 col-md-4">
                 <div class="d-flex align-items-start py-3">
                     <div class="landing-feature">
@@ -343,17 +343,17 @@
 </section>
 
 @* Download part section *@
-<section class="py-5 bg-white" id="download-links">
+<section class="home-band bg-white" id="download-links">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-xl-10 col-xxl-10 mx-auto">
-                <div class="mb-4 text-center">
+                <div class="mb-5 text-center">
                     <span
                         class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Versions"]</span>
                     <h2 class="h1">@Localizer["Choose your AnduinOS version"]</h2>
                     <p class="text-muted fs-lg">@Localizer["Choose LTS for your main computer, or try 2.1 for newer features."]</p>
                 </div>
-                <div class="row py-4">
+                <div class="row py-4 py-lg-5">
                         @* ── Left: Upgrade from 1.x ── *@
                         <div class="col-lg-3 mb-4 mb-lg-0">
                             <div class="card text-center h-100">
@@ -490,13 +490,13 @@
 </section>
 
 @* Image gallery section *@
-<section class="py-6">
+<section class="home-band">
     <div class="container position-relative z-3">
         <div class="row">
             <div class="col-md-12 mx-auto text-center">
                 <div class="row">
                     <div class="col-lg-10 col-xl-9 mx-auto">
-                        <div class="mb-4">
+                        <div class="mb-5">
                             <span
                                 class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Usage"]</span>
                             <h2 class="h1 mb-3">@Localizer["With AnduinOS, you can do more"]</h2>
@@ -590,7 +590,7 @@
 @* ═══════════════════════════════════════════════════════════════════════════════
    AnduinOS Specifications
    ═══════════════════════════════════════════════════════════════════════════════ *@
-<section class="position-relative py-6 overflow-hidden" style="background-color: #0b0d14;">
+<section class="position-relative home-band overflow-hidden" style="background-color: #0b0d14;">
     @* Cyber Grid Background *@
     <svg class="position-absolute top-0 start-0 w-100 h-100 opacity-10" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none; z-index: 0;">
         <g stroke="#0ea5e9" stroke-width="0.5" opacity="0.3">
@@ -736,7 +736,7 @@
 
 @* AnduinOS To Go section *@
 <section class="ai-section togo-3d-section position-relative w-100 overflow-hidden d-flex align-items-center" id="togo-section">
-    <div class="container position-relative z-2 py-5">
+    <div class="container position-relative z-2 home-band">
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-6 col-md-12">
                 <div id="togo-laptop-stage"
@@ -858,7 +858,7 @@
         <div class="bg-overlay"></div>
     </div>
 
-    <div class="container position-relative z-2 py-5">
+    <div class="container position-relative z-2 home-band">
         <div class="row">
             <div class="col-lg-6 offset-lg-6 col-md-12">
                 
@@ -962,9 +962,9 @@
 </section>
 
 @* User reviews section *@
-<section class="py-6">
+<section class="home-band">
     <div class="container-fluid">
-        <div class="mb-5 text-center">
+        <div class="mb-5 pb-lg-2 text-center">
             <span class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Reviews"]</span>
             <h2 class="h1">@Localizer["What users are saying"]</h2>
             <p class="text-muted fs-lg">@Localizer["Here's what users around the world have to say about working with AnduinOS."]
@@ -1174,8 +1174,10 @@
     </div>
 </section>
 
+@* Unified dark editorial canvas housing Section 10 (Native Suite) + Section 12 (Smoothness & Smart Memory) *@
+<div class="aos-dark-canvas aos-dark-canvas--sapphire position-relative overflow-hidden">
 @* ── Option 4 v4: Minimalist 4-Window Stack + Clean Tool Dropdown Solo View ── *@
-<section id="sec10-showcase" class="sec10-editorial position-relative overflow-hidden">
+<section id="sec10-showcase" class="sec10-editorial position-relative">
 	<div class="container position-relative z-2">
 		<div class="row g-5 align-items-center">
 			@* Left: 一大 + 一小 + 下拉单选框 + 极简动态说明 + 一链 *@
@@ -1183,7 +1185,7 @@
 				<h2 class="sec10-ed-title text-white mb-4">
 					@Localizer["Manage your PC, <span class='sec10-ed-accent'>the visual way.</span>"]
 				</h2>
-				<p class="sec10-ed-lead mb-4">
+				<p class="sec10-ed-lead mb-4 mb-lg-5">
 					@Localizer["Control Panel, Firewall, Drivers, Snapshots, Appearance, and Memory — every everyday system setting lives in a clean visual app."]
 				</p>
 
@@ -1223,7 +1225,7 @@
 				</div>
 
 				@* Quiet dynamic spotlight caption synced with hovered window or selected tool *@
-				<div class="sec10-ed-caption mb-4" aria-live="polite">
+				<div class="sec10-ed-caption mb-4 mb-lg-5" aria-live="polite">
 					<div class="sec10-ed-caption-name" data-sec10-cap-title>@Localizer["Virtual Memory Control"]</div>
 					<div class="sec10-ed-caption-text" data-sec10-cap-desc>@Localizer["See how your memory is used and keep heavy apps running smoothly."]</div>
 				</div>
@@ -1301,18 +1303,15 @@
 	</div>
 </section>
 
-@* Section 12: Everyday smoothness & smart memory (2-act auto-playing pure SVG cinema) *@
-<section id="sec12-perf-smooth" class="sec12-perf-editorial position-relative overflow-hidden" data-sec12-root data-sec12-active-act="0">
-    <svg class="sec12-perf-waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,190 C360,110 720,255 1080,175 C1260,135 1370,155 1440,195 L1440,360 L0,360 Z" fill="rgba(99, 102, 241, 0.08)" />
-        <path d="M0,260 C320,200 640,305 1000,240 C1220,205 1355,235 1440,265 L1440,360 L0,360 Z" fill="rgba(56, 189, 248, 0.08)" />
-    </svg>
+<div class="aos-canvas-divider" aria-hidden="true"></div>
 
+@* Section 12: Everyday smoothness & smart memory (2-act auto-playing pure SVG cinema) *@
+<section id="sec12-perf-smooth" class="sec12-perf-editorial position-relative" data-sec12-root data-sec12-active-act="0">
     <div class="container position-relative z-2">
         <div class="row g-5 align-items-center">
             @* Left: Minimal 2-act editorial copy (auto-synced, zero layout shift) *@
             <div class="col-lg-5">
-                <div class="sec12-story-nav mb-4" role="tablist" aria-label="@Localizer["Performance highlights"]">
+                <div class="sec12-story-nav mb-4 mb-lg-5" role="tablist" aria-label="@Localizer["Performance highlights"]">
                     <button type="button" class="sec12-story-tab is-active" data-sec12-act-tab="0" role="tab" aria-selected="true" aria-controls="sec12-slide-0">
                         <span class="sec12-story-tab-label">01 · @Localizer["Active window"]</span>
                         <span class="sec12-story-bar" aria-hidden="true"><span class="sec12-story-bar-fill" data-sec12-bar="0"></span></span>
@@ -1323,7 +1322,7 @@
                     </button>
                 </div>
 
-                <div class="sec12-copy-stage mb-4">
+                <div class="sec12-copy-stage mb-4 mb-lg-5">
                     <div id="sec12-slide-0" class="sec12-copy-slide is-active" data-sec12-slide="0" role="tabpanel">
                         <h2 class="sec12-perf-title text-white mb-4">
                             @Localizer["Busy in the background. <span class='sec12-perf-accent'>Effortless in your hands.</span>"]
@@ -1503,11 +1502,12 @@
         </div>
     </div>
 </section>
+</div>
 
 @* Media reviews section *@
-<section class="py-6 bg-white">
+<section class="home-band bg-white">
     <div class="container">
-        <div class="row text-start">
+        <div class="row text-start g-4">
             <div class="col-12 col-md-3">
                 <div class="d-flex align-items-start py-3">
                     <div class="flex-grow-1">
@@ -1557,17 +1557,12 @@
 </section>
 
 @* Section 11: Undoable updates & automatic personal file snapshots (2-act auto-playing dual-track cinema) *@
-<section id="sec11-undo-updates" class="sec11-undo-editorial position-relative overflow-hidden" data-sec11-root data-sec11-active-act="0">
-    <svg class="sec11-undo-waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,180 C340,95 680,255 1040,170 C1240,125 1360,150 1440,190 L1440,360 L0,360 Z" fill="rgba(52, 211, 153, 0.07)" />
-        <path d="M0,255 C310,195 620,310 980,245 C1210,205 1350,235 1440,260 L1440,360 L0,360 Z" fill="rgba(56, 189, 248, 0.08)" />
-    </svg>
-
+<section id="sec11-undo-updates" class="sec11-undo-editorial aos-dark-canvas aos-dark-canvas--emerald position-relative overflow-hidden" data-sec11-root data-sec11-active-act="0">
     <div class="container position-relative z-2">
         <div class="row g-5 align-items-center">
             @* Left: Minimal 2-act editorial copy (auto-synced to the dual-track timeline, zero layout shift) *@
             <div class="col-lg-5">
-                <div class="sec11-story-nav mb-4" role="tablist" aria-label="@Localizer["Protection highlights"]">
+                <div class="sec11-story-nav mb-4 mb-lg-5" role="tablist" aria-label="@Localizer["Protection highlights"]">
                     <button type="button" class="sec11-story-tab is-active" data-sec11-act-tab="0" role="tab" aria-selected="true" aria-controls="sec11-slide-0">
                         <span class="sec11-story-tab-label">01 · @Localizer["System"]</span>
                         <span class="sec11-story-bar" aria-hidden="true"><span class="sec11-story-bar-fill" data-sec11-bar="0"></span></span>
@@ -1578,7 +1573,7 @@
                     </button>
                 </div>
 
-                <div class="sec11-copy-stage mb-4">
+                <div class="sec11-copy-stage mb-4 mb-lg-5">
                     <div id="sec11-slide-0" class="sec11-copy-slide is-active" data-sec11-slide="0" role="tabpanel">
                         <h2 class="sec11-undo-title text-white mb-4">
                             @Localizer["Updates you can undo. <span class='sec11-undo-accent'>A system that stays ready.</span>"]
@@ -1690,9 +1685,9 @@
 @* FAQ section *@
 <vc:recommended-hardware></vc:recommended-hardware>
 
-<section class="py-5">
+<section class="home-band">
     <div class="container">
-        <div class="mb-5 text-center">
+        <div class="mb-5 pb-lg-2 text-center">
             <span class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["FAQ"]</span>
             <h2 class="h1">@Localizer["Frequently asked questions"]</h2>
             <p class="text-muted fs-lg">@Localizer["Here are some of the answers you might be looking for."]</p>
