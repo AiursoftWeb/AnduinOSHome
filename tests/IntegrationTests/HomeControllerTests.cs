@@ -801,12 +801,14 @@ public class HomeControllerTests : TestBase
             var uthLocalizer = localizerFactory.Create("Views.Home.UnderTheHood", assemblyName);
             var expectedZh = new Dictionary<string, string>
             {
-                ["Dual-boot alongside Windows without BitLocker surprises"] = "与 Windows 共存双系统，不触发 BitLocker 惊吓",
+                ["Dual-boot alongside Windows without BitLocker surprises"] = "与 Windows 双系统共存，不触发 BitLocker 恢复锁",
                 ["Private voice dictation & optional local AI—100% on your PC"] = "私密离线语音听写与可选本地 AI——全程跑在你自己电脑上",
                 ["Hardware-key desktop security & firewall without terminal guesswork"] = "硬件密钥安全与原生防火墙，告别繁琐终端配置",
                 ["Stock Ubuntu kernel, tuned for real-world desktop work"] = "原版 Ubuntu 内核，面向真实桌面体验的克制调优",
                 ["One native Driver Center for hardware & system health"] = "一站式原生驱动中心与硬件健康体检",
-                ["One coherent desktop across GTK, Qt, and Firefox"] = "跨越 GTK、Qt 与 Firefox 的统一桌面视觉"
+                ["One coherent desktop across GTK, Qt, and Firefox"] = "跨越 GTK、Qt 与 Firefox 的统一桌面视觉",
+                ["Windows EXE Runner (415+ Rules)"] = "Windows EXE 运行器（415+ 规则）",
+                ["Auto Swap, ZRAM & Swap Control"] = "自动 Swap、ZRAM 与虚拟内存控制"
             };
             foreach (var (key, expectedValue) in expectedZh)
             {

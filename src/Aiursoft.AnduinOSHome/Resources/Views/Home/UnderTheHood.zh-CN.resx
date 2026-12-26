@@ -43,7 +43,7 @@
     <value>GNOME 虚拟机压测中活动窗口延迟变化（20.2→15.3 ms，4/4 对照组）</value>
   </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
-    <value>全新 Btrfs 安装完成后，AnduinOS 会为 @root 和 @home 锁定受保护的「New OS」初始快照，免受任何自动清理规则影响。在控制面板打开「恢复出厂设置」，校验基线并留存安全快照后，重启即可回到干净的初始系统——默认保留你的个人文件，如需一并重置 @home 也提供显式勾选开关。</value>
+    <value>全新 Btrfs 安装完成后，AnduinOS 会为 @root 和 @home 锁定受保护的“New OS”初始快照，免受任何自动清理规则影响。在控制面板打开“恢复出厂设置”，校验基线并留存安全快照后，重启即可回到干净的初始系统——默认保留你的个人文件，如需一并重置 @home 也提供显式勾选开关。</value>
   </data>
   <data name="All-in Wayland, HDR &amp; VRR" xml:space="preserve">
     <value>全面转向 Wayland，支持 HDR 与 VRR</value>
@@ -97,7 +97,7 @@
     <value>AnduinOS 完整保留上游 Ubuntu 官方内核，只在其上叠加克制、标准的系统默认调优，专门抚平日常 Linux 的毛刺——高负载下桌面不掉帧、往慢速 U 盘拷大文件不再 99% 假死、高速 5/6 GHz Wi-Fi 信道开箱可用，开发与游戏负载顺手省心。</value>
   </data>
   <data name="AnduinOS never ships a forked kernel. Every tweak lives in standard, documented config files that power users can inspect, override, or remove; some Wi-Fi adapters with firmware self-management enforce country rules directly in hardware. Always follow local radio regulations." xml:space="preserve">
-    <value>AnduinOS 绝不魔改内核。所有调优均位于标准、文档公开的系统配置中，高级用户可随时查阅、覆盖或移除；部分带固件自管理机制的无线网卡（如新款 Intel 网卡）会直接在硬件层执行所在地区规则。请始终遵守当地无线电法规。</value>
+    <value>AnduinOS 绝不魔改内核。所有调优均位于标准、文档公开的系统配置中，高级用户可随时查阅、覆盖或移除；部分带固件自管理机制的无线网卡会直接在硬件层执行所在地区规则。请始终遵守当地无线电法规。</value>
   </data>
   <data name="AnduinOS periodically verifies Btrfs data and metadata checksums online to catch silent corruption early—and automatically self-heals damaged blocks on redundant (Metadata DUP / RAID1) profiles. Built-in S.M.A.R.T. Disk Health (powered by smartmontools) surfaces drive wear, temperature, and NVMe/SATA reliability counters without faking healthy zeros for unsupported fields." xml:space="preserve">
     <value>AnduinOS 定期在线校验 Btrfs 数据与元数据校验和，尽早发现静默数据损坏并在冗余配置（Metadata DUP / RAID1）上自动修复受损块。内置基于 smartmontools 的 S.M.A.R.T. 硬盘健康检测，展示磨损度、温度与 NVMe/SATA 可靠性指标，且绝不为不支持的字段伪造健康的零值。</value>
@@ -109,7 +109,7 @@
     <value>AnduinOS 用统一的原生 GTK4 驱动中心取代了零散的旧版设置弹窗，集中排查显卡、音频、打印、手柄、硬件固件与安全启动问题，点一下就能完成安装和修复，不必四处翻命令行。</value>
   </data>
   <data name="AnduinOS ships upstream uresourced wired into Linux cgroups to protect 250 MiB of desktop memory and give your active window higher CPU and I/O priority over heavy background tasks. When memory runs out, targeted out-of-memory handling stops only the runaway app instead of freezing your whole desktop—tunable anytime in Swap Control." xml:space="preserve">
-    <value>AnduinOS 预装上游 uresourced，为活动桌面预留 250 MiB 受保护内存，并动态抬高当前前台窗口的 CPU 与磁盘优先级。即使极端内存耗尽，系统也会优先结束失控应用而非把整个桌面拖死；随时可在 Swap 控制台按需微调。</value>
+    <value>AnduinOS 预装上游 uresourced，为活动桌面预留 250 MiB 受保护内存，并动态抬高当前前台窗口的 CPU 与磁盘优先级。即使极端内存耗尽，系统也会优先结束失控应用而非把整个桌面拖死；随时可在虚拟内存控制中按需微调。</value>
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS 预装零个 Snap 软件包，并通过标准 APT 策略持续屏蔽，防止系统升级时偷偷把 Snap 拉回来。核心系统保留签名 APT 原生 .deb，图形桌面应用则通过 Flatpak 与 Flathub 沙箱化安装并自带权限控制。</value>
@@ -124,13 +124,13 @@
     <value>可公开审计</value>
   </data>
   <data name="Auto Swap, ZRAM &amp; Swap Control" xml:space="preserve">
-    <value>自动 Swap、ZRAM 与 Swap 控制台</value>
+    <value>自动 Swap、ZRAM 与虚拟内存控制</value>
   </data>
   <data name="Automated CI checks block upstream crash-reporting, usage-statistics, Snap, and Ubuntu Pro promotional packages along with terminal ads—and AnduinOS ships zero built-in first-party OS telemetry, advertising IDs, or background activation daemons. Free AnduinOS 2 requires no account and no activation. If you voluntarily choose optional AnduinOS 2 Pro, activation is a user-initiated, one-time online step against licenses.anduinos.com transmitting only the device identifiers and one-way hardware fingerprint hash documented in our Privacy Policy to issue a locally signed offline license." xml:space="preserve">
     <value>CI 自动化检查会拦截上游崩溃上报、使用统计、Snap、Ubuntu Pro 推广组件及终端广告；AnduinOS 本身零内置第一方遥测、零广告标识符、零后台激活常驻服务。免费版 AnduinOS 2 无需账号、无需激活。如自愿选购 AnduinOS 2 Pro，仅由用户主动发起一次性在线激活（连接 licenses.anduinos.com），仅发送隐私政策中公开列明的设备标识与单向硬件指纹哈希，换取本地签名离线许可证。</value>
   </data>
   <data name="Automated QEMU tests verify light and dark theme switching across GNOME Shell, GTK, Qt 6, and Firefox before every release." xml:space="preserve">
-    <value>每次发版都由自动化 QEMU 真机测试验证深浅色切换在 GNOME Shell、GTK、Qt 6 与 Firefox 上的真实同步效果。</value>
+    <value>每次发版都由自动化 QEMU 虚拟机测试验证深浅色切换在 GNOME Shell、GTK、Qt 6 与 Firefox 上的真实同步效果。</value>
   </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
     <value>自动化验收测试会在 QEMU 虚拟机中启动真实发布镜像，通过模拟鼠标点击与键盘输入完整走完 GTK4 安装流程、重启进入已安装桌面并校验核心场景，且全程公开截图与日志。</value>
@@ -139,7 +139,7 @@
     <value>更新自动快照、文件历史与磁盘空间保护。</value>
   </data>
   <data name="Background integrity checks and drive health." xml:space="preserve">
-    <value>后台静默自愈校验与硬盘健康监控。</value>
+    <value>后台数据完整性校验与硬盘健康监控。</value>
   </data>
   <data name="Battery-safe" xml:space="preserve">
     <value>电池友好</value>
@@ -265,7 +265,7 @@
     <value>磁盘快照管理器：系统恢复（@root）与个人文件（@home）双轨并行管理。</value>
   </data>
   <data name="Double-clicking a Windows .exe or .msi on Linux usually leads to cryptic errors or a cluttered host Wine install. AnduinOS ships Windows EXE Runner, matching 415+ curated rules covering over 500 popular Windows installers across 29 languages—pointing directly to verified native Linux packages on Flathub or official downloads first, and guiding sandboxed Bottles setup when a Windows program is genuinely needed." xml:space="preserve">
-    <value>在 Linux 上双击 Windows 的 .exe 或 .msi 安装包，往往只会弹出难懂的报错，或被迫把宿主机装满杂乱的 Wine 依赖。AnduinOS 预装 Windows EXE 运行助手，内置 415+ 条精选规则，覆盖 500 余款热门 Windows 安装包并支持 29 种语言——优先直达 Flathub 或官网验证过的原生 Linux 版本，确需运行 Windows 程序时再引导进入沙箱化的 Bottles 环境。</value>
+    <value>在 Linux 上双击 Windows 的 .exe 或 .msi 安装包，往往只会弹出难懂的报错，或被迫把宿主机装满杂乱的 Wine 依赖。AnduinOS 预装 Windows EXE 运行器，内置 415+ 条精选规则，覆盖 500 余款热门 Windows 安装包并支持 29 种语言——优先直达 Flathub 或官网验证过的原生 Linux 版本，确需运行 Windows 程序时再引导进入沙箱化的 Bottles 环境。</value>
   </data>
   <data name="Download AnduinOS 2" xml:space="preserve">
     <value>下载 AnduinOS 2</value>
@@ -286,13 +286,13 @@
     <value>双架构 QEMU 验收矩阵：同时验证 AMD64 与 ARM64，覆盖 BIOS、UEFI、Secure Boot、LUKS2 加密、在线与离线安装、Wi-Fi 迁移及离线恢复场景。</value>
   </data>
   <data name="Dual-boot alongside Windows without BitLocker surprises" xml:space="preserve">
-    <value>与 Windows 共存双系统，不触发 BitLocker 惊吓</value>
+    <value>与 Windows 双系统共存，不触发 BitLocker 恢复锁</value>
   </data>
   <data name="Dual-booting Linux alongside Windows often triggers BitLocker recovery screens or throws the Windows clock off by hours. When AnduinOS detects Windows on a UEFI PC, it offers a dedicated Install alongside Windows path, hands off directly to Windows through firmware (UEFI BootNext) instead of chainloading through GRUB, and automatically aligns the hardware clock so both systems stay in sync." xml:space="preserve">
-    <value>在 Windows 旁安装双系统 Linux 时，常会触发 BitLocker 恢复界面或导致 Windows 时间偏移数小时。AnduinOS 在 UEFI 电脑上检测到 Windows 时，提供专属的「与 Windows 共存安装」路径，通过固件（UEFI BootNext）直接交接给 Windows 而非经 GRUB 链式加载，并自动对齐硬件时钟让双系统时间保持一致。</value>
+    <value>在 Windows 旁安装双系统 Linux 时，常会触发 BitLocker 恢复界面或导致 Windows 时间偏移数小时。AnduinOS 在 UEFI 电脑上检测到 Windows 时，提供专属的“与 Windows 共存安装”路径，通过固件（UEFI BootNext）直接交接给 Windows 而非经 GRUB 链式加载，并自动对齐硬件时钟让双系统时间保持一致。</value>
   </data>
   <data name="Edge AI Documentation" xml:space="preserve">
-    <value>边缘 AI 文档</value>
+    <value>本地 AI 文档</value>
   </data>
   <data name="End-to-end QEMU install, boot &amp; desktop verification" xml:space="preserve">
     <value>端到端 QEMU 安装、启动与桌面自动化验收</value>
@@ -325,10 +325,10 @@
     <value>防火墙使用指南</value>
   </data>
   <data name="First-class AMD64 and ARM64 desktop builds" xml:space="preserve">
-    <value>一等公民级 AMD64 与 ARM64 桌面构建</value>
+    <value>原生 AMD64 与 ARM64 桌面构建</value>
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
-    <value>双架构同等一等公民支持。</value>
+    <value>双架构原生 UEFI 镜像，同等标准支持。</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>四套声明式桌面布局，内置任务栏尺寸、多屏任务栏开关与桌面图标控制，全面支持 29 种语言。</value>
@@ -337,7 +337,7 @@
     <value>免费版 AnduinOS 2 在 AMD64 与 ARM64 上均开箱提供完整的安全启动与安全更新支持。</value>
   </data>
   <data name="Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS&apos;s standard maintenance window and AnduinOS 2.0 LTS&apos;s target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11." xml:space="preserve">
-    <value>免费版 AnduinOS 软件按其适用开源许可证以「现状（as is）」提供；2031 年 4 月代表 Ubuntu 26.04 LTS 的标准维护窗口及 AnduinOS 2.0 LTS 的目标生命周期，不构成无条件支持担保。官方技术支持依据《服务条款》第 11 条另行提供。</value>
+    <value>免费版 AnduinOS 软件按其适用开源许可证以“按现状（as is）”提供；2031 年 4 月代表 Ubuntu 26.04 LTS 的标准维护窗口及 AnduinOS 2.0 LTS 的目标生命周期，不构成无条件支持担保。官方技术支持依据《服务条款》第 11 条另行提供。</value>
   </data>
   <data name="Full OS, installer &amp; Live Rescue" xml:space="preserve">
     <value>系统、安装器与救援中心全覆盖</value>
@@ -346,7 +346,7 @@
     <value>GRUB 显示模式</value>
   </data>
   <data name="Gaming ready without 32-bit clutter: Control Panel → Gaming checks graphics, controllers, and kernel support in one place, installs sandboxed Flatpak Steam, Bottles, and ProtonUp-Qt without adding host i386 packages, manages Feral GameMode (preinstalled and ready out of the box on AnduinOS 2.1+), and offers a reversible Intel split-lock switch." xml:space="preserve">
-    <value>游戏就绪、零 32 位包污染：「控制面板 → 游戏」一站核查显卡、手柄与内核优化，通过纯 Flatpak 一键安装 Steam、Bottles 与 ProtonUp-Qt 而无需在宿主机引入 i386 软件包，支持管理 Feral GameMode（AnduinOS 2.1+ 默认预装并开箱即用）以及可逆的 Intel Split-Lock 开关。</value>
+    <value>游戏就绪、零 32 位包污染：“控制面板 → 游戏”一站核查显卡、手柄与内核优化，通过纯 Flatpak 一键安装 Steam、Bottles 与 ProtonUp-Qt 而无需在宿主机引入 i386 软件包，支持管理 Feral GameMode（AnduinOS 2.1+ 默认预装并开箱即用）以及可逆的 Intel Split-Lock 开关。</value>
   </data>
   <data name="Graphical Driver Center" xml:space="preserve">
     <value>图形化驱动中心</value>
@@ -442,7 +442,7 @@
     <value>内存压缩不能替代物理内存；仅具备足够 Swap 空间也无法在缺乏兼容硬件与固件唤醒支持的情况下启用休眠。</value>
   </data>
   <data name="Memory, Drivers &amp; AI" xml:space="preserve">
-    <value>内存、驱动与边缘 AI</value>
+    <value>内存、驱动与本地 AI</value>
   </data>
   <data name="Memory, Drivers &amp; Local AI" xml:space="preserve">
     <value>内存、驱动与本地 AI</value>
@@ -487,7 +487,7 @@
     <value>不替代异地备份：Btrfs 快照与 LUKS2 均无法应对硬盘物理损坏，请始终为重要数据维护独立外置或云端备份。</value>
   </data>
   <data name="Offline Voice Typing &amp; Local AI" xml:space="preserve">
-    <value>本地离线语音与端侧 AI</value>
+    <value>离线语音听写与本地 AI</value>
   </data>
   <data name="Offline rollback, boot repair, and Secure Boot recovery." xml:space="preserve">
     <value>离线回滚、引导修复与换主板 Secure Boot 恢复。</value>
@@ -739,7 +739,7 @@
     <value>底层架构与工程透明</value>
   </data>
   <data name="Under the hood of AnduinOS 2: native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback &amp; file history, uresourced &amp; Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Windows EXE Runner (415+ rules), Apkg declarative builds, Dracut &amp; Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests." xml:space="preserve">
-    <value>AnduinOS 2 底层技术透明揭秘：原生 AMD64 与 ARM64 双架构、纯 Wayland（HDR 与 VRR）、跨 GTK/Qt/Firefox 统一外观与四套桌面布局、声明式 GTK4 安装器、BitLocker 友好的 Windows 双系统、Btrfs 快照回滚与文件历史、uresourced 与虚拟内存控制、图形化驱动中心、离线语音听写、零预装 Snap + Flatpak、Windows EXE 运行助手（415+ 规则）、Apkg 声明式构建、Dracut 与 Secure Boot、YubiKey 安全中心、零第一方系统遥测、获 Mozilla 书面授权的原生 Firefox .deb 以及公开的 OSS.md 开源清单。</value>
+    <value>AnduinOS 2 底层技术透明揭秘：原生 AMD64 与 ARM64 双架构、纯 Wayland（HDR 与 VRR）、跨 GTK/Qt/Firefox 统一外观与四套桌面布局、声明式 GTK4 安装器、BitLocker 友好的 Windows 双系统、Btrfs 快照回滚与文件历史、uresourced 与虚拟内存控制、图形化驱动中心、离线语音听写、零预装 Snap + Flatpak、Windows EXE 运行器（415+ 规则）、Apkg 声明式构建、Dracut 与 Secure Boot、YubiKey 安全中心、零第一方系统遥测、获 Mozilla 书面授权的原生 Firefox .deb 以及公开的 OSS.md 开源清单。</value>
   </data>
   <data name="Under the hood." xml:space="preserve">
     <value>底层架构。</value>
@@ -748,7 +748,7 @@
     <value>统一外观、四套布局与跨应用主题同步</value>
   </data>
   <data name="Unified GTK4 design across Control Panel, Appearance, Driver Center, Swap Control, and Snapshot Manager." xml:space="preserve">
-    <value>与控制面板、外观设置、驱动中心、Swap 控制台和快照管理器保持一致的原生桌面风格。</value>
+    <value>与控制面板、外观设置、驱动中心、虚拟内存控制和快照管理器保持一致的原生桌面风格。</value>
   </data>
   <data name="Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its entire first-party build chain openly: every native package is defined declaratively across releases and AMD64/ARM64 architectures, built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses." xml:space="preserve">
     <value>不同于只公开零星软件包却隐藏镜像装配过程的桌面发行版，AnduinOS 完整公开第一方构建链条：每个原生软件包均以声明式规范跨版本及 AMD64/ARM64 双架构定义，由 MIT 开源的 Apkg 工具链构建，并由公开的 GPLv3 镜像构建器装配。第三方软件包、硬件固件、可选驱动及独立 Pro 在线服务/美术资产仍遵循各自条款与许可。</value>
@@ -781,10 +781,10 @@
     <value>Wi-Fi、游戏与开发开箱就绪：根据系统时区纯离线匹配 5/6 GHz Wi-Fi 无线区域（控制面板 → 无线区域随时可调）、充裕的文件监听与内存映射上限、BBR 网络拥塞控制、AppImage 直接运行，以及面向 Wine、Proton 与 Windows EXE 运行器的 Linux ntsync 自动启用。</value>
   </data>
   <data name="Windows EXE Runner (415+ Rules)" xml:space="preserve">
-    <value>Windows EXE 运行助手（415+ 规则）</value>
+    <value>Windows EXE 运行器（415+ 规则）</value>
   </data>
   <data name="Windows EXE Runner Docs" xml:space="preserve">
-    <value>Windows EXE 运行助手文档</value>
+    <value>Windows EXE 运行器文档</value>
   </data>
   <data name="Your desktop stays smooth when builds run wild." xml:space="preserve">
     <value>后台编译跑满时，桌面依然丝滑跟手。</value>
