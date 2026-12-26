@@ -1176,13 +1176,6 @@
 
 @* ── Option 4 v4: Minimalist 4-Window Stack + Clean Tool Dropdown Solo View ── *@
 <section id="sec10-showcase" class="sec10-editorial position-relative overflow-hidden">
-	@* Subtle flowing organic horizon waves *@
-	<svg class="sec10-editorial-waves" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-		<path d="M0,210 C320,115 620,295 960,205 C1180,145 1330,175 1440,220 L1440,420 L0,420 Z" fill="rgba(56, 189, 248, 0.08)" />
-		<path d="M0,285 C280,220 560,355 920,275 C1160,220 1320,250 1440,290 L1440,420 L0,420 Z" fill="rgba(99, 102, 241, 0.11)" />
-		<path d="M0,340 C380,290 760,385 1140,320 C1290,295 1380,315 1440,335 L1440,420 L0,420 Z" fill="rgba(14, 165, 233, 0.09)" />
-	</svg>
-
 	<div class="container position-relative z-2">
 		<div class="row g-5 align-items-center">
 			@* Left: 一大 + 一小 + 下拉单选框 + 极简动态说明 + 一链 *@
@@ -1306,6 +1299,209 @@
 			</div>
 		</div>
 	</div>
+</section>
+
+@* Section 12: Everyday smoothness & smart memory (2-act auto-playing pure SVG cinema) *@
+<section id="sec12-perf-smooth" class="sec12-perf-editorial position-relative overflow-hidden" data-sec12-root data-sec12-active-act="0">
+    <svg class="sec12-perf-waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,190 C360,110 720,255 1080,175 C1260,135 1370,155 1440,195 L1440,360 L0,360 Z" fill="rgba(99, 102, 241, 0.08)" />
+        <path d="M0,260 C320,200 640,305 1000,240 C1220,205 1355,235 1440,265 L1440,360 L0,360 Z" fill="rgba(56, 189, 248, 0.08)" />
+    </svg>
+
+    <div class="container position-relative z-2">
+        <div class="row g-5 align-items-center">
+            @* Left: Minimal 2-act editorial copy (auto-synced, zero layout shift) *@
+            <div class="col-lg-5">
+                <div class="sec12-story-nav mb-4" role="tablist" aria-label="@Localizer["Performance highlights"]">
+                    <button type="button" class="sec12-story-tab is-active" data-sec12-act-tab="0" role="tab" aria-selected="true" aria-controls="sec12-slide-0">
+                        <span class="sec12-story-tab-label">01 · @Localizer["Active window"]</span>
+                        <span class="sec12-story-bar" aria-hidden="true"><span class="sec12-story-bar-fill" data-sec12-bar="0"></span></span>
+                    </button>
+                    <button type="button" class="sec12-story-tab" data-sec12-act-tab="1" role="tab" aria-selected="false" aria-controls="sec12-slide-1">
+                        <span class="sec12-story-tab-label">02 · @Localizer["Smart memory"]</span>
+                        <span class="sec12-story-bar" aria-hidden="true"><span class="sec12-story-bar-fill" data-sec12-bar="1"></span></span>
+                    </button>
+                </div>
+
+                <div class="sec12-copy-stage mb-4">
+                    <div id="sec12-slide-0" class="sec12-copy-slide is-active" data-sec12-slide="0" role="tabpanel">
+                        <h2 class="sec12-perf-title text-white mb-4">
+                            @Localizer["Busy in the background. <span class='sec12-perf-accent'>Effortless in your hands.</span>"]
+                        </h2>
+                        <p class="sec12-perf-lead mb-0">
+                            @Localizer["AnduinOS prioritizes the window you're using—so large file copies, updates, or heavy tasks never make your cursor stutter."]
+                        </p>
+                    </div>
+
+                    <div id="sec12-slide-1" class="sec12-copy-slide" data-sec12-slide="1" role="tabpanel" aria-hidden="true">
+                        <h2 class="sec12-perf-title text-white mb-4">
+                            @Localizer["More apps open. <span class='sec12-perf-accent'>Zero sudden freezes.</span>"]
+                        </h2>
+                        <p class="sec12-perf-lead mb-0">
+                            @Localizer["When memory runs tight, AnduinOS quietly compresses idle apps in RAM and shields your desktop—so one runaway app never locks up your PC."]
+                        </p>
+                    </div>
+                </div>
+
+                <a href="/under-the-hood#uth-perf" class="sec12-perf-link">
+                    @Localizer["See how tuning works"]
+                </a>
+            </div>
+
+            @* Right: 640x278 widescreen pure SVG 2-act cinema (Priority Waves -> Elastic Memory Shield) *@
+            <div class="col-lg-7">
+                <div class="sec12-cinema-card" data-sec12-cinema>
+                    @* Scene 0 badges *@
+                    <span class="sec12-badge sec12-badge-top-start is-visible" data-sec12-s0-badge="active">
+                        <span class="sec12-badge-dot sec12-dot-cyan" aria-hidden="true"></span>
+                        <span>@Localizer["Active window"]</span>
+                    </span>
+                    <span class="sec12-badge sec12-badge-mid-start is-visible" data-sec12-s0-badge="bg">
+                        <span class="sec12-badge-dot sec12-dot-indigo" aria-hidden="true"></span>
+                        <span>@Localizer["Background load"]</span>
+                    </span>
+
+                    @* Scene 1 badges *@
+                    <span class="sec12-badge sec12-badge-top-start" data-sec12-s1-badge="desk">
+                        <span class="sec12-badge-dot sec12-dot-emerald" aria-hidden="true"></span>
+                        <span>@Localizer["Desktop protected"]</span>
+                    </span>
+                    <span class="sec12-badge sec12-badge-top-end" data-sec12-s1-badge="mem">
+                        <span class="sec12-badge-dot sec12-dot-cyan" aria-hidden="true"></span>
+                        <span>@Localizer["Smart memory"]</span>
+                    </span>
+
+                    <svg class="sec12-art-svg" data-sec12-svg viewBox="0 0 640 278" fill="none" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="@Localizer["Interactive preview"]">
+                        <defs>
+                            <linearGradient id="sec12CalmStroke" gradientUnits="userSpaceOnUse" x1="20" y1="86" x2="600" y2="86">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+                                <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.95" />
+                                <stop offset="100%" stop-color="#34d399" stop-opacity="1" />
+                            </linearGradient>
+                            <linearGradient id="sec12CalmFill" gradientUnits="userSpaceOnUse" x1="0" y1="68" x2="0" y2="132">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="sec12StormStroke" gradientUnits="userSpaceOnUse" x1="20" y1="220" x2="600" y2="220">
+                                <stop offset="0%" stop-color="#818cf8" stop-opacity="0.25" />
+                                <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.95" />
+                                <stop offset="100%" stop-color="#fb7185" stop-opacity="1" />
+                            </linearGradient>
+                            <linearGradient id="sec12StormFill" gradientUnits="userSpaceOnUse" x1="0" y1="158" x2="0" y2="256">
+                                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.34" />
+                                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.14" />
+                                <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="sec12CalmBgStroke" gradientUnits="userSpaceOnUse" x1="20" y1="238" x2="600" y2="238">
+                                <stop offset="0%" stop-color="#6366f1" stop-opacity="0.2" />
+                                <stop offset="60%" stop-color="#818cf8" stop-opacity="0.85" />
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9" />
+                            </linearGradient>
+                            <linearGradient id="sec12ShieldGlow" gradientUnits="userSpaceOnUse" x1="28" y1="139" x2="612" y2="139">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.72" />
+                                <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="sec12DeskBlock" gradientUnits="userSpaceOnUse" x1="38" y1="112" x2="134" y2="178">
+                                <stop offset="0%" stop-color="#0d3b33" />
+                                <stop offset="100%" stop-color="#0b2829" />
+                            </linearGradient>
+                            <linearGradient id="sec12AppNormal" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#312e81" stop-opacity="0.92" />
+                                <stop offset="100%" stop-color="#1e293b" stop-opacity="0.95" />
+                            </linearGradient>
+                            <linearGradient id="sec12AppCompressed" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#0e4a5c" stop-opacity="0.96" />
+                                <stop offset="100%" stop-color="#103647" stop-opacity="0.98" />
+                            </linearGradient>
+                            <linearGradient id="sec12AppRogue" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#7c2d12" stop-opacity="0.94" />
+                                <stop offset="100%" stop-color="#881337" stop-opacity="0.94" />
+                            </linearGradient>
+                            <radialGradient id="sec12DeskAuraGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#34d399" stop-opacity="0.38" />
+                                <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                            </radialGradient>
+                            <radialGradient id="sec12LimitAuraGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.4" />
+                                <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+                            </radialGradient>
+                            <pattern id="sec12Dots" data-sec12-dots x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+                                <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.16)" />
+                            </pattern>
+                            <pattern id="sec12CompressStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                                <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(56, 189, 248, 0.28)" stroke-width="2" />
+                            </pattern>
+                        </defs>
+
+                        @* Card surface + dot grid *@
+                        <rect x="0" y="0" width="640" height="278" rx="22" fill="rgba(13, 19, 38, 0.62)" />
+                        <rect x="1" y="1" width="638" height="276" rx="21" fill="url(#sec12Dots)" />
+
+                        @* ── SCENE 0: Priority Waves (Storm Below, Calm Glass Above) ── *@
+                        <g class="sec12-svg-scene is-active" data-sec12-scene="0">
+                            <line x1="28" y1="86" x2="612" y2="86" stroke="rgba(148,163,184,0.10)" stroke-width="1.5" stroke-dasharray="4 7" />
+                            <line x1="28" y1="139" x2="612" y2="139" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 6" />
+                            <line data-sec12-shield-line x1="28" y1="139" x2="612" y2="139" stroke="url(#sec12ShieldGlow)" stroke-width="2.5" opacity="0" />
+                            <line x1="28" y1="238" x2="612" y2="238" stroke="rgba(148,163,184,0.10)" stroke-width="1.5" stroke-dasharray="4 7" />
+
+                            @* Subtle equalizer load bars behind the storm wave *@
+                            <g data-sec12-load-bars></g>
+
+                            @* Upper active-window silk wave *@
+                            <path data-sec12-calm-area fill="url(#sec12CalmFill)" />
+                            <path data-sec12-calm-wave stroke="url(#sec12CalmStroke)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                            <circle data-sec12-calm-dot cx="592" cy="86" r="5" fill="#34d399" />
+
+                            @* Lower background-load wave (calm indigo -> surging amber-coral storm -> calm) *@
+                            <path data-sec12-storm-area fill="url(#sec12StormFill)" opacity="0" />
+                            <path data-sec12-bg-wave stroke="url(#sec12CalmBgStroke)" stroke-width="3" stroke-linecap="round" fill="none" />
+                            <path data-sec12-storm-wave stroke="url(#sec12StormStroke)" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0" />
+                            <circle data-sec12-bg-dot cx="592" cy="238" r="4.8" fill="#818cf8" />
+                        </g>
+
+                        @* ── SCENE 1: Elastic Memory Compression + Protected Desktop Shield ── *@
+                        <g class="sec12-svg-scene" data-sec12-scene="1">
+                            @* Ambient auras *@
+                            <circle data-sec12-desk-aura cx="86" cy="145" r="72" fill="url(#sec12DeskAuraGrad)" opacity="0.45" />
+                            <circle data-sec12-limit-aura cx="592" cy="145" r="64" fill="url(#sec12LimitAuraGrad)" opacity="0" />
+
+                            @* Main memory trough *@
+                            <rect x="30" y="102" width="580" height="86" rx="18" fill="rgba(9, 15, 30, 0.72)" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1.5" />
+                            @* Subtle capacity tick marks *@
+                            <line x1="175" y1="106" x2="175" y2="184" stroke="rgba(148,163,184,0.07)" stroke-dasharray="3 5" />
+                            <line x1="320" y1="106" x2="320" y2="184" stroke="rgba(148,163,184,0.07)" stroke-dasharray="3 5" />
+                            <line x1="465" y1="106" x2="465" y2="184" stroke="rgba(148,163,184,0.07)" stroke-dasharray="3 5" />
+                            @* Right-side capacity limit line *@
+                            <line data-sec12-limit-line x1="596" y1="110" x2="596" y2="180" stroke="rgba(251, 113, 133, 0.35)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" />
+
+                            @* Pinned Leftmost Protected Desktop Shield Block (never shrinks!) *@
+                            <g data-sec12-desk-block>
+                                <rect x="38" y="110" width="96" height="70" rx="12" fill="url(#sec12DeskBlock)" stroke="#34d399" stroke-width="2" />
+                                <path d="M86 130 L98 135 V144 C98 151.8 92.8 157.5 86 160 C79.2 157.5 74 151.8 74 144 V135 L86 130 Z"
+                                      stroke="#6ee7b7" stroke-width="2.1" fill="rgba(52, 211, 153, 0.14)" stroke-linejoin="round" />
+                                <path d="M81.5 144.8 L84.8 148 L91 141.5" stroke="#a7f3d0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle data-sec12-desk-pulse cx="86" cy="145" r="22" stroke="#34d399" stroke-width="2" fill="none" opacity="0" />
+                            </g>
+
+                            @* Dynamic elastic app blocks & rogue runaway block driven by index.js *@
+                            <g data-sec12-mem-layer></g>
+
+                            @* Compression chevron cue above compressed zone *@
+                            <g data-sec12-compress-cue opacity="0">
+                                <path d="M206 86 L213 91 L206 96" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M236 86 L229 91 L236 96" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                            </g>
+
+                            @* Subtle bottom memory pressure hairline *@
+                            <rect x="38" y="214" width="564" height="5" rx="2.5" fill="rgba(148,163,184,0.14)" />
+                            <rect data-sec12-mem-meter x="38" y="214" width="120" height="5" rx="2.5" fill="#38bdf8" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 @* Media reviews section *@

@@ -587,6 +587,417 @@ function initPageInteractions() {
             }
         }
     }
+
+    // Section 12: Auto-playing 2-act pure SVG performance cinema (Priority Waves -> Elastic Memory Shield)
+    const sec12Root = document.querySelector('[data-sec12-root]');
+    if (sec12Root) {
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const tabs = Array.from(sec12Root.querySelectorAll('[data-sec12-act-tab]'));
+        const slides = Array.from(sec12Root.querySelectorAll('[data-sec12-slide]'));
+        const scenes = Array.from(sec12Root.querySelectorAll('[data-sec12-scene]'));
+        const bars = [
+            sec12Root.querySelector('[data-sec12-bar="0"]'),
+            sec12Root.querySelector('[data-sec12-bar="1"]'),
+        ];
+        const s0ActiveBadge = sec12Root.querySelector('[data-sec12-s0-badge="active"]');
+        const s0BgBadge = sec12Root.querySelector('[data-sec12-s0-badge="bg"]');
+        const s1DeskBadge = sec12Root.querySelector('[data-sec12-s1-badge="desk"]');
+        const s1MemBadge = sec12Root.querySelector('[data-sec12-s1-badge="mem"]');
+        const dotsPattern = sec12Root.querySelector('[data-sec12-dots]');
+
+        const calmWave = sec12Root.querySelector('[data-sec12-calm-wave]');
+        const calmArea = sec12Root.querySelector('[data-sec12-calm-area]');
+        const calmDot = sec12Root.querySelector('[data-sec12-calm-dot]');
+        const bgWave = sec12Root.querySelector('[data-sec12-bg-wave]');
+        const stormWave = sec12Root.querySelector('[data-sec12-storm-wave]');
+        const stormArea = sec12Root.querySelector('[data-sec12-storm-area]');
+        const bgDot = sec12Root.querySelector('[data-sec12-bg-dot]');
+        const shieldLine = sec12Root.querySelector('[data-sec12-shield-line]');
+        const loadBarsGroup = sec12Root.querySelector('[data-sec12-load-bars]');
+
+        const memLayer = sec12Root.querySelector('[data-sec12-mem-layer]');
+        const deskAura = sec12Root.querySelector('[data-sec12-desk-aura]');
+        const deskPulse = sec12Root.querySelector('[data-sec12-desk-pulse]');
+        const limitAura = sec12Root.querySelector('[data-sec12-limit-aura]');
+        const limitLine = sec12Root.querySelector('[data-sec12-limit-line]');
+        const compressCue = sec12Root.querySelector('[data-sec12-compress-cue]');
+        const memMeter = sec12Root.querySelector('[data-sec12-mem-meter]');
+
+        if (calmWave && bgWave && memLayer && loadBarsGroup) {
+            const ACT_DUR = 13.0;
+            const TOTAL_DUR = ACT_DUR * 2;
+
+            const svgEl = (tag, attrs) => {
+                const el = document.createElementNS(SVG_NS, tag);
+                for (const [k, v] of Object.entries(attrs)) {
+                    el.setAttribute(k, String(v));
+                }
+                return el;
+            };
+            const clamp01 = (v) => Math.max(0, Math.min(1, v));
+            const cosEase = (a, b, x) => {
+                const u = clamp01((x - a) / (b - a));
+                return 0.5 - 0.5 * Math.cos(Math.PI * u);
+            };
+
+            // Pre-allocate 14 background load equalizer bars (zero GC at 60/120fps)
+            const eqBars = Array.from({ length: 14 }, (_, idx) => {
+                const rect = svgEl('rect', {
+                    x: (60 + idx * 38).toFixed(1),
+                    y: 248,
+                    width: 14,
+                    height: 0,
+                    rx: 4,
+                    fill: 'rgba(251, 113, 133, 0.16)',
+                    opacity: 0,
+                });
+                loadBarsGroup.append(rect);
+                return rect;
+            });
+
+            // Pre-allocate 4 app memory blocks + 1 runaway rogue block
+            const makeMemBlock = (isRogue) => {
+                const g = svgEl('g', { opacity: 0 });
+                const rect = svgEl('rect', {
+                    x: 0,
+                    y: 112,
+                    width: 0,
+                    height: 66,
+                    rx: 11,
+                    fill: isRogue ? 'url(#sec12AppRogue)' : 'url(#sec12AppNormal)',
+                    stroke: isRogue ? '#fb7185' : 'rgba(129, 140, 248, 0.55)',
+                    'stroke-width': isRogue ? 2.2 : 1.5,
+                });
+                const stripes = svgEl('rect', {
+                    x: 0,
+                    y: 112,
+                    width: 0,
+                    height: 66,
+                    rx: 11,
+                    fill: 'url(#sec12CompressStripes)',
+                    opacity: 0,
+                });
+                const topBar = svgEl('rect', {
+                    x: 10,
+                    y: 123,
+                    width: 0,
+                    height: 4,
+                    rx: 2,
+                    fill: isRogue ? 'rgba(254, 205, 211, 0.8)' : 'rgba(199, 210, 254, 0.55)',
+                });
+                const midBar = svgEl('rect', {
+                    x: 10,
+                    y: 134,
+                    width: 0,
+                    height: 3.5,
+                    rx: 1.75,
+                    fill: isRogue ? 'rgba(253, 164, 175, 0.45)' : 'rgba(148, 163, 184, 0.35)',
+                });
+                g.append(rect, stripes, topBar, midBar);
+                memLayer.append(g);
+                return { g, rect, stripes, topBar, midBar };
+            };
+            const appBlocks = Array.from({ length: 4 }, () => makeMemBlock(false));
+            const rogueBlock = makeMemBlock(true);
+
+            // Smooth midpoint-quadratic SVG path builder for silky organic waves
+            function buildSmoothWave(xs, ys) {
+                let d = `M ${xs[0].toFixed(2)} ${ys[0].toFixed(2)}`;
+                for (let i = 1; i < xs.length - 1; i++) {
+                    const mx = (xs[i] + xs[i + 1]) * 0.5;
+                    const my = (ys[i] + ys[i + 1]) * 0.5;
+                    d += ` Q ${xs[i].toFixed(2)} ${ys[i].toFixed(2)}, ${mx.toFixed(2)} ${my.toFixed(2)}`;
+                }
+                const last = xs.length - 1;
+                d += ` T ${xs[last].toFixed(2)} ${ys[last].toFixed(2)}`;
+                return d;
+            }
+
+            const SAMPLES = 48;
+            const X_START = 28;
+            const X_END = 592;
+            const xs = Array.from({ length: SAMPLES }, (_, i) => X_START + ((X_END - X_START) * i) / (SAMPLES - 1));
+            const calmYs = new Array(SAMPLES);
+            const bgYs = new Array(SAMPLES);
+
+            let activeAct = -1;
+            function syncActUi(actIndex, actProgress) {
+                if (actIndex !== activeAct) {
+                    activeAct = actIndex;
+                    sec12Root.setAttribute('data-sec12-active-act', String(actIndex));
+                    tabs.forEach((tab, idx) => {
+                        const active = idx === actIndex;
+                        tab.classList.toggle('is-active', active);
+                        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    slides.forEach((slide, idx) => {
+                        const active = idx === actIndex;
+                        slide.classList.toggle('is-active', active);
+                        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+                    });
+                    scenes.forEach((scene, idx) => {
+                        scene.classList.toggle('is-active', idx === actIndex);
+                    });
+                    [s0ActiveBadge, s0BgBadge].forEach((b) => b && b.classList.toggle('is-visible', actIndex === 0));
+                    [s1DeskBadge, s1MemBadge].forEach((b) => b && b.classList.toggle('is-visible', actIndex === 1));
+                }
+                bars.forEach((bar, idx) => {
+                    if (!bar) return;
+                    const fill = idx === actIndex ? clamp01(actProgress) : 0;
+                    bar.style.transform = `scaleX(${fill.toFixed(4)})`;
+                });
+            }
+
+            function renderScene0(lt, globalT) {
+                // Smooth C2 storm envelope: calm -> surge (2.2-4.2s) -> sustain (4.2-8.8s) -> subside (8.8-10.8s) -> calm
+                const storm = cosEase(2.2, 4.2, lt) * (1 - cosEase(8.8, 10.8, lt));
+
+                if (dotsPattern) {
+                    const shift = -((globalT * 28) % 24);
+                    dotsPattern.setAttribute('patternTransform', `translate(${shift.toFixed(3)}, 0)`);
+                }
+
+                // Upper Active Window lane: ALWAYS serene, silky, undisturbed regardless of storm!
+                for (let i = 0; i < SAMPLES; i++) {
+                    const u = i / (SAMPLES - 1);
+                    const phase = u * 7.2 - globalT * 2.1;
+                    calmYs[i] = 86 + Math.sin(phase) * 4.5 + Math.sin(phase * 0.5 + 1.1) * 1.8;
+                }
+                const calmD = buildSmoothWave(xs, calmYs);
+                calmWave.setAttribute('d', calmD);
+                calmArea.setAttribute('d', `${calmD} L ${X_END} 132 L ${X_START} 132 Z`);
+                if (calmDot) {
+                    calmDot.setAttribute('cy', calmYs[SAMPLES - 1].toFixed(2));
+                }
+
+                // Lower Background Load lane: calm ripple morphs into intense multi-harmonic storm surge
+                for (let i = 0; i < SAMPLES; i++) {
+                    const u = i / (SAMPLES - 1);
+                    const edgeBell = Math.sin(Math.PI * clamp01((u - 0.04) / 0.92));
+                    const calmRipple = Math.sin(u * 6.5 - globalT * 1.8) * 3.2;
+                    const surge =
+                        (Math.abs(Math.sin(u * 13.5 - globalT * 5.8)) * 42 +
+                            Math.abs(Math.sin(u * 23.0 - globalT * 8.4 + 0.7)) * 22 +
+                            Math.sin(u * 9.0 - globalT * 3.9) * 10) *
+                        storm *
+                        edgeBell;
+                    bgYs[i] = 238 + calmRipple * (1 - storm * 0.5) - surge;
+                }
+                const bgD = buildSmoothWave(xs, bgYs);
+                bgWave.setAttribute('d', bgD);
+                bgWave.setAttribute('opacity', (1 - storm * 0.75).toFixed(3));
+                stormWave.setAttribute('d', bgD);
+                stormWave.setAttribute('opacity', storm.toFixed(3));
+                stormArea.setAttribute('d', `${bgD} L ${X_END} 258 L ${X_START} 258 Z`);
+                stormArea.setAttribute('opacity', (storm * 0.95).toFixed(3));
+
+                if (bgDot) {
+                    bgDot.setAttribute('cy', bgYs[SAMPLES - 1].toFixed(2));
+                    bgDot.setAttribute('fill', storm > 0.35 ? '#fb7185' : '#818cf8');
+                }
+                if (shieldLine) {
+                    shieldLine.setAttribute('opacity', (storm * 0.92).toFixed(3));
+                }
+
+                // Background equalizer bars pulse cleanly beneath the storm
+                for (let i = 0; i < eqBars.length; i++) {
+                    const h = (14 + Math.abs(Math.sin(globalT * 6.2 + i * 0.85)) * 48) * storm;
+                    eqBars[i].setAttribute('y', (252 - h).toFixed(2));
+                    eqBars[i].setAttribute('height', h.toFixed(2));
+                    eqBars[i].setAttribute('opacity', (storm * 0.85).toFixed(3));
+                }
+
+                if (s0ActiveBadge) {
+                    s0ActiveBadge.classList.toggle('is-safe', storm > 0.25);
+                }
+                if (s0BgBadge) {
+                    s0BgBadge.classList.toggle('is-storm', storm > 0.3);
+                }
+            }
+
+            function renderScene1(lt) {
+                // Smooth C2 choreography across lt = 0..13.0s:
+                // 0.0-3.6s: 4 app blocks smoothly appear and expand toward capacity
+                // 3.9-5.8s: 3 idle blocks fold & compress cleanly into glowing cyan (~46% width)
+                // 6.4-8.2s: rogue runaway block surges toward 100% red limit
+                // 8.2-9.8s: desktop shield pulses emerald & rogue block cleanly dissolves away
+                // 9.8-13.0s: calm, spacious equilibrium
+                const openP = [
+                    cosEase(0.15, 1.05, lt),
+                    cosEase(0.85, 1.85, lt),
+                    cosEase(1.65, 2.65, lt),
+                    cosEase(2.45, 3.45, lt),
+                ];
+                const compress = cosEase(3.9, 5.7, lt);
+                const rogueGrow = cosEase(6.4, 8.05, lt);
+                const rogueDissolve = cosEase(8.35, 9.65, lt);
+                const rogueLife = rogueGrow * (1 - rogueDissolve);
+
+                const baseW = [106, 110, 112, 102];
+                const compW = [48, 50, 50, 102]; // First 3 idle blocks compress; active 4th stays full!
+                const gap = 7;
+                let cursorX = 142;
+
+                for (let i = 0; i < 4; i++) {
+                    const isCompressedSlot = i < 3;
+                    const c = isCompressedSlot ? compress : 0;
+                    const targetW = baseW[i] + (compW[i] - baseW[i]) * c;
+                    const w = targetW * openP[i];
+                    const blk = appBlocks[i];
+                    if (w < 1) {
+                        blk.g.setAttribute('opacity', '0');
+                        continue;
+                    }
+                    blk.g.setAttribute('opacity', openP[i].toFixed(3));
+                    blk.rect.setAttribute('x', cursorX.toFixed(2));
+                    blk.rect.setAttribute('width', w.toFixed(2));
+                    blk.rect.setAttribute('fill', c > 0.45 ? 'url(#sec12AppCompressed)' : 'url(#sec12AppNormal)');
+                    blk.rect.setAttribute('stroke', c > 0.45 ? 'rgba(56, 189, 248, 0.78)' : 'rgba(129, 140, 248, 0.55)');
+
+                    blk.stripes.setAttribute('x', cursorX.toFixed(2));
+                    blk.stripes.setAttribute('width', w.toFixed(2));
+                    blk.stripes.setAttribute('opacity', (c * 0.9).toFixed(3));
+
+                    const innerW = Math.max(0, w - 20);
+                    blk.topBar.setAttribute('x', (cursorX + 10).toFixed(2));
+                    blk.topBar.setAttribute('width', (innerW * 0.72).toFixed(2));
+                    blk.midBar.setAttribute('x', (cursorX + 10).toFixed(2));
+                    blk.midBar.setAttribute('width', (innerW * 0.46).toFixed(2));
+
+                    cursorX += w + gap;
+                }
+
+                // Rogue runaway app block surges from right, then is cleanly isolated & dissolved
+                const rogueW = 195 * rogueLife;
+                if (rogueW > 1.5) {
+                    const rx = cursorX;
+                    rogueBlock.g.setAttribute('opacity', clamp01(rogueGrow * (1 - rogueDissolve * 1.05)).toFixed(3));
+                    rogueBlock.rect.setAttribute('x', rx.toFixed(2));
+                    rogueBlock.rect.setAttribute('width', rogueW.toFixed(2));
+                    const innerW = Math.max(0, rogueW - 20);
+                    rogueBlock.topBar.setAttribute('x', (rx + 10).toFixed(2));
+                    rogueBlock.topBar.setAttribute('width', (innerW * 0.68).toFixed(2));
+                    rogueBlock.midBar.setAttribute('x', (rx + 10).toFixed(2));
+                    rogueBlock.midBar.setAttribute('width', (innerW * 0.42).toFixed(2));
+                    cursorX += rogueW + gap;
+                } else {
+                    rogueBlock.g.setAttribute('opacity', '0');
+                }
+
+                // Compression chevron cue gently pulses above compressed blocks during compression
+                const cueOp = Math.sin(clamp01((lt - 3.9) / 2.1) * Math.PI);
+                if (compressCue) {
+                    compressCue.setAttribute('opacity', (lt >= 3.9 && lt <= 6.0 ? cueOp * 0.95 : 0).toFixed(3));
+                }
+
+                // Desktop shield sonar pulse when isolating the runaway block
+                const pulseP = clamp01((lt - 8.1) / 1.45);
+                if (deskPulse) {
+                    if (lt >= 8.1 && lt <= 9.55) {
+                        deskPulse.setAttribute('r', (22 + pulseP * 34).toFixed(2));
+                        deskPulse.setAttribute('opacity', ((1 - pulseP) * 0.92).toFixed(3));
+                    } else {
+                        deskPulse.setAttribute('opacity', '0');
+                    }
+                }
+                if (deskAura) {
+                    const boost = lt >= 7.8 && lt <= 9.9 ? Math.sin(clamp01((lt - 7.8) / 2.1) * Math.PI) * 0.55 : 0;
+                    deskAura.setAttribute('opacity', (0.42 + boost).toFixed(3));
+                }
+
+                // Right-side capacity pressure indicator & bottom hairline meter
+                const usedPx = Math.min(564, Math.max(96, cursorX - 38));
+                const nearLimit = clamp01((usedPx - 455) / 95);
+                if (limitAura) limitAura.setAttribute('opacity', (nearLimit * 0.9).toFixed(3));
+                if (limitLine) {
+                    limitLine.setAttribute('stroke', nearLimit > 0.35 ? 'rgba(251, 113, 133, 0.9)' : 'rgba(251, 113, 133, 0.32)');
+                }
+                if (memMeter) {
+                    memMeter.setAttribute('width', usedPx.toFixed(2));
+                    memMeter.setAttribute('fill', nearLimit > 0.45 ? '#fb7185' : (compress > 0.5 ? '#34d399' : '#38bdf8'));
+                }
+
+                if (s1DeskBadge) {
+                    s1DeskBadge.classList.toggle('is-safe', lt >= 7.6 && lt <= 10.2);
+                }
+                if (s1MemBadge) {
+                    s1MemBadge.classList.toggle('is-storm', nearLimit > 0.45);
+                    s1MemBadge.classList.toggle('is-cool', lt >= 4.0 && lt <= 6.2);
+                    s1MemBadge.classList.toggle('is-safe', lt >= 9.6);
+                }
+            }
+
+            function renderAll(tSec) {
+                const cycleT = ((tSec % TOTAL_DUR) + TOTAL_DUR) % TOTAL_DUR;
+                const act = cycleT < ACT_DUR ? 0 : 1;
+                const lt = act === 0 ? cycleT : cycleT - ACT_DUR;
+                syncActUi(act, lt / ACT_DUR);
+                if (act === 0) {
+                    renderScene0(lt, tSec);
+                } else {
+                    renderScene1(lt);
+                }
+            }
+
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let elapsed = 0;
+            let lastTs = null;
+            let rafId = null;
+            let inView = true;
+
+            function tick(ts) {
+                rafId = null;
+                if (lastTs !== null) {
+                    elapsed = (elapsed + Math.min(0.05, (ts - lastTs) / 1000)) % TOTAL_DUR;
+                }
+                lastTs = ts;
+                renderAll(elapsed);
+                if (inView && !prefersReduced) {
+                    rafId = requestAnimationFrame(tick);
+                }
+            }
+
+            function startLoop() {
+                if (prefersReduced || rafId !== null) return;
+                lastTs = null;
+                rafId = requestAnimationFrame(tick);
+            }
+
+            function stopLoop() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                lastTs = null;
+            }
+
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const targetAct = Number(tab.dataset.sec12ActTab) === 1 ? 1 : 0;
+                    elapsed = targetAct * ACT_DUR + (prefersReduced ? 5.6 : 0.01);
+                    renderAll(elapsed);
+                });
+            });
+
+            if (prefersReduced) {
+                elapsed = 5.6;
+                renderAll(elapsed);
+            } else if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    inView = entries.some((e) => e.isIntersecting);
+                    if (inView) {
+                        startLoop();
+                    } else {
+                        stopLoop();
+                    }
+                }, { threshold: 0.1 });
+                observer.observe(sec12Root);
+                renderAll(0);
+            } else {
+                startLoop();
+            }
+        }
+    }
 }
 
 // Kick off Hero 3D immediately if #hero-laptop-stage is already in DOM,
