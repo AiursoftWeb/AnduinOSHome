@@ -1138,6 +1138,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Clubic", html, StringComparison.Ordinal);
         Assert.Contains("Genbeta", html, StringComparison.Ordinal);
         Assert.Contains("i-tried-anduinos-2-0-easiest-way-to-ditch-windows-for-linux", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"dw-rating-seal\"", html, StringComparison.Ordinal);
+        Assert.Contains("https://distrowatch.com/dwres.php?resource=ratings&amp;distro=anduin", html, StringComparison.Ordinal);
+        Assert.Contains("DistroWatch rating", html, StringComparison.Ordinal);
+        Assert.Contains("<strong>9.0</strong>", html, StringComparison.Ordinal);
 
         var sec12End = html.IndexOf("</section>", sec12Idx, StringComparison.Ordinal);
         Assert.IsGreaterThan(sec12Idx, sec12End);

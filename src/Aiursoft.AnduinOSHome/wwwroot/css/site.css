@@ -762,6 +762,98 @@ nav.navbar{
     }
 }
 
+/* ── DistroWatch stamped rating seal ── */
+.dw-rating-seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.45rem 0.95rem 0.45rem 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(15, 23, 42, 0.11);
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 10px 24px -10px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    text-decoration: none;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+[dir="rtl"] .dw-rating-seal {
+    padding: 0.45rem 0.5rem 0.45rem 0.95rem;
+}
+.dw-rating-seal:hover {
+    color: #0f172a;
+    transform: translateY(-2px);
+    border-color: rgba(217, 119, 6, 0.38);
+    box-shadow:
+        0 2px 6px rgba(217, 119, 6, 0.08),
+        0 14px 30px -10px rgba(15, 23, 42, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+.dw-rating-seal:focus-visible {
+    outline: 2px solid #d97706;
+    outline-offset: 3px;
+}
+.dw-rating-seal-emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    color: #d97706;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    flex-shrink: 0;
+}
+.dw-rating-seal-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+    letter-spacing: -0.01em;
+}
+.dw-rating-seal-sep {
+    width: 1px;
+    height: 1.05rem;
+    background: rgba(15, 23, 42, 0.13);
+    flex-shrink: 0;
+}
+.dw-rating-seal-score {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.22rem;
+    font-variant-numeric: tabular-nums;
+}
+.dw-rating-seal-score strong {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+.dw-rating-seal-max {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+}
+.dw-rating-seal-arrow {
+    color: #94a3b8;
+    flex-shrink: 0;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+}
+.dw-rating-seal:hover .dw-rating-seal-arrow {
+    color: #d97706;
+    transform: translate(2px, -2px);
+}
+[dir="rtl"] .dw-rating-seal-arrow {
+    transform: scaleX(-1);
+}
+[dir="rtl"] .dw-rating-seal:hover .dw-rating-seal-arrow {
+    transform: scaleX(-1) translate(2px, -2px);
+}
+
 /* Editorial press quotes strip */
 .media-quote-item {
     padding-inline-start: 1.25rem;
@@ -807,6 +899,12 @@ nav.navbar{
     padding: 0 1.4rem 1.25rem;
     color: #475569;
     line-height: 1.7;
+}
+
+:lang(ja) .sec10-ed-title,
+:lang(ja) .sec11-undo-title,
+:lang(ja) .sec12-perf-title {
+    word-break: auto-phrase;
 }
 
 /* ── Section 10 Option 4 v2: Editorial Minimalist Stacked Native Windows ── */
