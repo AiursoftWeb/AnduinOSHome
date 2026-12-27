@@ -545,6 +545,21 @@
                         </div>
                     </div>
                 }
+                else
+                {
+                    <div id="thankyou-pro-card" class="bg-white border-start border-4 border-primary rounded-2 p-3 small mt-3 shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+                            <h5 class="h6 mb-0">
+                                <span class="badge bg-primary me-1">@Localizer["Optional Pro"]</span>
+                                @Localizer["Want disk encryption, independent recovery, and 1 year of official support?"]
+                            </h5>
+                            <a asp-controller="Home" asp-action="Pro" class="small text-decoration-none">@Localizer["Explore Pro"] &rarr;</a>
+                        </div>
+                        <p class="text-muted mb-0">
+                            @Localizer["Activate AnduinOS 2 Pro during installation or anytime later in About AnduinOS using this exact ISO — US$29 + applicable taxes, one-time purchase for up to 7 PCs."]
+                        </p>
+                    </div>
+                }
 
                 @* Optional / Advanced Pre-installation Steps *@
                 <details id="optional-preinstall-steps" class="bg-white border-start border-4 border-secondary rounded-2 mt-4 shadow-sm thankyou-disclosure">
