@@ -1,4 +1,5 @@
 using Aiursoft.AnduinOSHome.Views.Shared.Components.DistributionComparison;
+using Aiursoft.WebTools.OfficialPlugins;
 using Microsoft.AspNetCore.Mvc.ViewComponents;
 
 namespace Aiursoft.AnduinOSHome.Tests.IntegrationTests;
@@ -1198,6 +1199,101 @@ public class HomeControllerTests : TestBase
         Assert.Contains("href=\"https://licenses.anduinos.com/MySupport\"", faqHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"/MigrateFrom1x.html\"", faqHtml, StringComparison.Ordinal);
         Assert.Contains("do_anduinos_upgrade", faqHtml, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task MarketingNavbarAndFooterRenderUpdatedLinksActiveStateAndAccessibility()
+    {
+        var homeResponse = await Http.GetAsync("/");
+        homeResponse.EnsureSuccessStatusCode();
+        var homeHtml = await homeResponse.Content.ReadAsStringAsync();
+
+        var navStart = homeHtml.IndexOf("<nav ", StringComparison.Ordinal);
+        var navEnd = homeHtml.IndexOf("</nav>", navStart, StringComparison.Ordinal);
+        Assert.IsGreaterThan(navStart, navEnd);
+        var navHtml = homeHtml[navStart..navEnd];
+
+        Assert.Contains("navbar-expand-xl", navHtml, StringComparison.Ordinal);
+        Assert.Contains("aria-label=\"Main navigation\"", navHtml, StringComparison.Ordinal);
+        Assert.Contains("data-bs-target=\"#marketingNavbarCollapse\"", navHtml, StringComparison.Ordinal);
+        Assert.Contains("aria-label=\"Toggle navigation\"", navHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/pro\"", navHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/under-the-hood\"", navHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/Hardware\"", navHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://docs.anduinos.com\"", navHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://news.aiursoft.com\"", navHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://github.com/Anduin2017/AnduinOS/discussions\"", navHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("/Container.html", navHtml, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Source Code", navHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("aria-current=\"page\"", navHtml, StringComparison.Ordinal);
+
+        var footerStart = homeHtml.IndexOf("<footer ", StringComparison.Ordinal);
+        var footerEnd = homeHtml.IndexOf("</footer>", footerStart, StringComparison.Ordinal);
+        Assert.IsGreaterThan(footerStart, footerEnd);
+        var footerHtml = homeHtml[footerStart..footerEnd];
+
+        Assert.Contains("aria-label=\"Select language\"", footerHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/pro\"", footerHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://licenses.anduinos.com/\"", footerHtml, StringComparison.Ordinal);
+        Assert.Contains("Licensing Center", footerHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/Container.html\"", footerHtml, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("href=\"https://docs.anduinos.com\"", footerHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("https://docs.anduinos.com/index.html", footerHtml, StringComparison.Ordinal);
+
+        foreach (var (route, expectedHref) in new[]
+                 {
+                     ("/pro", "href=\"/pro\""),
+                     ("/under-the-hood", "href=\"/under-the-hood\""),
+                     ("/Hardware", "href=\"/Hardware\"")
+                 })
+        {
+            var pageResponse = await Http.GetAsync(route);
+            pageResponse.EnsureSuccessStatusCode();
+            var pageHtml = await pageResponse.Content.ReadAsStringAsync();
+            var pageNavStart = pageHtml.IndexOf("<nav ", StringComparison.Ordinal);
+            var pageNavEnd = pageHtml.IndexOf("</nav>", pageNavStart, StringComparison.Ordinal);
+            Assert.IsGreaterThan(pageNavStart, pageNavEnd, $"Expected navbar on {route}.");
+            var pageNavHtml = pageHtml[pageNavStart..pageNavEnd];
+
+            Assert.AreEqual(1, CountOccurrences(pageNavHtml, "aria-current=\"page\""), $"Expected exactly one active nav item on {route}.");
+            var activeLinkPattern = $"aria-current=\"page\" {expectedHref}";
+            Assert.Contains(activeLinkPattern, pageNavHtml, StringComparison.Ordinal);
+        }
+
+        // Verify all 28 localized cultures resolve every navbar and footer resource key.
+        var localizerFactory = GetService<Microsoft.Extensions.Localization.IStringLocalizerFactory>();
+        var assemblyName = typeof(Startup).Assembly.GetName().Name!;
+        var navbarLocalizer = localizerFactory.Create("Views.Shared.Components.MarketingNavbar.Default", assemblyName);
+        var footerLocalizer = localizerFactory.Create("Views.Shared.Components.MarketingFooter.Default", assemblyName);
+        var navKeys = new[] { "Main navigation", "Toggle navigation", "Pro", "Under the Hood", "Hardware", "Docs", "News", "Community", "Download", "Download AnduinOS" };
+        var footerKeys = new[] { "Select language", "Pro", "Licensing Center", "Under the Hood", "Hardware", "Container" };
+
+        var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            foreach (var cultureName in LocalizationPlugin.SupportedCultures.Keys)
+            {
+                if (string.Equals(cultureName, "en-US", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(cultureName);
+                foreach (var key in navKeys)
+                {
+                    Assert.IsFalse(navbarLocalizer[key].ResourceNotFound, $"Missing MarketingNavbar resource '{key}' for {cultureName}.");
+                }
+
+                foreach (var key in footerKeys)
+                {
+                    Assert.IsFalse(footerLocalizer[key].ResourceNotFound, $"Missing MarketingFooter resource '{key}' for {cultureName}.");
+                }
+            }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = originalUiCulture;
+        }
     }
 
     private static string GetAnchorHrefById(string html, string id)
