@@ -1320,6 +1320,71 @@ public class HomeControllerTests : TestBase
         Assert.IsGreaterThan(10_000, bytes.Length, "Expected non-trivial WebP hero fallback asset.");
     }
 
+    [TestMethod]
+    public async Task PaidModeRendersProConversionBannersDefaultOpenSupportAndOfflineUpdater()
+    {
+        var homeResponse = await Http.GetAsync("/");
+        homeResponse.EnsureSuccessStatusCode();
+        var homeHtml = System.Net.WebUtility.HtmlDecode(await homeResponse.Content.ReadAsStringAsync());
+        Assert.Contains("id=\"home-pro-banner\"", homeHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/pro\"", homeHtml, StringComparison.Ordinal);
+        Assert.Contains("US$29 + applicable taxes, one-time purchase for up to 7 PCs", homeHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"home-pro-preview-banner\"", homeHtml, StringComparison.Ordinal);
+
+        var tyResponse = await Http.GetAsync("/thankyou.html");
+        tyResponse.EnsureSuccessStatusCode();
+        var tyHtml = System.Net.WebUtility.HtmlDecode(await tyResponse.Content.ReadAsStringAsync());
+        Assert.Contains("id=\"thankyou-pro-card\"", tyHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/pro\"", tyHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"thankyou-pro-preview\"", tyHtml, StringComparison.Ordinal);
+
+        var proResponse = await Http.GetAsync("/pro");
+        proResponse.EnsureSuccessStatusCode();
+        var proHtml = await proResponse.Content.ReadAsStringAsync();
+        var proDecoded = System.Net.WebUtility.HtmlDecode(proHtml);
+
+        Assert.Contains("1 year official support", proDecoded, StringComparison.Ordinal);
+        Assert.Contains("Up to 7 PCs", proDecoded, StringComparison.Ordinal);
+        Assert.Contains("class=\"pro-support-panel\" id=\"pro-support-details\" data-pro-support-panel aria-hidden=\"true\" inert", proHtml, StringComparison.Ordinal);
+        Assert.Contains("class=\"pro-button pro-support-portal-btn\" href=\"https://licenses.anduinos.com/Buy\"", proHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/pro/offline-update-package\"", proHtml, StringComparison.Ordinal);
+        Assert.Contains("/images/pro/offline-updater-preview.webp", proHtml, StringComparison.Ordinal);
+
+        var offlineImg = await Http.GetAsync("/images/pro/offline-updater-preview.webp");
+        offlineImg.EnsureSuccessStatusCode();
+        Assert.AreEqual("image/webp", offlineImg.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(5_000, (await offlineImg.Content.ReadAsByteArrayAsync()).Length);
+
+        var localizerFactory = GetService<Microsoft.Extensions.Localization.IStringLocalizerFactory>();
+        var assemblyName = typeof(Startup).Assembly.GetName().Name!;
+        var indexLocalizer = localizerFactory.Create("Views.Home.Index", assemblyName);
+        var tyLocalizer = localizerFactory.Create("Views.Home.ThankYou", assemblyName);
+        var proLocalizer = localizerFactory.Create("Views.Home.Pro", assemblyName);
+        var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            foreach (var cultureName in LocalizationPlugin.SupportedCultures.Keys)
+            {
+                if (string.Equals(cultureName, "en-US", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(cultureName);
+                Assert.IsFalse(indexLocalizer["Optional Pro"].ResourceNotFound, $"Missing Index 'Optional Pro' for {cultureName}.");
+                Assert.IsFalse(indexLocalizer["Explore AnduinOS 2 Pro"].ResourceNotFound, $"Missing Index 'Explore AnduinOS 2 Pro' for {cultureName}.");
+                Assert.IsFalse(tyLocalizer["Explore Pro"].ResourceNotFound, $"Missing ThankYou 'Explore Pro' for {cultureName}.");
+                Assert.IsFalse(proLocalizer["1 year official support"].ResourceNotFound, $"Missing Pro '1 year official support' for {cultureName}.");
+                Assert.IsFalse(proLocalizer["Up to 7 PCs"].ResourceNotFound, $"Missing Pro 'Up to 7 PCs' for {cultureName}.");
+                Assert.IsFalse(proLocalizer["Browse offline update packages"].ResourceNotFound, $"Missing Pro 'Browse offline update packages' for {cultureName}.");
+            }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = originalUiCulture;
+        }
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

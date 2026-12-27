@@ -48,10 +48,11 @@
                 </figure>
             </div>
             <div class="pro-container pro-hero-facts">
+                <span><i data-lucide="headphones" aria-hidden="true"></i>@Localizer["1 year official support"]</span>
+                <span><i data-lucide="laptop" aria-hidden="true"></i>@Localizer["Up to 7 PCs"]</span>
                 <span><i data-lucide="lock-keyhole" aria-hidden="true"></i>@Localizer["Disk encryption"]</span>
                 <span><i data-lucide="rotate-ccw" aria-hidden="true"></i>@Localizer["Recovery environment"]</span>
                 <span><i data-lucide="package" aria-hidden="true"></i>@Localizer["Offline updates"]</span>
-                <span><i data-lucide="image" aria-hidden="true"></i>@Localizer["Extra wallpapers"]</span>
             </div>
         </section>
 
@@ -129,7 +130,10 @@
                                         <li><i data-lucide="shield-check" aria-hidden="true"></i><span>@Localizer["Backed by AIURSOFT LIMITED · up to 7 active PCs"]</span></li>
                                     </ul>
                                     <div class="pro-support-panel-actions">
-                                        <a class="pro-button pro-support-portal-btn" href="https://licenses.anduinos.com/MySupport" target="_blank" rel="noopener noreferrer">
+                                        <a class="pro-button pro-support-portal-btn" href="@Model.BuyUrl">
+                                            @(Model.PreviewEnabled ? Localizer["Buy permanent Pro"] : Localizer["Buy AnduinOS 2 Pro"]) <span aria-hidden="true">↗</span>
+                                        </a>
+                                        <a class="pro-text-link" href="https://licenses.anduinos.com/MySupport" target="_blank" rel="noopener noreferrer">
                                             @Localizer["Open support portal"] <span aria-hidden="true">↗</span>
                                         </a>
                                         <a class="pro-text-link" asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">
@@ -237,15 +241,19 @@
         </section>
 
         <section class="pro-everyday pro-container" aria-label="@Localizer["More with Pro"]">
-            <article class="pro-everyday-card pro-offline" data-pro-reveal>
+            <article class="pro-everyday-card pro-offline" id="pro-offline" data-pro-reveal>
                 <p class="pro-eyebrow">@Localizer["Offline update packages"]</p>
                 <h2>@Localizer["Stay up to date."]<br><span>@Localizer["Even offline."]</span></h2>
                 <p class="pro-everyday-description">@Localizer["Bring updates to computers without a live internet connection."]</p>
-                <div class="pro-offline-visual" aria-hidden="true">
-                    <span class="pro-package-symbol"><i data-lucide="package"></i></span>
-                    <span class="pro-transfer-symbol"><i data-lucide="arrow-right"></i></span>
-                    <span class="pro-laptop-symbol"><i data-lucide="laptop-minimal"></i></span>
-                </div>
+                <a class="pro-text-link pro-offline-link" asp-controller="OfflineUpdates" asp-action="Index">
+                    @Localizer["Browse offline update packages"] <span aria-hidden="true">→</span>
+                </a>
+                <figure class="pro-offline-preview">
+                    <div class="pro-offline-screen">
+                        <img src="~/images/pro/offline-updater-preview.webp" width="740" height="790" loading="lazy"
+                             alt="@Localizer["AnduinOS Offline Updater Pro showing a verified offline update package ready to install"]">
+                    </div>
+                </figure>
             </article>
             <article class="pro-everyday-card pro-personal" data-pro-reveal>
                 <p class="pro-eyebrow">@Localizer["Extra wallpapers"]</p>
