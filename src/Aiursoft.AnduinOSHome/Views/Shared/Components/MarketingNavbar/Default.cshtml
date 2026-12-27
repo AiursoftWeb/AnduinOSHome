@@ -1,31 +1,56 @@
-<nav class="navbar navbar-expand-md navbar-dark bg-dark landing-navbar">
+@model Aiursoft.AnduinOSHome.Views.Shared.Components.MarketingNavbar.MarketingNavbarViewModel
+
+<nav class="navbar navbar-expand-xl navbar-dark bg-dark landing-navbar"
+     aria-label="@Localizer["Main navigation"]"
+     style="--bs-navbar-color: rgba(255, 255, 255, 0.84); --bs-navbar-hover-color: #ffffff; --bs-navbar-active-color: #ffffff; --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.25);">
     <div class="container">
-        <a class="navbar-brand landing-brand text-white" asp-controller="Home" asp-action="Index">
-            <img src="@Model.LogoUrl" alt="@Localizer["AnduinOS logo"]" style="width: 24px; height: 24px; margin-right: 5px" />@Model.ProjectName</a>
-        <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-                <a class="nav-link active text-lg px-lg-3" asp-controller="Home" asp-action="Pro">@Localizer["Pro"]</a>
-            </li>
-            <li class="nav-item d-none d-xl-inline-block">
-                <a class="nav-link active text-lg px-lg-3" href="https://docs.anduinos.com">@Localizer["Docs"]</a>
-            </li>
-            <li class="nav-item d-none d-xl-inline-block">
-                <a class="nav-link active text-lg px-lg-3" href="https://news.aiursoft.com">@Localizer["News"]</a>
-            </li>
-            <li class="nav-item d-none d-xl-inline-block">
-                <a class="nav-link active text-lg px-lg-3"
-                   asp-controller="Home" asp-action="Container">@Localizer["Container"]</a>
-            </li>
-            <li class="nav-item d-none d-xl-inline-block">
-                <a class="nav-link active text-lg px-lg-3"
-                   href="https://github.com/aiursoftweb/anduinos-2">@Localizer["Source Code"]</a>
-            </li>
-            <li class="nav-item d-none d-xl-inline-block">
-                <a class="nav-link active text-lg px-lg-3"
-                   href="https://github.com/Anduin2017/AnduinOS/discussions">@Localizer["Community"]</a>
-            </li>
-        </ul>
-        <a href="/#download-links" class="btn btn-lg btn-success btn-pill my-2 my-sm-0 ms-3">
-            <i class="fa-solid fa-download me-1"></i>@Localizer["Download AnduinOS"]</a>
+        <a class="navbar-brand landing-brand text-white d-flex align-items-center text-nowrap" asp-controller="Home" asp-action="Index">
+            <img src="@Model.LogoUrl" alt="@Localizer["AnduinOS logo"]" class="me-2" style="width: 24px; height: 24px;" />@Model.ProjectName</a>
+        <div class="d-flex align-items-center gap-2 d-xl-none">
+            <a href="/#download-links" class="btn btn-sm btn-success btn-pill px-3 text-nowrap">
+                <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["Download"]</a>
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#marketingNavbarCollapse"
+                    aria-controls="marketingNavbarCollapse"
+                    aria-expanded="false"
+                    aria-label="@Localizer["Toggle navigation"]">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <div class="collapse navbar-collapse" id="marketingNavbarCollapse">
+            <ul class="navbar-nav ms-xl-auto align-items-xl-center pt-2 pt-xl-0">
+                <li class="nav-item">
+                    <a class="nav-link text-lg px-xl-2 px-xxl-3 text-nowrap@(Model.IsActive("Pro") ? " active fw-semibold" : "")"
+                       aria-current="@(Model.IsActive("Pro") ? "page" : null)"
+                       asp-controller="Home" asp-action="Pro">@Localizer["Pro"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-lg px-xl-2 px-xxl-3 text-nowrap@(Model.IsActive("UnderTheHood") ? " active fw-semibold" : "")"
+                       aria-current="@(Model.IsActive("UnderTheHood") ? "page" : null)"
+                       asp-controller="Home" asp-action="UnderTheHood">@Localizer["Under the Hood"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-lg px-xl-2 px-xxl-3 text-nowrap@(Model.IsActive("Hardware") ? " active fw-semibold" : "")"
+                       aria-current="@(Model.IsActive("Hardware") ? "page" : null)"
+                       asp-controller="Hardware" asp-action="Index">@Localizer["Hardware"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-lg px-xl-2 px-xxl-3 text-nowrap"
+                       href="https://docs.anduinos.com">@Localizer["Docs"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-lg px-xl-2 px-xxl-3 text-nowrap"
+                       href="https://news.aiursoft.com">@Localizer["News"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-lg px-xl-2 px-xxl-3 text-nowrap"
+                       href="https://github.com/Anduin2017/AnduinOS/discussions">@Localizer["Community"]</a>
+                </li>
+            </ul>
+            <a href="/#download-links" class="btn btn-lg btn-success btn-pill my-2 my-xl-0 ms-xl-3 text-nowrap d-none d-xl-inline-flex align-items-center">
+                <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["Download AnduinOS"]</a>
+        </div>
     </div>
 </nav>

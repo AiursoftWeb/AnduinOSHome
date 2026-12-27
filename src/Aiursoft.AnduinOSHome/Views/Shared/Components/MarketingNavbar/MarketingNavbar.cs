@@ -18,6 +18,43 @@ public class MarketingNavbar(
         {
             model.LogoUrl = storageService.RelativePathToInternetUrl(logoPath, HttpContext);
         }
+
+        if (string.IsNullOrWhiteSpace(model.ActiveNavItem))
+        {
+            model.ActiveNavItem = ResolveActiveNavItem();
+        }
+
         return View(model);
+    }
+
+    private string ResolveActiveNavItem()
+    {
+        var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+        var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+        if (string.Equals(controller, "Hardware", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Hardware";
+        }
+
+        if (string.Equals(controller, "OfflineUpdates", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Pro";
+        }
+
+        if (string.Equals(controller, "Home", StringComparison.OrdinalIgnoreCase))
+        {
+            if (string.Equals(action, "Pro", StringComparison.OrdinalIgnoreCase))
+            {
+                return "Pro";
+            }
+
+            if (string.Equals(action, "UnderTheHood", StringComparison.OrdinalIgnoreCase))
+            {
+                return "UnderTheHood";
+            }
+        }
+
+        return string.Empty;
     }
 }
