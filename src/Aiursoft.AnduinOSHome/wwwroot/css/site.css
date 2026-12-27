@@ -256,6 +256,25 @@ nav.navbar{
     align-items: center;
 }
 
+.hero-3d-fallback {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    transform: translateX(-50%);
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.hero-cyber-section.is-3d-fallback:not(.is-3d-ready) .hero-3d-fallback {
+    opacity: 1;
+}
+
 .hero-3d-bg {
     position: absolute;
     inset: 0;
@@ -296,6 +315,10 @@ nav.navbar{
 @media (max-width: 991.98px) {
     .hero-cyber-section {
         min-height: auto;
+    }
+
+    .hero-3d-fallback {
+        transform: translateX(-62%);
     }
 
     .hero-cyber-vignette {
