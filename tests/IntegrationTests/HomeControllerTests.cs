@@ -92,6 +92,8 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("data-lucide=\"mail\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("data-lucide=\"chrome\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("(Since 1.3)", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Balean Etcher", html, StringComparison.Ordinal);
+        Assert.Contains("alt=\"BalenaEtcher\"", html, StringComparison.Ordinal);
         Assert.Contains(FriendlyInterfaceText, html, StringComparison.Ordinal);
         Assert.DoesNotContain(OldReadyToUseText, html, StringComparison.Ordinal);
         Assert.DoesNotContain(OldFriendlyInterfaceText, html, StringComparison.Ordinal);
