@@ -1492,6 +1492,44 @@ public class HomeControllerTests : TestBase
         }
     }
 
+    [TestMethod]
+    public async Task ProHeroRendersFullBleed3DStageFallbackAndServesAssets()
+    {
+        var response = await Http.GetAsync("/pro");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        var heroStart = html.IndexOf("id=\"pro-hero-section\"", StringComparison.Ordinal);
+        Assert.IsGreaterThan(0, heroStart, "Expected #pro-hero-section on /pro.");
+        var heroEnd = html.IndexOf("</section>", heroStart, StringComparison.Ordinal);
+        Assert.IsGreaterThan(heroStart, heroEnd);
+        var heroHtml = html[heroStart..heroEnd];
+
+        Assert.Contains("class=\"pro-hero-3d-fallback\"", heroHtml, StringComparison.Ordinal);
+        Assert.Contains("/images/pro/pro-hero-fallback.webp", heroHtml, StringComparison.Ordinal);
+        Assert.Contains("id=\"pro-hero-laptop-stage\"", heroHtml, StringComparison.Ordinal);
+        Assert.Contains("data-desktop-url=\"/images/pro/pro-desktop-nz.webp?v=", heroHtml, StringComparison.Ordinal);
+        Assert.Contains("data-module-url=\"/js/togo-laptop-3d.bundle.js?v=", heroHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"pro-hero-replay-btn\"", heroHtml, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"modulepreload\" href=\"/js/togo-laptop-3d.bundle.js?v=", html, StringComparison.Ordinal);
+
+        var fallbackResponse = await Http.GetAsync("/images/pro/pro-hero-fallback.webp");
+        fallbackResponse.EnsureSuccessStatusCode();
+        Assert.AreEqual("image/webp", fallbackResponse.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(10_000, (await fallbackResponse.Content.ReadAsByteArrayAsync()).Length);
+
+        var desktopResponse = await Http.GetAsync("/images/pro/pro-desktop-nz.webp");
+        desktopResponse.EnsureSuccessStatusCode();
+        Assert.AreEqual("image/webp", desktopResponse.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(20_000, (await desktopResponse.Content.ReadAsByteArrayAsync()).Length);
+
+        var bundleResponse = await Http.GetAsync("/js/togo-laptop-3d.bundle.js");
+        bundleResponse.EnsureSuccessStatusCode();
+        var bundleJs = await bundleResponse.Content.ReadAsStringAsync();
+        Assert.Contains("createLaptopStage", bundleJs, StringComparison.Ordinal);
+        Assert.Contains("createProLaptopStage", bundleJs, StringComparison.Ordinal);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

@@ -1,10 +1,33 @@
 @model Aiursoft.AnduinOSHome.Models.HomeViewModels.ProViewModel
+@inject IFileVersionProvider FileVersionProvider
+@{
+    var laptop3dModuleUrl = FileVersionProvider.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/js/togo-laptop-3d.bundle.js"));
+    var nzWallpaperUrl = FileVersionProvider.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/images/pro/pro-desktop-nz.webp"));
+    var logoUrl = FileVersionProvider.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/logo.svg"));
+}
 <vc:marketing-navbar></vc:marketing-navbar>
 
 <div class="pro-experience">
     <div class="pro-page" id="pro-overview">
-        <section class="pro-hero" aria-labelledby="pro-heading">
-            <div class="pro-container pro-hero-grid">
+        <section class="pro-hero pro-hero-3d" id="pro-hero-section" aria-labelledby="pro-heading">
+            <div class="pro-hero-stage-wrap">
+                <noscript><style>.pro-hero-3d-fallback { opacity: 1 !important; }</style></noscript>
+                <img class="pro-hero-3d-fallback"
+                     src="~/images/pro/pro-hero-fallback.webp"
+                     asp-append-version="true"
+                     width="2560"
+                     height="840"
+                     fetchpriority="high"
+                     alt="@Localizer["The desktop you love. With more possibilities."]">
+                <div id="pro-hero-laptop-stage"
+                     class="pro-hero-3d-bg"
+                     data-module-url="@laptop3dModuleUrl"
+                     data-desktop-url="@nzWallpaperUrl"
+                     data-logo-url="@logoUrl"
+                     aria-hidden="true"></div>
+                <div class="pro-hero-vignette" aria-hidden="true"></div>
+            </div>
+            <div class="pro-container pro-hero-grid pro-hero-content">
                 <div class="pro-hero-copy">
                     <p class="pro-product-name"><img src="~/logo.svg" width="28" height="28" alt="">AnduinOS 2 <span class="pro-wordmark">Pro</span></p>
                     @if (Model.PreviewEnabled)
@@ -39,20 +62,15 @@
                         }
                     </div>
                 </div>
-                <figure class="pro-desktop">
-                    <div class="pro-screen-frame">
-                        <img src="~/sc.webp" width="2048" height="1152" fetchpriority="high"
-                             alt="@Localizer["The AnduinOS desktop with its blue wallpaper and application menu"]">
-                    </div>
-                    <figcaption>@Localizer["The desktop you love. With more possibilities."]</figcaption>
-                </figure>
             </div>
-            <div class="pro-container pro-hero-facts">
-                <span><i data-lucide="headphones" aria-hidden="true"></i>@Localizer["1 year official support"]</span>
-                <span><i data-lucide="laptop" aria-hidden="true"></i>@Localizer["Up to 7 PCs"]</span>
-                <span><i data-lucide="lock-keyhole" aria-hidden="true"></i>@Localizer["Disk encryption"]</span>
-                <span><i data-lucide="rotate-ccw" aria-hidden="true"></i>@Localizer["Recovery environment"]</span>
-                <span><i data-lucide="package" aria-hidden="true"></i>@Localizer["Offline updates"]</span>
+            <div class="pro-hero-facts-bar">
+                <div class="pro-container pro-hero-facts">
+                    <span><i data-lucide="headphones" aria-hidden="true"></i>@Localizer["1 year official support"]</span>
+                    <span><i data-lucide="laptop" aria-hidden="true"></i>@Localizer["Up to 7 PCs"]</span>
+                    <span><i data-lucide="lock-keyhole" aria-hidden="true"></i>@Localizer["Disk encryption"]</span>
+                    <span><i data-lucide="rotate-ccw" aria-hidden="true"></i>@Localizer["Recovery environment"]</span>
+                    <span><i data-lucide="package" aria-hidden="true"></i>@Localizer["Offline updates"]</span>
+                </div>
             </div>
         </section>
 
@@ -601,6 +619,7 @@
     <meta name="twitter:description" content="@Localizer["More possibilities. Same freedom. Extra features and official support for your everyday desktop."]">
     <meta name="twitter:image" content="https://www.anduinos.com/images/og/og-pro.png">
     <meta name="twitter:image:alt" content="AnduinOS 2 Pro">
+    <link rel="modulepreload" href="@laptop3dModuleUrl">
     <link rel="stylesheet" href="~/css/pro.css" asp-append-version="true">
 }
 

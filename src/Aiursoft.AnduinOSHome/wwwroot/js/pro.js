@@ -301,4 +301,139 @@
             openDetail(hashId, matchingBtn, false);
         }
     }
+
+    // Full-bleed 3D Pro Hero stage: Standalone LUKS2 unlock -> serene NZ desktop -> USB data stream to SSD -> Offline Updater -> unplug & freeze
+    async function initProHeroLaptop3d() {
+        const stageEl = document.getElementById('pro-hero-laptop-stage');
+        const sectionEl = document.getElementById('pro-hero-section');
+        if (!stageEl || !sectionEl || !stageEl.dataset.moduleUrl) {
+            return;
+        }
+
+        const DURATION = 18000;
+        let progress = reducedMotion.matches ? 1 : 0;
+        let playing = !reducedMotion.matches;
+        let startTime = performance.now();
+        let inView = true;
+        let rafId = null;
+        let stage;
+
+        const fallbackTimer = window.setTimeout(() => {
+            if (!sectionEl.classList.contains('is-3d-ready')) {
+                sectionEl.classList.add('is-3d-fallback');
+            }
+        }, 1200);
+
+        try {
+            const mod = await import(stageEl.dataset.moduleUrl);
+            stage = mod.createProLaptopStage(stageEl, {
+                allowOrbit: true,
+                defaultYaw: -0.32,
+                defaultPitch: 0.25,
+                cameraDistance: 6.85,
+                lookAtOffsetX: -1.30,
+                lookAtY: 0.70,
+                gridSize: 40,
+                gridDivisions: 54,
+                gridOpacity: 0.26,
+                fogDensity: 0.048,
+                desktopUrl: stageEl.dataset.desktopUrl || '/images/pro/pro-desktop-nz.webp',
+                logoUrl: stageEl.dataset.logoUrl || '/logo.svg',
+            });
+            window.clearTimeout(fallbackTimer);
+            stage.setProgress(progress);
+            stage.render();
+            sectionEl.classList.remove('is-3d-fallback');
+            stageEl.classList.add('is-ready');
+            sectionEl.classList.add('is-3d-ready');
+
+            const canvas = stageEl.querySelector('canvas');
+            if (canvas) {
+                canvas.addEventListener('webglcontextlost', () => {
+                    stageEl.classList.remove('is-ready');
+                    sectionEl.classList.remove('is-3d-ready');
+                    sectionEl.classList.add('is-3d-fallback');
+                });
+            }
+        } catch {
+            window.clearTimeout(fallbackTimer);
+            sectionEl.classList.add('is-3d-fallback');
+            return;
+        }
+
+        function ensureLoop() {
+            if (rafId !== null) return;
+            rafId = requestAnimationFrame(loop);
+        }
+
+        function loop(now) {
+            rafId = null;
+            if (playing) {
+                progress = Math.min(1, (now - startTime) / DURATION);
+                stage.setProgress(progress);
+                if (progress >= 1) {
+                    playing = false;
+                }
+            }
+            stage.render();
+            if (inView || playing) {
+                rafId = requestAnimationFrame(loop);
+            }
+        }
+
+        if ('IntersectionObserver' in window) {
+            const visObserver = new IntersectionObserver(entries => {
+                inView = entries.some(e => e.isIntersecting);
+                if (inView) {
+                    ensureLoop();
+                } else if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            }, { threshold: 0.01 });
+            visObserver.observe(sectionEl);
+        }
+
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let dragYaw = 0;
+        let dragPitch = 0;
+
+        stageEl.addEventListener('pointerdown', e => {
+            dragging = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            stageEl.setPointerCapture(e.pointerId);
+            ensureLoop();
+        });
+        stageEl.addEventListener('pointermove', e => {
+            if (!dragging) return;
+            dragYaw = Math.max(-0.85, Math.min(0.85, dragYaw - (e.clientX - lastX) * 0.005));
+            dragPitch = Math.max(-0.14, Math.min(0.45, dragPitch + (e.clientY - lastY) * 0.004));
+            lastX = e.clientX;
+            lastY = e.clientY;
+            stage.setOrbitTarget(dragYaw, dragPitch);
+        });
+        const stopDrag = () => { dragging = false; };
+        stageEl.addEventListener('pointerup', stopDrag);
+        stageEl.addEventListener('pointercancel', stopDrag);
+
+        // Expose a clean read-only hook for automated keyframe capture / QA
+        stageEl.__proHeroStage = {
+            setProgress(p) {
+                playing = false;
+                progress = p;
+                stage.setProgress(p);
+                stage.render();
+            },
+            render() {
+                stage.render();
+            }
+        };
+
+        ensureLoop();
+    }
+
+    initProHeroLaptop3d();
 })();
