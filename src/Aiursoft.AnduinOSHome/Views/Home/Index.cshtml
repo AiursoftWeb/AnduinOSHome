@@ -6,9 +6,7 @@
 @{
     var resolute = VersionData.Resolute;
     var stonking = VersionData.Stonking;
-    var resoluteIsoSize = Model.ResoluteArtifacts.TryGetValue("amd64", out var amd64Artifact) && !string.IsNullOrWhiteSpace(amd64Artifact.IsoSize)
-        ? amd64Artifact.IsoSize
-        : "2.47 GB";
+    var resoluteIsoSize = Model.ResoluteArtifacts["amd64"].IsoSize;
     var laptop3dModuleUrl = FileVersionProvider.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/js/togo-laptop-3d.bundle.js"));
     var slogans = new[]
     {
@@ -663,11 +661,11 @@
                     <div class="card-body pt-0">
                         <table class="table table-borderless mb-0">
                             <tbody>
-                                <tr><td class="text-gray-500 ps-0" style="width: 40%;">@Localizer["Release Date"]</td><td class="text-white fw-semibold pe-0">2026-11-18</td></tr>
-                                <tr><td class="text-gray-500 ps-0">@Localizer["End of Support"]</td><td class="text-white fw-semibold pe-0">@(new DateTime(2031, 4, 1).ToString("Y", CultureInfo.CurrentUICulture))</td></tr>
+                                <tr><td class="text-gray-500 ps-0" style="width: 40%;">@Localizer["Release Date"]</td><td class="text-white fw-semibold pe-0">@resolute.Released.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td></tr>
+                                <tr><td class="text-gray-500 ps-0">@Localizer["End of Support"]</td><td class="text-white fw-semibold pe-0">@resolute.EndsSupport?.ToString("Y", CultureInfo.CurrentUICulture)</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["Image Size"]</td><td class="text-white fw-semibold pe-0">@resoluteIsoSize</td></tr>
-                                <tr><td class="text-gray-500 ps-0">@Localizer["Linux Kernel"]</td><td class="text-white fw-semibold pe-0">7.0.0</td></tr>
-                                <tr><td class="text-gray-500 ps-0">@Localizer["Desktop Environment"]</td><td class="text-white fw-semibold pe-0">GNOME 50</td></tr>
+                                <tr><td class="text-gray-500 ps-0">@Localizer["Linux Kernel"]</td><td class="text-white fw-semibold pe-0">@resolute.Kernel</td></tr>
+                                <tr><td class="text-gray-500 ps-0">@Localizer["Desktop Environment"]</td><td class="text-white fw-semibold pe-0">GNOME @resolute.Gnome</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["Display Server"]</td><td class="text-white fw-semibold pe-0">Wayland</td></tr>
                             </tbody>
                         </table>
