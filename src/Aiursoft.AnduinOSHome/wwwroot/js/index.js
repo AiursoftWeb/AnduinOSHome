@@ -1043,6 +1043,12 @@ async function initHeroLaptop3d() {
     let rafId = null;
 
     let stage;
+    const fallbackTimer = window.setTimeout(() => {
+        if (!sectionEl.classList.contains('is-3d-ready')) {
+            sectionEl.classList.add('is-3d-fallback');
+        }
+    }, 1200);
+
     try {
         const mod = await import(stageEl.dataset.moduleUrl);
         stage = mod.createLaptopStage(stageEl, {
@@ -1070,8 +1076,10 @@ async function initHeroLaptop3d() {
                 { url: '/images/hero-apps/steam.webp',         x: 575, y: 196, w: 525, h: 305 },
             ],
         });
+        window.clearTimeout(fallbackTimer);
         stage.setProgress(progress);
         stage.render();
+        sectionEl.classList.remove('is-3d-fallback');
         stageEl.classList.add('is-ready');
         sectionEl.classList.add('is-3d-ready');
 
@@ -1080,9 +1088,12 @@ async function initHeroLaptop3d() {
             canvas.addEventListener('webglcontextlost', () => {
                 stageEl.classList.remove('is-ready');
                 sectionEl.classList.remove('is-3d-ready');
+                sectionEl.classList.add('is-3d-fallback');
             });
         }
     } catch {
+        window.clearTimeout(fallbackTimer);
+        sectionEl.classList.add('is-3d-fallback');
         return;
     }
 

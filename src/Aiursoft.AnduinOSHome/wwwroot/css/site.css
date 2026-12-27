@@ -258,20 +258,21 @@ nav.navbar{
 
 .hero-3d-fallback {
     position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
+    top: 0;
+    left: 50%;
     height: 100%;
-    object-fit: cover;
-    object-position: center center;
+    width: auto;
+    max-width: none;
+    transform: translateX(-50%);
+    z-index: 0;
     pointer-events: none;
     user-select: none;
-    opacity: 1;
-    transition: opacity 0.45s ease;
+    opacity: 0;
+    transition: opacity 0.35s ease;
 }
 
-.hero-cyber-section.is-3d-ready .hero-3d-fallback {
-    opacity: 0;
+.hero-cyber-section.is-3d-fallback:not(.is-3d-ready) .hero-3d-fallback {
+    opacity: 1;
 }
 
 .hero-3d-bg {
@@ -317,7 +318,7 @@ nav.navbar{
     }
 
     .hero-3d-fallback {
-        object-position: 68% center;
+        transform: translateX(-62%);
     }
 
     .hero-cyber-vignette {
