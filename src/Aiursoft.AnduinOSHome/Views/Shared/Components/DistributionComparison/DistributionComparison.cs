@@ -19,6 +19,7 @@ public class DistributionComparison : ViewComponent
     private const string AnduinSecureBootDocs = "https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html";
     private const string UresourcedUpstream = "https://gitlab.freedesktop.org/benzea/uresourced";
     private const string ZorinDetails = "https://zorin.com/os/details/";
+    private const string ZorinPro = "https://zorin.com/os/pro/";
     private const string ZorinInstall = "https://help.zorin.com/docs/getting-started/install-zorin-os/";
     private const string ZorinSourceCode = "https://zorin.com/about/#source-code";
     private const string ZorinGitHub = "https://github.com/ZorinOS";
@@ -33,6 +34,7 @@ public class DistributionComparison : ViewComponent
     private const string MintInstall = "https://linuxmint-installation-guide.readthedocs.io/en/latest/install.html";
     private const string MintGitHub = "https://github.com/linuxmint";
     private const string UbuntuRelease = "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/";
+    private const string UbuntuPro = "https://ubuntu.com/pro";
     private const string UbuntuDesktop = "https://ubuntu.com/download/desktop";
     private const string UbuntuDesktopInstall = "https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/";
     private const string UbuntuCoreRecovery = "https://documentation.ubuntu.com/core/explanation/recovery-modes/";
@@ -173,6 +175,21 @@ public class DistributionComparison : ViewComponent
                 Cell(ComparisonLevel.DefaultProvided, "GNOME apps and Ubuntu tools",
                     "Ubuntu includes modern GNOME applications using GTK4 and libadwaita. Its installer and other Ubuntu-specific tools also use different technologies, so not every system interface is built with the same toolkit.",
                     Source("Ubuntu 26.04 release notes", UbuntuRelease), Source("What's new in GNOME 50", GnomeRelease))),
+
+            new ComparisonItem(
+                "pro-support", "headphones", "Optional Pro & official support", "Paid upgrades, multi-PC licensing and support", true,
+                Cell(ComparisonLevel.FirstClass, "$29 one-time (+ tax) · 7 PCs · 1 yr support",
+                    "AnduinOS 2 is free to download and use with full security updates. Optional AnduinOS 2 Pro is a US$29 one-time purchase (+ applicable taxes) covering up to 7 PCs for one user, adding full-disk encryption, an independent recovery environment, offline update packages, extra wallpapers, and 1 year of private official ticket support (25-minute 24/7 urgent target, 4 urgent + 25 standard tickets/year).",
+                    Source("AnduinOS 2 Pro", AnduinPro)),
+                Cell(ComparisonLevel.DefaultProvided, "$48 one-time (+ tax) · install support",
+                    "Zorin OS Core is free. Optional Zorin OS Pro is a US$48 one-time purchase (+ applicable taxes) per major release that adds extra desktop layouts, bundled creative apps, and Zorin installation support. It does not bundle a year-round private SLA ticket portal.",
+                    Source("Zorin OS Pro", ZorinPro)),
+                Cell(ComparisonLevel.DefaultProvided, "Free community edition; no paid SLA",
+                    "Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan.",
+                    Source("Linux Mint 22.3 release notes", MintRelease)),
+                Cell(ComparisonLevel.Supported, "Free personal (5 PCs); paid enterprise SLA",
+                    "Ubuntu Pro is free for personal use on up to 5 machines, focusing on extended 10-year security maintenance and compliance patches rather than human desktop helpdesk tickets. Official 24/7 phone and ticket support is sold through paid annual enterprise subscriptions.",
+                    Source("Ubuntu Pro", UbuntuPro))),
 
             new ComparisonItem(
                 "modern-graphics", "sparkles", "Display features", "HDR, variable refresh rate and scaling", false,

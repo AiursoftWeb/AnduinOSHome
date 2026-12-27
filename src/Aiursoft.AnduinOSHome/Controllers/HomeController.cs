@@ -42,6 +42,12 @@ public class HomeController : Controller
         });
     }
 
+    [Route("/compare")]
+    public IActionResult CompareRedirect()
+    {
+        return RedirectPermanent("/Compare.html");
+    }
+
     [Route("/Compare.html")]
     public IActionResult Compare()
     {
