@@ -13,9 +13,9 @@ public class HomeControllerTests : TestBase
     private const string ProSocialPreviewImageUrl = "https://www.anduinos.com/images/og/og-pro.png";
     private const string SocialPreviewTitle = "Familiar &amp; Easy-to-Use Linux Desktop";
     private const string SocialPreviewDescription = "AnduinOS is a custom Ubuntu-based Linux distribution that offers a familiar and easy-to-use experience for anyone moving to Linux — open-source, clean, and ready out of the box.";
-    private const string ReadyToUseText = "The ISO is just 2.42 GB in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations.";
+    private const string ReadyToUseText = "The ISO is just 2.47 GB in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations.";
     private const string FriendlyInterfaceText = "The GNOME-based desktop environment has a beautiful interface and intuitive human-computer interactions that fit user habits, allowing you to quickly get started with AnduinOS without a steep learning curve.";
-    private const string OldReadyToUseText = "The ISO is just 2.38 GB in size. Similar to Ubuntu, it is simple to install and can meet your daily needs without additional configuration or complicated operations.";
+    private const string OldReadyToUseText = "The ISO is just 2.42 GB in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations.";
     private const string OldFriendlyInterfaceText = "The GNOME-based desktop environment have beautiful interfaces and human-computer interactions that fit user habits, allowing you to quickly get started with AnduinOS without too much learning cost.";
 
     [TestMethod]
@@ -35,7 +35,40 @@ public class HomeControllerTests : TestBase
         Assert.Contains(ReadyToUseText, html, StringComparison.Ordinal);
         Assert.Contains("v2.0.7", html, StringComparison.Ordinal);
         Assert.Contains("data-latest=\"2.0.7\"", html, StringComparison.Ordinal);
-        Assert.Contains("data-size=\"2.42 GB\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-size=\"2.47 GB\"", html, StringComparison.Ordinal);
+        Assert.Contains("Write our compact 2.47 GB ISO to a USB drive", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("2.42 GB", html, StringComparison.Ordinal);
+
+        var localizerFactory = GetService<Microsoft.Extensions.Localization.IStringLocalizerFactory>();
+        var assemblyName = typeof(Startup).Assembly.GetName().Name!;
+        var indexLocalizer = localizerFactory.Create("Views.Home.Index", assemblyName);
+        var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            const string readyKey = "The ISO is just {0} in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations.";
+            const string toGoKey = "Write our compact {0} ISO to a USB drive and carry a complete, modern Linux workstation in your pocket. Boot straight into a live desktop with no installation required.";
+            foreach (var cultureName in LocalizationPlugin.SupportedCultures.Keys)
+            {
+                if (string.Equals(cultureName, "en-US", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(cultureName);
+                foreach (var key in new[] { readyKey, toGoKey })
+                {
+                    var localized = indexLocalizer[key, "2.47 GB"];
+                    Assert.IsFalse(localized.ResourceNotFound, $"Missing Index resource '{key}' for {cultureName}.");
+                    Assert.Contains("2.47 GB", localized.Value, StringComparison.Ordinal);
+                    Assert.DoesNotContain("GBGB", localized.Value, StringComparison.Ordinal);
+                    Assert.DoesNotContain("2.42", localized.Value, StringComparison.Ordinal);
+                }
+            }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = originalUiCulture;
+        }
         Assert.Contains("2026-11-18", html, StringComparison.Ordinal);
         Assert.Contains(FriendlyInterfaceText, html, StringComparison.Ordinal);
         Assert.DoesNotContain(OldReadyToUseText, html, StringComparison.Ordinal);
