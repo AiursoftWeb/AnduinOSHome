@@ -52,6 +52,7 @@ public class HomeControllerTests : TestBase
         {
             const string readyKey = "The ISO is just {0} in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations.";
             const string toGoKey = "Write our compact {0} ISO to a USB drive and carry a complete, modern Linux workstation in your pocket. Boot straight into a live desktop with no installation required.";
+            const string containerizedKey = "Graphical applications are installed via Flatpak, and keep themselves separate from the base system. They also allow for fine-grained control over their permissions.";
             foreach (var cultureName in LocalizationPlugin.SupportedCultures.Keys)
             {
                 if (string.Equals(cultureName, "en-US", StringComparison.OrdinalIgnoreCase))
@@ -68,6 +69,10 @@ public class HomeControllerTests : TestBase
                     Assert.DoesNotContain("GBGB", localized.Value, StringComparison.Ordinal);
                     Assert.DoesNotContain("2.42", localized.Value, StringComparison.Ordinal);
                 }
+
+                var containerized = indexLocalizer[containerizedKey];
+                Assert.IsFalse(containerized.ResourceNotFound, $"Missing Index resource '{containerizedKey}' for {cultureName}.");
+                Assert.DoesNotContain("1.3", containerized.Value, StringComparison.Ordinal);
             }
         }
         finally
@@ -78,6 +83,15 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain(">2026-11-18<", html, StringComparison.Ordinal);
         Assert.Contains($">{VersionData.Resolute.Kernel}<", html, StringComparison.Ordinal);
         Assert.Contains($">GNOME {VersionData.Resolute.Gnome}<", html, StringComparison.Ordinal);
+        Assert.Contains("data-lucide=\"zap\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-lucide=\"monitor\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-lucide=\"shield-check\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-lucide=\"layout-grid\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-lucide=\"package\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-lucide=\"smartphone\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-lucide=\"mail\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-lucide=\"chrome\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("(Since 1.3)", html, StringComparison.Ordinal);
         Assert.Contains(FriendlyInterfaceText, html, StringComparison.Ordinal);
         Assert.DoesNotContain(OldReadyToUseText, html, StringComparison.Ordinal);
         Assert.DoesNotContain(OldFriendlyInterfaceText, html, StringComparison.Ordinal);
