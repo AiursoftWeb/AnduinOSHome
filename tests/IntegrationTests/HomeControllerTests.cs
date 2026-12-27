@@ -183,15 +183,24 @@ public class HomeControllerTests : TestBase
                 Assert.Contains($"data-key=\"{key}\"", catalog, StringComparison.Ordinal);
             }
         }
-        Assert.AreEqual(25, CountOccurrences(html, "data-comparison-row=\""));
+        Assert.AreEqual(26, CountOccurrences(html, "data-comparison-row=\""));
         Assert.AreEqual(17, CountOccurrences(html, "comparison-row--extra"));
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""disk-encryption""[^>]*\bhidden\b"));
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""uresourced""[^>]*\bhidden\b"));
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""desktop-tuning""[^>]*\bhidden\b"));
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<div\b[^>]*comparison-row--extra[^>]*data-comparison-row=""open-source""[^>]*\bhidden\b"));
         Assert.AreEqual(3, CountOccurrences(html, "data-comparison-select=\""));
-        Assert.AreEqual(100, CountOccurrences(html, "data-comparison-detail=\""));
-        Assert.AreEqual(100, CountOccurrences(html, "<template id=\"comparison-detail-"));
+        Assert.AreEqual(104, CountOccurrences(html, "data-comparison-detail=\""));
+        Assert.AreEqual(104, CountOccurrences(html, "<template id=\"comparison-detail-"));
+        Assert.Contains("data-comparison-row=\"pro-support\"", html, StringComparison.Ordinal);
+        Assert.Contains("comparison-detail-pro-support-anduinos", html, StringComparison.Ordinal);
+        Assert.Contains("$29 one-time (+ tax) · 7 PCs · 1 yr support", html, StringComparison.Ordinal);
+        Assert.Contains("$48 one-time (+ tax) · install support", html, StringComparison.Ordinal);
+        Assert.Contains("https://zorin.com/os/pro/", html, StringComparison.Ordinal);
+        Assert.Contains("https://ubuntu.com/pro", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"compare-cta\"", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/#download-links\"", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/pro\"", html, StringComparison.Ordinal);
         Assert.Contains("data-comparison-row=\"desktop-tuning\"", html, StringComparison.Ordinal);
         Assert.Contains("comparison-detail-desktop-tuning-anduinos", html, StringComparison.Ordinal);
         Assert.Contains("Pre-tuned for smooth everyday use", html, StringComparison.Ordinal);
@@ -220,7 +229,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://help.zorin.com/docs/getting-started/replace-your-zorin-os-installation/", html, StringComparison.Ordinal);
         Assert.Contains("https://linuxmint-installation-guide.readthedocs.io/en/latest/timeshift.html", html, StringComparison.Ordinal);
         Assert.Contains("https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/", html, StringComparison.Ordinal);
-        Assert.Contains("Information as of 20 September 2026", html, StringComparison.Ordinal);
+        Assert.Contains("Information as of December 2026", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("20 September 2026", html, StringComparison.Ordinal);
         Assert.Contains("Btrfs by default; ext4 optional", html, StringComparison.Ordinal);
         Assert.Contains("data-comparison-expand", html, StringComparison.Ordinal);
         Assert.Contains("data-comparison-dialog", html, StringComparison.Ordinal);
@@ -233,6 +243,46 @@ public class HomeControllerTests : TestBase
         Assert.Contains("data-comparison-mobile-selected-label", html, StringComparison.Ordinal);
         Assert.Contains("Linux Mint 22.3 release notes", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Linux Mint installation guide", html, StringComparison.Ordinal);
+
+        // Verify lowercase /compare permanently redirects to canonical /Compare.html.
+        var redirectResponse = await Http.GetAsync("/compare");
+        Assert.AreEqual(System.Net.HttpStatusCode.MovedPermanently, redirectResponse.StatusCode);
+        Assert.AreEqual("/Compare.html", redirectResponse.Headers.Location?.ToString());
+
+        // Verify all 28 localized cultures resolve the new Compare keys.
+        var localizerFactory = GetService<Microsoft.Extensions.Localization.IStringLocalizerFactory>();
+        var assemblyName = typeof(Startup).Assembly.GetName().Name!;
+        var compareLocalizer = localizerFactory.Create("Views.Shared.Components.DistributionComparison.Default", assemblyName);
+        var newKeys = new[]
+        {
+            "Optional Pro & official support",
+            "$29 one-time (+ tax) · 7 PCs · 1 yr support",
+            "Information as of December 2026",
+            "Ready to try AnduinOS 2.0 LTS?",
+            "Download AnduinOS 2.0 LTS",
+            "Explore AnduinOS 2 Pro"
+        };
+        var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            foreach (var cultureName in LocalizationPlugin.SupportedCultures.Keys)
+            {
+                if (string.Equals(cultureName, "en-US", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(cultureName);
+                foreach (var key in newKeys)
+                {
+                    Assert.IsFalse(compareLocalizer[key].ResourceNotFound, $"Missing DistributionComparison resource '{key}' for {cultureName}.");
+                }
+            }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = originalUiCulture;
+        }
         Assert.Contains("Ubuntu 26.04 LTS · Linux 7.0", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Ubuntu 26.04 · Linux 7.0 HWE", html, StringComparison.Ordinal);
         Assert.Contains("Wayland desktop only", html, StringComparison.Ordinal);

@@ -294,6 +294,18 @@
         <span data-key="Ubuntu 26.04 LTS ships general-purpose defaults designed across servers, workstations and desktops rather than desktop-specific file-copy limits, per-drive storage rules or automatic regional Wi-Fi tuning.">@Localizer["Ubuntu 26.04 LTS ships general-purpose defaults designed across servers, workstations and desktops rather than desktop-specific file-copy limits, per-drive storage rules or automatic regional Wi-Fi tuning."]</span>
         <span data-key="Desktop performance &amp; tuning docs">@Localizer["Desktop performance & tuning docs"]</span>
         <span data-key="Wi-Fi region setup docs">@Localizer["Wi-Fi region setup docs"]</span>
+        <span data-key="Optional Pro &amp; official support">@Localizer["Optional Pro & official support"]</span>
+        <span data-key="Paid upgrades, multi-PC licensing and support">@Localizer["Paid upgrades, multi-PC licensing and support"]</span>
+        <span data-key="$29 one-time (+ tax) · 7 PCs · 1 yr support">@Localizer["$29 one-time (+ tax) · 7 PCs · 1 yr support"]</span>
+        <span data-key="AnduinOS 2 is free to download and use with full security updates. Optional AnduinOS 2 Pro is a US$29 one-time purchase (+ applicable taxes) covering up to 7 PCs for one user, adding full-disk encryption, an independent recovery environment, offline update packages, extra wallpapers, and 1 year of private official ticket support (25-minute 24/7 urgent target, 4 urgent + 25 standard tickets/year).">@Localizer["AnduinOS 2 is free to download and use with full security updates. Optional AnduinOS 2 Pro is a US$29 one-time purchase (+ applicable taxes) covering up to 7 PCs for one user, adding full-disk encryption, an independent recovery environment, offline update packages, extra wallpapers, and 1 year of private official ticket support (25-minute 24/7 urgent target, 4 urgent + 25 standard tickets/year)."]</span>
+        <span data-key="$48 one-time (+ tax) · install support">@Localizer["$48 one-time (+ tax) · install support"]</span>
+        <span data-key="Zorin OS Core is free. Optional Zorin OS Pro is a US$48 one-time purchase (+ applicable taxes) per major release that adds extra desktop layouts, bundled creative apps, and Zorin installation support. It does not bundle a year-round private SLA ticket portal.">@Localizer["Zorin OS Core is free. Optional Zorin OS Pro is a US$48 one-time purchase (+ applicable taxes) per major release that adds extra desktop layouts, bundled creative apps, and Zorin installation support. It does not bundle a year-round private SLA ticket portal."]</span>
+        <span data-key="Zorin OS Pro">@Localizer["Zorin OS Pro"]</span>
+        <span data-key="Free community edition; no paid SLA">@Localizer["Free community edition; no paid SLA"]</span>
+        <span data-key="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan.">@Localizer["Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan."]</span>
+        <span data-key="Free personal (5 PCs); paid enterprise SLA">@Localizer["Free personal (5 PCs); paid enterprise SLA"]</span>
+        <span data-key="Ubuntu Pro is free for personal use on up to 5 machines, focusing on extended 10-year security maintenance and compliance patches rather than human desktop helpdesk tickets. Official 24/7 phone and ticket support is sold through paid annual enterprise subscriptions.">@Localizer["Ubuntu Pro is free for personal use on up to 5 machines, focusing on extended 10-year security maintenance and compliance patches rather than human desktop helpdesk tickets. Official 24/7 phone and ticket support is sold through paid annual enterprise subscriptions."]</span>
+        <span data-key="Ubuntu Pro">@Localizer["Ubuntu Pro"]</span>
     </template>
 @{
 #pragma warning disable DL0001
@@ -312,14 +324,14 @@
             <div class="comparison-meta-row">
                 <span class="comparison-snapshot">
                     <i data-lucide="calendar-check" aria-hidden="true"></i>
-                    @Localizer["Information as of 20 September 2026"]
+                    @Localizer["Information as of December 2026"]
                 </span>
             </div>
             <details class="comparison-methodology" data-comparison-methodology>
                 <summary>@Localizer["About this comparison"]</summary>
                 <div class="comparison-methodology-body">
                     <p>
-                        @Localizer["Based on official documentation and source code available on 20 September 2026, mainly comparing default features. We did not install each competing system for this comparison. Open any item for an explanation and links. Not confirmed means the available information is insufficient; features can vary by version and setup."]
+                        @Localizer["Based on official documentation and source code available in December 2026, mainly comparing default features. We did not install each competing system for this comparison. Open any item for an explanation and links. Not confirmed means the available information is insufficient; features can vary by version and setup."]
                     </p>
                 </div>
             </details>
@@ -428,6 +440,23 @@
                 </button>
             </div>
         </div>
+
+        <div class="comparison-cta" id="compare-cta">
+            <div class="comparison-cta-copy">
+                <h2>@Localizer["Ready to try AnduinOS 2.0 LTS?"]</h2>
+                <p>@Localizer["Download the free ISO to test on a Live USB or install in minutes—and upgrade to optional Pro anytime without reinstalling."]</p>
+            </div>
+            <div class="comparison-cta-actions">
+                <a href="/#download-links" class="comparison-cta-primary">
+                    <i data-lucide="download" aria-hidden="true"></i>
+                    <span>@Localizer["Download AnduinOS 2.0 LTS"]</span>
+                </a>
+                <a asp-controller="Home" asp-action="Pro" class="comparison-cta-secondary">
+                    <span>@Localizer["Explore AnduinOS 2 Pro"]</span>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
     </div>
 
     @foreach (var item in Model.Items)
@@ -482,7 +511,7 @@
             <footer class="comparison-dialog-footer">
                 <span>
                     <i data-lucide="calendar-check" aria-hidden="true"></i>
-                    @Localizer["Information as of 20 September 2026"]
+                    @Localizer["Information as of December 2026"]
                 </span>
                 <button type="button" data-comparison-dialog-close>@Localizer["Done"]</button>
             </footer>
