@@ -1,10 +1,14 @@
 @using System.Globalization
 @using Aiursoft.AnduinOSHome.Models.HomeViewModels
+@model IndexViewModel
 @inject IFileVersionProvider FileVersionProvider
 
 @{
     var resolute = VersionData.Resolute;
     var stonking = VersionData.Stonking;
+    var resoluteIsoSize = Model.ResoluteArtifacts.TryGetValue("amd64", out var amd64Artifact) && !string.IsNullOrWhiteSpace(amd64Artifact.IsoSize)
+        ? amd64Artifact.IsoSize
+        : "2.47 GB";
     var laptop3dModuleUrl = FileVersionProvider.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/js/togo-laptop-3d.bundle.js"));
     var slogans = new[]
     {
@@ -288,7 +292,7 @@
                     </div>
                     <div class="flex-grow-1">
                         <h4 class="mt-0">@Localizer["Ready to use"]</h4>
-                        <p class="fs-lg">@Localizer["The ISO is just 2.42 GB in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations."]</p>
+                        <p class="fs-lg">@Localizer["The ISO is just {0} in size. Like Ubuntu, AnduinOS is simple to install and meets your daily needs without additional configuration or complicated operations.", resoluteIsoSize]</p>
                     </div>
                 </div>
             </div>
@@ -422,7 +426,7 @@
                                                 data-bs-target="#download-modal"
                                                 data-version="@resolute.Version"
                                                 data-latest="@resolute.LatestPatch"
-                                                data-size="2.42 GB">
+                                                data-size="@resoluteIsoSize">
                                             @Localizer["Download"]
                                         </button>
                                     </div>
@@ -634,7 +638,7 @@
         @* Feature Badges *@
         <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
             <span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">@Localizer["Familiar UX"]</span>
-            <span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">2.42 GB</span>
+            <span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">@resoluteIsoSize</span>
             <span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">@Localizer["Live Boot"]</span>
             <span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">@Localizer["LTS Support"]</span>
             <span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2 rounded-pill">@Localizer["Without Snap"]</span>
@@ -661,7 +665,7 @@
                             <tbody>
                                 <tr><td class="text-gray-500 ps-0" style="width: 40%;">@Localizer["Release Date"]</td><td class="text-white fw-semibold pe-0">2026-11-18</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["End of Support"]</td><td class="text-white fw-semibold pe-0">@(new DateTime(2031, 4, 1).ToString("Y", CultureInfo.CurrentUICulture))</td></tr>
-                                <tr><td class="text-gray-500 ps-0">@Localizer["Image Size"]</td><td class="text-white fw-semibold pe-0">2.42 GB</td></tr>
+                                <tr><td class="text-gray-500 ps-0">@Localizer["Image Size"]</td><td class="text-white fw-semibold pe-0">@resoluteIsoSize</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["Linux Kernel"]</td><td class="text-white fw-semibold pe-0">7.0.0</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["Desktop Environment"]</td><td class="text-white fw-semibold pe-0">GNOME 50</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["Display Server"]</td><td class="text-white fw-semibold pe-0">Wayland</td></tr>
@@ -788,7 +792,7 @@
                         @Localizer["Your Entire PC."]<br><span class="text-primary">@Localizer["In Your Pocket."]</span>
                     </h2>
                     <p class="lead text-gray-400 fs-5">
-                        @Localizer["Write our compact 2.42 GB ISO to a USB drive and carry a complete, modern Linux workstation in your pocket. Boot straight into a live desktop with no installation required."]
+                        @Localizer["Write our compact {0} ISO to a USB drive and carry a complete, modern Linux workstation in your pocket. Boot straight into a live desktop with no installation required.", resoluteIsoSize]
                     </p>
                     <div class="d-flex flex-wrap gap-2 mt-4">
                         <span class="badge bg-dark-glass border-white-10 text-gray-300 px-3 py-2"><i class="fas fa-floppy-disk me-1"></i> @Localizer["Persistent on USB"]</span>
