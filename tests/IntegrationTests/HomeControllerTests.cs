@@ -1296,6 +1296,30 @@ public class HomeControllerTests : TestBase
         }
     }
 
+    [TestMethod]
+    public async Task HomeHeroRendersStatic3DFallbackImageAndServesAsset()
+    {
+        var response = await Http.GetAsync("/");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        var heroStart = html.IndexOf("id=\"hero-section\"", StringComparison.Ordinal);
+        Assert.IsGreaterThan(0, heroStart, "Expected #hero-section on homepage.");
+        var heroEnd = html.IndexOf("</section>", heroStart, StringComparison.Ordinal);
+        Assert.IsGreaterThan(heroStart, heroEnd);
+        var heroHtml = html[heroStart..heroEnd];
+
+        Assert.Contains("class=\"hero-3d-fallback\"", heroHtml, StringComparison.Ordinal);
+        Assert.Contains("/images/hero-laptop-fallback.webp", heroHtml, StringComparison.Ordinal);
+        Assert.Contains("id=\"hero-laptop-stage\"", heroHtml, StringComparison.Ordinal);
+
+        var imageResponse = await Http.GetAsync("/images/hero-laptop-fallback.webp");
+        imageResponse.EnsureSuccessStatusCode();
+        Assert.AreEqual("image/webp", imageResponse.Content.Headers.ContentType?.MediaType);
+        var bytes = await imageResponse.Content.ReadAsByteArrayAsync();
+        Assert.IsGreaterThan(10_000, bytes.Length, "Expected non-trivial WebP hero fallback asset.");
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

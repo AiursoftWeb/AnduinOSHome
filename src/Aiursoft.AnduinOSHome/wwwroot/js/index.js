@@ -1034,6 +1034,14 @@ async function initHeroLaptop3d() {
         return;
     }
 
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DURATION = 9800;
+    let progress = reducedMotion ? 1 : 0;
+    let playing = !reducedMotion;
+    let startTime = performance.now();
+    let inView = true;
+    let rafId = null;
+
     let stage;
     try {
         const mod = await import(stageEl.dataset.moduleUrl);
@@ -1062,21 +1070,20 @@ async function initHeroLaptop3d() {
                 { url: '/images/hero-apps/steam.webp',         x: 575, y: 196, w: 525, h: 305 },
             ],
         });
+        stage.setProgress(progress);
+        stage.render();
         stageEl.classList.add('is-ready');
+        sectionEl.classList.add('is-3d-ready');
+
+        const canvas = stageEl.querySelector('canvas');
+        if (canvas) {
+            canvas.addEventListener('webglcontextlost', () => {
+                stageEl.classList.remove('is-ready');
+                sectionEl.classList.remove('is-3d-ready');
+            });
+        }
     } catch {
         return;
-    }
-
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DURATION = 9800;
-    let progress = reducedMotion ? 1 : 0;
-    let playing = !reducedMotion;
-    let startTime = performance.now();
-    let inView = true;
-    let rafId = null;
-
-    if (reducedMotion) {
-        stage.setProgress(1);
     }
 
     function ensureLoop() {
