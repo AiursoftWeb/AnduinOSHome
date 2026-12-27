@@ -67,7 +67,7 @@
 
     <main class="sc-container">
         <div class="sc-ledger-hint">
-            <span><strong>@Localizer["26 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
+            <span><strong>@Localizer["27 Engineering Decisions"]</strong> · @Localizer["Click any row for specs, boundaries & source"]</span>
             <span>@Localizer["Details open on the right →"]</span>
         </div>
 
@@ -573,7 +573,7 @@
             <section class="sc-ledger-group" id="uth-build" aria-labelledby="uth-g-build" data-showcase-reveal>
                 <div class="sc-ledger-head">
                     <h2 id="uth-g-build">@Localizer["Packages, Apps & Build Chain"]</h2>
-                    <span>5</span>
+                    <span>6</span>
                 </div>
 
                 <button type="button" class="sc-ledger-row" data-detail-id="no-snap" aria-expanded="false">
@@ -623,6 +623,34 @@
                     <div class="sc-drawer-sources">
                         <a class="sc-source-pill" href="https://docs.anduinos.com/Applications/System/Windows-EXE-Runner/Windows-EXE-Runner.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["Windows EXE Runner Docs"]</a>
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-exe-runner" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-exe-runner</a>
+                    </div>
+                </div>
+
+                <button type="button" class="sc-ledger-row" data-detail-id="torrent-client" aria-expanded="false">
+                    <span class="sc-row-title">@Localizer["Native Torrent Client"]</span>
+                    <span class="sc-row-brief">@Localizer["Clean GTK4 BitTorrent client (2.1 built-in · 2.0 optional)."]</span>
+                    <span class="sc-row-end">
+                        <span class="sc-scope-tag">@Localizer["2.1 · 2.0 Optional"]</span>
+                        <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="sc-drawer-payload" data-payload-id="torrent-client" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["2.1 · 2.0 Optional"]" hidden>
+                    <h2 class="sc-drawer-title">@Localizer["Clean, native BitTorrent client built for AnduinOS"]</h2>
+                    <p class="sc-drawer-lead">@Localizer["AnduinOS ships its own single-process BitTorrent client built with Rust, GTK4, Libadwaita, and libtorrent-rasterbar—replacing dated multi-window downloaders with a calm, modern interface supporting magnet links, selective file downloads, piece inspection, and live bandwidth telemetry across 29 languages."]</p>
+                    <figure class="sc-drawer-figure">
+                        <img src="~/images/home-suite/torrent-client.webp" asp-append-version="true" width="1140" height="700" loading="lazy" alt="@Localizer["AnduinOS Torrent Client window showing active downloads and seeding transfers"]">
+                        <figcaption>@Localizer["AnduinOS Torrent Client: clean transfer dashboard, live speed telemetry, and slide-out inspector."]</figcaption>
+                    </figure>
+                    <ul class="sc-drawer-list">
+                        <li>@Localizer["Included by default in AnduinOS 2.1 (Stonking) and published in the official AnduinOS 2.0 LTS repository (installable anytime via Software Center or apt install anduinos-torrent-client)."]</li>
+                        <li>@Localizer["Zero ads, zero bundled clutter, and native dark/light accent sync matching the rest of the AnduinOS desktop."]</li>
+                    </ul>
+                    <div class="sc-drawer-boundary">
+                        <strong>@Localizer["Boundary"]</strong>
+                        @Localizer["AnduinOS 2.0 LTS keeps Transmission preinstalled by default for LTS continuity; users who prefer the new native client can install it in one command without touching existing downloads."]
+                    </div>
+                    <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-torrent-client" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-torrent-client</a>
                     </div>
                 </div>
 

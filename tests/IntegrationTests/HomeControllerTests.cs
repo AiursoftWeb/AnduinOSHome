@@ -247,6 +247,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("snapshots.webp", html, StringComparison.Ordinal);
         Assert.Contains("firewall.webp", html, StringComparison.Ordinal);
         Assert.Contains("yubikey.webp", html, StringComparison.Ordinal);
+        Assert.Contains("torrent-client.webp", html, StringComparison.Ordinal);
+        Assert.Contains("Torrent Client", html, StringComparison.Ordinal);
         Assert.Contains("support-portal-preview.webp", html, StringComparison.Ordinal);
         Assert.Contains("offline-updater-pro.png", html, StringComparison.Ordinal);
         Assert.Contains("id=\"reviewer-guide\"", html, StringComparison.Ordinal);
@@ -667,7 +669,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("data-detail-id=\"btrfs-rollback\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"btrfs-scrub\"", html, StringComparison.Ordinal);
         Assert.Contains("data-detail-id=\"exe-runner\"", html, StringComparison.Ordinal);
-        Assert.Contains("26 Engineering Decisions", decoded, StringComparison.Ordinal);
+        Assert.Contains("data-detail-id=\"torrent-client\"", html, StringComparison.Ordinal);
+        Assert.Contains("27 Engineering Decisions", decoded, StringComparison.Ordinal);
+        Assert.Contains("Native Torrent Client", decoded, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-torrent-client", html, StringComparison.Ordinal);
         Assert.Contains("Windows EXE Runner (415+ Rules)", decoded, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Applications/System/Windows-EXE-Runner/Windows-EXE-Runner.html", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-exe-runner", html, StringComparison.Ordinal);
@@ -703,6 +708,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("home-suite/driver-center.webp", html, StringComparison.Ordinal);
         Assert.Contains("home-suite/virtual-memory.webp", html, StringComparison.Ordinal);
         Assert.Contains("home-suite/yubikey.webp", html, StringComparison.Ordinal);
+        Assert.Contains("home-suite/torrent-client.webp", html, StringComparison.Ordinal);
         Assert.DoesNotContain("snapshots-overview.png", html, StringComparison.Ordinal);
         Assert.DoesNotContain("driver-center-overview.png", html, StringComparison.Ordinal);
         Assert.DoesNotContain("swap-control-overview.png", html, StringComparison.Ordinal);
