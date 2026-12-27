@@ -21,7 +21,7 @@ public sealed class ReleaseArtifactsOptions
     {
         string[] requiredArchitectures = ["amd64", "arm64"];
         return requiredArchitectures.All(architectures.ContainsKey) &&
-               architectures.Values.All(artifact => artifact.HasValidUrls());
+               architectures.Values.All(artifact => artifact.HasValidUrls() && !string.IsNullOrWhiteSpace(artifact.IsoSize));
     }
 }
 

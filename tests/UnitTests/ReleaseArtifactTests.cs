@@ -22,13 +22,37 @@ public class ReleaseArtifactTests
         Assert.IsFalse(artifact.HasValidUrls());
     }
 
-    private static ReleaseArtifact CreateArtifact(string checksumUrl)
+    [TestMethod]
+    public void RejectsReleaseMissingIsoSize()
+    {
+        var options = new ReleaseArtifactsOptions
+        {
+            Versions = new Dictionary<string, Dictionary<string, ReleaseArtifact>>(StringComparer.Ordinal)
+            {
+                [Models.HomeViewModels.VersionData.Resolute.LatestPatch] = new()
+                {
+                    ["amd64"] = CreateArtifact("https://cf.anduinos.com/AnduinOS-2.0.7-amd64.sha256", ""),
+                    ["arm64"] = CreateArtifact("https://cf.anduinos.com/AnduinOS-2.0.7-arm64.sha256", "2.49 GB")
+                },
+                [Models.HomeViewModels.VersionData.Stonking.LatestPatch] = new()
+                {
+                    ["amd64"] = CreateArtifact("https://cf.anduinos.com/AnduinOS-2.1.1-amd64.sha256", "2.52 GB"),
+                    ["arm64"] = CreateArtifact("https://cf.anduinos.com/AnduinOS-2.1.1-arm64.sha256", "2.59 GB")
+                }
+            }
+        };
+
+        Assert.IsFalse(options.IsValid());
+    }
+
+    private static ReleaseArtifact CreateArtifact(string checksumUrl, string isoSize = "2.47 GB")
     {
         return new ReleaseArtifact
         {
             IsoUrl = "https://cf.anduinos.com/AnduinOS-2.0.3-amd64.iso",
             TorrentUrl = "https://cf.anduinos.com/AnduinOS-2.0.3-amd64.torrent",
-            ChecksumUrl = checksumUrl
+            ChecksumUrl = checksumUrl,
+            IsoSize = isoSize
         };
     }
 }
