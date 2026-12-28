@@ -1578,7 +1578,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains($"class=\"col-lg-3 mb-4 mb-lg-0 order-2 order-lg-0\" id=\"{VersionData.Stonking.DownloadAnchor}\"", homeHtml, StringComparison.Ordinal);
         Assert.Contains("class=\"col-lg-3 order-3 order-lg-0\"", homeHtml, StringComparison.Ordinal);
 
-        // Download modal uses Direct (HTTPS), marks x86-64 as Recommended, demotes Close, and opens docs in new tab.
+        // Download modal uses Direct (HTTPS), keeps architectures peer without a Recommended badge, demotes Close, and opens docs in new tab.
         var modalStart = homeHtml.IndexOf("id=\"download-modal\"", StringComparison.Ordinal);
         Assert.IsGreaterThan(0, modalStart);
         var modalEnd = homeHtml.IndexOf("id=\"download-fast-track-modal\"", modalStart, StringComparison.Ordinal);
@@ -1587,7 +1587,7 @@ public class HomeControllerTests : TestBase
 
         Assert.DoesNotContain("Direct (HTTP)", modalHtml, StringComparison.Ordinal);
         Assert.Contains(">Direct (HTTPS)</a>", modalHtml, StringComparison.Ordinal);
-        Assert.Contains("<span class=\"badge bg-success\">Recommended</span>", modalHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain(">Recommended</span>", modalHtml, StringComparison.Ordinal);
         Assert.Contains("<button type=\"button\" class=\"btn btn-outline-secondary\" data-bs-dismiss=\"modal\">Close</button>", modalHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"https://docs.anduinos.com/Install/Download-AnduinOS.html\" target=\"_blank\" rel=\"noopener noreferrer\"", modalHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"https://docs.anduinos.com/Install/Burn-A-USB-Stick.html\" target=\"_blank\" rel=\"noopener noreferrer\"", modalHtml, StringComparison.Ordinal);
@@ -1639,7 +1639,6 @@ public class HomeControllerTests : TestBase
                 System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(cultureName);
                 Assert.IsFalse(dlgLocalizer["Direct (HTTPS)"].ResourceNotFound, $"Missing _DownloadDialog 'Direct (HTTPS)' for {cultureName}.");
                 Assert.Contains("HTTPS", dlgLocalizer["Direct (HTTPS)"].Value, StringComparison.Ordinal);
-                Assert.IsFalse(dlgLocalizer["Recommended"].ResourceNotFound, $"Missing _DownloadDialog 'Recommended' for {cultureName}.");
                 Assert.IsFalse(tyLocalizer["Before you flash"].ResourceNotFound, $"Missing ThankYou 'Before you flash' for {cultureName}.");
                 Assert.IsFalse(tyLocalizer["Flashing erases the entire USB drive — use an empty 8 GB+ USB stick and back up anything on it first."].ResourceNotFound, $"Missing ThankYou USB wipe warning for {cultureName}.");
                 Assert.IsFalse(tyLocalizer["Coming from Windows? Back up your files, save your BitLocker recovery key, and disable Windows Fast Startup before dual-booting or installing."].ResourceNotFound, $"Missing ThankYou BitLocker reminder for {cultureName}.");

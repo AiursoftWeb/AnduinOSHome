@@ -7,14 +7,12 @@
         (
             Arch: "amd64",
             Label: "x86-64",
-            IsRecommended: true,
             Hardware: @Localizer["(Intel / AMD)"],
             Description: @Localizer["For most Intel and AMD computers."]
         ),
         (
             Arch: "arm64",
             Label: "ARM64",
-            IsRecommended: false,
             Hardware: @Localizer["(Snapdragon / ARM SBCs)"],
             Description: @Localizer["For Snapdragon X laptops, Windows Dev Kit, and generic ARM64 UEFI devices."]
         )
@@ -40,13 +38,7 @@
                     var artifact = Model.Artifacts[image.Arch];
                     <div class="card border mb-3 shadow-none">
                         <div class="card-body">
-                            <h6 class="card-title mb-1 d-flex flex-wrap align-items-center gap-2">
-                                <span>@image.Label ISO <small class="text-muted fw-normal">@image.Hardware · @artifact.IsoSize</small></span>
-                                @if (image.IsRecommended)
-                                {
-                                    <span class="badge bg-success">@Localizer["Recommended"]</span>
-                                }
-                            </h6>
+                            <h6 class="card-title mb-1">@image.Label ISO <small class="text-muted fw-normal">@image.Hardware · @artifact.IsoSize</small></h6>
                             <p class="card-text text-muted small mb-2">@image.Description</p>
                             <div class="d-flex flex-wrap align-items-center gap-2">
                                 <a asp-controller="Home" asp-action="ThankYou" asp-route-download="@image.Arch"
