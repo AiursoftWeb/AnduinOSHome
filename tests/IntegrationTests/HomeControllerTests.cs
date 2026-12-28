@@ -1589,6 +1589,12 @@ public class HomeControllerTests : TestBase
         var bundleJs = await bundleResponse.Content.ReadAsStringAsync();
         Assert.Contains("createLaptopStage", bundleJs, StringComparison.Ordinal);
         Assert.Contains("createProLaptopStage", bundleJs, StringComparison.Ordinal);
+        Assert.Contains("Unlocked LUKS2 root volume (nvme0n1p2)", bundleJs, StringComparison.Ordinal);
+        Assert.DoesNotContain("Waiting for disk unlock passphrase", bundleJs, StringComparison.Ordinal);
+        var unlockIdx = bundleJs.IndexOf("Unlock Encrypted Disk", StringComparison.Ordinal);
+        var bootSplashIdx = bundleJs.IndexOf("ANDUINOS 2 PRO", StringComparison.Ordinal);
+        Assert.IsGreaterThan(0, unlockIdx, "Expected LUKS2 unlock prompt in Pro 3D bundle.");
+        Assert.IsGreaterThan(unlockIdx, bootSplashIdx, "LUKS2 unlock must precede post-unlock systemd boot splash.");
     }
 
     [TestMethod]

@@ -302,7 +302,7 @@
         }
     }
 
-    // Full-bleed 3D Pro Hero stage: Standalone LUKS2 unlock -> serene NZ desktop -> USB data stream to SSD -> Offline Updater -> unplug & freeze
+    // Full-bleed 3D Pro Hero stage: LUKS2 passphrase unlock -> systemd boot logs -> serene NZ desktop -> USB data stream to SSD -> Offline Updater -> unplug & freeze
     async function initProHeroLaptop3d() {
         const stageEl = document.getElementById('pro-hero-laptop-stage');
         const sectionEl = document.getElementById('pro-hero-section');
@@ -310,7 +310,7 @@
             return;
         }
 
-        const DURATION = 18000;
+        const DURATION = 19000;
         let progress = reducedMotion.matches ? 1 : 0;
         let playing = !reducedMotion.matches;
         let startTime = performance.now();
