@@ -187,75 +187,6 @@
                     </div>
                 </div>
             </div>
-
-            <div class="pro-container pro-recovery-ledger-wrap" id="pro-recovery-details" data-pro-reveal>
-                <div class="pro-ledger">
-                    <div class="pro-ledger-head">
-                        <h3>@Localizer["How rollback & recovery work under the hood"]</h3>
-                        <span>@Localizer["Click any item for specs & source →"]</span>
-                    </div>
-
-                    <button type="button" class="pro-ledger-row" data-pro-detail-id="pro-env" aria-expanded="false">
-                        <span class="pro-ledger-title">@Localizer["Independent Recovery OS"]</span>
-                        <span class="pro-ledger-brief">@Localizer["Dedicated AOS_RECOVERY kernel + LVGL UI when desktop won't boot."]</span>
-                        <span class="pro-ledger-end">
-                            <span class="pro-scope-pill pro-scope-pill--pro">@Localizer["Pro"]</span>
-                            <i class="pro-ledger-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
-                        </span>
-                    </button>
-                    <div class="pro-drawer-payload" data-pro-payload-id="pro-env" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["Pro"]" hidden>
-                        <h2 class="pro-drawer-title">@Localizer["When the desktop won't start, your lifeline still does."]</h2>
-                        <p class="pro-drawer-lead">@Localizer["If a bad driver or broken update prevents your main OS from reaching the login screen, AnduinOS 2 Pro boots an independent minimal kernel and native LVGL framebuffer/DRM interface (with text fallback) from a dedicated AOS_RECOVERY ext4 volume (>= 256 MiB)—no GNOME, Wayland, or USB stick required."]</p>
-                        <figure class="pro-drawer-figure">
-                            <img src="~/images/pro/recovery-preview.png" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS Recovery Environment showing a system snapshot and the Roll Back action"]">
-                            <figcaption>@Localizer["AnduinOS 2 Pro's LVGL Recovery Environment."]</figcaption>
-                        </figure>
-                        <div class="pro-drawer-boundary">
-                            <strong>@Localizer["Scope"]</strong>
-                            @Localizer["Recovery Environment provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer's single LUKS2 partition (LVM and RAID layouts are not supported)."]
-                        </div>
-                        <div class="pro-drawer-sources">
-                            <a class="pro-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-recovery-env</a>
-                        </div>
-                    </div>
-
-                    <button type="button" class="pro-ledger-row" data-pro-detail-id="pro-sig" aria-expanded="false">
-                        <span class="pro-ledger-title">@Localizer["OpenPGP Boot Verification"]</span>
-                        <span class="pro-ledger-brief">@Localizer["GRUB verifies SHA256SUMS.sig before loading recovery kernel/initramfs."]</span>
-                        <span class="pro-ledger-end">
-                            <span class="pro-scope-pill pro-scope-pill--pro">@Localizer["UEFI · Pro"]</span>
-                            <i class="pro-ledger-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
-                        </span>
-                    </button>
-                    <div class="pro-drawer-payload" data-pro-payload-id="pro-sig" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["UEFI · Pro"]" hidden>
-                        <h2 class="pro-drawer-title">@Localizer["GRUB → Recovery Environment trust chain"]</h2>
-                        <p class="pro-drawer-lead">@Localizer["On UEFI systems, both the installed GRUB recovery entry and the MOK-signed fallback menu call anduinos_verify_recovery—verifying the detached OpenPGP signature (SHA256SUMS.sig) and SHA-256 digests of vmlinuz and initrd.img before booting. Any tampered manifest, signature, kernel, or initramfs is rejected."]</p>
-                        <div class="pro-drawer-sources">
-                            <a class="pro-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-recovery-env</a>
-                        </div>
-                    </div>
-
-                    <button type="button" class="pro-ledger-row" data-pro-detail-id="pro-luks" aria-expanded="false">
-                        <span class="pro-ledger-title">@Localizer["LUKS2 Unlock & Safety Step"]</span>
-                        <span class="pro-ledger-brief">@Localizer["Explicit Snapshot Current State before rollback; password or recovery key."]</span>
-                        <span class="pro-ledger-end">
-                            <span class="pro-scope-pill pro-scope-pill--pro">@Localizer["Pro"]</span>
-                            <i class="pro-ledger-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
-                        </span>
-                    </button>
-                    <div class="pro-drawer-payload" data-pro-payload-id="pro-luks" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["Pro"]" hidden>
-                        <h2 class="pro-drawer-title">@Localizer["Explicit safety snapshot & LUKS2 unlock"]</h2>
-                        <p class="pro-drawer-lead">@Localizer["Includes an explicit Snapshot Current State step before rolling back (showing a prominent data-loss warning until saved), and unlocks the installer's single LUKS2 encrypted root with your disk password or emergency recovery key. The public AOS_RECOVERY partition never stores your machine unlock credential."]</p>
-                    </div>
-
-                    <div class="pro-ledger-foot">
-                        <span>@Localizer["Pre-update Btrfs snapshots, 40 GiB retention floor, and 30-day online scrub are built into free AnduinOS 2."]</span>
-                        <a class="pro-text-link" asp-controller="Home" asp-action="UnderTheHood" asp-fragment="uth-storage">
-                            @Localizer["Explore Under the Hood"] <span aria-hidden="true">→</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
         </section>
 
         <section class="pro-everyday pro-container" aria-label="@Localizer["More with Pro"]">
@@ -506,6 +437,77 @@
                 </div>
             </section>
         }
+
+        <section class="pro-recovery-ledger-section" id="pro-recovery-details" aria-labelledby="pro-recovery-details-heading">
+            <div class="pro-container pro-recovery-ledger-wrap" data-pro-reveal>
+                <div class="pro-ledger">
+                    <div class="pro-ledger-head">
+                        <h2 id="pro-recovery-details-heading">@Localizer["How rollback & recovery work under the hood"]</h2>
+                        <span>@Localizer["Click any item for specs & source →"]</span>
+                    </div>
+
+                    <button type="button" class="pro-ledger-row" data-pro-detail-id="pro-env" aria-expanded="false">
+                        <span class="pro-ledger-title">@Localizer["Independent Recovery OS"]</span>
+                        <span class="pro-ledger-brief">@Localizer["Dedicated AOS_RECOVERY kernel + LVGL UI when desktop won't boot."]</span>
+                        <span class="pro-ledger-end">
+                            <span class="pro-scope-pill pro-scope-pill--pro">@Localizer["Pro"]</span>
+                            <i class="pro-ledger-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                        </span>
+                    </button>
+                    <div class="pro-drawer-payload" data-pro-payload-id="pro-env" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["Pro"]" hidden>
+                        <h2 class="pro-drawer-title">@Localizer["When the desktop won't start, your lifeline still does."]</h2>
+                        <p class="pro-drawer-lead">@Localizer["If a bad driver or broken update prevents your main OS from reaching the login screen, AnduinOS 2 Pro boots an independent minimal kernel and native LVGL framebuffer/DRM interface (with text fallback) from a dedicated AOS_RECOVERY ext4 volume (>= 256 MiB)—no GNOME, Wayland, or USB stick required."]</p>
+                        <figure class="pro-drawer-figure">
+                            <img src="~/images/pro/recovery-preview.png" width="1280" height="800" loading="lazy" alt="@Localizer["AnduinOS Recovery Environment showing a system snapshot and the Roll Back action"]">
+                            <figcaption>@Localizer["AnduinOS 2 Pro's LVGL Recovery Environment."]</figcaption>
+                        </figure>
+                        <div class="pro-drawer-boundary">
+                            <strong>@Localizer["Scope"]</strong>
+                            @Localizer["Recovery Environment provides an English-only graphical UI (with text fallback) and supports plain partitions or the installer's single LUKS2 partition (LVM and RAID layouts are not supported)."]
+                        </div>
+                        <div class="pro-drawer-sources">
+                            <a class="pro-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-recovery-env</a>
+                        </div>
+                    </div>
+
+                    <button type="button" class="pro-ledger-row" data-pro-detail-id="pro-sig" aria-expanded="false">
+                        <span class="pro-ledger-title">@Localizer["OpenPGP Boot Verification"]</span>
+                        <span class="pro-ledger-brief">@Localizer["GRUB verifies SHA256SUMS.sig before loading recovery kernel/initramfs."]</span>
+                        <span class="pro-ledger-end">
+                            <span class="pro-scope-pill pro-scope-pill--pro">@Localizer["UEFI · Pro"]</span>
+                            <i class="pro-ledger-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                        </span>
+                    </button>
+                    <div class="pro-drawer-payload" data-pro-payload-id="pro-sig" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["UEFI · Pro"]" hidden>
+                        <h2 class="pro-drawer-title">@Localizer["GRUB → Recovery Environment trust chain"]</h2>
+                        <p class="pro-drawer-lead">@Localizer["On UEFI systems, both the installed GRUB recovery entry and the MOK-signed fallback menu call anduinos_verify_recovery—verifying the detached OpenPGP signature (SHA256SUMS.sig) and SHA-256 digests of vmlinuz and initrd.img before booting. Any tampered manifest, signature, kernel, or initramfs is rejected."]</p>
+                        <div class="pro-drawer-sources">
+                            <a class="pro-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-recovery-env" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-recovery-env</a>
+                        </div>
+                    </div>
+
+                    <button type="button" class="pro-ledger-row" data-pro-detail-id="pro-luks" aria-expanded="false">
+                        <span class="pro-ledger-title">@Localizer["LUKS2 Unlock & Safety Step"]</span>
+                        <span class="pro-ledger-brief">@Localizer["Explicit Snapshot Current State before rollback; password or recovery key."]</span>
+                        <span class="pro-ledger-end">
+                            <span class="pro-scope-pill pro-scope-pill--pro">@Localizer["Pro"]</span>
+                            <i class="pro-ledger-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
+                        </span>
+                    </button>
+                    <div class="pro-drawer-payload" data-pro-payload-id="pro-luks" data-category="@Localizer["AnduinOS 2 Pro"]" data-scope="@Localizer["Pro"]" hidden>
+                        <h2 class="pro-drawer-title">@Localizer["Explicit safety snapshot & LUKS2 unlock"]</h2>
+                        <p class="pro-drawer-lead">@Localizer["Includes an explicit Snapshot Current State step before rolling back (showing a prominent data-loss warning until saved), and unlocks the installer's single LUKS2 encrypted root with your disk password or emergency recovery key. The public AOS_RECOVERY partition never stores your machine unlock credential."]</p>
+                    </div>
+
+                    <div class="pro-ledger-foot">
+                        <span>@Localizer["Pre-update Btrfs snapshots, 40 GiB retention floor, and 30-day online scrub are built into free AnduinOS 2."]</span>
+                        <a class="pro-text-link" asp-controller="Home" asp-action="UnderTheHood" asp-fragment="uth-storage">
+                            @Localizer["Explore Under the Hood"] <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <section class="pro-notes pro-container" aria-labelledby="pro-notes-heading">
             <h2 id="pro-notes-heading">@Localizer["Notes"]</h2>
