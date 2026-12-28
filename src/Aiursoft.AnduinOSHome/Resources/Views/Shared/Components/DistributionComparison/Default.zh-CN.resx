@@ -144,8 +144,8 @@ Dracut 的 dmsquash-live 负责加载镜像。AnduinOS Live Layers 会管理一�
   <data name="Automatic snapshots before and after changes" xml:space="preserve">
     <value>软件变更前后自动创建快照</value>
   </data>
-  <data name="Automatic snapshots; recovery at startup" xml:space="preserve">
-    <value>自动快照，可从启动菜单恢复</value>
+  <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
+    <value>自动 Btrfs 快照；可选 Pro 启动恢复环境</value>
   </data>
   <data name="Automatic software snapshots not confirmed" xml:space="preserve">
     <value>暂未确认支持软件变更自动快照</value>
@@ -528,8 +528,8 @@ Mint 的官方安装文档警告了全盘加密与某些 NVIDIA 驱动之间的�
   <data name="Official x86-64 images" xml:space="preserve">
     <value>官方提供 x86-64 镜像</value>
   </data>
-  <data name="On Btrfs, AnduinOS creates system snapshots around APT software changes and makes recovery available through the boot menu. Dracut, GRUB and the snapshot manager work together to restore the selected state and confirm a successful boot before cleanup. Snapshots on the same disk do not replace an external backup against disk failure." xml:space="preserve">
-    <value>使用 Btrfs 时，AnduinOS 会在 APT 软件变更前后创建系统快照，并通过启动菜单提供恢复入口。Dracut、GRUB 和快照管理器协同恢复所选状态，在确认系统成功启动后再清理旧状态。同一磁盘上的快照不能代替防范磁盘损坏的外部备份。</value>
+  <data name="On Btrfs, free AnduinOS 2 automatically creates system snapshots around APT software changes so you can roll back from Disk Snapshots Manager while keeping personal files intact. Optional AnduinOS 2 Pro adds a signed independent Recovery Environment in the boot menu for restoring snapshots even if the desktop will not start. Snapshots on the same disk do not replace an external backup against disk failure." xml:space="preserve">
+    <value>在 Btrfs 下，免费的 AnduinOS 2 会在 APT 软件变更前后自动创建系统快照，让你在保留个人文件的前提下通过磁盘快照管理器一键回滚。可选的 AnduinOS 2 Pro 还在启动菜单中提供经过签名的独立恢复环境，即使桌面无法进入也能还原快照。同一块磁盘上的快照不能替代防范硬盘损坏的外部备份。</value>
   </data>
   <data name="On Btrfs, Personal Files snapshots keep home-folder history separately from system snapshots. Snapshot Manager and the Files integration let you browse older versions and restore selected files without rolling back the operating system. Files changed after the latest snapshot may not have a saved version; keep external backups for disk failure." xml:space="preserve">
     <value>使用 Btrfs 时，个人文件快照会将主目录历史与系统快照分开保存。快照管理器和文件管理器集成让你可以浏览旧版本、恢复选定文件，无需同时恢复整个操作系统。最近一次快照之后的修改可能还没有保存版本；防范磁盘损坏仍需外部备份。</value>

@@ -142,8 +142,8 @@ drop-ins ของ systemd-oomd แบบกำหนดขอบเขตจะ
   <data name="Automatic snapshots before and after changes" xml:space="preserve">
     <value>สร้างสแนปช็อตโดยอัตโนมัติก่อนและหลังการเปลี่ยนแปลง</value>
   </data>
-  <data name="Automatic snapshots; recovery at startup" xml:space="preserve">
-    <value>สร้างสแนปช็อตโดยอัตโนมัติ; กู้คืนระบบเมื่อเริ่มต้นเครื่อง</value>
+  <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
+    <value>สแนปช็อต Btrfs อัตโนมัติ; กู้คืนตอนบูตเสริมใน Pro</value>
   </data>
   <data name="Automatic software snapshots not confirmed" xml:space="preserve">
     <value>ยังไม่ยืนยันการสร้างสแนปช็อตซอฟต์แวร์โดยอัตโนมัติ</value>
@@ -528,8 +528,8 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Official x86-64 images" xml:space="preserve">
     <value>อิมเมจ x86-64 อย่างเป็นทางการ</value>
   </data>
-  <data name="On Btrfs, AnduinOS creates system snapshots around APT software changes and makes recovery available through the boot menu. Dracut, GRUB and the snapshot manager work together to restore the selected state and confirm a successful boot before cleanup. Snapshots on the same disk do not replace an external backup against disk failure." xml:space="preserve">
-    <value>บน Btrfs AnduinOS จะสร้างสแนปช็อตของระบบก่อนและหลังการเปลี่ยนแปลงซอฟต์แวร์ผ่าน APT และเปิดให้กู้คืนระบบได้จากเมนูบูต Dracut, GRUB และตัวจัดการสแนปช็อตทำงานร่วมกันเพื่อกู้คืนสถานะที่เลือก และยืนยันว่าบูตสำเร็จก่อนลบข้อมูลที่ไม่จำเป็น สแนปช็อตที่อยู่ในดิสก์เดียวกันไม่สามารถใช้แทนข้อมูลสำรองภายนอกเพื่อป้องกันกรณีดิสก์เสียหายได้</value>
+  <data name="On Btrfs, free AnduinOS 2 automatically creates system snapshots around APT software changes so you can roll back from Disk Snapshots Manager while keeping personal files intact. Optional AnduinOS 2 Pro adds a signed independent Recovery Environment in the boot menu for restoring snapshots even if the desktop will not start. Snapshots on the same disk do not replace an external backup against disk failure." xml:space="preserve">
+    <value>บนระบบไฟล์ Btrfs ตัว AnduinOS 2 รุ่นฟรีจะสร้างสแนปช็อตระบบอัตโนมัติรอบการเปลี่ยนแปลงซอฟต์แวร์ APT เพื่อให้คุณย้อนกลับจาก Disk Snapshots Manager ได้โดยไฟล์ส่วนตัวไม่เสียหาย ส่วน AnduinOS 2 Pro ซึ่งเป็นตัวเลือกเสริมจะเพิ่มสภาพแวดล้อมการกู้คืนอิสระที่มีลายเซ็นในเมนูบูต เพื่อกู้คืนสแนปช็อตได้แม้เดสก์ท็อปเปิดไม่ติด ทั้งนี้สแนปช็อตบนดิสก์เดียวกันไม่สามารถใช้แทนการสำรองข้อมูลภายนอกเมื่อดิสก์เสียได้</value>
   </data>
   <data name="On Btrfs, Personal Files snapshots keep home-folder history separately from system snapshots. Snapshot Manager and the Files integration let you browse older versions and restore selected files without rolling back the operating system. Files changed after the latest snapshot may not have a saved version; keep external backups for disk failure." xml:space="preserve">
     <value>บน Btrfs สแนปช็อต Personal Files จะเก็บประวัติของโฟลเดอร์ home แยกจากสแนปช็อตของระบบ Snapshot Manager และการทำงานร่วมกับ Files ช่วยให้คุณเรียกดูเวอร์ชันก่อนหน้าและกู้คืนไฟล์ที่เลือกได้โดยไม่ต้องย้อนกลับระบบปฏิบัติการ ไฟล์ที่เปลี่ยนแปลงหลังจากสร้างสแนปช็อตล่าสุดอาจไม่มีเวอร์ชันที่บันทึกไว้ โปรดสำรองข้อมูลไว้ในสื่อภายนอกเพื่อป้องกันกรณีดิสก์เสีย</value>

@@ -133,9 +133,9 @@ public class DistributionComparison : ViewComponent
 
             new ComparisonItem(
                 "recovery", "history", "System backup and recovery", "Getting back to a working system", true,
-                Cell(ComparisonLevel.FirstClass, "Automatic snapshots; recovery at startup",
-                    "On Btrfs, AnduinOS creates system snapshots around APT software changes and makes recovery available through the boot menu. Dracut, GRUB and the snapshot manager work together to restore the selected state and confirm a successful boot before cleanup. Snapshots on the same disk do not replace an external backup against disk failure.",
-                    Source("AnduinOS Snapshot Manager", SnapshotDesign), Source("AnduinOS storage and recovery design", BtrfsDesign)),
+                Cell(ComparisonLevel.FirstClass, "Automatic Btrfs snapshots; optional Pro boot recovery",
+                    "On Btrfs, free AnduinOS 2 automatically creates system snapshots around APT software changes so you can roll back from Disk Snapshots Manager while keeping personal files intact. Optional AnduinOS 2 Pro adds a signed independent Recovery Environment in the boot menu for restoring snapshots even if the desktop will not start. Snapshots on the same disk do not replace an external backup against disk failure.",
+                    Source("AnduinOS Snapshot Manager", SnapshotDesign), Source("AnduinOS storage and recovery design", BtrfsDesign), Source("AnduinOS 2 Pro", AnduinPro)),
                 Cell(ComparisonLevel.NotDocumented, "Built-in snapshot recovery not confirmed",
                     "Zorin provides recovery options, but the reviewed sources do not confirm automatic software-change snapshots linked to boot-menu recovery and boot confirmation. Other backup tools may be installed or configured separately.",
                     Source("Zorin OS specifications", ZorinDetails)),
