@@ -84,16 +84,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    async function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+    }
+
     document.querySelectorAll('[data-thankyou-copy-code]').forEach(button => {
-        button.addEventListener('click', () => {
+        let resetTimer = null;
+        button.addEventListener('click', async () => {
             const code = button.dataset.thankyouCopyCode || '';
             const copied = button.dataset.labelCopied || 'Copied!';
             const copy = button.dataset.labelCopy || 'Copy';
-            if (navigator.clipboard && code) {
-                navigator.clipboard.writeText(code).then(() => {
-                    button.textContent = copied;
-                    setTimeout(() => { button.textContent = copy; }, 2000);
-                });
+            if (!code) return;
+            try {
+                await copyTextToClipboard(code);
+                button.textContent = copied;
+                if (resetTimer) window.clearTimeout(resetTimer);
+                resetTimer = window.setTimeout(() => { button.textContent = copy; }, 2000);
+            } catch {
+                // Keep text selectable when clipboard access is denied.
             }
         });
     });

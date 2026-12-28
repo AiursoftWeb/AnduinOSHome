@@ -1566,6 +1566,91 @@ public class HomeControllerTests : TestBase
         Assert.Contains(">sudo docker run -it aiursoft/anduinos bash</code>", html, StringComparison.Ordinal);
     }
 
+    [TestMethod]
+    public async Task DownloadDialogAndThankYouRenderHttpsCopyButtonsSafetyChecklistAnd28Locales()
+    {
+        var homeResponse = await Http.GetAsync("/");
+        homeResponse.EnsureSuccessStatusCode();
+        var homeHtml = await homeResponse.Content.ReadAsStringAsync();
+
+        // Mobile order puts 2.0 LTS first and 1.x migration third while keeping desktop layout unchanged.
+        Assert.Contains($"class=\"col-lg-6 mb-4 mb-lg-0 order-1 order-lg-0\" id=\"{VersionData.Resolute.DownloadAnchor}\"", homeHtml, StringComparison.Ordinal);
+        Assert.Contains($"class=\"col-lg-3 mb-4 mb-lg-0 order-2 order-lg-0\" id=\"{VersionData.Stonking.DownloadAnchor}\"", homeHtml, StringComparison.Ordinal);
+        Assert.Contains("class=\"col-lg-3 order-3 order-lg-0\"", homeHtml, StringComparison.Ordinal);
+
+        // Download modal uses Direct (HTTPS), marks x86-64 as Recommended, demotes Close, and opens docs in new tab.
+        var modalStart = homeHtml.IndexOf("id=\"download-modal\"", StringComparison.Ordinal);
+        Assert.IsGreaterThan(0, modalStart);
+        var modalEnd = homeHtml.IndexOf("id=\"download-fast-track-modal\"", modalStart, StringComparison.Ordinal);
+        Assert.IsGreaterThan(modalStart, modalEnd);
+        var modalHtml = homeHtml[modalStart..modalEnd];
+
+        Assert.DoesNotContain("Direct (HTTP)", modalHtml, StringComparison.Ordinal);
+        Assert.Contains(">Direct (HTTPS)</a>", modalHtml, StringComparison.Ordinal);
+        Assert.Contains("<span class=\"badge bg-success\">Recommended</span>", modalHtml, StringComparison.Ordinal);
+        Assert.Contains("<button type=\"button\" class=\"btn btn-outline-secondary\" data-bs-dismiss=\"modal\">Close</button>", modalHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://docs.anduinos.com/Install/Download-AnduinOS.html\" target=\"_blank\" rel=\"noopener noreferrer\"", modalHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://docs.anduinos.com/Install/Burn-A-USB-Stick.html\" target=\"_blank\" rel=\"noopener noreferrer\"", modalHtml, StringComparison.Ordinal);
+
+        // ThankYou page shows pre-flash safety reminder, copy buttons for dd/sha256sum/Get-FileHash, and target=_blank on all docs links.
+        var tyResponse = await Http.GetAsync("/thankyou.html?download=amd64&version=2.0.7");
+        tyResponse.EnsureSuccessStatusCode();
+        var tyHtml = await tyResponse.Content.ReadAsStringAsync();
+
+        Assert.Contains("id=\"thankyou-preflash-checklist\"", tyHtml, StringComparison.Ordinal);
+        Assert.Contains("Before you flash", tyHtml, StringComparison.Ordinal);
+        Assert.Contains("BitLocker", tyHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("⚠️", tyHtml, StringComparison.Ordinal);
+        Assert.Contains("data-thankyou-copy-code=\"sudo dd if=./AnduinOS.iso of=&lt;device&gt; status=progress oflag=sync bs=4M\"", tyHtml, StringComparison.Ordinal);
+        Assert.Contains("data-thankyou-copy-code=\"sha256sum ./AnduinOS-2.0.7-amd64.iso\"", tyHtml, StringComparison.Ordinal);
+        Assert.Contains("data-thankyou-copy-code=\"Get-FileHash .\\AnduinOS-2.0.7-amd64.iso -Algorithm SHA256\"", tyHtml, StringComparison.Ordinal);
+
+        // Every docs.anduinos.com link inside ThankYou body (outside navbar/footer) must open in a new tab.
+        var footerIdx = tyHtml.IndexOf("<footer ", StringComparison.Ordinal);
+        var navEndIdx = tyHtml.IndexOf("</nav>", StringComparison.Ordinal);
+        Assert.IsGreaterThan(navEndIdx, footerIdx);
+        var tyMainHtml = tyHtml[navEndIdx..footerIdx];
+        var docsLinks = System.Text.RegularExpressions.Regex.Matches(
+            tyMainHtml,
+            @"<a\b[^>]*href=""https://docs\.anduinos\.com[^""]*""[^>]*>",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        Assert.IsGreaterThanOrEqualTo(12, docsLinks.Count);
+        foreach (System.Text.RegularExpressions.Match m in docsLinks)
+        {
+            Assert.Contains("target=\"_blank\"", m.Value, StringComparison.Ordinal);
+            Assert.Contains("rel=\"noopener noreferrer\"", m.Value, StringComparison.Ordinal);
+        }
+
+        // Verify all 28 localized cultures resolve every updated _DownloadDialog and ThankYou key.
+        var localizerFactory = GetService<Microsoft.Extensions.Localization.IStringLocalizerFactory>();
+        var assemblyName = typeof(Startup).Assembly.GetName().Name!;
+        var dlgLocalizer = localizerFactory.Create("Views.Home._DownloadDialog", assemblyName);
+        var tyLocalizer = localizerFactory.Create("Views.Home.ThankYou", assemblyName);
+
+        var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            foreach (var cultureName in LocalizationPlugin.SupportedCultures.Keys)
+            {
+                if (string.Equals(cultureName, "en-US", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(cultureName);
+                Assert.IsFalse(dlgLocalizer["Direct (HTTPS)"].ResourceNotFound, $"Missing _DownloadDialog 'Direct (HTTPS)' for {cultureName}.");
+                Assert.Contains("HTTPS", dlgLocalizer["Direct (HTTPS)"].Value, StringComparison.Ordinal);
+                Assert.IsFalse(dlgLocalizer["Recommended"].ResourceNotFound, $"Missing _DownloadDialog 'Recommended' for {cultureName}.");
+                Assert.IsFalse(tyLocalizer["Before you flash"].ResourceNotFound, $"Missing ThankYou 'Before you flash' for {cultureName}.");
+                Assert.IsFalse(tyLocalizer["Flashing erases the entire USB drive — use an empty 8 GB+ USB stick and back up anything on it first."].ResourceNotFound, $"Missing ThankYou USB wipe warning for {cultureName}.");
+                Assert.IsFalse(tyLocalizer["Coming from Windows? Back up your files, save your BitLocker recovery key, and disable Windows Fast Startup before dual-booting or installing."].ResourceNotFound, $"Missing ThankYou BitLocker reminder for {cultureName}.");
+            }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = originalUiCulture;
+        }
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

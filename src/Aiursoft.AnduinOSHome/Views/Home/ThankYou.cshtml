@@ -245,6 +245,20 @@
             <p class="text-muted fs-lg">@Localizer["Create a bootable USB drive to install AnduinOS."]</p>
         </div>
 
+        @* Compact Pre-Flashing Safety Reminder *@
+        <div id="thankyou-preflash-checklist" class="alert alert-info border-info border-opacity-25 bg-info bg-opacity-10 rounded-3 mb-4" role="note">
+            <div class="alert-icon">
+                <i class="align-middle" data-lucide="info" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+            </div>
+            <div class="alert-message small">
+                <p class="fw-semibold text-dark mb-1">@Localizer["Before you flash"]</p>
+                <ul class="mb-0 ps-3 text-muted">
+                    <li class="mb-1">@Localizer["Flashing erases the entire USB drive — use an empty 8 GB+ USB stick and back up anything on it first."]</li>
+                    <li>@Localizer["Coming from Windows? Back up your files, save your BitLocker recovery key, and disable Windows Fast Startup before dual-booting or installing."]</li>
+                </ul>
+            </div>
+        </div>
+
         @* Primary Recommended USB Tool (auto-selected by visitor OS) *@
         <div class="card border-0 shadow-sm" id="usb-flasher-card">
             <div class="card-header bg-transparent border-bottom pt-4 pb-3">
@@ -275,14 +289,14 @@
                             }
                             <p class="text-muted mb-3">@rufusDdParts[0]<strong>@Localizer["dd mode"]</strong>@(rufusDdParts.Length > 1 ? rufusDdParts[1] : string.Empty)</p>
                             <div class="bg-warning-subtle border-start border-4 border-warning rounded-2 p-3 mb-3">
-                                <p class="fw-semibold mb-1 small">⚠️ @Localizer["Use dd mode, not ISO mode!"]</p>
+                                <p class="fw-semibold mb-1 small d-flex align-items-center gap-1"><i data-lucide="alert-triangle" style="width: 15px; height: 15px;" class="text-warning flex-shrink-0" aria-hidden="true"></i><span>@Localizer["Use dd mode, not ISO mode!"]</span></p>
                                 <p class="mb-0 small text-muted">@Localizer["ISO mode may cause AnduinOS to fail to boot."]</p>
                             </div>
                             <div class="d-flex gap-2 flex-wrap">
                                 <a href="https://rufus.ie/" class="btn btn-primary btn-sm btn-pill" target="_blank" rel="noopener noreferrer">
                                     <i data-lucide="download" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Download Rufus"]
                                 </a>
-                                <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" class="btn btn-outline-primary btn-sm btn-pill">
+                                <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm btn-pill">
                                     @Localizer["Full Guide"] <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
                                 </a>
                             </div>
@@ -306,7 +320,7 @@
                                 <a href="https://flathub.org/en/apps/io.gitlab.adhami3310.Impression" class="btn btn-primary btn-sm btn-pill" target="_blank" rel="noopener noreferrer">
                                     <i data-lucide="download" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Get Impression on Flathub"]
                                 </a>
-                                <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" class="btn btn-outline-primary btn-sm btn-pill">
+                                <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm btn-pill">
                                     @Localizer["Full Guide"] <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
                                 </a>
                             </div>
@@ -315,8 +329,13 @@
                                     <span>@Localizer["Or use the command line"]</span>
                                     <i data-lucide="chevron-down" class="thankyou-chevron" style="width: 14px; height: 14px;"></i>
                                 </summary>
-                                <div class="bg-dark rounded-3 p-2 mt-2 mb-0">
-                                    <code class="text-white" style="font-size: 0.8rem;">sudo dd if=./AnduinOS.iso of=&lt;device&gt; status=progress oflag=sync bs=4M</code>
+                                <div class="bg-dark rounded-3 p-2 mt-2 mb-0 d-flex align-items-center justify-content-between gap-2">
+                                    <code class="text-white text-break" style="font-size: 0.8rem;">sudo dd if=./AnduinOS.iso of=&lt;device&gt; status=progress oflag=sync bs=4M</code>
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-light py-0 px-2 flex-shrink-0"
+                                            data-thankyou-copy-code="sudo dd if=./AnduinOS.iso of=&lt;device&gt; status=progress oflag=sync bs=4M"
+                                            data-label-copy="@Localizer["Copy"]"
+                                            data-label-copied="@Localizer["Copied!"]">@Localizer["Copy"]</button>
                                 </div>
                             </details>
                         </div>
@@ -336,7 +355,7 @@
                             </div>
                             <p class="text-muted mb-3">@Localizer["BalenaEtcher is a cross-platform graphical tool that makes flashing ISO images simple and safe."]</p>
                             <ol class="small text-muted mb-3">
-                                <li>@Localizer["Download and install"] <a href="https://etcher.balena.io/">BalenaEtcher</a>.</li>
+                                <li>@Localizer["Download and install"] <a href="https://etcher.balena.io/" target="_blank" rel="noopener noreferrer">BalenaEtcher</a>.</li>
                                 <li>@Localizer["Click \"Flash from file\" and select the AnduinOS ISO."]</li>
                                 <li>@Localizer["Select your target USB drive and click \"Flash!\"."]</li>
                             </ol>
@@ -344,7 +363,7 @@
                                 <a href="https://etcher.balena.io/" class="btn btn-primary btn-sm btn-pill" target="_blank" rel="noopener noreferrer">
                                     <i data-lucide="download" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Download Etcher"]
                                 </a>
-                                <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" class="btn btn-outline-primary btn-sm btn-pill">
+                                <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm btn-pill">
                                     @Localizer["Full Guide"] <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
                                 </a>
                             </div>
@@ -367,7 +386,7 @@
                             </div>
                             <p class="text-muted mb-3">@Localizer["If you frequently install operating systems, Ventoy lets you keep your USB drive usable for regular storage while still being bootable. Simply copy the ISO file onto the drive and boot."]</p>
                             <ol class="small text-muted mb-3">
-                                <li>@Localizer["Install"] <a href="https://www.ventoy.net/">Ventoy</a> @Localizer["to your USB drive."]</li>
+                                <li>@Localizer["Install"] <a href="https://www.ventoy.net/" target="_blank" rel="noopener noreferrer">Ventoy</a> @Localizer["to your USB drive."]</li>
                                 <li>@Localizer["Copy the AnduinOS ISO onto the drive like a regular file."]</li>
                                 <li>@Localizer["Boot from USB and select the ISO from Ventoy's menu."]</li>
                             </ol>
@@ -385,7 +404,7 @@
                                 <a href="https://www.ventoy.net/" class="btn btn-primary btn-sm btn-pill" target="_blank" rel="noopener noreferrer">
                                     <i data-lucide="download" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Download Ventoy"]
                                 </a>
-                                <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" class="btn btn-outline-primary btn-sm btn-pill">
+                                <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm btn-pill">
                                     @Localizer["Full Guide"] <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
                                 </a>
                             </div>
@@ -451,12 +470,22 @@
                     <div class="row align-items-center g-4">
                         <div class="col-lg-5">
                             <p class="small fw-semibold text-muted mb-1">@Localizer["Linux / macOS"]</p>
-                            <div class="bg-dark rounded-3 p-3 mb-3">
-                                <code class="text-white" style="font-size: 0.85rem;">sha256sum ./@Model.IsoFileName</code>
+                            <div class="bg-dark rounded-3 p-3 mb-3 d-flex align-items-center justify-content-between gap-2">
+                                <code class="text-white text-break" style="font-size: 0.85rem;">sha256sum ./@Model.IsoFileName</code>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-light py-0 px-2 flex-shrink-0"
+                                        data-thankyou-copy-code="sha256sum ./@Model.IsoFileName"
+                                        data-label-copy="@Localizer["Copy"]"
+                                        data-label-copied="@Localizer["Copied!"]">@Localizer["Copy"]</button>
                             </div>
                             <p class="small fw-semibold text-muted mb-1">@Localizer["Windows (PowerShell)"]</p>
-                            <div class="bg-dark rounded-3 p-3 mb-3">
-                                <code class="text-white" style="font-size: 0.85rem;">Get-FileHash .\@Model.IsoFileName -Algorithm SHA256</code>
+                            <div class="bg-dark rounded-3 p-3 mb-3 d-flex align-items-center justify-content-between gap-2">
+                                <code class="text-white text-break" style="font-size: 0.85rem;">Get-FileHash .\@Model.IsoFileName -Algorithm SHA256</code>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-light py-0 px-2 flex-shrink-0"
+                                        data-thankyou-copy-code="Get-FileHash .\@Model.IsoFileName -Algorithm SHA256"
+                                        data-label-copy="@Localizer["Copy"]"
+                                        data-label-copied="@Localizer["Copied!"]">@Localizer["Copy"]</button>
                             </div>
                             @{
                                 var checksumCompareTemplate = Localizer["Compare the output with the {0}. If they match, your ISO is valid."].Value;
@@ -512,7 +541,7 @@
                 <div class="bg-white border-start border-4 border-primary rounded-2 p-3 small">
                     <h5 class="h6 mb-2">@Localizer["Secure Boot Enrollment"]</h5>
                     <p class="mb-2">@Localizer["If the blue MOK Manager screen appears on the first restart, press any key when prompted. Choose Enroll MOK → Continue → Yes, enter 123456, then choose Reboot."]</p>
-                    <a href="https://docs.anduinos.com/Install/First-Boot-For-Secure-Boot.html">@Localizer["Secure Boot Guide"]</a>
+                    <a href="https://docs.anduinos.com/Install/First-Boot-For-Secure-Boot.html" target="_blank" rel="noopener noreferrer">@Localizer["Secure Boot Guide"]</a>
                 </div>
 
                 @if (Model.PreviewEnabled)
@@ -572,9 +601,9 @@
                     </summary>
                     <div class="px-3 pb-3 pt-1 border-top">
                         <ul class="mb-0 mt-2 small">
-                            <li class="mb-1"><strong>@Localizer["Dual Boot?"]</strong> — <a href="https://docs.anduinos.com/Install/Dual-Boot-With-Windows.html">@Localizer["Read the dual-boot guide first"]</a></li>
-                            <li class="mb-1"><strong>@Localizer["Secure Boot"]</strong> — <a href="https://docs.anduinos.com/Install/First-Boot-For-Secure-Boot.html">@Localizer["Enable it in BIOS before booting"]</a></li>
-                            <li><strong>@Localizer["Advanced (clean NVMe drive only)"]</strong> — <a href="https://docs.anduinos.com/Install/Change-NVME-LBA-Size.html">@Localizer["Optional 4K LBA formatting guide (erases the entire drive)"]</a></li>
+                            <li class="mb-1"><strong>@Localizer["Dual Boot?"]</strong> — <a href="https://docs.anduinos.com/Install/Dual-Boot-With-Windows.html" target="_blank" rel="noopener noreferrer">@Localizer["Read the dual-boot guide first"]</a></li>
+                            <li class="mb-1"><strong>@Localizer["Secure Boot"]</strong> — <a href="https://docs.anduinos.com/Install/First-Boot-For-Secure-Boot.html" target="_blank" rel="noopener noreferrer">@Localizer["Enable it in BIOS before booting"]</a></li>
+                            <li><strong>@Localizer["Advanced (clean NVMe drive only)"]</strong> — <a href="https://docs.anduinos.com/Install/Change-NVME-LBA-Size.html" target="_blank" rel="noopener noreferrer">@Localizer["Optional 4K LBA formatting guide (erases the entire drive)"]</a></li>
                         </ul>
                     </div>
                 </details>
@@ -622,7 +651,7 @@
                         </a>
                         <p class="text-muted small mb-3">@Localizer["Welcome Center opens at your first sign-in. Use it to choose your appearance, taskbar layout, and firewall settings. You can open it again from the app menu."]</p>
                         <div class="mt-auto">
-                            <a href="https://docs.anduinos.com/Applications/System/Welcome-Center/Welcome-Center.html" class="btn btn-outline-primary btn-sm btn-pill">
+                            <a href="https://docs.anduinos.com/Applications/System/Welcome-Center/Welcome-Center.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm btn-pill">
                                 @Localizer["Welcome Center Guide"] <i data-lucide="arrow-right" class="ms-1" width="14" height="14" aria-hidden="true"></i>
                             </a>
                         </div>
@@ -642,7 +671,7 @@
                         </a>
                         <p class="text-muted small mb-3">@Localizer["Open Driver Center from the app menu to check your hardware. If it recommends a driver, select it and follow the on-screen steps."]</p>
                         <div class="mt-auto">
-                            <a href="https://docs.anduinos.com/Applications/System/Driver-Center/Driver-Center.html" class="btn btn-outline-primary btn-sm btn-pill">
+                            <a href="https://docs.anduinos.com/Applications/System/Driver-Center/Driver-Center.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm btn-pill">
                                 @Localizer["Drivers Guide"] <i data-lucide="arrow-right" class="ms-1" width="14" height="14" aria-hidden="true"></i>
                             </a>
                         </div>
@@ -663,10 +692,10 @@
                         <p class="text-muted small mb-2">@Localizer["On Btrfs, open Control Panel → Backup and Recovery → System Snapshots to check your recovery points. Copy-on-write snapshots let you roll back a bad update or recover an earlier version of a file."]</p>
                         <p class="text-muted small mb-3">@Localizer["Keep an external backup for protection against disk failure."]</p>
                         <div class="mt-auto d-flex flex-wrap align-items-center gap-2">
-                            <a href="https://docs.anduinos.com/Skills/System-Management/Btrfs-Backup-and-Recovery.html" class="btn btn-outline-primary btn-sm btn-pill">
+                            <a href="https://docs.anduinos.com/Skills/System-Management/Btrfs-Backup-and-Recovery.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm btn-pill">
                                 @Localizer["Snapshot Guide"] <i data-lucide="arrow-right" class="ms-1" width="14" height="14" aria-hidden="true"></i>
                             </a>
-                            <a href="https://docs.anduinos.com/Install/Backup-And-Restore.html" class="small">@Localizer["External Backup Guide"]</a>
+                            <a href="https://docs.anduinos.com/Install/Backup-And-Restore.html" target="_blank" rel="noopener noreferrer" class="small">@Localizer["External Backup Guide"]</a>
                         </div>
                     </div>
                 </article>
@@ -674,9 +703,9 @@
         </div>
 
         <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 small">
-            <a href="https://docs.anduinos.com/Install/Switch-To-Your-Language.html">@Localizer["Switch Language"]</a>
-            <a href="https://docs.anduinos.com/Install/Update-Your-System.html">@Localizer["Update Guide"]</a>
-            <a id="thankyou-ubuntu-diff-link" href="https://docs.anduinos.com/Differences-From-Ubuntu.html">@Localizer["Differences from Ubuntu"]</a>
+            <a href="https://docs.anduinos.com/Install/Switch-To-Your-Language.html" target="_blank" rel="noopener noreferrer">@Localizer["Switch Language"]</a>
+            <a href="https://docs.anduinos.com/Install/Update-Your-System.html" target="_blank" rel="noopener noreferrer">@Localizer["Update Guide"]</a>
+            <a id="thankyou-ubuntu-diff-link" href="https://docs.anduinos.com/Differences-From-Ubuntu.html" target="_blank" rel="noopener noreferrer">@Localizer["Differences from Ubuntu"]</a>
         </div>
     </div>
 </section>
