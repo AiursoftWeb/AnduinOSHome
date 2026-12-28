@@ -1601,6 +1601,13 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Before you flash", tyHtml, StringComparison.Ordinal);
         Assert.Contains("BitLocker", tyHtml, StringComparison.Ordinal);
         Assert.DoesNotContain("⚠️", tyHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain(">Phase 0</span>", tyHtml, StringComparison.Ordinal);
+
+        // BitTorrent download page adds the Phase 0 eyebrow above Download with BitTorrent.
+        var torrentResponse = await Http.GetAsync("/thankyou.html?download=amd64-torrent&version=2.0.7");
+        torrentResponse.EnsureSuccessStatusCode();
+        var torrentHtml = await torrentResponse.Content.ReadAsStringAsync();
+        Assert.Contains(">Phase 0</span>", torrentHtml, StringComparison.Ordinal);
         Assert.Contains("data-thankyou-copy-code=\"sudo dd if=./AnduinOS.iso of=&lt;device&gt; status=progress oflag=sync bs=4M\"", tyHtml, StringComparison.Ordinal);
         Assert.Contains("data-thankyou-copy-code=\"sha256sum ./AnduinOS-2.0.7-amd64.iso\"", tyHtml, StringComparison.Ordinal);
         Assert.Contains("data-thankyou-copy-code=\"Get-FileHash .\\AnduinOS-2.0.7-amd64.iso -Algorithm SHA256\"", tyHtml, StringComparison.Ordinal);
@@ -1639,6 +1646,7 @@ public class HomeControllerTests : TestBase
                 System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(cultureName);
                 Assert.IsFalse(dlgLocalizer["Direct (HTTPS)"].ResourceNotFound, $"Missing _DownloadDialog 'Direct (HTTPS)' for {cultureName}.");
                 Assert.Contains("HTTPS", dlgLocalizer["Direct (HTTPS)"].Value, StringComparison.Ordinal);
+                Assert.IsFalse(tyLocalizer["Phase 0"].ResourceNotFound, $"Missing ThankYou 'Phase 0' for {cultureName}.");
                 Assert.IsFalse(tyLocalizer["Before you flash"].ResourceNotFound, $"Missing ThankYou 'Before you flash' for {cultureName}.");
                 Assert.IsFalse(tyLocalizer["Flashing erases the entire USB drive — use an empty 8 GB+ USB stick and back up anything on it first."].ResourceNotFound, $"Missing ThankYou USB wipe warning for {cultureName}.");
                 Assert.IsFalse(tyLocalizer["Coming from Windows? Back up your files, save your BitLocker recovery key, and disable Windows Fast Startup before dual-booting or installing."].ResourceNotFound, $"Missing ThankYou BitLocker reminder for {cultureName}.");
