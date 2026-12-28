@@ -138,14 +138,14 @@ Dracut の dmsquash-live がイメージを読み込みます。AnduinOS Live La
   <data name="Automated tests boot real installation images in QEMU virtual machines, run the installer, restart the installed system and check the desktop. QMP controls the virtual machine; AT-SPI exposes interface controls so tests can interact with them. Published results include screenshots and logs. Virtual-machine tests do not cover every physical device." xml:space="preserve">
     <value>自動テストは実際のインストールイメージを QEMU 仮想マシンで起動し、インストール後に再起動してデスクトップを確認します。QMP で仮想マシンを制御し、AT-SPI で画面の操作部品を扱います。結果にはスクリーンショットとログを含みます。仮想マシンのテストですべての実機を網羅するわけではありません。</value>
   </data>
+  <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
+    <value>自動 Btrfs スナップショット・オプションの Pro 起動時リカバリ</value>
+  </data>
   <data name="Automatic Swap sizing and hibernation checks" xml:space="preserve">
     <value>Swap 容量を自動調整、休止設定も確認</value>
   </data>
   <data name="Automatic snapshots before and after changes" xml:space="preserve">
     <value>変更前後に自動スナップショット</value>
-  </data>
-  <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
-    <value>自動 Btrfs スナップショット・オプションの Pro 起動時リカバリ</value>
   </data>
   <data name="Automatic software snapshots not confirmed" xml:space="preserve">
     <value>ソフトウェア変更時の自動保存は未確認</value>
@@ -528,11 +528,11 @@ Mintの公式インストールドキュメントでは、ディスク全体暗�
   <data name="Official x86-64 images" xml:space="preserve">
     <value>公式イメージは x86-64 向け</value>
   </data>
-  <data name="On Btrfs, free AnduinOS 2 automatically creates system snapshots around APT software changes so you can roll back from Disk Snapshots Manager while keeping personal files intact. Optional AnduinOS 2 Pro adds a signed independent Recovery Environment in the boot menu for restoring snapshots even if the desktop will not start. Snapshots on the same disk do not replace an external backup against disk failure." xml:space="preserve">
-    <value>Btrfs 環境では、無料の AnduinOS 2 が APT によるソフトウェア変更の前後にシステムスナップショットを自動作成し、個人ファイルをそのまま残して Disk Snapshots Manager からロールバックできます。オプションの AnduinOS 2 Pro では、デスクトップが起動しない場合でも起動メニューから復元できる署名済みの独立リカバリ環境が追加されます。同一ディスク上のスナップショットは、ディスク故障に備える外部バックアップの代わりにはなりません。</value>
-  </data>
   <data name="On Btrfs, Personal Files snapshots keep home-folder history separately from system snapshots. Snapshot Manager and the Files integration let you browse older versions and restore selected files without rolling back the operating system. Files changed after the latest snapshot may not have a saved version; keep external backups for disk failure." xml:space="preserve">
     <value>Btrfs の個人ファイル用スナップショットは、ホームフォルダーの履歴をシステムとは別に保存します。スナップショットマネージャーとファイルアプリの連携により、OS 全体を戻さず古いバージョンを閲覧・復元できます。最後の保存後に変更したファイルには復元版がない場合があります。ディスク故障には外部バックアップも必要です。</value>
+  </data>
+  <data name="On Btrfs, free AnduinOS 2 automatically creates system snapshots around APT software changes so you can roll back from Disk Snapshots Manager while keeping personal files intact. Optional AnduinOS 2 Pro adds a signed independent Recovery Environment in the boot menu for restoring snapshots even if the desktop will not start. Snapshots on the same disk do not replace an external backup against disk failure." xml:space="preserve">
+    <value>Btrfs 環境では、無料の AnduinOS 2 が APT によるソフトウェア変更の前後にシステムスナップショットを自動作成し、個人ファイルをそのまま残して Disk Snapshots Manager からロールバックできます。オプションの AnduinOS 2 Pro では、デスクトップが起動しない場合でも起動メニューから復元できる署名済みの独立リカバリ環境が追加されます。同一ディスク上のスナップショットは、ディスク故障に備える外部バックアップの代わりにはなりません。</value>
   </data>
   <data name="On Btrfs, hooks in APT create snapshots before and after installing, updating or removing system packages. Each snapshot records package state and follows the system&apos;s retention and recovery settings. This protects APT changes; it does not mean every Flatpak or personal-file change creates a system snapshot." xml:space="preserve">
     <value>Btrfs では APT のフックがシステムパッケージのインストール、更新、削除の前後にスナップショットを作成します。パッケージの状態を記録し、システムの保存・復元設定に従って管理します。対象は APT の変更であり、すべての Flatpak や個人ファイルの変更で作成されるわけではありません。</value>
