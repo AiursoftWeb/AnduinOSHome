@@ -42,7 +42,7 @@
                             <p class="card-text text-muted small mb-2">@image.Description</p>
                             <div class="d-flex flex-wrap align-items-center gap-2">
                                 <a asp-controller="Home" asp-action="ThankYou" asp-route-download="@image.Arch"
-                                   asp-route-version="@Model.Version" class="btn btn-pill btn-primary">@Localizer["Direct (HTTP)"]</a>
+                                   asp-route-version="@Model.Version" class="btn btn-pill btn-primary">@Localizer["Direct (HTTPS)"]</a>
                                 <a asp-controller="Home" asp-action="ThankYou" asp-route-download="@(image.Arch + "-torrent")"
                                    asp-route-version="@Model.Version" class="btn btn-sm btn-pill btn-outline-secondary">@Localizer["Torrent"]</a>
                                 <a id="@($"{Model.Id}-{image.Arch}-checksum-link")" href="@artifact.ChecksumUrl"
@@ -72,14 +72,14 @@
                     </p>
                     <p class="text-muted">
                         @Localizer["After downloading, you may want to learn how to"]
-                        <a href="https://docs.anduinos.com/Install/Download-AnduinOS.html">@Localizer["verify the checksum"]</a>
+                        <a href="https://docs.anduinos.com/Install/Download-AnduinOS.html" target="_blank" rel="noopener noreferrer">@Localizer["verify the checksum"]</a>
                         @Localizer["and"]
-                        <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html">@Localizer["burn the ISO to a USB drive"]</a>@Localizer["."]
+                        <a href="https://docs.anduinos.com/Install/Burn-A-USB-Stick.html" target="_blank" rel="noopener noreferrer">@Localizer["burn the ISO to a USB drive"]</a>@Localizer["."]
                     </p>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">@Localizer["Close"]</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
             </div>
         </div>
     </div>
