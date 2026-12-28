@@ -378,3 +378,182 @@ body[data-theme="dark"] .press-page {
     box-shadow: var(--press-shadow);
     padding: 1.25rem 1.4rem;
 }
+
+/* Selected Press Coverage & DistroWatch Seal */
+.press-dw-seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.34rem 0.85rem 0.34rem 0.42rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(15, 23, 42, 0.11);
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 8px 20px -10px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[dir="rtl"] .press-dw-seal {
+    padding: 0.34rem 0.42rem 0.34rem 0.85rem;
+}
+
+.press-dw-seal:hover {
+    color: #0f172a;
+    transform: translateY(-2px);
+    border-color: rgba(217, 119, 6, 0.4);
+    box-shadow:
+        0 2px 6px rgba(217, 119, 6, 0.08),
+        0 12px 26px -10px rgba(15, 23, 42, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.press-dw-seal:focus-visible {
+    outline: 2px solid #d97706;
+    outline-offset: 3px;
+}
+
+.press-dw-seal .dw-rating-seal-emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    color: #d97706;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    flex-shrink: 0;
+}
+
+.press-dw-seal .dw-rating-seal-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    letter-spacing: -0.01em;
+}
+
+.press-dw-seal .dw-rating-seal-sep {
+    width: 1px;
+    height: 1rem;
+    background: rgba(15, 23, 42, 0.13);
+    flex-shrink: 0;
+}
+
+.press-dw-seal .dw-rating-seal-score {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.press-dw-seal .dw-rating-seal-score strong {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.press-dw-seal .dw-rating-seal-max {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.press-dw-ext {
+    font-size: 0.68rem;
+    color: #64748b;
+    opacity: 0.75;
+    margin-inline-start: 0.1rem;
+}
+
+[data-bs-theme="dark"] .press-page .press-dw-seal,
+body[data-theme="dark"] .press-page .press-dw-seal {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+    color: #f8fafc;
+}
+
+[data-bs-theme="dark"] .press-page .press-dw-seal .dw-rating-seal-label,
+body[data-theme="dark"] .press-page .press-dw-seal .dw-rating-seal-label {
+    color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .press-page .press-dw-seal .dw-rating-seal-score strong,
+body[data-theme="dark"] .press-page .press-dw-seal .dw-rating-seal-score strong {
+    color: #f8fafc;
+}
+
+[data-bs-theme="dark"] .press-page .press-dw-seal .dw-rating-seal-max,
+body[data-theme="dark"] .press-page .press-dw-seal .dw-rating-seal-max,
+[data-bs-theme="dark"] .press-page .press-dw-ext,
+body[data-theme="dark"] .press-page .press-dw-ext {
+    color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .press-page .press-dw-seal .dw-rating-seal-sep,
+body[data-theme="dark"] .press-page .press-dw-seal .dw-rating-seal-sep {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.press-quote-card {
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--press-border);
+    background: var(--press-bg);
+    box-shadow: var(--press-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.press-quote-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--press-accent);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+}
+
+.press-quote-outlet {
+    font-size: 0.9rem;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.press-quote-outlet a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--press-text);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.press-quote-outlet a i {
+    font-size: 0.68rem;
+    color: var(--press-muted);
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.press-quote-outlet a:hover {
+    color: var(--press-accent);
+}
+
+.press-quote-outlet a:hover i {
+    color: var(--press-accent);
+    transform: translate(1px, -1px);
+}
+
+.press-quote-body {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--press-muted);
+    margin: 0;
+}
