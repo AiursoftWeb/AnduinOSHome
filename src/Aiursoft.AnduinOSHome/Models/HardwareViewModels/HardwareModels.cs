@@ -26,6 +26,36 @@ public class HardwareDetailsModel : UiStackLayoutViewModel
     public string? Configuration => Detail(x => x.ConfigurationText) ?? Device.Configuration;
     public string? ImageCredit => Detail(x => x.ImageCreditText) ?? Device.ImageCredit;
 
+    public string? DownloadArchitectureKey
+    {
+        get
+        {
+            var arch = Device.Architecture.Trim();
+            if (string.IsNullOrWhiteSpace(arch)) return null;
+            if (arch.Contains("arm64", StringComparison.OrdinalIgnoreCase) ||
+                arch.Contains("aarch64", StringComparison.OrdinalIgnoreCase))
+            {
+                return "arm64";
+            }
+
+            if (arch.Contains("amd64", StringComparison.OrdinalIgnoreCase) ||
+                arch.Contains("x86", StringComparison.OrdinalIgnoreCase) ||
+                arch.Equals("x64", StringComparison.OrdinalIgnoreCase))
+            {
+                return "amd64";
+            }
+
+            return null;
+        }
+    }
+
+    public string? DownloadArchitectureLabel => DownloadArchitectureKey switch
+    {
+        "amd64" => "x86-64",
+        "arm64" => "ARM64",
+        _ => null
+    };
+
     public string? Detail(Func<HardwareTranslation, string?> select)
     {
         var localized = select(Text);

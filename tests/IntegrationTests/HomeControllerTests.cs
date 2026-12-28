@@ -1031,9 +1031,18 @@ public class HomeControllerTests : TestBase
         var trustHtml = System.Net.WebUtility.HtmlDecode(await (await Http.GetAsync("/trust")).Content.ReadAsStringAsync());
         Assert.Contains("background activation daemons", trustHtml, StringComparison.Ordinal);
         Assert.Contains("user-initiated one-time online activation", trustHtml, StringComparison.Ordinal);
+        Assert.Contains("No DRM lock-out:", trustHtml, StringComparison.Ordinal);
+        Assert.Contains("BR 79541265", trustHtml, StringComparison.Ordinal);
+        Assert.Contains("Not affiliated with, endorsed by, or sponsored by Microsoft or Canonical.", trustHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"/press\"", trustHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://docs.anduinos.com/Install/Download-AnduinOS.html\" target=\"_blank\" rel=\"noopener noreferrer\"", trustHtml, StringComparison.Ordinal);
         Assert.Contains("locally MOK-signed AnduinOS GRUB", trustHtml, StringComparison.Ordinal);
         Assert.DoesNotContain("or background activation.", trustHtml, StringComparison.Ordinal);
         Assert.DoesNotContain("Documented kernel signing", trustHtml, StringComparison.Ordinal);
+
+        var homeHtml = await Http.GetStringAsync("/");
+        Assert.Contains("id=\"system-req-hardware-link\"", homeHtml, StringComparison.Ordinal);
+        Assert.Contains("Browse tested hardware", homeHtml, StringComparison.Ordinal);
     }
 
     [TestMethod]

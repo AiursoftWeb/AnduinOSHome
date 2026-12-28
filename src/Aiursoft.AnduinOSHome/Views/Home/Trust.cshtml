@@ -66,6 +66,7 @@
                         </p>
                         <ul class="mb-3">
                             <li class="mb-2">@Localizer["Free AnduinOS requires no account or online activation. Optional AnduinOS 2 Pro uses user-initiated one-time online activation (licenses.anduinos.com) for a locally signed offline license, with no periodic phone-home service."]</li>
+                            <li class="mb-2">@Localizer["No DRM lock-out: locally encrypted disks never lock if support expires or an order is refunded."]</li>
                             <li class="mb-2">@Localizer["System updates connect over HTTPS to Ubuntu archives and the signed AnduinOS APT repository."]</li>
                             <li>@Localizer["Optional services such as AnduinOS 2 Pro are documented separately in our legal policies."]</li>
                         </ul>
@@ -101,10 +102,10 @@
                             </li>
                         </ul>
                         <div class="d-flex flex-wrap gap-2">
-                            <a href="https://docs.anduinos.com/Install/Download-AnduinOS.html" class="btn btn-sm btn-outline-primary btn-pill">
+                            <a href="https://docs.anduinos.com/Install/Download-AnduinOS.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary btn-pill">
                                 @Localizer["Verify ISO Guide"]
                             </a>
-                            <a href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html" class="btn btn-sm btn-outline-secondary btn-pill">
+                            <a href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary btn-pill">
                                 @Localizer["Secure Boot Architecture"]
                             </a>
                         </div>
@@ -161,7 +162,7 @@
                             <a href="https://uptime.aiursoft.com/status/anduinos" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary btn-pill">
                                 @Localizer["Service Status"]
                             </a>
-                            <a href="https://docs.anduinos.com/Install/Select-Best-Apt-Source.html" class="btn btn-sm btn-outline-secondary btn-pill">
+                            <a href="https://docs.anduinos.com/Install/Select-Best-Apt-Source.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary btn-pill">
                                 @Localizer["Mirror Guide"]
                             </a>
                         </div>
@@ -177,9 +178,10 @@
                             @Localizer["Governance & Contact"]
                         </h2>
                         <p class="text-muted">
-                            @Localizer["AnduinOS is developed and maintained by AIURSOFT LIMITED."]
+                            @Localizer["AnduinOS is an independent project developed and maintained by AIURSOFT LIMITED (Hong Kong · BR 79541265)."]
                         </p>
                         <ul class="mb-3">
+                            <li class="mb-2">@Localizer["Not affiliated with, endorsed by, or sponsored by Microsoft or Canonical."]</li>
                             <li class="mb-2">@Localizer["AnduinOS stays free and open source under GPLv3, supported by optional offerings such as AnduinOS 2 Pro and enterprise services."]</li>
                             <li class="mb-2">@Localizer["AnduinOS 2.0 tracks Ubuntu 26.04 LTS for long-term updates."]</li>
                             <li>
@@ -190,6 +192,7 @@
                         <div class="d-flex flex-wrap gap-2">
                             <a asp-controller="Home" asp-action="Terms" class="btn btn-sm btn-outline-secondary btn-pill">@Localizer["Terms of Service"]</a>
                             <a asp-controller="Home" asp-action="Refund" class="btn btn-sm btn-outline-secondary btn-pill">@Localizer["Refund Policy"]</a>
+                            <a asp-controller="Home" asp-action="Press" class="btn btn-sm btn-outline-secondary btn-pill">@Localizer["Press Kit"]</a>
                         </div>
                     </div>
                 </div>
