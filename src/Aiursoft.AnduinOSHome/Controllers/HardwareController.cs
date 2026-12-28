@@ -1,11 +1,14 @@
+using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.AnduinOSHome.Entities;
 using Aiursoft.AnduinOSHome.Models.HardwareViewModels;
+using Aiursoft.AnduinOSHome.Models.HomeViewModels;
 using Aiursoft.AnduinOSHome.Services;
 using Aiursoft.AnduinOSHome.Services.FileStorage;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace Aiursoft.AnduinOSHome.Controllers;
 
@@ -35,7 +38,9 @@ public class HardwareController(AnduinOSHomeDbContext db, HardwareCatalog catalo
     }
 
     [HttpGet("/hardware/{slug}")]
-    public async Task<IActionResult> Details(string slug)
+    public async Task<IActionResult> Details(
+        string slug,
+        [FromServices] IOptions<ReleaseArtifactsOptions> releaseArtifacts)
     {
         var device = await db.Set<Hardware>().AsNoTracking().Include(x => x.Translations)
             .SingleOrDefaultAsync(x => x.Slug == slug && x.Publication == HardwarePublication.Published);
@@ -49,7 +54,7 @@ public class HardwareController(AnduinOSHomeDbContext db, HardwareCatalog catalo
             ? null
             : storage.RelativePathToInternetUrl(device.ProductImagePath);
 
-        return this.SimpleView(new HardwareDetailsModel
+        var model = new HardwareDetailsModel
         {
             Device = device,
             Text = text,
@@ -57,6 +62,15 @@ public class HardwareController(AnduinOSHomeDbContext db, HardwareCatalog catalo
             {
                 JsonLdScripts = SeoStructuredDataBuilder.BuildHardwareDetailsScripts(device, text, productImageUrl)
             }
-        });
+        };
+
+        if (model.DownloadArchitectureKey is { } archKey &&
+            releaseArtifacts.Value.Versions.TryGetValue(VersionData.Resolute.LatestPatch, out var resoluteArtifacts) &&
+            resoluteArtifacts.TryGetValue(archKey, out var artifact))
+        {
+            model.DownloadIsoSize = artifact.IsoSize;
+        }
+
+        return this.SimpleView(model);
     }
 }

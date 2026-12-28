@@ -130,8 +130,43 @@ public class HardwareTests : TestBase
         Assert.Contains("English device description", detailsHtml);
         Assert.Contains("class=\"hardware-detail\"", detailsHtml);
         Assert.Contains("/css/hardware.css", detailsHtml);
+        Assert.Contains("id=\"hardware-download-cta\"", detailsHtml);
+        Assert.Contains($"/thankyou.html?download=arm64&amp;version={Models.HomeViewModels.VersionData.Resolute.LatestPatch}", detailsHtml);
+        Assert.Contains($"/thankyou.html?download=arm64-torrent&amp;version={Models.HomeViewModels.VersionData.Resolute.LatestPatch}", detailsHtml);
         Assert.AreEqual(HttpStatusCode.NotFound, (await Http.GetAsync("/hardware/" + draft.Slug)).StatusCode);
         Assert.AreEqual(HttpStatusCode.NotFound, (await Http.GetAsync("/hardware/" + archived.Slug)).StatusCode);
+
+        // Verify AMD64 devices point to the amd64 ISO and unrecognized architectures fall back cleanly to /#download-links.
+        var amd64Slug = "amd64-" + Guid.NewGuid().ToString("N");
+        var riscvSlug = "riscv-" + Guid.NewGuid().ToString("N");
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AnduinOSHomeDbContext>();
+            db.Hardware.AddRange(
+                new Hardware
+                {
+                    Brand = "ThinkPad", Model = "X1 Carbon", Slug = amd64Slug,
+                    Architecture = "AMD64", Publication = HardwarePublication.Published,
+                    Translations = [new HardwareTranslation { Culture = "en", Description = "AMD64 laptop" }]
+                },
+                new Hardware
+                {
+                    Brand = "Board", Model = "Experimental", Slug = riscvSlug,
+                    Architecture = "RISC-V", Publication = HardwarePublication.Published,
+                    Translations = [new HardwareTranslation { Culture = "en", Description = "Other arch board" }]
+                });
+            await db.SaveChangesAsync();
+        }
+
+        var amd64Html = await Http.GetStringAsync("/hardware/" + amd64Slug);
+        Assert.Contains($"/thankyou.html?download=amd64&amp;version={Models.HomeViewModels.VersionData.Resolute.LatestPatch}", amd64Html);
+        Assert.Contains($"/thankyou.html?download=amd64-torrent&amp;version={Models.HomeViewModels.VersionData.Resolute.LatestPatch}", amd64Html);
+        Assert.Contains($"Download AnduinOS {Models.HomeViewModels.VersionData.Resolute.LatestPatch} LTS (x86-64)", amd64Html);
+
+        var riscvHtml = await Http.GetStringAsync("/hardware/" + riscvSlug);
+        Assert.Contains("id=\"hardware-download-cta\"", riscvHtml);
+        Assert.Contains("href=\"/#download-links\"", riscvHtml);
+        Assert.DoesNotContain("/thankyou.html?download=", riscvHtml);
     }
 
     [TestMethod]

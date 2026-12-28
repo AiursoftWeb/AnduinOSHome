@@ -1,3 +1,4 @@
+@using Aiursoft.AnduinOSHome.Models.HomeViewModels
 @using Aiursoft.WebTools
 @model Aiursoft.AnduinOSHome.Models.HardwareViewModels.HardwareDetailsModel
 @inject Aiursoft.AnduinOSHome.Services.FileStorage.StorageService Storage
@@ -155,6 +156,58 @@
             </div>
             @if (!string.IsNullOrWhiteSpace(Model.ImageCredit)) { <p class="hardware-credit">@Model.ImageCredit</p> }
             <p class="hardware-scope">@Localizer["Results apply to the listed configuration and software versions. An untested feature is not necessarily unsupported."]</p>
+        </section>
+
+        @{
+            var ltsPatch = VersionData.Resolute.LatestPatch;
+            var archKey = Model.DownloadArchitectureKey;
+            var archLabel = Model.DownloadArchitectureLabel;
+        }
+        <section class="hardware-section hardware-cta" id="hardware-download-cta" aria-labelledby="hardware-cta-title">
+            <div class="hardware-cta-copy">
+                <span class="hardware-cta-kicker">@Localizer["Ready to install"]</span>
+                <h2 id="hardware-cta-title">@Localizer["Download AnduinOS for this device"]</h2>
+                <p>
+                    @if (archLabel != null && !string.IsNullOrWhiteSpace(Model.DownloadIsoSize))
+                    {
+                        @string.Format(Localizer["Matched to this device’s {0} architecture — AnduinOS {1} LTS ({2}), free and open source. Same ISO upgrades to Pro anytime."].Value, archLabel, ltsPatch, Model.DownloadIsoSize)
+                    }
+                    else if (archLabel != null)
+                    {
+                        @string.Format(Localizer["Matched to this device’s {0} architecture — AnduinOS {1} LTS, free and open source. Same ISO upgrades to Pro anytime."].Value, archLabel, ltsPatch)
+                    }
+                    else
+                    {
+                        @string.Format(Localizer["AnduinOS {0} LTS is free and open source. Choose the ISO matching your device architecture."].Value, ltsPatch)
+                    }
+                </p>
+            </div>
+            <div class="hardware-cta-actions">
+                @if (archKey != null && archLabel != null)
+                {
+                    <a class="hardware-cta-btn hardware-cta-btn--primary"
+                       href="/thankyou.html?download=@archKey&amp;version=@ltsPatch">
+                        <i data-lucide="download" aria-hidden="true"></i>
+                        @string.Format(Localizer["Download AnduinOS {0} LTS ({1})"].Value, ltsPatch, archLabel)
+                    </a>
+                    <a class="hardware-cta-btn hardware-cta-btn--secondary"
+                       href="/thankyou.html?download=@(archKey)-torrent&amp;version=@ltsPatch">
+                        <i data-lucide="magnet" aria-hidden="true"></i>
+                        @Localizer["BitTorrent"]
+                    </a>
+                }
+                else
+                {
+                    <a class="hardware-cta-btn hardware-cta-btn--primary" href="/#download-links">
+                        <i data-lucide="download" aria-hidden="true"></i>
+                        @Localizer["Download AnduinOS"]
+                    </a>
+                }
+                <a class="hardware-cta-btn hardware-cta-btn--ghost" href="/#download-links">
+                    @Localizer["All downloads"]
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
         </section>
     </div>
 </main>

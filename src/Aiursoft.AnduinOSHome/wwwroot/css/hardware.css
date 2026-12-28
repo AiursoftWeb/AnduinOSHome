@@ -143,6 +143,26 @@
 .hardware-sources svg { width: .9rem; height: .9rem; }
 .hardware-credit, .hardware-scope { margin: 1.2rem 0 0; color: #667891; font-size: .75rem; line-height: 1.6; }
 
+.hardware-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.75rem 2.5rem; margin-top: 3rem; padding: 2.2rem 2.4rem; border: 1px solid rgba(96, 165, 250, .28); border-radius: 1.25rem; background: radial-gradient(ellipse 60% 80% at 92% 10%, rgba(37, 99, 235, .26), transparent 70%), linear-gradient(145deg, rgba(20, 34, 58, .92), rgba(11, 19, 34, .96)); box-shadow: 0 24px 60px rgba(0, 0, 0, .32), inset 0 1px rgba(255, 255, 255, .08); }
+.hardware-cta-copy { flex: 1 1 24rem; }
+.hardware-cta-kicker { display: block; margin-bottom: .5rem; color: #60a5fa; font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.hardware-cta h2 { margin: 0 0 .55rem; color: #fff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 750; letter-spacing: -.03em; }
+.hardware-cta p { max-width: 56ch; margin: 0; color: #b7c5da; font-size: .92rem; line-height: 1.65; }
+.hardware-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.hardware-cta-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .72rem 1.25rem; border-radius: 999px; font-size: .88rem; font-weight: 650; text-decoration: none; transition: transform .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease; }
+.hardware-cta-btn svg { width: 1rem; height: 1rem; flex: none; }
+.hardware-cta-btn--primary { border: 1px solid #3ddc84; background: #22c55e; color: #052e16; }
+.hardware-cta-btn--primary:hover { transform: translateY(-1px); background: #34d374; color: #052e16; }
+.hardware-cta-btn--secondary { border: 1px solid rgba(148, 163, 184, .34); background: rgba(255, 255, 255, .06); color: #e2e8f0; }
+.hardware-cta-btn--secondary:hover { border-color: #60a5fa; background: rgba(96, 165, 250, .14); color: #fff; }
+.hardware-cta-btn--ghost { border: 1px solid transparent; color: #93c5fd; padding-inline: .75rem; }
+.hardware-cta-btn--ghost:hover { color: #fff; }
+[dir="rtl"] .hardware-cta-btn--ghost svg { transform: scaleX(-1); }
+
+@media (max-width: 640px) {
+    .hardware-cta { padding: 1.5rem 1.35rem; }
+}
+
 @media (max-width: 900px) {
     .hardware-detail { padding-top: 3rem; }
     .hardware-hero { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 4rem; }
