@@ -166,19 +166,15 @@
         <section class="hardware-section hardware-cta" id="hardware-download-cta" aria-labelledby="hardware-cta-title">
             <div class="hardware-cta-copy">
                 <span class="hardware-cta-kicker">@Localizer["Ready to install"]</span>
-                <h2 id="hardware-cta-title">@Localizer["Download AnduinOS for this device"]</h2>
+                <h2 id="hardware-cta-title">@Localizer["Download AnduinOS"]</h2>
                 <p>
-                    @if (archLabel != null && !string.IsNullOrWhiteSpace(Model.DownloadIsoSize))
+                    @if (archLabel != null)
                     {
-                        @string.Format(Localizer["Matched to this device’s {0} architecture — AnduinOS {1} LTS ({2}), free and open source. Same ISO upgrades to Pro anytime."].Value, archLabel, ltsPatch, Model.DownloadIsoSize)
-                    }
-                    else if (archLabel != null)
-                    {
-                        @string.Format(Localizer["Matched to this device’s {0} architecture — AnduinOS {1} LTS, free and open source. Same ISO upgrades to Pro anytime."].Value, archLabel, ltsPatch)
+                        @string.Format(Localizer["Free, open-source ISO for {0} devices."].Value, archLabel)
                     }
                     else
                     {
-                        @string.Format(Localizer["AnduinOS {0} LTS is free and open source. Choose the ISO matching your device architecture."].Value, ltsPatch)
+                        @Localizer["Free and open source. Choose the ISO for your architecture."]
                     }
                 </p>
             </div>
@@ -188,7 +184,7 @@
                     <a class="hardware-cta-btn hardware-cta-btn--primary"
                        href="/thankyou.html?download=@archKey&amp;version=@ltsPatch">
                         <i data-lucide="download" aria-hidden="true"></i>
-                        @string.Format(Localizer["Download AnduinOS {0} LTS ({1})"].Value, ltsPatch, archLabel)
+                        @string.Format(Localizer["Download ({0})"].Value, archLabel)
                     </a>
                     <a class="hardware-cta-btn hardware-cta-btn--secondary"
                        href="/thankyou.html?download=@(archKey)-torrent&amp;version=@ltsPatch">

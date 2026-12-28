@@ -23,7 +23,6 @@ public class HardwareDetailsModel : UiStackLayoutViewModel
     public Hardware Device { get; set; } = new();
     public HardwareTranslation Text { get; set; } = new();
     public bool IsPreview { get; set; }
-    public string? DownloadIsoSize { get; set; }
     public string? Configuration => Detail(x => x.ConfigurationText) ?? Device.Configuration;
     public string? ImageCredit => Detail(x => x.ImageCreditText) ?? Device.ImageCredit;
 

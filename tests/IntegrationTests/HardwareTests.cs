@@ -161,7 +161,7 @@ public class HardwareTests : TestBase
         var amd64Html = await Http.GetStringAsync("/hardware/" + amd64Slug);
         Assert.Contains($"/thankyou.html?download=amd64&amp;version={Models.HomeViewModels.VersionData.Resolute.LatestPatch}", amd64Html);
         Assert.Contains($"/thankyou.html?download=amd64-torrent&amp;version={Models.HomeViewModels.VersionData.Resolute.LatestPatch}", amd64Html);
-        Assert.Contains($"Download AnduinOS {Models.HomeViewModels.VersionData.Resolute.LatestPatch} LTS (x86-64)", amd64Html);
+        Assert.Contains("Download (x86-64)", amd64Html);
 
         var riscvHtml = await Http.GetStringAsync("/hardware/" + riscvSlug);
         Assert.Contains("id=\"hardware-download-cta\"", riscvHtml);
