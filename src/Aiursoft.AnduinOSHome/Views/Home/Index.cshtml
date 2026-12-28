@@ -20,7 +20,6 @@
     var appWallIcons = new Dictionary<string, string>
     {
         // Browsers
-        { "7zip.svg", "7-Zip" },
         { "brave.svg", "Brave" },
         { "chromium.svg", "Chromium" },
         { "firefox.svg", "Firefox" },
@@ -156,6 +155,7 @@
         { "scummvm.svg", "ScummVM" },
 
         // Utilities & System
+        { "7zip.svg", "7-Zip" },
         { "alacritty.svg", "Alacritty" },
         { "bleachbit.svg", "BleachBit" },
         { "bitwarden.svg", "Bitwarden" },
@@ -173,7 +173,6 @@
         { "virtualbox.svg", "VirtualBox" },
         { "virt-manager.svg", "Virt-Manager" },
         { "wireshark.svg", "Wireshark" },
-        { "wps-office-kingsoft.svg", "WPS Office" },
         { "qq.svg", "QQ" },
         { "qqmusic.svg", "QQ Music" },
         { "dropbox.svg", "Dropbox" },
@@ -658,7 +657,7 @@
                         <table class="table table-borderless mb-0">
                             <tbody>
                                 <tr><td class="text-gray-500 ps-0" style="width: 40%;">@Localizer["Release Date"]</td><td class="text-white fw-semibold pe-0">@resolute.Released.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td></tr>
-                                <tr><td class="text-gray-500 ps-0">@Localizer["End of Support"]</td><td class="text-white fw-semibold pe-0">@resolute.EndsSupport?.ToString("Y", CultureInfo.CurrentUICulture)</td></tr>
+                                <tr><td class="text-gray-500 ps-0">@Localizer["End of Support"]</td><td class="text-white fw-semibold pe-0">@resolute.FormatSupportEndMonth(CultureInfo.CurrentUICulture)</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["Image Size"]</td><td class="text-white fw-semibold pe-0">@resoluteIsoSize</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["Linux Kernel"]</td><td class="text-white fw-semibold pe-0">@resolute.Kernel</td></tr>
                                 <tr><td class="text-gray-500 ps-0">@Localizer["Desktop Environment"]</td><td class="text-white fw-semibold pe-0">GNOME @resolute.Gnome</td></tr>
@@ -728,7 +727,7 @@
                                     <tr><td class="text-gray-500 ps-0">@Localizer["Processor"]</td><td class="text-white fw-semibold pe-0">2.5 GHz @Localizer["quad-core"]</td></tr>
                                     <tr><td class="text-gray-500 ps-0">@Localizer["RAM"]</td><td class="text-white fw-semibold pe-0">8 GB</td></tr>
                                     <tr><td class="text-gray-500 ps-0">@Localizer["Disk Space"]</td><td class="text-white fw-semibold pe-0">50 GiB</td></tr>
-                                    <tr><td class="text-gray-500 ps-0">@Localizer["Screen"]</td><td class="text-white fw-semibold pe-0">2560 × 1440 @Localizer["27 inch"]</td></tr>
+                                    <tr><td class="text-gray-500 ps-0">@Localizer["Screen"]</td><td class="text-white fw-semibold pe-0">1920 × 1080</td></tr>
                                     <tr><td class="text-gray-500 ps-0">@Localizer["Internet"]</td><td class="text-white fw-semibold pe-0">@Localizer["Internet access"]</td></tr>
                                 </tbody>
                             </table>
@@ -743,6 +742,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         <div class="text-center mt-5">
             <div class="d-flex flex-wrap justify-content-center gap-3">
                 <a id="under-the-hood-link" asp-controller="Home" asp-action="UnderTheHood" class="btn btn-lg btn-outline-light rounded-pill px-4">
@@ -756,7 +756,6 @@
                 </a>
             </div>
             <p class="text-gray-500 small mt-3 mb-0">@Localizer["Explore our engineering architecture and compare defaults, integration depth, and design choices."]</p>
-        </div>
         </div>
     </div>
 </section>
@@ -1018,203 +1017,152 @@
                 </a>
             </div>
         </div>
-        <div class="d-flex flex-nowrap overflow-auto review-scroll container" style="scrollbar-width: thin; max-width:1770px">
-            <div class="flex-shrink-0 me-3" style="max-width: 435px;">
-                <blockquote class="landing-quote card border">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div>
-                                <a href="https://www.linkedin.com/in/johnathon-horner-0513bb193/" target="_blank">
-                                    <img src="ava/johnathon.webp" width="48" height="48"
-                                         alt="@Localizer["User {0}'s avatar", "Johnathon"]" loading="lazy"/>
-                                </a>
-                            </div>
-                            <div class="ps-3">
-                                <h5 class="mb-1 mt-2">Johnathon Horner</h5><small
-                                    class="d-block text-muted h5 fw-normal">@Localizer["Composer, Producer, and Audio Engineer"]</small>
-                            </div>
-                        </div>
-                        <p class="lead mb-2">@Localizer["...if you're considering taking back your privacy and switching to Linux, Anduin OS is the perfect place to start your journey. It's clean, it's simple, and the transition is seamless. Anduin OS wasn't designed for the tech nerd. It was designed specifically for YOU. Make the switch. You won't regret it."]</p>
-
-                        <div class="landing-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+        <div class="container">
+            <div class="review-bento-grid">
+                <blockquote class="review-card review-card--wide review-card--lead">
+                    <div class="review-card-head">
+                        <a href="https://www.linkedin.com/in/johnathon-horner-0513bb193/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+                            <img src="~/ava/johnathon.webp" width="48" height="48" class="review-avatar"
+                                 alt="@Localizer["User {0}'s avatar", "Johnathon"]" loading="lazy"/>
+                        </a>
+                        <div>
+                            <h5 class="review-author mb-0">Johnathon Horner</h5>
+                            <small class="review-role text-muted">@Localizer["Composer, Producer, and Audio Engineer"]</small>
                         </div>
                     </div>
-                </blockquote>
-            </div>
-
-            <div class="flex-shrink-0 me-3" style="max-width: 290px;">
-                <blockquote class="landing-quote card border">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div>
-                                <a href="https://www.linkedin.com/in/marco-neumann-fisi/" target="_blank">
-                                    <img src="ava/marco-neumann.webp" width="48" height="48"
-                                         alt="@Localizer["User {0}'s avatar", "Marco Neumann"]" loading="lazy"/>
-                                </a>
-                            </div>
-                            <div class="ps-3">
-                                <h5 class="mb-1 mt-2">Marco Neumann</h5>
-                                <small
-                                    class="d-block text-muted h5 fw-normal">@Localizer["System Integrator"]</small>
-                            </div>
-                        </div>
-                        <p class="lead mb-2">@Localizer["AnduinOS is by far the best Linux distribution for Windows users I've encountered. It feels familiar like Windows 11 while retaining its own identity, and its thoughtful design is truly impressive."]</p>
-
-                        <div class="landing-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
+                    <p class="review-quote-text">@Localizer["...if you're considering taking back your privacy and switching to Linux, Anduin OS is the perfect place to start your journey. It's clean, it's simple, and the transition is seamless. Anduin OS wasn't designed for the tech nerd. It was designed specifically for YOU. Make the switch. You won't regret it."]</p>
+                    <div class="landing-stars review-stars" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
                     </div>
                 </blockquote>
-            </div>
 
-            <div class="flex-shrink-0 me-3" style="max-width: 240px;">
-                <blockquote class="landing-quote card border">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div>
-                                <a href="https://github.com/vinceliuice" target="_blank">
-                                    <img src="ava/vinceliuice.webp" width="48" height="48"
-                                         alt="@Localizer["User {0}'s avatar", "vinceliuice"]" loading="lazy"/>
-                                </a>
-                            </div>
-                            <div class="ps-3">
-                                <h5 class="mb-1 mt-2">Vince</h5>
-                                <small
-                                    class="d-block text-muted h5 fw-normal">@Localizer["Designer"]</small>
-                            </div>
-                        </div>
-                        <p class="lead mb-2">@Localizer["AnduinOS has a clean, beautiful modern design, user-friendly interface, among so many distributions, this is the choice you can't miss. Trust me!!!"]</p>
-
-                        <div class="landing-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                <blockquote class="review-card">
+                    <div class="review-card-head">
+                        <a href="https://www.linkedin.com/in/marco-neumann-fisi/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+                            <img src="~/ava/marco-neumann.webp" width="48" height="48" class="review-avatar"
+                                 alt="@Localizer["User {0}'s avatar", "Marco Neumann"]" loading="lazy"/>
+                        </a>
+                        <div>
+                            <h5 class="review-author mb-0">Marco Neumann</h5>
+                            <small class="review-role text-muted">@Localizer["System Integrator"]</small>
                         </div>
                     </div>
-                </blockquote>
-            </div>
-
-            <div class="flex-shrink-0 me-3" style="max-width: 285px;">
-                <blockquote class="landing-quote card border">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div>
-                                <a href="https://yuyuyuyublog.aiursoft.com/" target="_blank">
-                                    <img src="ava/yuyuyuyu.webp" width="48" height="48" alt="@Localizer["User {0}'s avatar", "yuyuyuyu"]"
-                                         loading="lazy"/>
-                                </a>
-                            </div>
-                            <div class="ps-3">
-                                <h5 class="mb-1 mt-2">Yuyuyuyu</h5>
-                                <small
-                                    class="d-block text-muted h5 fw-normal">@Localizer["Lead Developer"]</small>
-                            </div>
-                        </div>
-                        <p class="lead mb-2">@Localizer["AnduinOS has breathed new life into my Surface Go, which I previously thought was useless. Surprisingly, it runs much smoother than Windows. All the features work perfectly!"]</p>
-
-                        <div class="landing-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
+                    <p class="review-quote-text">@Localizer["AnduinOS is by far the best Linux distribution for Windows users I've encountered. It feels familiar like Windows 11 while retaining its own identity, and its thoughtful design is truly impressive."]</p>
+                    <div class="landing-stars review-stars" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
                     </div>
                 </blockquote>
-            </div>
 
-            <div class="flex-shrink-0 me-3" style="max-width: 360px;">
-                <blockquote class="landing-quote card border">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div>
-                                <a href="https://aimer.aiursoft.com/en/" target="_blank">
-                                    <img src="ava/aimer.webp" width="48" height="48" alt="@Localizer["User {0}'s avatar", "Aimer"]"
-                                         loading="lazy"/>
-                                </a>
-                            </div>
-                            <div class="ps-3">
-                                <h5 class="mb-1 mt-2">Aimer</h5>
-                                <small
-                                    class="d-block text-muted h5 fw-normal">@Localizer["Developer"]</small>
-                            </div>
-                        </div>
-                        <p class="lead mb-2">@Localizer["AnduinOS is your final Linux distribution! It's built for developers and is lightweight yet still powerful. With its well-constructed themes and shortcuts, Windows users can smoothly transition to AnduinOS and forget about setting up your system."]</p>
-
-                        <div class="landing-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                <blockquote class="review-card">
+                    <div class="review-card-head">
+                        <a href="https://github.com/vinceliuice" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+                            <img src="~/ava/vinceliuice.webp" width="48" height="48" class="review-avatar"
+                                 alt="@Localizer["User {0}'s avatar", "vinceliuice"]" loading="lazy"/>
+                        </a>
+                        <div>
+                            <h5 class="review-author mb-0">Vince</h5>
+                            <small class="review-role text-muted">@Localizer["Designer"]</small>
                         </div>
                     </div>
-                </blockquote>
-            </div>
-
-            <div class="flex-shrink-0 me-3" style="max-width: 250px;">
-                <blockquote class="landing-quote card border">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div>
-                                <a href="https://cody.aiursoft.com/" target="_blank">
-                                    <img src="ava/coderay.webp" width="48" height="48" loading="lazy"
-                                         alt="@Localizer["User {0}'s avatar", "Cody Ray"]"/>
-                                </a>
-                            </div>
-                            <div class="ps-3">
-                                <h5 class="mb-1 mt-2">Cody Ray</h5>
-                                <small
-                                    class="d-block text-muted h5 fw-normal">@Localizer["Developer"]</small>
-                            </div>
-                        </div>
-                        <p class="lead mb-2">@Localizer["AnduinOS has profoundly streamlined my life and work processes, solidifying its position as my preferred Linux distribution for everyday use!"]</p>
-
-                        <div class="landing-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
+                    <p class="review-quote-text">@Localizer["AnduinOS has a clean, beautiful modern design, user-friendly interface, among so many distributions, this is the choice you can't miss. Trust me!!!"]</p>
+                    <div class="landing-stars review-stars" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
                     </div>
                 </blockquote>
-            </div>
 
-            <div class="flex-shrink-0 me-3" style="max-width: 290px;">
-                <blockquote class="landing-quote card border">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div>
-                                <a href="https://www.linkedin.com/in/arne-rohloff-a14747350/" target="_blank">
-                                    <img src="ava/arne.webp" width="48" height="48"
-                                         alt="@Localizer["User {0}'s avatar", "Arne"]" loading="lazy"/>
-                                </a>
-                            </div>
-                            <div class="ps-3">
-                                <h5 class="mb-1 mt-2">Arne Rohloff</h5><small
-                                    class="d-block text-muted h5 fw-normal">@Localizer["Student"]</small>
-                            </div>
+                <blockquote class="review-card">
+                    <div class="review-card-head">
+                        <a href="https://yuyuyuyublog.aiursoft.com/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+                            <img src="~/ava/yuyuyuyu.webp" width="48" height="48" class="review-avatar"
+                                 alt="@Localizer["User {0}'s avatar", "yuyuyuyu"]" loading="lazy"/>
+                        </a>
+                        <div>
+                            <h5 class="review-author mb-0">Yuyuyuyu</h5>
+                            <small class="review-role text-muted">@Localizer["Lead Developer"]</small>
                         </div>
-                        <p class="lead mb-2">@Localizer["AnduinOS took less than half an hour to install and set up with all my applications and tools. If you're looking for a clean, stress-free Linux desktop experience, you are in the right place."]</p>
+                    </div>
+                    <p class="review-quote-text">@Localizer["AnduinOS has breathed new life into my Surface Go, which I previously thought was useless. Surprisingly, it runs much smoother than Windows. All the features work perfectly!"]</p>
+                    <div class="landing-stars review-stars" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                </blockquote>
 
-                        <div class="landing-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                <blockquote class="review-card">
+                    <div class="review-card-head">
+                        <a href="https://cody.aiursoft.com/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+                            <img src="~/ava/coderay.webp" width="48" height="48" class="review-avatar"
+                                 alt="@Localizer["User {0}'s avatar", "Cody Ray"]" loading="lazy"/>
+                        </a>
+                        <div>
+                            <h5 class="review-author mb-0">Cody Ray</h5>
+                            <small class="review-role text-muted">@Localizer["Developer"]</small>
                         </div>
+                    </div>
+                    <p class="review-quote-text">@Localizer["AnduinOS has profoundly streamlined my life and work processes, solidifying its position as my preferred Linux distribution for everyday use!"]</p>
+                    <div class="landing-stars review-stars" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                </blockquote>
+
+                <blockquote class="review-card">
+                    <div class="review-card-head">
+                        <a href="https://www.linkedin.com/in/arne-rohloff-a14747350/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+                            <img src="~/ava/arne.webp" width="48" height="48" class="review-avatar"
+                                 alt="@Localizer["User {0}'s avatar", "Arne"]" loading="lazy"/>
+                        </a>
+                        <div>
+                            <h5 class="review-author mb-0">Arne Rohloff</h5>
+                            <small class="review-role text-muted">@Localizer["Student"]</small>
+                        </div>
+                    </div>
+                    <p class="review-quote-text">@Localizer["AnduinOS took less than half an hour to install and set up with all my applications and tools. If you're looking for a clean, stress-free Linux desktop experience, you are in the right place."]</p>
+                    <div class="landing-stars review-stars" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                </blockquote>
+
+                <blockquote class="review-card review-card--wide">
+                    <div class="review-card-head">
+                        <a href="https://aimer.aiursoft.com/en/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
+                            <img src="~/ava/aimer.webp" width="48" height="48" class="review-avatar"
+                                 alt="@Localizer["User {0}'s avatar", "Aimer"]" loading="lazy"/>
+                        </a>
+                        <div>
+                            <h5 class="review-author mb-0">Aimer</h5>
+                            <small class="review-role text-muted">@Localizer["Developer"]</small>
+                        </div>
+                    </div>
+                    <p class="review-quote-text">@Localizer["AnduinOS is your final Linux distribution! It's built for developers and is lightweight yet still powerful. With its well-constructed themes and shortcuts, Windows users can smoothly transition to AnduinOS and forget about setting up your system."]</p>
+                    <div class="landing-stars review-stars" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
                     </div>
                 </blockquote>
             </div>

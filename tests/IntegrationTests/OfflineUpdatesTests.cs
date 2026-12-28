@@ -21,6 +21,10 @@ public class OfflineUpdatesTests : TestBase
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains(release.DownloadUrl, html);
         Assert.Contains("Intel / AMD (x64)", html);
+        Assert.Contains("AnduinOS 2 Pro", html);
+        Assert.Contains("href=\"/pro\"", html);
+        Assert.Contains("Control Panel", html);
+        Assert.DoesNotContain("Offline Updater in Settings", html);
         Assert.Contains("2.0.5", html);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md", html);
         Assert.Contains("no-store", response.Headers.CacheControl!.ToString());

@@ -158,6 +158,15 @@ public class HomeControllerTests : TestBase
         Assert.Contains("data-togo-mode=\"rescuer\"", html, StringComparison.Ordinal);
         Assert.Contains("data-togo-mode=\"desktop\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("togo-cyber-animation", html, StringComparison.Ordinal);
+        Assert.Contains("1920 × 1080", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("27 inch", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("wps-office-kingsoft.svg", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"review-bento-grid\"", html, StringComparison.Ordinal);
+        var reviewGridStart = html.IndexOf("class=\"review-bento-grid\"", StringComparison.Ordinal);
+        var reviewGridEnd = html.IndexOf("id=\"sec10-showcase\"", reviewGridStart, StringComparison.Ordinal);
+        Assert.IsTrue(reviewGridStart > 0 && reviewGridEnd > reviewGridStart);
+        Assert.AreEqual(7, CountOccurrences(html[reviewGridStart..reviewGridEnd], "<blockquote class=\"review-card"));
+        Assert.AreEqual(35, CountOccurrences(html[reviewGridStart..reviewGridEnd], "fa-star"));
     }
 
     [TestMethod]
@@ -212,6 +221,8 @@ public class HomeControllerTests : TestBase
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<button\b[^>]*class=""comparison-status comparison-status--supported""[^>]*data-comparison-detail=""comparison-detail-disk-encryption-anduinos"""));
         Assert.Contains("AnduinOS 2 Pro feature", html, StringComparison.Ordinal);
         Assert.Contains("https://www.anduinos.com/pro", html, StringComparison.Ordinal);
+        Assert.Contains("Automatic Btrfs snapshots; optional Pro boot recovery", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("makes recovery available through the boot menu", html, StringComparison.Ordinal);
         Assert.Contains("data-comparison-row=\"uresourced\"", html, StringComparison.Ordinal);
         Assert.Contains("comparison-detail-uresourced-anduinos", html, StringComparison.Ordinal);
         Assert.Contains("Preconfigured uresourced with GUI controls", html, StringComparison.Ordinal);
