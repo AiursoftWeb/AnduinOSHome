@@ -328,10 +328,10 @@
             const mod = await import(stageEl.dataset.moduleUrl);
             stage = mod.createProLaptopStage(stageEl, {
                 allowOrbit: true,
-                defaultYaw: -0.32,
-                defaultPitch: 0.25,
-                cameraDistance: 6.85,
-                lookAtOffsetX: -1.30,
+                defaultYaw: 0.40,
+                defaultPitch: 0.23,
+                cameraDistance: 7.05,
+                lookAtOffsetX: -0.98,
                 lookAtY: 0.70,
                 gridSize: 40,
                 gridDivisions: 54,
