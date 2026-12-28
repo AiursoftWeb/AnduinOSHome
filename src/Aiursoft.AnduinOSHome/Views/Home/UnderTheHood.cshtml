@@ -199,7 +199,7 @@
                             <span>@Localizer["Inspect"] <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                         </div>
                     </button>
-                    <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="btrfs-rollback">
+                    <button type="button" class="sc-shot-btn sc-shot-btn--compact" data-detail-id="btrfs-rollback" data-detail-focus="sc-figure-snapshots-scheduled">
                         <img src="~/images/showcase/snapshots-scheduled.png" asp-append-version="true" width="1280" height="720" loading="lazy"
                              alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
                         <div class="sc-shot-meta">
@@ -297,6 +297,10 @@
                     <figure class="sc-drawer-figure">
                         <img src="~/images/home-suite/snapshots.webp" asp-append-version="true" width="1300" height="850" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
                         <figcaption>@Localizer["Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side."]</figcaption>
+                    </figure>
+                    <figure class="sc-drawer-figure" data-sc-focus-target="sc-figure-snapshots-scheduled">
+                        <img src="~/images/showcase/snapshots-scheduled.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
+                        <figcaption>@Localizer["Scheduled snapshot retention buckets and the 40 GiB free-space guard."]</figcaption>
                     </figure>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Smart retention & 40 GiB floor: independent System and Home schedules organize history into recent, daily, weekly, monthly, and yearly buckets—automatically pausing scheduled snapshots below 40 GiB free space (configurable) while never blocking manual, pre-update, or pinned New OS baselines."]</li>
@@ -710,7 +714,7 @@
                 </button>
                 <div class="sc-drawer-payload" data-payload-id="firefox" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["On by default"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["Unmodified Firefox .deb with written Mozilla trademark permission"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla's IP & Trademark counsel covering free distribution and planned Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla's own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com."]</p>
+                    <p class="sc-drawer-lead">@Localizer["Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla's IP & Trademark counsel covering free distribution and Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla's own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com."]</p>
                     <div class="sc-drawer-sources">
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/firefox-anduinos" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>firefox-anduinos</a>
                     </div>
@@ -902,7 +906,7 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <meta name="description" content="@Localizer["Under the hood of AnduinOS 2: native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes and four desktop layouts, declarative GTK4 installer, BitLocker-safe Windows dual-boot, Btrfs rollback & file history, uresourced & Swap Control, graphical Driver Center, offline Voice Typing, zero preinstalled Snap + Flatpak, Windows EXE Runner (415+ rules), Apkg declarative builds, Dracut & Secure Boot, YubiKey Security Center, zero first-party OS telemetry, unmodified Firefox .deb with Mozilla trademark permission, and public OSS.md manifests."]">
+    <meta name="description" content="@Localizer["Under the hood of AnduinOS 2: AMD64 & ARM64, Wayland with HDR & VRR, native GTK4 installer, Btrfs snapshots, Driver Center, Flatpak without Snap, and zero telemetry."]">
     <link rel="canonical" href="https://www.anduinos.com/under-the-hood">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AnduinOS">
