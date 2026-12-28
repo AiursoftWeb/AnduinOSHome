@@ -25,7 +25,7 @@ public class OfflineUpdatesTests : TestBase
         Assert.Contains("href=\"/pro\"", html);
         Assert.Contains("class=\"offline-pro-arrow\"", html);
         Assert.Contains("<span dir=\"ltr\">", html);
-        Assert.Contains("<time dir=\"auto\"", html);
+        Assert.Contains("<time datetime=\"", html);
         Assert.Contains("Control Panel", html);
         Assert.DoesNotContain("Offline Updater in Settings", html);
         Assert.Contains("2.0.5", html);
