@@ -11,7 +11,7 @@
             <p class="offline-heading-lead">@Localizer["Download here. Open in Offline Updater. Update without an Internet connection."]</p>
             <p class="offline-pro-note">
                 @Localizer["Requires an activated AnduinOS 2 Pro system."]
-                <a asp-controller="Home" asp-action="Pro">@Localizer["Learn about AnduinOS 2 Pro"] <span aria-hidden="true">→</span></a>
+                <a asp-controller="Home" asp-action="Pro">@Localizer["Learn about AnduinOS 2 Pro"] <span class="offline-pro-arrow" aria-hidden="true">→</span></a>
             </p>
         </header>
         @if (!Model.Available)
@@ -38,7 +38,7 @@
                     <p class="offline-eyebrow">AnduinOS @latest.ReleaseLine · @(latest.Architecture == "amd64" ? "Intel / AMD (x64)" : "ARM64")</p>
                     <h2>AnduinOS @latest.TargetVersion</h2>
                     <p class="offline-summary">@Localizer["System and security updates in one download."]</p>
-                    <p class="offline-meta">@((latest.Size / 1_000_000_000d).ToString("0.00", CultureInfo.CurrentCulture)) GB · <time datetime="@latest.CreatedUtc.ToString("O", CultureInfo.InvariantCulture)">@latest.CreatedUtc.ToString("d", CultureInfo.CurrentCulture)</time></p>
+                    <p class="offline-meta"><span dir="ltr">@((latest.Size / 1_000_000_000d).ToString("0.00", CultureInfo.CurrentCulture)) GB</span> · <time datetime="@latest.CreatedUtc.ToString("O", CultureInfo.InvariantCulture)">@latest.CreatedUtc.ToString("d", CultureInfo.CurrentCulture)</time></p>
                     <p class="offline-meta">@string.Format(@Localizer["For AnduinOS {0} to {1} ({2})."].Value, latest.MinimumVersion, latest.TargetVersion, latest.Suite)</p>
                 </div>
                 <a class="offline-download-button" href="@release.DownloadUrl">@Localizer["Download update"] <i data-lucide="download" aria-hidden="true"></i></a>
@@ -48,8 +48,8 @@
                     {
                         var update = item.Update;
                         <div class="offline-history">
-                            <a href="@item.DownloadUrl">AnduinOS @update.TargetVersion · @update.CreatedUtc.ToString("d", CultureInfo.CurrentCulture)</a>
-                            <div>SHA256 <code>@update.Sha256</code></div>
+                            <a href="@item.DownloadUrl"><span dir="ltr">AnduinOS @update.TargetVersion</span> · <time datetime="@update.CreatedUtc.ToString("O", CultureInfo.InvariantCulture)">@update.CreatedUtc.ToString("d", CultureInfo.CurrentCulture)</time></a>
+                            <div><span dir="ltr">SHA256 <code>@update.Sha256</code></span></div>
                         </div>
                     }
                 </details>

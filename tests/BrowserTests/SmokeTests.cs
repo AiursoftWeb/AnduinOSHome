@@ -326,6 +326,40 @@ public class SmokeTests : BrowserTestBase
         Assert.AreEqual(0, pageErrors.Count, $"Page errors: {string.Join("; ", pageErrors)}");
     }
 
+    [TestMethod]
+    public async Task HomeAndComparePagesRenderWithoutOverflowAcrossViewports()
+    {
+        var pageErrors = new List<string>();
+        Page.PageError += (_, error) => pageErrors.Add(error);
+
+        var viewports = new[]
+        {
+            new ViewportSize { Width = 1440, Height = 900 },
+            new ViewportSize { Width = 820, Height = 1180 },
+            new ViewportSize { Width = 390, Height = 844 }
+        };
+
+        foreach (var viewport in viewports)
+        {
+            await Page.SetViewportSizeAsync(viewport.Width, viewport.Height);
+            foreach (var path in new[] { "/", "/Compare.html" })
+            {
+                await NavigateAsync(path);
+                var overflow = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");
+                Assert.IsLessThanOrEqualTo(0, overflow, $"Horizontal overflow ({overflow}px) on {path} at {viewport.Width}x{viewport.Height}.");
+            }
+        }
+
+        // Verify overflow-x: clip on .comparison-page keeps mobile sticky column headers working.
+        await Page.SetViewportSizeAsync(390, 844);
+        await NavigateAsync("/Compare.html");
+        await Page.EvaluateAsync("() => document.querySelectorAll('.comparison-row')[4]?.scrollIntoView({ behavior: 'instant', block: 'center' })");
+        var stickyTop = await Page.EvaluateAsync<double>("() => document.querySelector('.comparison-mobile-columns').getBoundingClientRect().top");
+        Assert.IsTrue(stickyTop >= -1 && stickyTop <= 2, $"Expected mobile comparison column bar to stick to top (got top={stickyTop}).");
+
+        Assert.AreEqual(0, pageErrors.Count, $"Page errors: {string.Join("; ", pageErrors)}");
+    }
+
     private async Task SignInThroughBrowserAsync()
     {
         await NavigateAsync("/Manage/Index");
