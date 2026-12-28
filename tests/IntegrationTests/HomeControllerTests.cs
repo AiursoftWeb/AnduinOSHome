@@ -1530,6 +1530,42 @@ public class HomeControllerTests : TestBase
         Assert.Contains("createProLaptopStage", bundleJs, StringComparison.Ordinal);
     }
 
+    [TestMethod]
+    public async Task ContainerPageRendersReadableContrastInlineCodeAndLowercaseRedirect()
+    {
+        var redirectResponse = await Http.GetAsync("/container");
+        Assert.AreEqual(System.Net.HttpStatusCode.MovedPermanently, redirectResponse.StatusCode);
+        Assert.AreEqual("/Container.html", redirectResponse.Headers.Location?.OriginalString);
+
+        var response = await Http.GetAsync("/Container.html");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        // No obsidian dark .ai-section bleed onto light-theme sections.
+        Assert.DoesNotContain("ai-section", html, StringComparison.Ordinal);
+        // Dark-background section headings must explicitly render in white.
+        Assert.Contains("<h2 class=\"h1 text-white mb-3\">One command. Instantly better.</h2>", html, StringComparison.Ordinal);
+        Assert.Contains("<h2 class=\"h1 text-white mb-3\">Ready to upgrade your containers?</h2>", html, StringComparison.Ordinal);
+        // White terminal card must not contain invisible white-on-white output.
+        Assert.DoesNotContain("<div class=\"text-white-50 mb-2\">Reading package lists... Done</div>", html, StringComparison.Ordinal);
+        Assert.Contains("<div class=\"text-secondary mb-2\">Reading package lists... Done</div>", html, StringComparison.Ordinal);
+        // Inline Markdown backticks must be formatted as <code> tags, never shown verbatim.
+        Assert.DoesNotContain("`apt install`", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("`RUN apt install`", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("`ubuntu:latest`", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("`FROM scratch`", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("`anduinos-apt-config`", html, StringComparison.Ordinal);
+        Assert.Contains("<code>apt install</code>", html, StringComparison.Ordinal);
+        Assert.Contains("<code>FROM scratch</code>", html, StringComparison.Ordinal);
+        Assert.Contains("<code>anduinos-apt-config</code>", html, StringComparison.Ordinal);
+        // Replace tofu-prone sparkle emoji with FontAwesome icons and keep stats centered.
+        Assert.DoesNotContain("✨", html, StringComparison.Ordinal);
+        Assert.Contains("row g-4 text-center justify-content-center", html, StringComparison.Ordinal);
+        // Keep $ prompt outside selectable <code> command.
+        Assert.DoesNotContain(">$ sudo docker run", html, StringComparison.Ordinal);
+        Assert.Contains(">sudo docker run -it aiursoft/anduinos bash</code>", html, StringComparison.Ordinal);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

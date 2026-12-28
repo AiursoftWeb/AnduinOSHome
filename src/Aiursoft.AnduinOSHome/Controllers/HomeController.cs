@@ -238,6 +238,12 @@ public class HomeController : Controller
         });
     }
 
+    [Route("/container")]
+    public IActionResult ContainerRedirect()
+    {
+        return RedirectPermanent("/Container.html");
+    }
+
     [Route("/Container.html")]
     public IActionResult Container()
     {

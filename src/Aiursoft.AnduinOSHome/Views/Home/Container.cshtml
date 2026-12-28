@@ -34,7 +34,7 @@
                          style="transform: rotateY(-8deg) rotateX(2deg);"
                          loading="eager" />
                     <div class="position-absolute top-0 start-100 translate-middle-x mt-4 ms-3">
-                        <span class="badge bg-primary rounded-pill px-3 py-2 shadow">✨ @Localizer["Just works"]</span>
+                        <span class="badge bg-primary rounded-pill px-3 py-2 shadow"><i class="fas fa-bolt me-1" aria-hidden="true"></i>@Localizer["Just works"]</span>
                     </div>
                 </div>
             </div>
@@ -91,7 +91,7 @@
                             <i class="fas fa-file-zipper fa-lg text-warning"></i>
                         </div>
                         <h5 class="card-title">@Localizer["Ready for Any Archive"]</h5>
-                        <p class="card-text text-muted small">@Localizer["zip, unzip, zstd, xz-utils — every compression format covered. Extract anything without `apt install` first."]</p>
+                        <p class="card-text text-muted small">@FormatInlineCode(Localizer["zip, unzip, zstd, xz-utils — every compression format covered. Extract anything without `apt install` first."])</p>
                     </div>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                         <i class="fas fa-cube fa-lg text-primary"></i>
                         <span class="text-white fw-semibold">@Localizer["AnduinOS Container"]</span>
                         <span class="badge bg-primary text-white ms-auto">@Localizer["174 packages"]</span>
-                        <span class="badge bg-success ms-1">✨ @Localizer["Ready"]</span>
+                        <span class="badge bg-success ms-1"><i class="fas fa-check me-1" aria-hidden="true"></i>@Localizer["Ready"]</span>
                     </div>
                     <div class="card-body p-4">
                         <p class="text-white-50 mb-3">@Localizer["Everything is already installed. Just start building:"]</p>
@@ -202,20 +202,20 @@
         </div>
 
         @* ── Stats Row ── *@
-        <div class="row g-4 text-center">
-            <div class="col-md-3 col-6">
+        <div class="row g-4 text-center justify-content-center">
+            <div class="col-md-4 col-sm-4 col-12">
                 <div class="container-stat text-white">
                     <div class="display-4 fw-bold text-primary">174</div>
                     <div class="text-white-50">@Localizer["curated packages"]</div>
                 </div>
             </div>
-<div class="col-md-3 col-6">
+            <div class="col-md-4 col-sm-4 col-12">
                 <div class="container-stat text-white">
                     <div class="display-4 fw-bold text-info">&lt;150MB</div>
                     <div class="text-white-50">@Localizer["disk space"]</div>
                 </div>
             </div>
-            <div class="col-md-3 col-6">
+            <div class="col-md-4 col-sm-4 col-12">
                 <div class="container-stat text-white">
                     <div class="display-4 fw-bold text-warning">∞</div>
                     <div class="text-white-50">@Localizer["time saved per deploy"]</div>
@@ -231,7 +231,7 @@
         <div class="row">
             <div class="col-lg-8 mx-auto text-center">
                 <span class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Get Started"]</span>
-                <h2 class="h1 mb-3">@Localizer["One command. Instantly better."]</h2>
+                <h2 class="h1 text-white mb-3">@Localizer["One command. Instantly better."]</h2>
                 <p class="text-white-50 fs-lg mb-4">
                     @Localizer["Standard Docker workflow. Drop it into any project — same commands, zero learning curve."]
                 </p>
@@ -239,12 +239,12 @@
                 <div class="bg-black rounded-4 p-4 mb-4 text-start border border-secondary border-opacity-25">
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <span class="badge bg-secondary text-white">@Localizer["Terminal"]</span>
-                        <button class="btn btn-sm btn-outline-light border-0 container-copy-btn"
+                        <button type="button" class="btn btn-sm btn-outline-light border-0 container-copy-btn"
                                 title="@Localizer["Copy to clipboard"]">
-                            <i class="far fa-copy me-1"></i>@Localizer["Copy"]
+                            <i class="far fa-copy me-1" aria-hidden="true"></i>@Localizer["Copy"]
                         </button>
                     </div>
-                    <code class="text-success fs-4" style="user-select: all;">$ sudo docker run -it aiursoft/anduinos bash</code>
+                    <div class="font-monospace fs-4"><span class="text-secondary me-2 user-select-none" aria-hidden="true">$</span><code class="text-success" style="user-select: all;">sudo docker run -it aiursoft/anduinos bash</code></div>
                 </div>
                 <p class="text-white-50">
                     <i class="fas fa-check-circle text-success me-1"></i>
@@ -261,7 +261,7 @@
         <div class="text-center mb-4">
             <span class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Migration"]</span>
             <h2 class="h1">@Localizer["Replace Ubuntu in your Dockerfile"]</h2>
-            <p class="text-muted fs-lg">@Localizer["One line change. Ten fewer `apt install` calls."]</p>
+            <p class="text-muted fs-lg">@FormatInlineCode(Localizer["One line change. Ten fewer `apt install` calls."])</p>
         </div>
         <div class="row g-4">
             <div class="col-lg-6">
@@ -292,12 +292,12 @@ CMD ["python3", "/app/main.py"]</pre>
                     <div class="card-header bg-primary bg-opacity-10 border-primary border-opacity-25 d-flex align-items-center gap-2">
                         <span class="badge bg-primary">Dockerfile</span>
                         <span class="text-muted small">@Localizer["After — with AnduinOS"]</span>
-                        <span class="badge bg-success ms-auto">✨ @Localizer["10 lines saved"]</span>
+                        <span class="badge bg-success ms-auto"><i class="fas fa-bolt me-1" aria-hidden="true"></i>@Localizer["10 lines saved"]</span>
                     </div>
                     <div class="card-body p-0">
-                        <pre class="bg-dark rounded-bottom p-3 mb-0 small font-monospace" style="white-space: pre-wrap;"><span class="text-success">FROM aiursoft/anduinos:resolute</span>
+                        <pre class="bg-dark text-light rounded-bottom p-3 mb-0 small font-monospace" style="white-space: pre-wrap;"><span class="text-success">FROM aiursoft/anduinos:resolute</span>
 
-<span class="text-white"># No apt install needed!
+<span class="text-white-50"># No apt install needed!
 # curl, python3, vi, sudo, gnupg,
 # openssl, ca-certificates — all built-in</span>
 
@@ -311,7 +311,7 @@ CMD ["python3", "/app/main.py"]</pre>
 </section>
 
 @* ── Hero: ARM Support ── *@
-<section class="ai-section container-compact py-6">
+<section class="py-6 bg-white">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
@@ -364,7 +364,7 @@ CMD ["python3", "/app/main.py"]</pre>
                 </div>
                 <h2 class="h1 mb-3">@Localizer["Zero-Layer Architecture"]</h2>
                 <p class="text-muted fs-lg mb-4">
-                    @Localizer["Most custom images stack `RUN apt install` on top of `ubuntu:latest` — generating hidden intermediate layers full of stale caches and deleted files. AnduinOS Container is built via debootstrap straight into `FROM scratch`: a single, atomic layer with zero intermediate artifacts."]
+                    @FormatInlineCode(Localizer["Most custom images stack `RUN apt install` on top of `ubuntu:latest` — generating hidden intermediate layers full of stale caches and deleted files. AnduinOS Container is built via debootstrap straight into `FROM scratch`: a single, atomic layer with zero intermediate artifacts."])
                 </p>
                 <div class="d-flex gap-3">
                     <div class="text-center">
@@ -426,7 +426,7 @@ CMD ["python3", "/app/main.py"]</pre>
 </section>
 
 @* ── Hero: Ideal Microservice Base ── *@
-<section class="ai-section container-compact py-6">
+<section class="py-6 bg-white">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
@@ -523,24 +523,24 @@ CMD ["python3", "/app/main.py"]</pre>
                 </a>
             </div>
             <div class="col-lg-6 order-lg-1 d-none d-lg-block">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="bg-white rounded-4 p-3 shadow-sm border text-center" style="width: 85px;">
-                        <i class="fas fa-wrench fa-2x text-secondary mb-1"></i>
+                <div class="d-flex align-items-center justify-content-center gap-2">
+                    <div class="bg-white rounded-4 p-3 shadow-sm border text-center" style="width: 108px;">
+                        <i class="fas fa-wrench fa-2x text-secondary mb-2"></i>
                         <div class="small text-muted">@Localizer["Debian Bootstrap"]</div>
                     </div>
                     <div class="text-primary fs-3">+</div>
-                    <div class="bg-white rounded-4 p-3 shadow-sm border text-center" style="width: 85px;">
-                        <i class="fab fa-ubuntu fa-2x text-danger mb-1"></i>
+                    <div class="bg-white rounded-4 p-3 shadow-sm border text-center" style="width: 108px;">
+                        <i class="fab fa-ubuntu fa-2x text-danger mb-2"></i>
                         <div class="small text-muted">@Localizer["Ubuntu Sources"]</div>
                     </div>
                     <div class="text-primary fs-3">+</div>
-                    <div class="bg-white rounded-4 p-3 shadow-sm border text-center" style="width: 85px;">
-                        <i class="fas fa-cubes fa-2x text-primary mb-1"></i>
+                    <div class="bg-white rounded-4 p-3 shadow-sm border text-center" style="width: 108px;">
+                        <i class="fas fa-cubes fa-2x text-primary mb-2"></i>
                         <div class="small text-muted">@Localizer["87 curated packages"]</div>
                     </div>
                     <div class="text-primary fs-3">=</div>
-                    <div class="bg-primary bg-opacity-10 rounded-4 p-3 border border-primary border-opacity-50 text-center" style="width: 95px;">
-                        <i class="fas fa-box fa-2x text-primary mb-1"></i>
+                    <div class="bg-primary bg-opacity-10 rounded-4 p-3 border border-primary border-opacity-50 text-center" style="width: 112px;">
+                        <i class="fas fa-box fa-2x text-primary mb-2"></i>
                         <div class="small text-primary fw-semibold">AnduinOS<br/>Container</div>
                     </div>
                 </div>
@@ -550,7 +550,7 @@ CMD ["python3", "/app/main.py"]</pre>
 </section>
 
 @* ── Hero: Native Ecosystem Gateway ── *@
-<section class="ai-section container-compact py-6">
+<section class="py-6 bg-white">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
@@ -559,7 +559,7 @@ CMD ["python3", "/app/main.py"]</pre>
                 </div>
                 <h2 class="h1 mb-3">@Localizer["Native Ecosystem Gateway"]</h2>
                 <p class="text-muted fs-lg mb-4">
-                    @Localizer["AnduinOS Container isn't just a toolbox — it's your authenticated entry point to the full AnduinOS ecosystem. We preload `anduinos-apt-config` and `anduinos-archive-keyring`, so every container is cryptographically bound to our signed repositories. No GPG key hunting. No `add-apt-repository` incantations. The entire Aiursoft enterprise stack is one `apt install` away."]
+                    @FormatInlineCode(Localizer["AnduinOS Container isn't just a toolbox — it's your authenticated entry point to the full AnduinOS ecosystem. We preload `anduinos-apt-config` and `anduinos-archive-keyring`, so every container is cryptographically bound to our signed repositories. No GPG key hunting. No `add-apt-repository` incantations. The entire Aiursoft enterprise stack is one `apt install` away."])
                 </p>
                 <div class="d-flex gap-3 flex-wrap">
                     <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-3 py-2">
@@ -584,7 +584,7 @@ CMD ["python3", "/app/main.py"]</pre>
                     <div class="font-monospace small mb-2">
                         <div class="text-success mb-1">Hit:1 https://packages.anduinos.com resolute InRelease</div>
                         <div class="text-muted mb-1">Get:2 https://packages.anduinos.com resolute/main amd64 Packages</div>
-                        <div class="text-white-50 mb-2">Reading package lists... Done</div>
+                        <div class="text-secondary mb-2">Reading package lists... Done</div>
                     </div>
                     <div class="font-monospace small" style="line-height: 1.6;">
                         <div class="text-primary mb-1 fw-semibold">anduinos-desktop/stable</div>
@@ -662,20 +662,20 @@ CMD ["python3", "/app/main.py"]</pre>
 <section class="py-6 text-white" style="background: linear-gradient(135deg, #0f1729 0%, #1a1040 50%, #0f1729 100%);">
     <div class="container text-center">
         <span class="text-uppercase text-primary text-sm fw-medium mb-1 d-block">@Localizer["Switch Today"]</span>
-        <h2 class="h1 mb-3">@Localizer["Ready to upgrade your containers?"]</h2>
+        <h2 class="h1 text-white mb-3">@Localizer["Ready to upgrade your containers?"]</h2>
         <p class="text-white-50 fs-lg mb-5" style="max-width: 600px; margin-left: auto; margin-right: auto;">
             @Localizer["Join developers who have already switched to AnduinOS Container as their go-to base image. One command, ten fewer headaches."]
         </p>
 
-        <div class="d-inline-block bg-black rounded-4 p-4 mb-4 border border-secondary border-opacity-25">
+        <div class="d-inline-block bg-black rounded-4 p-4 mb-4 border border-secondary border-opacity-25 text-start">
             <div class="d-flex align-items-center justify-content-between mb-2">
                 <span class="badge bg-secondary text-white">@Localizer["Terminal"]</span>
-                <button class="btn btn-sm btn-outline-light border-0 container-copy-btn"
+                <button type="button" class="btn btn-sm btn-outline-light border-0 container-copy-btn"
                         title="@Localizer["Copy to clipboard"]">
-                    <i class="far fa-copy me-1"></i>@Localizer["Copy"]
+                    <i class="far fa-copy me-1" aria-hidden="true"></i>@Localizer["Copy"]
                 </button>
             </div>
-            <code class="text-success fs-3" style="user-select: all;">$ sudo docker run -it aiursoft/anduinos bash</code>
+            <div class="font-monospace fs-3"><span class="text-secondary me-2 user-select-none" aria-hidden="true">$</span><code class="text-success" style="user-select: all;">sudo docker run -it aiursoft/anduinos bash</code></div>
         </div>
 
         <div class="d-flex justify-content-center gap-3 flex-wrap">
@@ -719,4 +719,19 @@ CMD ["python3", "/app/main.py"]</pre>
     <meta name="twitter:description" content="@Localizer["AnduinOS Container: a single-layer, Ubuntu-compatible multi-arch (amd64/arm64) Docker base image preloaded with 174 essential developer, networking, and TLS tools."].Value">
     <meta name="twitter:image" content="https://www.anduinos.com/images/og/og-home.png">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+}
+
+@functions {
+    private static readonly System.Text.RegularExpressions.Regex InlineCodeRegex = new(
+        "`([^`]+)`",
+        System.Text.RegularExpressions.RegexOptions.Compiled,
+        TimeSpan.FromSeconds(1));
+
+    private static Microsoft.AspNetCore.Html.IHtmlContent FormatInlineCode(
+        LocalizedHtmlString localized)
+    {
+        var encoded = System.Text.Encodings.Web.HtmlEncoder.Default.Encode(localized.Value);
+        var formatted = InlineCodeRegex.Replace(encoded, "<code>$1</code>");
+        return new Microsoft.AspNetCore.Html.HtmlString(formatted);
+    }
 }
