@@ -775,6 +775,11 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("Firefox and ordinary updates work without Pro activation.", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"pro-preview\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("11111-11111-11111-11111", html, StringComparison.Ordinal);
+        var getIdx = html.IndexOf("id=\"pro-get\"", StringComparison.Ordinal);
+        var ledgerIdx = html.IndexOf("id=\"pro-recovery-details\"", StringComparison.Ordinal);
+        var notesIdx = html.IndexOf("id=\"pro-notes-heading\"", StringComparison.Ordinal);
+        Assert.IsTrue(getIdx > 0 && ledgerIdx > getIdx && notesIdx > ledgerIdx,
+            $"Expected #pro-recovery-details ({ledgerIdx}) between #pro-get ({getIdx}) and #pro-notes-heading ({notesIdx}).");
     }
 
     [TestMethod]
