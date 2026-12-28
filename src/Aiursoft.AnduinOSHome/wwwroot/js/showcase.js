@@ -106,6 +106,16 @@
         });
         bodyEl.scrollTop = 0;
 
+        const focusTargetKey = openerEl?.getAttribute?.('data-detail-focus');
+        if (focusTargetKey) {
+            const focusEl = bodyEl.querySelector(`[data-sc-focus-target="${CSS.escape(focusTargetKey)}"]`);
+            if (focusEl) {
+                requestAnimationFrame(() => {
+                    focusEl.scrollIntoView({ block: 'start', behavior: 'instant' });
+                });
+            }
+        }
+
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
             window.lucide.createIcons({ root: bodyEl });
         }

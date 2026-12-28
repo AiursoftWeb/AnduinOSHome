@@ -1719,6 +1719,59 @@ public class HomeControllerTests : TestBase
         }
     }
 
+    [TestMethod]
+    public async Task SitePolishBugsLegalFaqAndAppWallVerified()
+    {
+        // 1. Under the Hood: scheduled snapshot focus target + non-planned offline update wording + concise SEO description
+        var uthHtml = await Http.GetStringAsync("/under-the-hood");
+        var uthDecoded = System.Net.WebUtility.HtmlDecode(uthHtml);
+        Assert.Contains("data-detail-focus=\"sc-figure-snapshots-scheduled\"", uthHtml, StringComparison.Ordinal);
+        Assert.Contains("data-sc-focus-target=\"sc-figure-snapshots-scheduled\"", uthHtml, StringComparison.Ordinal);
+        Assert.Contains("Scheduled snapshot retention buckets and the 40 GiB free-space guard.", uthDecoded, StringComparison.Ordinal);
+        Assert.Contains("covering free distribution and Pro offline update bundles", uthDecoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("planned Pro offline update bundles", uthDecoded, StringComparison.Ordinal);
+        var uthMeta = System.Text.RegularExpressions.Regex.Match(
+            uthHtml,
+            @"<meta\s+name=""description""\s+content=""([^""]+)""\s*>",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        Assert.IsTrue(uthMeta.Success, "Expected meta description on /under-the-hood.");
+        Assert.IsLessThanOrEqualTo(200, uthMeta.Groups[1].Value.Length, "Meta description on /under-the-hood should stay concise.");
+
+        // 2. MigrateFrom1x: $ prompt excluded from all user-select: all code blocks
+        var migrateHtml = await Http.GetStringAsync("/MigrateFrom1x.html");
+        Assert.DoesNotContain(">$ ", migrateHtml, StringComparison.Ordinal);
+        Assert.Contains(">do_anduinos_upgrade</code>", migrateHtml, StringComparison.Ordinal);
+        Assert.Contains(">sudo reboot</code>", migrateHtml, StringComparison.Ordinal);
+
+        // 3. HistoryBuilds: 1.0 Jammy Jellyfish uses Ubuntu 22.04 and footnote 1 is referenced in prose
+        var historyHtml = await Http.GetStringAsync("/HistoryBuilds.html");
+        var v10 = VersionData.All.Single(v => v.Version == "1.0");
+        Assert.AreEqual("22.04", v10.UbuntuBase);
+        Assert.Contains("are introduced.<sup>1</sup></p>", historyHtml, StringComparison.Ordinal);
+
+        // 4. Home App Wall & FAQ #1/#5 accuracy
+        var homeHtml = await Http.GetStringAsync("/");
+        var homeDecoded = System.Net.WebUtility.HtmlDecode(homeHtml);
+        Assert.DoesNotContain("img/apps/skype.svg", homeHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("img/apps/atom.svg", homeHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("img/apps/yuzu.svg", homeHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("img/apps/anbox.svg", homeHtml, StringComparison.Ordinal);
+        Assert.Contains("full-disk encryption requires a fresh install", homeDecoded, StringComparison.Ordinal);
+        Assert.Contains("via guest checkout without an account", homeDecoded, StringComparison.Ordinal);
+
+        // 5. Legal pages: Terms official domains, Privacy news.aiursoft.com, Refund global 14-day window
+        var termsHtml = await Http.GetStringAsync("/terms.html");
+        Assert.Contains("href=\"https://cf.anduinos.com\"", termsHtml, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://licenses.anduinos.com\"", termsHtml, StringComparison.Ordinal);
+
+        var privacyHtml = await Http.GetStringAsync("/privacy.html");
+        Assert.Contains("news.aiursoft.com", privacyHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("news.anduinos.com", privacyHtml, StringComparison.Ordinal);
+
+        var refundHtml = System.Net.WebUtility.HtmlDecode(await Http.GetStringAsync("/refund.html"));
+        Assert.Contains("Paddle's standard 14-day refund window applies", refundHtml, StringComparison.Ordinal);
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(

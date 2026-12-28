@@ -72,7 +72,7 @@ public static class SeoStructuredDataBuilder
         [
             (
                 "Is AnduinOS free, and is Pro worth buying?",
-                "Yes. AnduinOS 2 is free, open-source (GPLv3), and complete—with full security updates, built-in visual tools, pre-update Btrfs snapshots, ongoing maintenance, and community support. Optional AnduinOS 2 Pro is a one-time US$29 purchase plus applicable taxes (no subscription, up to 7 PCs for 2.x). It adds full-disk encryption, an offline recovery environment, offline updates, extra wallpapers, and 1 year of official private ticket support (4 Urgent 24/7 with 25-min target; 25 Standard with 24-hr target). Same free ISO—upgrade anytime without reinstalling."
+                "Yes. AnduinOS 2 is free, open-source (GPLv3), and complete—with full security updates, built-in visual tools, pre-update Btrfs snapshots, ongoing maintenance, and community support. Optional AnduinOS 2 Pro is a one-time US$29 purchase plus applicable taxes (no subscription, up to 7 PCs for 2.x). It adds full-disk encryption, an offline recovery environment, offline updates, extra wallpapers, and 1 year of official private ticket support (4 Urgent 24/7 with 25-min target; 25 Standard with 24-hr target). Same free ISO—upgrade anytime without reinstalling (full-disk encryption requires a fresh install)."
             ),
             (
                 "What apps and games can I run on AnduinOS?",
@@ -88,7 +88,7 @@ public static class SeoStructuredDataBuilder
             ),
             (
                 "Does AnduinOS collect my data, show ads, or require an account?",
-                "No. Zero ads, zero tracking telemetry, and no forced sign-in. Download and use AnduinOS anonymously—our packaging and scripts are open-source for anyone to audit. An AIURSOFT account is only needed to buy or manage an AnduinOS 2 Pro license or submit support tickets."
+                "No. Zero ads, zero tracking telemetry, and no forced sign-in. Download and use AnduinOS anonymously—our packaging and scripts are open-source for anyone to audit. You can buy AnduinOS 2 Pro via guest checkout without an account; an AIURSOFT account is only needed to manage licenses or submit support tickets."
             ),
             (
                 "How do I get help or contact the AnduinOS team?",

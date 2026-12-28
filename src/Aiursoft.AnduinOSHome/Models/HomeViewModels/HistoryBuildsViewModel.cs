@@ -193,7 +193,7 @@ public static class VersionData
 
             Kernel:          "6.8",
             Gnome:           "46",
-            UbuntuBase:      "24.04",
+            UbuntuBase:      "22.04",
             SpecialNote:     null,
             IsLts:           true
         ),
