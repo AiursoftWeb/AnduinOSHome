@@ -381,11 +381,41 @@ public class HomeControllerTests : TestBase
         Assert.Contains("href=\"/pro\"", html, StringComparison.Ordinal);
         Assert.Contains("href=\"/Hardware\"", html, StringComparison.Ordinal);
         Assert.Contains("href=\"/Compare.html\"", html, StringComparison.Ordinal);
+        Assert.Contains("/press/anduinos-press-kit.zip", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"brand-colors\"", html, StringComparison.Ordinal);
+        Assert.Contains("#357CF4", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"press-lightbox\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-press-lightbox-src=", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"press-standard-bio\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-press-bio-tab=\"press-standard-bio\"", html, StringComparison.Ordinal);
         Assert.Contains("id=\"reviewer-guide\"", html, StringComparison.Ordinal);
         Assert.Contains("Clean Ubuntu LTS Foundation", html, StringComparison.Ordinal);
         Assert.Contains("Everyday Speed & System Tools", html, StringComparison.Ordinal);
         Assert.Contains("Rufus (dd mode)", html, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", html, StringComparison.Ordinal);
+
+        // Verify the one-click Press Kit ZIP archive serves cleanly with README, 3 logos, and all 15 screenshots.
+        var zipResponse = await Http.GetAsync("/press/anduinos-press-kit.zip");
+        zipResponse.EnsureSuccessStatusCode();
+        Assert.AreEqual("application/zip", zipResponse.Content.Headers.ContentType?.MediaType);
+        var zipBytes = await zipResponse.Content.ReadAsByteArrayAsync();
+        Assert.IsGreaterThan(500_000, zipBytes.Length, "Press Kit ZIP should include all logos and screenshots.");
+        using (var ms = new MemoryStream(zipBytes))
+        using (var archive = new System.IO.Compression.ZipArchive(ms, System.IO.Compression.ZipArchiveMode.Read))
+        {
+            var entryNames = archive.Entries.Select(e => e.FullName).ToHashSet(StringComparer.Ordinal);
+            Assert.AreEqual(19, entryNames.Count, "Expected README.txt + 3 logos + 15 screenshots.");
+            Assert.Contains("README.txt", entryNames);
+            Assert.Contains("logos/anduinos-logo.svg", entryNames);
+            Assert.Contains("logos/anduinos-logo-1024.png", entryNames);
+            Assert.Contains("screenshots/03-anduinos-control-panel.webp", entryNames);
+            Assert.Contains("screenshots/11-anduinos-pro-desktop.webp", entryNames);
+            Assert.Contains("screenshots/13-anduinos-pro-encryption.png", entryNames);
+            foreach (var entry in archive.Entries)
+            {
+                Assert.IsGreaterThan(0, entry.Length, $"ZIP entry {entry.FullName} must not be empty.");
+            }
+        }
 
         var sitemap = await Http.GetStringAsync("/sitemap.xml");
         Assert.Contains("/press</loc>", sitemap, StringComparison.Ordinal);

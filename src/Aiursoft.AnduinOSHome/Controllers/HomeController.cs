@@ -214,6 +214,14 @@ public class HomeController : Controller
         return this.SimpleView(model);
     }
 
+    [HttpGet("/press/anduinos-press-kit.zip")]
+    [HttpHead("/press/anduinos-press-kit.zip")]
+    [ResponseCache(Duration = 3600, Location = ResponseCacheLocation.Any)]
+    public IActionResult PressKitZip([FromServices] PressKitArchiveService archiveService)
+    {
+        return File(archiveService.GetArchiveBytes(), "application/zip", "anduinos-press-kit.zip");
+    }
+
     [Route("/HistoryBuilds.html")]
     public IActionResult HistoryBuilds()
     {
