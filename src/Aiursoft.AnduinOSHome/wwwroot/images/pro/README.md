@@ -2,9 +2,10 @@
 
 These are unedited captures of AnduinOS, not rendered product mockups.
 
-- `encryption-preview.png`: Driver Center in a development build, captured during
-  the 7 November 2026 encrypted-installation GUI verification. It displays status
-  and credential-management entry points, without any password or recovery key.
+- `encryption-preview.png`: Driver Center Disk Encryption page (`1311×903`),
+  captured on 28 December 2026 on AnduinOS 2 Pro showing encryption coverage
+  (System files, Home, Disk swap), Snapshot Recovery Environment status, and
+  unlock credential management entry points without any password or recovery key.
 - `recovery-preview.png`: the independent Recovery Environment, captured on
   9 November 2026 by booting a real installed system in QEMU/KVM, running
   `anduinos-recovery-env` version `2.1.0-13+resolute`. The blue controls are
