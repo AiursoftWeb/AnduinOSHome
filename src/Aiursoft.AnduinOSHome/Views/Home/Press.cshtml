@@ -20,13 +20,16 @@
                 @Localizer["Official logos, screenshots, and facts for editorial use."]
             </p>
             <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a href="~/logo.svg" download="anduinos-logo.svg" class="btn btn-primary btn-sm px-3">
+                <a asp-controller="Home" asp-action="PressKitZip" class="btn btn-primary btn-sm px-3 press-hero-btn">
+                    <i class="fa-solid fa-file-zipper me-1" aria-hidden="true"></i>@Localizer["Download Press Kit (.zip)"]
+                </a>
+                <a href="~/logo.svg" download="anduinos-logo.svg" class="btn btn-outline-primary btn-sm px-3 press-hero-btn">
                     <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["SVG Logo"]
                 </a>
-                <a href="~/images/press/anduinos-logo-1024.png" download="anduinos-logo-1024.png" class="btn btn-outline-primary btn-sm px-3">
+                <a href="~/images/press/anduinos-logo-1024.png" download="anduinos-logo-1024.png" class="btn btn-outline-primary btn-sm px-3 press-hero-btn">
                     <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["PNG 1024px"]
                 </a>
-                <a href="mailto:leadership@aiursoft.com" class="btn btn-outline-secondary btn-sm px-3">
+                <a href="mailto:leadership@aiursoft.com" class="btn btn-outline-secondary btn-sm px-3 press-hero-btn">
                     <i class="fa-regular fa-envelope me-1" aria-hidden="true"></i>leadership@aiursoft.com
                 </a>
             </div>
@@ -65,9 +68,43 @@
                     </div>
                 </div>
             </div>
-            <p class="press-micro-note mt-2 mb-0">
+            <p class="press-micro-note mt-2 mb-3">
                 @Localizer["Spell “AnduinOS” (capital A, O, S). Free for news, reviews, and thumbnails."]
             </p>
+
+            <div class="press-palette" id="brand-colors">
+                <span class="press-palette-label">@Localizer["Brand Colors"]</span>
+                <div class="press-swatch-grid">
+                    <button type="button" class="press-swatch" data-press-copy-text="#357CF4">
+                        <span class="press-swatch-chip" style="background:#357CF4;" aria-hidden="true"></span>
+                        <span class="press-swatch-meta">
+                            <span class="press-swatch-name">@Localizer["AnduinOS Blue"]</span>
+                            <span class="press-swatch-hex" data-press-copy-label>#357CF4</span>
+                        </span>
+                    </button>
+                    <button type="button" class="press-swatch" data-press-copy-text="#5BAEFD">
+                        <span class="press-swatch-chip" style="background:#5BAEFD;" aria-hidden="true"></span>
+                        <span class="press-swatch-meta">
+                            <span class="press-swatch-name">@Localizer["Sky Highlight"]</span>
+                            <span class="press-swatch-hex" data-press-copy-label>#5BAEFD</span>
+                        </span>
+                    </button>
+                    <button type="button" class="press-swatch" data-press-copy-text="#111621">
+                        <span class="press-swatch-chip" style="background:#111621;" aria-hidden="true"></span>
+                        <span class="press-swatch-meta">
+                            <span class="press-swatch-name">@Localizer["Obsidian Dark"]</span>
+                            <span class="press-swatch-hex" data-press-copy-label>#111621</span>
+                        </span>
+                    </button>
+                    <button type="button" class="press-swatch" data-press-copy-text="#E9CF93">
+                        <span class="press-swatch-chip" style="background:#E9CF93;" aria-hidden="true"></span>
+                        <span class="press-swatch-meta">
+                            <span class="press-swatch-name">@Localizer["Pro Gold"]</span>
+                            <span class="press-swatch-hex" data-press-copy-label>#E9CF93</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -82,180 +119,270 @@
             <div class="row g-3">
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/sc.webp")"
+                                data-press-lightbox-title="@Localizer["Desktop"]"
+                                data-press-lightbox-dim="2192×1233"
+                                data-press-lightbox-download="anduinos-desktop.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Desktop"]">
                             <img src="~/sc.webp" alt="@Localizer["AnduinOS 2 desktop"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Desktop"]</span>
-                            <a href="~/sc.webp" target="_blank" rel="noopener noreferrer" download="anduinos-desktop.webp">2192×1233</a>
+                            <a href="~/sc.webp" target="_blank" rel="noopener noreferrer" download="anduinos-desktop.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>2192×1233</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/press/installer-6grid.webp")"
+                                data-press-lightbox-title="@Localizer["GTK4 Installer"]"
+                                data-press-lightbox-dim="2528×1100"
+                                data-press-lightbox-download="anduinos-installer-6grid.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["GTK4 Installer"]">
                             <img src="~/images/press/installer-6grid.webp" alt="@Localizer["GTK4 Installer"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["GTK4 Installer"]</span>
-                            <a href="~/images/press/installer-6grid.webp" target="_blank" rel="noopener noreferrer" download="anduinos-installer-6grid.webp">2528×1100</a>
+                            <a href="~/images/press/installer-6grid.webp" target="_blank" rel="noopener noreferrer" download="anduinos-installer-6grid.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>2528×1100</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/home-suite/control-panel.webp")"
+                                data-press-lightbox-title="@Localizer["Control Panel"]"
+                                data-press-lightbox-dim="1245×872"
+                                data-press-lightbox-download="anduinos-control-panel.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Control Panel"]">
                             <img src="~/images/home-suite/control-panel.webp" alt="@Localizer["Control Panel"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Control Panel"]</span>
-                            <a href="~/images/home-suite/control-panel.webp" target="_blank" rel="noopener noreferrer" download="anduinos-control-panel.webp">1245×872</a>
+                            <a href="~/images/home-suite/control-panel.webp" target="_blank" rel="noopener noreferrer" download="anduinos-control-panel.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1245×872</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/home-suite/driver-center.webp")"
+                                data-press-lightbox-title="@Localizer["Driver Center"]"
+                                data-press-lightbox-dim="1300×860"
+                                data-press-lightbox-download="anduinos-driver-center.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Driver Center"]">
                             <img src="~/images/home-suite/driver-center.webp" alt="@Localizer["Driver Center"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Driver Center"]</span>
-                            <a href="~/images/home-suite/driver-center.webp" target="_blank" rel="noopener noreferrer" download="anduinos-driver-center.webp">1300×860</a>
+                            <a href="~/images/home-suite/driver-center.webp" target="_blank" rel="noopener noreferrer" download="anduinos-driver-center.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1300×860</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/home-suite/snapshots.webp")"
+                                data-press-lightbox-title="@Localizer["Disk Snapshots"]"
+                                data-press-lightbox-dim="1300×850"
+                                data-press-lightbox-download="anduinos-snapshots.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Disk Snapshots"]">
                             <img src="~/images/home-suite/snapshots.webp" alt="@Localizer["Disk Snapshots Manager"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Disk Snapshots"]</span>
-                            <a href="~/images/home-suite/snapshots.webp" target="_blank" rel="noopener noreferrer" download="anduinos-snapshots.webp">1300×850</a>
+                            <a href="~/images/home-suite/snapshots.webp" target="_blank" rel="noopener noreferrer" download="anduinos-snapshots.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1300×850</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/home-suite/virtual-memory.webp")"
+                                data-press-lightbox-title="@Localizer["Virtual Memory Control"]"
+                                data-press-lightbox-dim="1330×770"
+                                data-press-lightbox-download="anduinos-virtual-memory.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Virtual Memory Control"]">
                             <img src="~/images/home-suite/virtual-memory.webp" alt="@Localizer["Virtual Memory Control"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Virtual Memory Control"]</span>
-                            <a href="~/images/home-suite/virtual-memory.webp" target="_blank" rel="noopener noreferrer" download="anduinos-virtual-memory.webp">1330×770</a>
+                            <a href="~/images/home-suite/virtual-memory.webp" target="_blank" rel="noopener noreferrer" download="anduinos-virtual-memory.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1330×770</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/home-suite/firewall.webp")"
+                                data-press-lightbox-title="@Localizer["Firewall"]"
+                                data-press-lightbox-dim="1120×820"
+                                data-press-lightbox-download="anduinos-firewall.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Firewall"]">
                             <img src="~/images/home-suite/firewall.webp" alt="@Localizer["Firewall"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Firewall"]</span>
-                            <a href="~/images/home-suite/firewall.webp" target="_blank" rel="noopener noreferrer" download="anduinos-firewall.webp">1120×820</a>
+                            <a href="~/images/home-suite/firewall.webp" target="_blank" rel="noopener noreferrer" download="anduinos-firewall.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1120×820</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/home-suite/yubikey.webp")"
+                                data-press-lightbox-title="@Localizer["YubiKey Security Center"]"
+                                data-press-lightbox-dim="1124×706"
+                                data-press-lightbox-download="anduinos-yubikey.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["YubiKey Security Center"]">
                             <img src="~/images/home-suite/yubikey.webp" alt="@Localizer["YubiKey Security Center"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["YubiKey Security Center"]</span>
-                            <a href="~/images/home-suite/yubikey.webp" target="_blank" rel="noopener noreferrer" download="anduinos-yubikey.webp">1124×706</a>
+                            <a href="~/images/home-suite/yubikey.webp" target="_blank" rel="noopener noreferrer" download="anduinos-yubikey.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1124×706</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/home-suite/appearance.webp")"
+                                data-press-lightbox-title="@Localizer["Appearance Settings"]"
+                                data-press-lightbox-dim="1030×730"
+                                data-press-lightbox-download="anduinos-appearance.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Appearance Settings"]">
                             <img src="~/images/home-suite/appearance.webp" alt="@Localizer["Appearance Settings"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Appearance Settings"]</span>
-                            <a href="~/images/home-suite/appearance.webp" target="_blank" rel="noopener noreferrer" download="anduinos-appearance.webp">1030×730</a>
+                            <a href="~/images/home-suite/appearance.webp" target="_blank" rel="noopener noreferrer" download="anduinos-appearance.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1030×730</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/home-suite/torrent-client.webp")"
+                                data-press-lightbox-title="@Localizer["Torrent Client"]"
+                                data-press-lightbox-dim="1140×700"
+                                data-press-lightbox-download="anduinos-torrent-client.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Torrent Client"]">
                             <img src="~/images/home-suite/torrent-client.webp" alt="@Localizer["Torrent Client"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Torrent Client"]</span>
-                            <a href="~/images/home-suite/torrent-client.webp" target="_blank" rel="noopener noreferrer" download="anduinos-torrent-client.webp">1140×700</a>
+                            <a href="~/images/home-suite/torrent-client.webp" target="_blank" rel="noopener noreferrer" download="anduinos-torrent-client.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1140×700</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame">
+                        <button type="button" class="press-shot-frame press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/pro/pro-desktop-nz.webp")"
+                                data-press-lightbox-title="@Localizer["Pro · Desktop"]"
+                                data-press-lightbox-dim="1280×800"
+                                data-press-lightbox-download="anduinos-pro-desktop.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Pro · Desktop"]">
                             <img src="~/images/pro/pro-desktop-nz.webp" asp-append-version="true" alt="@Localizer["AnduinOS 2 Pro desktop"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Pro · Desktop"]</span>
-                            <a href="~/images/pro/pro-desktop-nz.webp" target="_blank" rel="noopener noreferrer" download="anduinos-pro-desktop.webp">1280×800</a>
+                            <a href="~/images/pro/pro-desktop-nz.webp" target="_blank" rel="noopener noreferrer" download="anduinos-pro-desktop.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1280×800</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/press/offline-updater-pro.png")"
+                                data-press-lightbox-title="@Localizer["Pro · Offline Updater"]"
+                                data-press-lightbox-dim="740×790"
+                                data-press-lightbox-download="anduinos-pro-offline-updater.png"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Pro · Offline Updater"]">
                             <img src="~/images/press/offline-updater-pro.png" alt="@Localizer["Pro Offline Updater"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Pro · Offline Updater"]</span>
-                            <a href="~/images/press/offline-updater-pro.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-offline-updater.png">740×790</a>
+                            <a href="~/images/press/offline-updater-pro.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-offline-updater.png"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>740×790</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame press-shot-frame--contain">
+                        <button type="button" class="press-shot-frame press-shot-frame--contain press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/pro/encryption-preview.png")"
+                                data-press-lightbox-title="@Localizer["Pro · Disk Encryption"]"
+                                data-press-lightbox-dim="1311×903"
+                                data-press-lightbox-download="anduinos-pro-encryption.png"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Pro · Disk Encryption"]">
                             <img src="~/images/pro/encryption-preview.png" asp-append-version="true" alt="@Localizer["Pro Full-Disk Encryption"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Pro · Disk Encryption"]</span>
-                            <a href="~/images/pro/encryption-preview.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-encryption.png">1311×903</a>
+                            <a href="~/images/pro/encryption-preview.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-encryption.png"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1311×903</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame">
+                        <button type="button" class="press-shot-frame press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/pro/recovery-preview.png")"
+                                data-press-lightbox-title="@Localizer["Pro · Recovery"]"
+                                data-press-lightbox-dim="1280×800"
+                                data-press-lightbox-download="anduinos-pro-recovery.png"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Pro · Recovery"]">
                             <img src="~/images/pro/recovery-preview.png" alt="@Localizer["Pro Recovery Environment"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Pro · Recovery"]</span>
-                            <a href="~/images/pro/recovery-preview.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-recovery.png">1280×800</a>
+                            <a href="~/images/pro/recovery-preview.png" target="_blank" rel="noopener noreferrer" download="anduinos-pro-recovery.png"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1280×800</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-md-6 col-lg-4">
                     <article class="press-shot-card">
-                        <div class="press-shot-frame">
+                        <button type="button" class="press-shot-frame press-shot-trigger"
+                                data-press-lightbox-src="@Url.Content("~/images/pro/support-portal-preview.webp")"
+                                data-press-lightbox-title="@Localizer["Pro · Official Support"]"
+                                data-press-lightbox-dim="1280×800"
+                                data-press-lightbox-download="anduinos-pro-support-portal.webp"
+                                aria-label="@Localizer["Preview screenshot"]: @Localizer["Pro · Official Support"]">
                             <img src="~/images/pro/support-portal-preview.webp" alt="@Localizer["Pro · Official Support"]" loading="lazy" />
-                        </div>
+                            <span class="press-shot-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </button>
                         <div class="press-shot-foot">
                             <span class="press-shot-title">@Localizer["Pro · Official Support"]</span>
-                            <a href="~/images/pro/support-portal-preview.webp" target="_blank" rel="noopener noreferrer" download="anduinos-pro-support-portal.webp">1280×800</a>
+                            <a href="~/images/pro/support-portal-preview.webp" target="_blank" rel="noopener noreferrer" download="anduinos-pro-support-portal.webp"><i class="fa-solid fa-download me-1" aria-hidden="true"></i>1280×800</a>
                         </div>
                     </article>
                 </div>
@@ -319,16 +446,29 @@
                 </div>
             </div>
 
-            <div class="press-bio-strip">
+            <div class="press-bio-strip" id="press-bio-box">
                 <div class="press-bio-content">
-                    <p class="mb-1" id="press-short-bio">
+                    <div class="press-bio-bar">
+                        <div class="press-bio-tabs" role="tablist" aria-label="@Localizer["Bio length"]">
+                            <button type="button" role="tab" class="press-bio-tab is-active" aria-selected="true" aria-controls="press-short-bio" data-press-bio-tab="press-short-bio">
+                                @Localizer["Short"]
+                            </button>
+                            <button type="button" role="tab" class="press-bio-tab" aria-selected="false" aria-controls="press-standard-bio" data-press-bio-tab="press-standard-bio">
+                                @Localizer["Standard"]
+                            </button>
+                        </div>
+                    </div>
+                    <p class="mb-1" id="press-short-bio" role="tabpanel">
                         @Localizer["AnduinOS is an open-source, Ubuntu-based Linux desktop distribution focused on a clean, reliable experience — replacing Snap with Flatpak and shipping built-in system tools, automatic rollback snapshots, and zero built-in telemetry."]
+                    </p>
+                    <p class="mb-1" id="press-standard-bio" role="tabpanel" hidden>
+                        @Localizer["AnduinOS is an independent, open-source Linux desktop distribution based on Ubuntu LTS and maintained by AIURSOFT LIMITED (Hong Kong). Designed for a clean, familiar desktop experience—especially for users switching from Windows—it replaces Snap with Flatpak, includes native system tools such as Driver Center, Control Panel, and Btrfs rollback snapshots, and ships with zero built-in telemetry. AnduinOS 2 is free under GPLv3, with an optional AnduinOS 2 Pro tier (US$29 + applicable taxes, one-time, up to 7 PCs) adding full-disk encryption, an independent recovery environment, offline updates, and one year of official support."]
                     </p>
                     <span class="press-micro-note">
                         @Localizer["Independent project by AIURSOFT LIMITED; not affiliated with Microsoft or Canonical."]
                     </span>
                 </div>
-                <button type="button" class="press-copy-btn" data-press-copy-target="press-short-bio">
+                <button type="button" class="press-copy-btn" id="press-bio-copy-btn" data-press-copy-target="press-short-bio">
                     <i class="fa-regular fa-copy" aria-hidden="true"></i>
                     <span data-press-copy-label>@Localizer["Copy Bio"]</span>
                 </button>
@@ -562,6 +702,35 @@
             </div>
         </div>
     </section>
+
+    <div class="press-lightbox" id="press-lightbox" role="dialog" aria-modal="true" aria-labelledby="press-lightbox-title" hidden>
+        <div class="press-lightbox-backdrop" data-press-lightbox-close></div>
+        <div class="press-lightbox-dialog">
+            <div class="press-lightbox-bar">
+                <div class="press-lightbox-heading">
+                    <strong id="press-lightbox-title"></strong>
+                    <span id="press-lightbox-meta"></span>
+                </div>
+                <div class="press-lightbox-actions">
+                    <a id="press-lightbox-download" href="#" download class="press-lightbox-download-btn">
+                        <i class="fa-solid fa-download me-1" aria-hidden="true"></i>@Localizer["Download"]
+                    </a>
+                    <button type="button" class="press-lightbox-icon-btn" data-press-lightbox-close aria-label="@Localizer["Close"]">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="press-lightbox-stage">
+                <button type="button" class="press-lightbox-nav press-lightbox-nav--prev" id="press-lightbox-prev" aria-label="@Localizer["Previous screenshot"]">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <img id="press-lightbox-img" src="" alt="" />
+                <button type="button" class="press-lightbox-nav press-lightbox-nav--next" id="press-lightbox-next" aria-label="@Localizer["Next screenshot"]">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <div id="press-loc-data" hidden>
         <span data-key="copy">@Localizer["Copy"]</span>
