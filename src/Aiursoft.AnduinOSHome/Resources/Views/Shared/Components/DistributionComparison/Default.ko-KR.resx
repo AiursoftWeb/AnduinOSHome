@@ -155,7 +155,7 @@ Dracut의 dmsquash-live가 이미지를 불러옵니다. AnduinOS Live Layers는
     <value>핵심 기능으로 돌아가기</value>
   </data>
   <data name="Based on official documentation and source code available in December 2026, mainly comparing default features. We did not install each competing system for this comparison. Open any item for an explanation and links. Not confirmed means the available information is insufficient; features can vary by version and setup." xml:space="preserve">
-    <value>2026년 12월에 공개된 공식 문서와 소스 코드를 바탕으로 주로 기본 기능을 비교했습니다. 비교 대상 시스템을 모두 직접 설치한 것은 아닙니다. 항목을 열면 설명과 출처를 볼 수 있습니다. &apos;미확인&apos;은 판단할 정보가 충분하지 않다는 뜻이며, 기능은 버전과 설정에 따라 달라질 수 있습니다.</value>
+    <value>2026년 12월에 공개된 공식 문서와 소스 코드를 바탕으로 주로 기본 기능을 비교했습니다. 비교 대상 시스템을 모두 직접 설치한 것은 아닙니다. 항목을 열면 설명과 출처를 볼 수 있습니다. '미확인'은 판단할 정보가 충분하지 않다는 뜻이며, 기능은 버전과 설정에 따라 달라질 수 있습니다.</value>
   </data>
   <data name="Before Linux opens your desktop, a small startup environment called initramfs loads drivers and locates the system disk. Dracut builds that environment.  AnduinOS uses Dracut for both the installed system and the Live USB. Its core package prevents incompatible initramfs-tools, Casper and finalrd packages from being installed alongside it. Generated boot images are checked, and package safeguards prevent other generators from silently replacing them. This unifies maintenance; it does not by itself guarantee faster startup." xml:space="preserve">
     <value>Linux가 데스크톱을 열기 전에 initramfs라는 작은 시작 환경이 드라이버를 읽고 시스템 디스크를 찾습니다. Dracut은 이 환경을 만드는 도구입니다.
@@ -200,8 +200,11 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Choose a distribution to compare" xml:space="preserve">
     <value>비교할 배포판 선택</value>
   </data>
-  <data name="Cinnamon 6.6 in Mint 22.3 mainly uses its established X11 desktop. Wayland support is still experimental, with further improvements planned for the next release. Do not assume GNOME&apos;s HDR or scaling features apply to Cinnamon." xml:space="preserve">
-    <value>Mint 22.3의 Cinnamon 6.6은 주로 기존 X11 데스크톱을 사용합니다. Wayland는 아직 시험 단계이며 다음 릴리스에서 추가 개선이 예정되어 있습니다. GNOME의 HDR이나 배율 기능이 Cinnamon에도 그대로 적용되는 것은 아닙니다.</value>
+  <data name="Cinnamon 6.8 Wayland &amp; fractional scaling" xml:space="preserve">
+    <value>Cinnamon 6.8 Wayland 및 소수점 배율</value>
+  </data>
+  <data name="Cinnamon 6.8 in Linux Mint 27 brings full Wayland support with HiDPI and fractional scaling, 3D acceleration and gesture support alongside X11. GNOME 50&apos;s specific HDR screen sharing and color-management pipeline remain distinct to GNOME-based desktops." xml:space="preserve">
+    <value>Linux Mint 27의 Cinnamon 6.8은 X11과 더불어 HiDPI 및 소수점 배율, 3D 가속, 제스처를 갖춘 완전한 Wayland를 지원합니다. GNOME 50 고유의 HDR 화면 공유와 색상 관리 파이프라인은 GNOME 기반 데스크톱의 고유 기능입니다.</value>
   </data>
   <data name="Cinnamon and XApp tools" xml:space="preserve">
     <value>Cinnamon과 XApp 도구</value>
@@ -265,6 +268,9 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   </data>
   <data name="Dracut throughout" xml:space="preserve">
     <value>부팅 도구를 Dracut으로 통일</value>
+  </data>
+  <data name="Driver Manager; X11 &amp; Wayland sessions" xml:space="preserve">
+    <value>드라이버 관리자; X11 및 Wayland 세션 지원</value>
   </data>
   <data name="Driver setup and Wayland support" xml:space="preserve">
     <value>드라이버 설정과 Wayland 지원</value>
@@ -398,23 +404,35 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Learn more" xml:space="preserve">
     <value>자세히 알아보기</value>
   </data>
-  <data name="Linux Mint 22.3 launched with Linux 6.14. It also offers tested HWE images with Linux 7.0 for newer hardware. HWE means hardware enablement: check which installation image you download, because the included kernel differs." xml:space="preserve">
-    <value>Linux Mint 22.3은 Linux 6.14로 출시되었으며, 최신 하드웨어를 위해 Linux 7.0을 넣은 검증된 HWE 이미지도 제공합니다. HWE는 새로운 하드웨어 지원을 뜻합니다. 이미지마다 커널이 다르므로 내려받을 때 확인하세요.</value>
+  <data name="Linux Mint 27 &quot;Adrien&quot; is built on the Ubuntu 26.04 LTS (Resolute) package base with Linux kernel 7.0, supported until 2031. It shares the same Ubuntu 26.04 LTS foundation and five-year lifecycle as AnduinOS 2.0 LTS." xml:space="preserve">
+    <value>Linux Mint 27 "Adrien"은 Ubuntu 26.04 LTS(Resolute) 패키지 기반과 Linux 7.0 커널로 구축되었으며 2031년까지 지원됩니다. AnduinOS 2.0 LTS와 동일한 Ubuntu 26.04 LTS 기반과 5년 지원 수명 주기를 공유합니다.</value>
   </data>
-  <data name="Linux Mint 22.3 offers Cinnamon, MATE and Xfce images for 64-bit Intel and AMD processors. Its official desktop downloads do not offer an ARM64 edition." xml:space="preserve">
-    <value>Linux Mint 22.3은 64비트 Intel·AMD 프로세서용 Cinnamon, MATE, Xfce 이미지를 제공합니다. 공식 데스크톱 다운로드에는 ARM64 버전이 없습니다.</value>
+  <data name="Linux Mint 27 adds a Sleep Modes page in System Administration to configure Hibernation, Hybrid Sleep and Suspend-then-Hibernate. It does not bundle AnduinOS Swap Control&apos;s combined Zram/Zswap tuning and memory stress-test diagnostics." xml:space="preserve">
+    <value>Linux Mint 27은 시스템 관리에 절전 모드 페이지를 추가해 최대 절전, 하이브리드 절전, 대기 후 최대 절전을 설정할 수 있습니다. AnduinOS Swap Control처럼 Zram/Zswap 조정과 메모리 스트레스 진단을 함께 제공하는 도구는 기본 포함되지 않습니다.</value>
   </data>
-  <data name="Linux Mint 22.3 release notes" xml:space="preserve">
-    <value>Linux Mint 22.3 릴리스 노트</value>
+  <data name="Linux Mint 27 inherits the Ubuntu 26.04 generation of startup tools. The reviewed release documentation does not describe a unified migration to Dracut across both installed and Live USB systems like AnduinOS." xml:space="preserve">
+    <value>Linux Mint 27은 Ubuntu 26.04 세대의 부팅 도구를 사용합니다. 검토한 릴리스 문서에는 AnduinOS처럼 설치된 시스템과 Live USB 환경 모두를 Dracut으로 통합 전환했다는 내용이 없습니다.</value>
   </data>
-  <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
-    <value>Linux Mint 22.3은 Ubuntu 24.04 기반에서 표준 Linux 스케줄링에 의존하며, uresourced는 기본으로 패키징되거나 활성화되지 않습니다. 검토된 릴리스 문서에는 cgroup v2 세션 메모리 예약 또는 포그라운드 애플리케이션 부스트 기능이 내장되어 있는지 확인되지 않습니다.</value>
+  <data name="Linux Mint 27 offers Cinnamon, MATE and Xfce images for 64-bit Intel and AMD processors. Its official desktop downloads do not offer an ARM64 edition." xml:space="preserve">
+    <value>Linux Mint 27은 64비트 Intel·AMD 프로세서용 Cinnamon, MATE, Xfce 이미지를 제공합니다. 공식 데스크톱 다운로드에는 ARM64 버전이 없습니다.</value>
   </data>
-  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually." xml:space="preserve">
-    <value>Linux Mint 22.3은 표준 Ubuntu 24.04 데스크톱 기본값을 사용합니다. 파일 복사, 저장장치 또는 무선 지역 설정을 바꾸고 싶다면 수동으로 구성할 수 있습니다.</value>
+  <data name="Linux Mint 27 provides Driver Manager for NVIDIA drivers and supports both X11 and Wayland sessions in Cinnamon 6.8. Specific Wayland graphics features still depend on the GPU generation and driver series." xml:space="preserve">
+    <value>Linux Mint 27은 NVIDIA 드라이버용 드라이버 관리자를 제공하며 Cinnamon 6.8에서 X11과 Wayland 세션을 모두 지원합니다. 세부 Wayland 그래픽 기능은 GPU 세대와 드라이버 시리즈에 따라 달라집니다.</value>
   </data>
-  <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
-    <value>Linux Mint 22.3은 기본으로 X11 기반 Cinnamon을 사용하며, Wayland 세션은 아직 시험 단계입니다. 다음 Cinnamon 버전에서는 X11과 Wayland를 모두 정식 지원할 예정이지만, 이는 22.3에 이미 포함된 지원과는 다릅니다.</value>
+  <data name="Linux Mint 27 release notes" xml:space="preserve">
+    <value>Linux Mint 27 릴리스 노트</value>
+  </data>
+  <data name="Linux Mint 27 relies on standard Linux scheduling on its Ubuntu 26.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
+    <value>Linux Mint 27은 Ubuntu 26.04 기반에서 표준 Linux 스케줄링에 의존하며, uresourced는 기본으로 패키징되거나 활성화되지 않습니다. 검토된 릴리스 문서에는 cgroup v2 세션 메모리 예약 또는 포그라운드 애플리케이션 부스트 기능이 내장되어 있는지 확인되지 않습니다.</value>
+  </data>
+  <data name="Linux Mint 27 relies on standard Ubuntu 26.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually." xml:space="preserve">
+    <value>Linux Mint 27은 표준 Ubuntu 26.04 데스크톱 기본값을 사용합니다. 파일 복사, 저장장치 또는 무선 지역 설정을 바꾸고 싶다면 수동으로 구성할 수 있습니다.</value>
+  </data>
+  <data name="Linux Mint 27 replaces Ubiquity with its Live Installer (previously used in LMDE), offering a faster and more maintainable graphical setup. Its design still differs from AnduinOS&apos;s declarative typed plan and separate privileged executor." xml:space="preserve">
+    <value>Linux Mint 27은 Ubiquity를 기존 LMDE의 Live Installer로 대체하여 더 빠르고 유지 관리가 쉬운 그래픽 설치를 제공합니다. 다만 AnduinOS의 선언형 타입 계획과 분리된 권한 실행기 구조와는 다릅니다.</value>
+  </data>
+  <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
+    <value>Linux Mint 27은 X11과 함께 완전한 Wayland를 지원하는 Cinnamon 6.8을 탑재하며, 3D 가속, HiDPI 및 소수점 배율, 입력기, 제스처, 두 세션 모두에서 동작하는 새로 작성된 화면 보호기를 제공합니다.</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Linux Mint는 완전히 무료이며 포럼, 문서 및 채팅 채널을 통해 커뮤니티 지원을 받습니다. 상용 Pro 에디션이나 유료 SLA 지원 플랜은 판매하지 않습니다.</value>
@@ -442,14 +460,11 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Memory management" xml:space="preserve">
     <value>메모리 관리</value>
   </data>
-  <data name="Mint 22.3 uses the Ubuntu 24.04 generation of initramfs and Live tools. These prepare the drivers and files needed before the desktop starts. The reviewed sources do not describe a default migration to Dracut across both installed and Live systems." xml:space="preserve">
-    <value>Mint 22.3은 Ubuntu 24.04 계열의 initramfs 및 Live 도구로 데스크톱 시작 전에 필요한 드라이버와 파일을 준비합니다. 설치된 시스템과 Live 환경 모두를 기본으로 Dracut으로 전환했다는 내용은 확인한 자료에 없습니다.</value>
+  <data name="Mint Live Installer (replaces Ubiquity)" xml:space="preserve">
+    <value>Mint Live Installer(Ubiquity 대체)</value>
   </data>
   <data name="Mint Live USB environment" xml:space="preserve">
     <value>Mint Live USB 환경</value>
-  </data>
-  <data name="Mint Wayland development updates" xml:space="preserve">
-    <value>Mint Wayland 개발 소식</value>
   </data>
   <data name="Mint defaults to ext4 but allows Btrfs. Timeshift can use Btrfs snapshots with a suitable layout. Choosing Btrfs alone does not set up the same separation of system files and recovery data used by AnduinOS." xml:space="preserve">
     <value>Mint는 기본으로 ext4를 쓰지만 Btrfs도 선택할 수 있습니다. 적절한 구성에서는 Timeshift가 Btrfs 스냅샷을 사용합니다. Btrfs를 고르는 것만으로 AnduinOS와 같은 시스템 파일 및 복구 데이터 분리 구성이 만들어지는 것은 아닙니다.</value>
@@ -457,17 +472,8 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Mint describes privacy-oriented defaults. The reviewed sources do not establish the same package-by-package blocking rules used by AnduinOS. This comparison of implementation does not imply that Mint collects personal information." xml:space="preserve">
     <value>Mint는 개인정보 보호를 고려한 기본 설정을 설명합니다. AnduinOS와 같은 패키지별 차단 규칙은 확인되지 않았습니다. 이 구현 차이가 Mint의 개인정보 수집을 의미하지는 않습니다.</value>
   </data>
-  <data name="Mint graphical installer" xml:space="preserve">
-    <value>Mint 그래픽 설치 프로그램</value>
-  </data>
   <data name="Mint guide to system snapshots" xml:space="preserve">
     <value>Mint 시스템 스냅샷 안내</value>
-  </data>
-  <data name="Mint has announced more NVIDIA Wayland improvements for the next Cinnamon release. In Mint 22.3, the Wayland session remains experimental. This concerns Wayland support, not whether NVIDIA hardware can be used at all." xml:space="preserve">
-    <value>Mint는 다음 Cinnamon 버전에서 NVIDIA Wayland 지원을 더 개선할 예정이라고 밝혔습니다. Mint 22.3의 Wayland 세션은 아직 시험 단계입니다. 이는 Wayland 지원에 관한 내용이며 NVIDIA 하드웨어 자체를 사용할 수 없다는 뜻은 아닙니다.</value>
-  </data>
-  <data name="Mint images for newer hardware" xml:space="preserve">
-    <value>최신 하드웨어용 Mint 이미지</value>
   </data>
   <data name="Mint inherits Ubuntu&apos;s signed bootloader and kernel components. These let supported machines start with Secure Boot enabled. Mint also documents workarounds for Secure Boot violations; driver and firmware compatibility still matter." xml:space="preserve">
     <value>Mint는 Ubuntu의 서명된 부트로더와 커널을 사용해 호환되는 기기에서 보안 부팅을 지원합니다. 보안 부팅 오류의 해결 방법도 안내하며, 드라이버와 펌웨어 호환성은 여전히 중요합니다.</value>
@@ -481,23 +487,17 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Mint maintains Cinnamon and XApp tools with their own interface design. Major administration tools mainly use GTK3 and XApp. GTK4 applications can still run; the toolkit used by a settings app does not determine which apps users can install." xml:space="preserve">
     <value>Mint는 자체 화면 디자인을 가진 Cinnamon과 XApp 도구를 개발합니다. 주요 관리 도구는 주로 GTK3와 XApp을 사용합니다. GTK4 앱도 실행할 수 있으며, 설정 앱을 만든 기술이 설치 가능한 앱을 결정하는 것은 아닙니다.</value>
   </data>
-  <data name="Mint provides a desktop you can try from a USB without installing to disk. Its Live tools follow the Ubuntu 24.04 base. Saving changes across restarts requires a suitable persistence setup; the reviewed sources do not describe migration to AnduinOS&apos;s Dracut Live Layers." xml:space="preserve">
-    <value>Mint는 디스크에 설치하지 않고 USB에서 체험할 수 있는 데스크톱을 제공합니다. Live 도구는 Ubuntu 24.04 기반을 따릅니다. 재시작 후 변경을 유지하려면 적절한 영구 저장 설정이 필요합니다. AnduinOS의 Dracut Live Layers로 전환했다는 내용은 확인한 자료에 없습니다.</value>
+  <data name="Mint provides a desktop you can try from a USB without installing to disk, updated to its Ubuntu 26.04 base. Saving changes across restarts requires a suitable persistence setup; the reviewed sources do not describe migration to AnduinOS&apos;s Dracut Live Layers." xml:space="preserve">
+    <value>Mint는 디스크에 설치하지 않고 USB에서 체험할 수 있는 데스크톱을 제공하며 Ubuntu 26.04 기반으로 업데이트되었습니다. 재부팅 후 변경 사항을 유지하려면 별도의 영속성 설정이 필요하며, AnduinOS의 Dracut Live Layers로의 전환은 확인되지 않았습니다.</value>
   </data>
-  <data name="Mint provides its established graphical installation tool. Users choose settings through an interface that installs the system. Its design differs from AnduinOS&apos;s declarative plan and separate executor; a different architecture alone does not imply an unsafe installer." xml:space="preserve">
-    <value>Mint는 기존의 그래픽 설치 도구를 제공합니다. 사용자는 화면에서 설정을 선택하고 시스템을 설치합니다. AnduinOS의 선언형 계획과 별도 실행부 설계와는 다르지만, 구조가 다르다는 이유만으로 안전하지 않다고 볼 수는 없습니다.</value>
-  </data>
-  <data name="Mint provides standard Linux Swap and hibernation capabilities. The reviewed documentation does not confirm a bundled app for combined capacity and resume checks. Availability still depends on the machine and its configuration." xml:space="preserve">
-    <value>Mint는 표준 Linux Swap과 최대 절전 모드를 제공합니다. 확인한 문서에서는 용량과 복귀 설정을 함께 확인하는 기본 앱을 찾지 못했습니다. 실제 사용 가능 여부는 기기와 설정에 따라 달라집니다.</value>
-  </data>
-  <data name="Mint provides standard Linux memory management and Swap support. The reviewed release documentation does not confirm a bundled app that combines compressed memory, stress tests and hibernation checks in one place." xml:space="preserve">
-    <value>Mint는 표준 Linux 메모리 관리와 Swap을 지원합니다. 확인한 릴리스 문서에서는 압축 메모리, 부하 테스트, 최대 절전 모드 확인을 한곳에 모은 기본 앱을 찾지 못했습니다.</value>
+  <data name="Mint provides standard Linux memory management and Swap support, plus a Sleep Modes page in System Administration for hibernation setup. The reviewed release documentation does not confirm a bundled app that combines compressed memory (Zram/Zswap) controls with memory stress tests in one place." xml:space="preserve">
+    <value>Mint는 표준 Linux 메모리 및 스왑 관리 기능과 함께 최대 절전 모드 구성을 위한 시스템 관리의 '절전 모드' 페이지를 제공합니다. 검토한 릴리스 문서에서는 Zram/Zswap 압축 메모리 제어와 메모리 부하 테스트를 한곳에 통합한 기본 앱이 확인되지 않았습니다.</value>
   </data>
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Mint는 릴리스 업그레이드 전에 Timeshift 스냅샷을 만들어 필요할 때 이전 시스템으로 돌아갈 것을 권장합니다. 이러한 수동 대비는 모든 APT 패키지 작업 전후에 자동으로 스냅샷을 만드는 방식과 다릅니다.</value>
   </data>
-  <data name="Mint tests releases and installation images, including its HWE images for newer hardware. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Mint는 최신 하드웨어용 HWE 이미지를 포함해 릴리스와 설치 이미지를 테스트합니다. 확인한 공개 자료에서는 AnduinOS와 같은 자동 설치 및 데스크톱 보고서를 찾지 못했습니다. 보고 방식이 다르다고 품질 테스트를 하지 않는 것은 아닙니다.</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
+    <value>Mint는 Cinnamon, Xfce, MATE 에디션 전반의 릴리스와 설치 이미지를 테스트합니다. 검토한 공개 자료에서는 AnduinOS와 같은 형태의 공개 자동 설치 및 데스크톱 리포트가 확인되지 않았으며, 보고 방식의 차이가 품질 테스트의 부재를 의미하지는 않습니다.</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint는 Debian 패키지, 의존성을 묶는 메타패키지, 자체 프로젝트 도구로 데스크톱을 만듭니다. 배포판을 구성하는 널리 쓰이는 방법이며, 다른 프로젝트 형식을 쓴다고 사용자 기능이 부족한 것은 아닙니다.</value>
@@ -633,14 +633,17 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="Similar public test reports not found" xml:space="preserve">
     <value>비슷한 공개 테스트 보고서는 찾지 못함</value>
   </data>
+  <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
+    <value>최대 절전 설정용 절전 모드 페이지</value>
+  </data>
   <data name="Snapshots around installations and updates" xml:space="preserve">
     <value>설치와 업데이트 전후의 스냅샷</value>
   </data>
   <data name="Standard Linux memory and Swap tools" xml:space="preserve">
     <value>표준 Linux 메모리·Swap 도구</value>
   </data>
-  <data name="Standard Ubuntu 24.04 desktop defaults" xml:space="preserve">
-    <value>표준 Ubuntu 24.04 데스크톱 기본값</value>
+  <data name="Standard Ubuntu 26.04 desktop defaults" xml:space="preserve">
+    <value>표준 Ubuntu 26.04 데스크톱 기본값</value>
   </data>
   <data name="Still uses initramfs-tools and Casper" xml:space="preserve">
     <value>여전히 initramfs-tools와 Casper 사용</value>
@@ -705,14 +708,8 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>설치하지 않고 데스크톱 체험</value>
   </data>
-  <data name="Ubuntu 24.04 startup tools" xml:space="preserve">
-    <value>Ubuntu 24.04의 시작 도구</value>
-  </data>
-  <data name="Ubuntu 24.04 · Linux 6.14 or 7.0 HWE" xml:space="preserve">
-    <value>Ubuntu 24.04 · Linux 6.14 또는 7.0 HWE</value>
-  </data>
-  <data name="Ubuntu 24.04 · Linux 6.17" xml:space="preserve">
-    <value>Ubuntu 24.04 · Linux 6.17</value>
+  <data name="Ubuntu 24.04 · Linux 7.0" xml:space="preserve">
+    <value>Ubuntu 24.04 · Linux 7.0</value>
   </data>
   <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
     <value>Ubuntu 26.04 LTS 무료 데스크톱 설치 프로그램에는 Secure Boot가 필요하며, 표준 패스프레이즈 LUKS 암호화와 일반적으로 사용 가능한 TPM 기반 하드웨어 디스크 암호화를 모두 제공합니다.
@@ -747,6 +744,9 @@ uresourced가 없으면 Ubuntu는 활성 데스크톱 세션에 cgroup v2 Memory
   </data>
   <data name="Ubuntu 26.04 ships GNOME 50 with its Wayland display improvements, including optimized fractional scaling. HDR, variable refresh rate and color-management features depend on compatible graphics hardware, drivers, displays and applications." xml:space="preserve">
     <value>Ubuntu 26.04는 GNOME 50을 탑재하고 소수 배율 최적화 등 Wayland 화면 개선을 제공합니다. HDR, 가변 주사율, 색 관리 기능에는 호환되는 그래픽 하드웨어, 드라이버, 화면, 앱이 필요합니다.</value>
+  </data>
+  <data name="Ubuntu 26.04 startup tools" xml:space="preserve">
+    <value>Ubuntu 26.04의 시작 도구</value>
   </data>
   <data name="Ubuntu 26.04 uses Dracut by default to generate the installed system&apos;s initramfs, the small environment used during early startup. initramfs-tools remains supported. The installation USB is a separate case: its Live environment still uses initramfs-tools and Casper." xml:space="preserve">
     <value>Ubuntu 26.04는 설치된 시스템의 initramfs를 기본으로 Dracut으로 만듭니다. initramfs는 초기 부팅에 쓰이는 작은 환경입니다. initramfs-tools도 계속 지원합니다. 다만 설치 USB는 별개로, Live 환경은 여전히 initramfs-tools와 Casper를 사용합니다.</value>
@@ -852,14 +852,8 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
   <data name="Wayland handles how applications display windows and receive input. AnduinOS tests its desktop on Wayland and uses XWayland to run older X11 applications. It does not include an Xorg desktop session, so you cannot switch to Xorg to work around a Wayland-specific issue." xml:space="preserve">
     <value>Wayland는 앱이 창을 표시하고 입력을 받는 방식을 담당합니다. AnduinOS는 Wayland에서 데스크톱을 테스트하며, 오래된 X11 앱에는 XWayland를 사용합니다. Xorg 데스크톱 세션은 포함하지 않으므로 Wayland 문제를 Xorg로 전환해 해결할 수는 없습니다.</value>
   </data>
-  <data name="Wayland still experimental" xml:space="preserve">
-    <value>Wayland는 아직 시험 단계</value>
-  </data>
   <data name="Wayland support and Driver Center" xml:space="preserve">
     <value>Wayland 지원과 드라이버 센터</value>
-  </data>
-  <data name="Wayland support still being improved" xml:space="preserve">
-    <value>Wayland 지원 개선 중</value>
   </data>
   <data name="What happens when RAM fills up" xml:space="preserve">
     <value>RAM이 부족할 때의 대비</value>
@@ -867,11 +861,14 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
   <data name="What&apos;s new in GNOME 50" xml:space="preserve">
     <value>GNOME 50의 새로운 기능</value>
   </data>
+  <data name="What&apos;s new in Linux Mint 27" xml:space="preserve">
+    <value>Linux Mint 27의 새로운 기능</value>
+  </data>
   <data name="Wi-Fi region setup docs" xml:space="preserve">
     <value>Wi-Fi 지역 설정 문서</value>
   </data>
-  <data name="X11 by default; Wayland experimental" xml:space="preserve">
-    <value>기본은 X11, Wayland는 시험 단계</value>
+  <data name="X11 and full Wayland supported" xml:space="preserve">
+    <value>X11 및 완전한 Wayland 지원</value>
   </data>
   <data name="You can return to a fresh Zorin installation using an installation USB. Back up personal files first and review the disk choices carefully. This is a reinstall, rather than restoring an installation-time snapshot through the AnduinOS reset tool." xml:space="preserve">
     <value>설치 USB로 Zorin을 새로 설치할 수 있습니다. 먼저 개인 파일을 백업하고 대상 디스크를 신중히 확인하세요. AnduinOS 초기화 도구로 설치 시점의 스냅샷을 복원하는 것과 달리 재설치 방식입니다.</value>
@@ -879,17 +876,20 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
   <data name="Zorin NVIDIA driver help" xml:space="preserve">
     <value>Zorin NVIDIA 드라이버 도움말</value>
   </data>
-  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box." xml:space="preserve">
-    <value>Zorin OS 18.1은 Ubuntu 24.04 LTS 기본값을 따릅니다. 검토한 공식 문서에서는 USB 복사 멈춤 방지, 드라이브별 저장장치 최적화, 지역별 Wi-Fi 대역 자동 설정의 기본 제공 여부가 확인되지 않습니다.</value>
+  <data name="Zorin OS 18.2 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box." xml:space="preserve">
+    <value>Zorin OS 18.2은 Ubuntu 24.04 LTS 기본값을 따릅니다. 검토한 공식 문서에서는 USB 복사 멈춤 방지, 드라이브별 저장장치 최적화, 지역별 Wi-Fi 대역 자동 설정의 기본 제공 여부가 확인되지 않습니다.</value>
   </data>
-  <data name="Zorin OS 18.1 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
-    <value>Zorin OS 18.1은 64비트 Intel·AMD 프로세서용 데스크톱 이미지를 제공합니다. 이를 x86-64 또는 AMD64라고도 부릅니다. 공식 다운로드 목록에는 ARM64 데스크톱 이미지가 없습니다.</value>
+  <data name="Zorin OS 18.2 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
+    <value>Zorin OS 18.2은 64비트 Intel·AMD 프로세서용 데스크톱 이미지를 제공합니다. 이를 x86-64 또는 AMD64라고도 부릅니다. 공식 다운로드 목록에는 ARM64 데스크톱 이미지가 없습니다.</value>
   </data>
-  <data name="Zorin OS 18.1 uses Ubuntu 24.04 LTS and Linux 6.17. Its desktop and system software follow the Ubuntu 24.04 base; a newer kernel does not by itself bring the desktop features of Ubuntu 26.04 or GNOME 50." xml:space="preserve">
-    <value>Zorin OS 18.1은 Ubuntu 24.04 LTS와 Linux 6.17을 사용합니다. 데스크톱과 시스템 소프트웨어는 Ubuntu 24.04를 따릅니다. 커널이 새로워졌다고 해서 Ubuntu 26.04나 GNOME 50의 데스크톱 기능이 함께 제공되는 것은 아닙니다.</value>
+  <data name="Zorin OS 18.2 pairs an Ubuntu 24.04 LTS package base (supported until June 2029) with the Linux 7.0 kernel. A newer kernel improves hardware support, while the desktop and core system libraries remain on the Ubuntu 24.04 generation rather than Ubuntu 26.04 and GNOME 50." xml:space="preserve">
+    <value>Zorin OS 18.2는 Ubuntu 24.04 LTS 패키지 기반(2029년 6월까지 지원)과 Linux 7.0 커널을 결합합니다. 최신 커널로 하드웨어 호환성은 개선되지만, 데스크톱과 핵심 시스템 라이브러리는 Ubuntu 26.04 및 GNOME 50이 아닌 Ubuntu 24.04 세대에 머물러 있습니다.</value>
   </data>
-  <data name="Zorin OS 18.1 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
-    <value>Zorin OS 18.1은 Ubuntu 24.04의 표준 Linux 스케줄링 및 메모리 처리를 사용합니다. 검토된 Zorin 사양에서 uresourced나 내장형 데스크톱 메모리 예약 인터페이스가 확인되지 않았습니다.</value>
+  <data name="Zorin OS 18.2 release notes" xml:space="preserve">
+    <value>Zorin OS 18.2 릴리스 노트</value>
+  </data>
+  <data name="Zorin OS 18.2 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
+    <value>Zorin OS 18.2은 Ubuntu 24.04의 표준 Linux 스케줄링 및 메모리 처리를 사용합니다. 검토된 Zorin 사양에서 uresourced나 내장형 데스크톱 메모리 예약 인터페이스가 확인되지 않았습니다.</value>
   </data>
   <data name="Zorin OS Core is free. Optional Zorin OS Pro is a US$48 one-time purchase (+ applicable taxes) per major release that adds extra desktop layouts, bundled creative apps, and Zorin installation support. It does not bundle a year-round private SLA ticket portal." xml:space="preserve">
     <value>Zorin OS Core는 무료입니다. 선택 사항인 Zorin OS Pro는 주요 릴리스당 US$48 일회성 구매(+ 적용 세금)로, 추가 데스크톱 레이아웃, 기본 포함 크리에이티브 앱 및 Zorin 설치 지원을 제공합니다. 연중 비공개 SLA 티켓 포털은 포함되지 않습니다.</value>
@@ -963,7 +963,7 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
     <value>Zorin은 Linux에서 널리 쓰이는 ext4를 기본으로 사용합니다. 같은 복구 기능을 통합한 기본 Btrfs 구성은 확인한 문서에 나오지 않습니다. 다른 저장 도구를 직접 설정할 수 없다는 뜻은 아닙니다.</value>
   </data>
   <data name="Zorin&apos;s free installer includes guided LVM and LUKS full-disk encryption under Erase disk -&gt; Advanced features, using Ubuntu&apos;s signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning." xml:space="preserve">
-    <value>Zorin의 무료 설치 프로그램에는 Ubuntu의 서명된 Secure Boot shim을 사용하여 &apos;디스크 지우기 -&gt; 고급 기능&apos;에서 LVM 및 LUKS 전체 디스크 암호화를 위한 안내 기능이 포함되어 있습니다.
+    <value>Zorin의 무료 설치 프로그램에는 Ubuntu의 서명된 Secure Boot shim을 사용하여 '디스크 지우기 -&gt; 고급 기능'에서 LVM 및 LUKS 전체 디스크 암호화를 위한 안내 기능이 포함되어 있습니다.
 
 공식 Zorin 도움말 가이드에 따르면, 독점 NVIDIA 드라이버 또는 서드파티 Wi-Fi 드라이버가 로드되지 않을 경우 Secure Boot를 비활성화해야 할 수 있으며, 듀얼 부트 암호화에는 수동 파티셔닝이 필요합니다.</value>
   </data>

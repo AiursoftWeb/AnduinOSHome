@@ -254,7 +254,13 @@ public class HomeControllerTests : TestBase
         Assert.Contains("comparison-status--provided", html, StringComparison.Ordinal);
         Assert.Contains("comparison-status--none", html, StringComparison.Ordinal);
         Assert.Contains("data-comparison-mobile-selected-label", html, StringComparison.Ordinal);
-        Assert.Contains("Linux Mint 22.3 release notes", html, StringComparison.Ordinal);
+        Assert.Contains("Zorin OS 18.2", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Zorin OS 18.1", html, StringComparison.Ordinal);
+        Assert.Contains("Linux Mint 27", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Linux Mint 22.3", html, StringComparison.Ordinal);
+        Assert.Contains("Linux Mint 27 release notes", html, StringComparison.Ordinal);
+        Assert.Contains("What's new in Linux Mint 27", html, StringComparison.Ordinal);
+        Assert.Contains("Zorin OS 18.2 release notes", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Linux Mint installation guide", html, StringComparison.Ordinal);
 
         // Verify lowercase /compare permanently redirects to canonical /Compare.html.
@@ -273,7 +279,14 @@ public class HomeControllerTests : TestBase
             "Information as of December 2026",
             "Ready to try AnduinOS 2.0 LTS?",
             "Download AnduinOS 2.0 LTS",
-            "Explore AnduinOS 2 Pro"
+            "Explore AnduinOS 2 Pro",
+            "Ubuntu 24.04 · Linux 7.0",
+            "X11 and full Wayland supported",
+            "Mint Live Installer (replaces Ubiquity)",
+            "Sleep Modes page for hibernation setup",
+            "Zorin OS 18.2 release notes",
+            "Linux Mint 27 release notes",
+            "What's new in Linux Mint 27"
         };
         var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
         try
