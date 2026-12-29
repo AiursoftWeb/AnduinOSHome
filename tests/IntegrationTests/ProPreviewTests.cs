@@ -48,11 +48,12 @@ public class ProPreviewTests : TestBase
         Assert.Contains("Already on AnduinOS 2?", decoded, StringComparison.Ordinal);
         Assert.Contains(CustomFeedbackUrl, html, StringComparison.Ordinal);
         Assert.Contains("How does the 30-day Public Preview work?", decoded, StringComparison.Ordinal);
-        Assert.Contains("Change Activation Code", decoded, StringComparison.Ordinal);
+        Assert.Contains("Change Code…", decoded, StringComparison.Ordinal);
+        Assert.Contains("Switch to Pro…", decoded, StringComparison.Ordinal);
         Assert.Contains("no need to reinstall or wait for the preview to expire", decoded, StringComparison.Ordinal);
 
         // Localized preview FAQ upgrade guidance resolves in Views.Home.Pro resources
-        const string upgradeKey = "Ready to upgrade during or after the preview? Open About AnduinOS, click Change Activation Code, and enter a permanent code to switch to permanent Pro in place — no need to reinstall or wait for the preview to expire.";
+        const string upgradeKey = "Ready to upgrade during or after the preview? Open About AnduinOS, click Change Code…, and enter a permanent code to switch to permanent Pro in place — no need to reinstall or wait for the preview to expire.";
         var factory = GetService<IStringLocalizerFactory>();
         var proLocalizer = factory.Create("Views.Home.Pro", typeof(Startup).Assembly.GetName().Name!);
         var originalUiCulture = CultureInfo.CurrentUICulture;
@@ -66,7 +67,7 @@ public class ProPreviewTests : TestBase
             CultureInfo.CurrentUICulture = new CultureInfo("ar-SA");
             var arUpgrade = proLocalizer[upgradeKey];
             Assert.IsFalse(arUpgrade.ResourceNotFound, "Expected ar-SA resource for preview upgrade FAQ.");
-            Assert.Contains("تغيير رمز التفعيل", arUpgrade.Value, StringComparison.Ordinal);
+            Assert.Contains("تغيير الرمز…", arUpgrade.Value, StringComparison.Ordinal);
         }
         finally
         {
