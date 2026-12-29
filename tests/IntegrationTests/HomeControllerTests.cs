@@ -165,8 +165,8 @@ public class HomeControllerTests : TestBase
         var reviewGridStart = html.IndexOf("class=\"review-bento-grid\"", StringComparison.Ordinal);
         var reviewGridEnd = html.IndexOf("id=\"sec10-showcase\"", reviewGridStart, StringComparison.Ordinal);
         Assert.IsTrue(reviewGridStart > 0 && reviewGridEnd > reviewGridStart);
-        Assert.AreEqual(7, CountOccurrences(html[reviewGridStart..reviewGridEnd], "<blockquote class=\"review-card"));
-        Assert.AreEqual(35, CountOccurrences(html[reviewGridStart..reviewGridEnd], "fa-star"));
+        Assert.AreEqual(6, CountOccurrences(html[reviewGridStart..reviewGridEnd], "<blockquote class=\"review-card"));
+        Assert.AreEqual(30, CountOccurrences(html[reviewGridStart..reviewGridEnd], "fa-star"));
     }
 
     [TestMethod]
@@ -392,6 +392,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Hong Kong · BR 79541265 · Independent", html, StringComparison.Ordinal);
         Assert.Contains("id=\"press-coverage\"", html, StringComparison.Ordinal);
         Assert.Contains("https://distrowatch.com/dwres.php?resource=ratings&amp;distro=anduin", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("<strong>9.0</strong>", html, StringComparison.Ordinal);
         Assert.Contains("Windows Central", html, StringComparison.Ordinal);
         Assert.Contains("ZDNet", html, StringComparison.Ordinal);
         Assert.Contains("Tom's Hardware", html, StringComparison.Ordinal);
@@ -1345,7 +1346,14 @@ public class HomeControllerTests : TestBase
         Assert.Contains("class=\"dw-rating-seal\"", html, StringComparison.Ordinal);
         Assert.Contains("https://distrowatch.com/dwres.php?resource=ratings&amp;distro=anduin", html, StringComparison.Ordinal);
         Assert.Contains("DistroWatch rating", html, StringComparison.Ordinal);
-        Assert.Contains("<strong>9.0</strong>", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("<strong>9.0</strong>", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("aimer.aiursoft.com", html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("yuyuyuyublog.aiursoft.com", html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("cody.aiursoft.com", html, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Fluent Theme Author (Upstream)", html, StringComparison.Ordinal);
+        Assert.Contains("Yuyuyuyu", html, StringComparison.Ordinal);
+        Assert.Contains("Cody Ray", html, StringComparison.Ordinal);
+        Assert.DoesNotContain(">Aimer<", html, StringComparison.Ordinal);
 
         var sec12End = html.IndexOf("</section>", sec12Idx, StringComparison.Ordinal);
         Assert.IsGreaterThan(sec12Idx, sec12End);
