@@ -161,6 +161,12 @@ public class HomeControllerTests : TestBase
         Assert.Contains("1920 × 1080", html, StringComparison.Ordinal);
         Assert.DoesNotContain("27 inch", html, StringComparison.Ordinal);
         Assert.DoesNotContain("wps-office-kingsoft.svg", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("whatsapp.svg", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("notion.svg", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("figma.svg", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("lastpass.svg", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("bauh.svg", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("qqmusic.svg", html, StringComparison.Ordinal);
         Assert.Contains("class=\"review-bento-grid\"", html, StringComparison.Ordinal);
         var reviewGridStart = html.IndexOf("class=\"review-bento-grid\"", StringComparison.Ordinal);
         var reviewGridEnd = html.IndexOf("id=\"sec10-showcase\"", reviewGridStart, StringComparison.Ordinal);
