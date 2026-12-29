@@ -117,9 +117,9 @@
     <value>Пакети AnduinOS і вихідний код</value>
   </data>
   <data name="AnduinOS packages upstream uresourced (0.5.5) and recommends it in the desktop metapackage. Using Linux cgroups v2, it reserves protected memory (MemoryMin, 250 MiB by default) and higher CPU and I/O priority for the active desktop session, while boosting the focused application over background workloads.\n\nScoped systemd-oomd drop-ins monitor user app and background slices rather than tearing down the whole user session, and Swap Control adds a Memory Protection tab to toggle or tune these limits. Resource reservation keeps the desktop responsive longer; it does not add physical RAM or stop extreme workloads from hitting out-of-memory limits." xml:space="preserve">
-    <value>AnduinOS пакує upstream-проєкт uresourced (0.5.5) і рекомендує його в метапакунку робочого столу. Використовуючи cgroups v2 Linux, він резервує захищену пам&apos;ять (MemoryMin, за замовчуванням 250 МБ) та вищий пріоритет CPU та I/O для активної сесії робочого столу, одночасно підвищуючи пріоритет активного застосунку над фоновими завданнями.
+    <value>AnduinOS пакує upstream-проєкт uresourced (0.5.5) і рекомендує його в метапакунку робочого столу. Використовуючи cgroups v2 Linux, він резервує захищену пам'ять (MemoryMin, за замовчуванням 250 МБ) та вищий пріоритет CPU та I/O для активної сесії робочого столу, одночасно підвищуючи пріоритет активного застосунку над фоновими завданнями.
 
-Обмежені drop-in-файли systemd-oomd моніторять слайси застосунків користувача та фонові слайси, замість того щоб завершувати всю сесію користувача, а Swap Control додає вкладку «Захист пам&apos;яті» для ввімкнення або налаштування цих обмежень. Резервування ресурсів зберігає робочий стіл відгукним довше; воно не додає фізичну RAM і не запобігає надзвичайним навантаженням від досягнення межі нестачі пам&apos;яті.</value>
+Обмежені drop-in-файли systemd-oomd моніторять слайси застосунків користувача та фонові слайси, замість того щоб завершувати всю сесію користувача, а Swap Control додає вкладку «Захист пам'яті» для ввімкнення або налаштування цих обмежень. Резервування ресурсів зберігає робочий стіл відгукним довше; воно не додає фізичну RAM і не запобігає надзвичайним навантаженням від досягнення межі нестачі пам'яті.</value>
   </data>
   <data name="AnduinOS provides AMD64 and ARM64 installation images. AMD64 covers 64-bit Intel and AMD PCs; ARM64 is a different processor family. Both are included in the installer, signed UEFI boot files and automated tests. ARM64 support does not mean every ARM device can boot the image." xml:space="preserve">
     <value>AnduinOS пропонує інсталяційні образи для AMD64 та ARM64. AMD64 охоплює 64-бітні ПК на базі процесорів Intel і AMD; ARM64 — це інше сімейство процесорів. Обидві архітектури підтримуються інсталятором, підписаними завантажувальними файлами UEFI та автоматизованими тестами. Підтримка ARM64 не означає, що кожен пристрій на базі ARM може завантажити цей образ.</value>
@@ -202,8 +202,11 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Choose a distribution to compare" xml:space="preserve">
     <value>Оберіть дистрибутив для порівняння</value>
   </data>
-  <data name="Cinnamon 6.6 in Mint 22.3 mainly uses its established X11 desktop. Wayland support is still experimental, with further improvements planned for the next release. Do not assume GNOME&apos;s HDR or scaling features apply to Cinnamon." xml:space="preserve">
-    <value>У Mint 22.3 Cinnamon 6.6 переважно використовує звичне середовище робочого столу X11. Підтримка Wayland усе ще експериментальна, подальші вдосконалення заплановано на наступний випуск. Не слід вважати, що функції HDR і масштабування GNOME доступні в Cinnamon.</value>
+  <data name="Cinnamon 6.8 Wayland &amp; fractional scaling" xml:space="preserve">
+    <value>Cinnamon 6.8: Wayland і дробове масштабування</value>
+  </data>
+  <data name="Cinnamon 6.8 in Linux Mint 27 brings full Wayland support with HiDPI and fractional scaling, 3D acceleration and gesture support alongside X11. GNOME 50&apos;s specific HDR screen sharing and color-management pipeline remain distinct to GNOME-based desktops." xml:space="preserve">
+    <value>Cinnamon 6.8 у Linux Mint 27 забезпечує повноцінну підтримку Wayland із HiDPI, дробовим масштабуванням, 3D-прискоренням і жестами поряд із X11. Специфічні для GNOME 50 показ екрана HDR і конвеєр керування кольором залишаються властивими стільницям GNOME.</value>
   </data>
   <data name="Cinnamon and XApp tools" xml:space="preserve">
     <value>Інструменти Cinnamon і XApp</value>
@@ -267,6 +270,9 @@ AnduinOS використовує Dracut і для встановленої си
   </data>
   <data name="Dracut throughout" xml:space="preserve">
     <value>Dracut у встановленій системі та Live USB</value>
+  </data>
+  <data name="Driver Manager; X11 &amp; Wayland sessions" xml:space="preserve">
+    <value>Менеджер драйверів; сеанси X11 і Wayland</value>
   </data>
   <data name="Driver setup and Wayland support" xml:space="preserve">
     <value>Налаштування драйверів і підтримка Wayland</value>
@@ -400,23 +406,35 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Learn more" xml:space="preserve">
     <value>Дізнатися більше</value>
   </data>
-  <data name="Linux Mint 22.3 launched with Linux 6.14. It also offers tested HWE images with Linux 7.0 for newer hardware. HWE means hardware enablement: check which installation image you download, because the included kernel differs." xml:space="preserve">
-    <value>Linux Mint 22.3 вийшла з Linux 6.14. Також доступні перевірені образи HWE з Linux 7.0 для новішого обладнання. HWE означає апаратне забезпечення: перевірте, який інсталяційний образ ви завантажуєте, оскільки ядро в них відрізняється.</value>
+  <data name="Linux Mint 27 &quot;Adrien&quot; is built on the Ubuntu 26.04 LTS (Resolute) package base with Linux kernel 7.0, supported until 2031. It shares the same Ubuntu 26.04 LTS foundation and five-year lifecycle as AnduinOS 2.0 LTS." xml:space="preserve">
+    <value>Linux Mint 27 «Adrien» побудовано на пакетній базі Ubuntu 26.04 LTS (Resolute) з ядром Linux 7.0 і підтримкою до 2031 року. Він поділяє ту саму основу Ubuntu 26.04 LTS та п'ятирічний цикл підтримки, що й AnduinOS 2.0 LTS.</value>
   </data>
-  <data name="Linux Mint 22.3 offers Cinnamon, MATE and Xfce images for 64-bit Intel and AMD processors. Its official desktop downloads do not offer an ARM64 edition." xml:space="preserve">
-    <value>Linux Mint 22.3 пропонує образи Cinnamon, MATE та Xfce для 64-бітних процесорів Intel і AMD. В офіційних завантаженнях настільної версії немає редакції для ARM64.</value>
+  <data name="Linux Mint 27 adds a Sleep Modes page in System Administration to configure Hibernation, Hybrid Sleep and Suspend-then-Hibernate. It does not bundle AnduinOS Swap Control&apos;s combined Zram/Zswap tuning and memory stress-test diagnostics." xml:space="preserve">
+    <value>Linux Mint 27 додає в Адміністрування системи сторінку «Режими сну» для налаштування глибокого сну, гібридного сну та переходу зі сну в глибокий сон. Він не містить комплексного налаштування Zram/Zswap і стрес-діагностики пам'яті, як AnduinOS Swap Control.</value>
   </data>
-  <data name="Linux Mint 22.3 release notes" xml:space="preserve">
-    <value>Нотатки до випуску Linux Mint 22.3</value>
+  <data name="Linux Mint 27 inherits the Ubuntu 26.04 generation of startup tools. The reviewed release documentation does not describe a unified migration to Dracut across both installed and Live USB systems like AnduinOS." xml:space="preserve">
+    <value>Linux Mint 27 успадковує інструменти завантаження покоління Ubuntu 26.04. Перевірена документація випуску не описує єдиного переходу на Dracut для встановленої системи та Live USB, як в AnduinOS.</value>
   </data>
-  <data name="Linux Mint 22.3 relies on standard Linux scheduling on its Ubuntu 24.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
-    <value>Linux Mint 22.3 використовує стандартне планування Linux на базі Ubuntu 24.04 без пакування або ввімкнення uresourced за замовчуванням. Перевірена документація випуску не підтверджує вбудоване резервування пам&apos;яті сесії cgroup v2 або підвищення пріоритету програм переднього плану.</value>
+  <data name="Linux Mint 27 offers Cinnamon, MATE and Xfce images for 64-bit Intel and AMD processors. Its official desktop downloads do not offer an ARM64 edition." xml:space="preserve">
+    <value>Linux Mint 27 пропонує образи Cinnamon, MATE та Xfce для 64-бітних процесорів Intel і AMD. В офіційних завантаженнях настільної версії немає редакції для ARM64.</value>
   </data>
-  <data name="Linux Mint 22.3 relies on standard Ubuntu 24.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually." xml:space="preserve">
-    <value>Linux Mint 22.3 покладається на стандартні налаштування стільниці Ubuntu 24.04. Користувачі, яким потрібні власні параметри копіювання файлів, сховища чи бездротового регіону, можуть налаштувати їх вручну.</value>
+  <data name="Linux Mint 27 provides Driver Manager for NVIDIA drivers and supports both X11 and Wayland sessions in Cinnamon 6.8. Specific Wayland graphics features still depend on the GPU generation and driver series." xml:space="preserve">
+    <value>Linux Mint 27 надає Менеджер драйверів для NVIDIA і підтримує як X11, так і Wayland-сеанси в Cinnamon 6.8. Конкретні графічні функції Wayland усе одно залежать від покоління GPU та серії драйвера.</value>
   </data>
-  <data name="Linux Mint 22.3 uses Cinnamon on X11 by default. Its Wayland session remains experimental in this version. Mint has announced full support for both X11 and Wayland in the next Cinnamon release; that is not the same as support already shipping in 22.3." xml:space="preserve">
-    <value>Linux Mint 22.3 використовує Cinnamon на X11 за замовчуванням. Сеанс Wayland у цій версії залишається експериментальним. Mint оголосила про повну підтримку X11 і Wayland у наступному випуску Cinnamon; це не означає, що така підтримка вже входить до версії 22.3.</value>
+  <data name="Linux Mint 27 release notes" xml:space="preserve">
+    <value>Нотатки до випуску Linux Mint 27</value>
+  </data>
+  <data name="Linux Mint 27 relies on standard Linux scheduling on its Ubuntu 26.04 base without uresourced packaged or enabled by default. The reviewed release documentation does not confirm built-in cgroup v2 session memory reservation or foreground-application boosting." xml:space="preserve">
+    <value>Linux Mint 27 використовує стандартне планування Linux на базі Ubuntu 26.04 без пакування або ввімкнення uresourced за замовчуванням. Перевірена документація випуску не підтверджує вбудоване резервування пам'яті сесії cgroup v2 або підвищення пріоритету програм переднього плану.</value>
+  </data>
+  <data name="Linux Mint 27 relies on standard Ubuntu 26.04 desktop defaults. Users who want custom file-copy, storage or wireless region settings can configure them manually." xml:space="preserve">
+    <value>Linux Mint 27 покладається на стандартні налаштування стільниці Ubuntu 26.04. Користувачі, яким потрібні власні параметри копіювання файлів, сховища чи бездротового регіону, можуть налаштувати їх вручну.</value>
+  </data>
+  <data name="Linux Mint 27 replaces Ubiquity with its Live Installer (previously used in LMDE), offering a faster and more maintainable graphical setup. Its design still differs from AnduinOS&apos;s declarative typed plan and separate privileged executor." xml:space="preserve">
+    <value>Linux Mint 27 замінює Ubiquity власним Live Installer (раніше використовувався в LMDE), забезпечуючи швидше й зручніше в супроводі графічне встановлення. Його архітектура все ж відрізняється від декларативного типізованого плану й окремого привілейованого виконавця AnduinOS.</value>
+  </data>
+  <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
+    <value>Linux Mint 27 постачається з Cinnamon 6.8 із повноцінною підтримкою Wayland поряд із X11, включаючи 3D-прискорення, HiDPI та дробове масштабування, методи введення, жести й переписану заставку екрана для обох сеансів.</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Linux Mint є повністю безкоштовним і підтримується спільнотою через форуми, документацію та чат-канали. Комерційне видання Pro або платний план підтримки SLA для нього не продаються.</value>
@@ -442,14 +460,11 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Memory management" xml:space="preserve">
     <value>Керування пам’яттю</value>
   </data>
-  <data name="Mint 22.3 uses the Ubuntu 24.04 generation of initramfs and Live tools. These prepare the drivers and files needed before the desktop starts. The reviewed sources do not describe a default migration to Dracut across both installed and Live systems." xml:space="preserve">
-    <value>Mint 22.3 використовує покоління засобів initramfs і Live з Ubuntu 24.04. Вони готують драйвери й файли, необхідні до запуску робочого столу. У розглянутих джерелах не йдеться про перехід за замовчуванням на Dracut і для встановленої системи, і для Live-системи.</value>
+  <data name="Mint Live Installer (replaces Ubiquity)" xml:space="preserve">
+    <value>Mint Live Installer (замінює Ubiquity)</value>
   </data>
   <data name="Mint Live USB environment" xml:space="preserve">
     <value>Середовище Live USB Mint</value>
-  </data>
-  <data name="Mint Wayland development updates" xml:space="preserve">
-    <value>Оновлення щодо розробки Wayland у Mint</value>
   </data>
   <data name="Mint defaults to ext4 but allows Btrfs. Timeshift can use Btrfs snapshots with a suitable layout. Choosing Btrfs alone does not set up the same separation of system files and recovery data used by AnduinOS." xml:space="preserve">
     <value>У Mint типовою файловою системою є ext4, але можна вибрати Btrfs. Timeshift може використовувати знімки Btrfs за відповідної структури розділів. Сам вибір Btrfs не забезпечує такого самого розділення системних файлів і даних для відновлення, як в AnduinOS.</value>
@@ -457,17 +472,8 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Mint describes privacy-oriented defaults. The reviewed sources do not establish the same package-by-package blocking rules used by AnduinOS. This comparison of implementation does not imply that Mint collects personal information." xml:space="preserve">
     <value>Mint описує налаштування за замовчуванням, орієнтовані на конфіденційність. У розглянутих джерелах не підтверджено наявність таких самих правил блокування окремих пакетів, як в AnduinOS. Це порівняння способів реалізації не означає, що Mint збирає персональну інформацію.</value>
   </data>
-  <data name="Mint graphical installer" xml:space="preserve">
-    <value>Графічний інсталятор Mint</value>
-  </data>
   <data name="Mint guide to system snapshots" xml:space="preserve">
     <value>Посібник Mint зі створення знімків системи</value>
-  </data>
-  <data name="Mint has announced more NVIDIA Wayland improvements for the next Cinnamon release. In Mint 22.3, the Wayland session remains experimental. This concerns Wayland support, not whether NVIDIA hardware can be used at all." xml:space="preserve">
-    <value>Mint оголосила про подальші вдосконалення підтримки NVIDIA у Wayland для наступного випуску Cinnamon. У Mint 22.3 сеанс Wayland залишається експериментальним. Йдеться про підтримку Wayland, а не про те, чи можна взагалі використовувати обладнання NVIDIA.</value>
-  </data>
-  <data name="Mint images for newer hardware" xml:space="preserve">
-    <value>Образи Mint для новішого обладнання</value>
   </data>
   <data name="Mint inherits Ubuntu&apos;s signed bootloader and kernel components. These let supported machines start with Secure Boot enabled. Mint also documents workarounds for Secure Boot violations; driver and firmware compatibility still matter." xml:space="preserve">
     <value>Mint успадковує підписані Ubuntu компоненти завантажувача та ядра. Завдяки їм підтримувані комп’ютери можуть запускатися з увімкненим Secure Boot. Mint також документує способи обходу порушень Secure Boot; сумісність драйверів і мікропрограм усе ще має значення.</value>
@@ -481,23 +487,17 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Mint maintains Cinnamon and XApp tools with their own interface design. Major administration tools mainly use GTK3 and XApp. GTK4 applications can still run; the toolkit used by a settings app does not determine which apps users can install." xml:space="preserve">
     <value>Mint підтримує Cinnamon і інструменти XApp із власним дизайном інтерфейсу. Основні інструменти адміністрування переважно використовують GTK3 і XApp. Програми GTK4 також можуть працювати; набір інструментів, який використовує застосунок налаштувань, не визначає, які програми можуть встановлювати користувачі.</value>
   </data>
-  <data name="Mint provides a desktop you can try from a USB without installing to disk. Its Live tools follow the Ubuntu 24.04 base. Saving changes across restarts requires a suitable persistence setup; the reviewed sources do not describe migration to AnduinOS&apos;s Dracut Live Layers." xml:space="preserve">
-    <value>Mint пропонує робочий стіл, який можна запустити з USB-накопичувача без встановлення на диск. Його Live-інструменти базуються на Ubuntu 24.04. Щоб зміни зберігалися після перезавантаження, потрібно налаштувати відповідне постійне сховище; у переглянутих джерелах не описано перехід на Dracut Live Layers від AnduinOS.</value>
+  <data name="Mint provides a desktop you can try from a USB without installing to disk, updated to its Ubuntu 26.04 base. Saving changes across restarts requires a suitable persistence setup; the reviewed sources do not describe migration to AnduinOS&apos;s Dracut Live Layers." xml:space="preserve">
+    <value>Mint надає стільницю для ознайомлення з USB без встановлення на диск, оновлену до бази Ubuntu 26.04. Збереження змін між перезавантаженнями потребує відповідного налаштування постійного сховища; перехід на Dracut Live Layers AnduinOS у джерелах не описаний.</value>
   </data>
-  <data name="Mint provides its established graphical installation tool. Users choose settings through an interface that installs the system. Its design differs from AnduinOS&apos;s declarative plan and separate executor; a different architecture alone does not imply an unsafe installer." xml:space="preserve">
-    <value>Mint надає свій перевірений часом графічний інструмент для встановлення. Користувачі обирають параметри в інтерфейсі, який встановлює систему. Його архітектура відрізняється від декларативного плану AnduinOS і окремого виконавця; сама лише відмінність в архітектурі не означає, що інсталятор небезпечний.</value>
-  </data>
-  <data name="Mint provides standard Linux Swap and hibernation capabilities. The reviewed documentation does not confirm a bundled app for combined capacity and resume checks. Availability still depends on the machine and its configuration." xml:space="preserve">
-    <value>Mint підтримує стандартні можливості Linux для використання розділу Swap та переходу в режим гібернації. У перевіреній документації не підтверджено наявність вбудованої програми для комплексної перевірки обсягу розділу Swap та параметрів відновлення роботи. Доступність цих функцій залежить від комп’ютера та його конфігурації.</value>
-  </data>
-  <data name="Mint provides standard Linux memory management and Swap support. The reviewed release documentation does not confirm a bundled app that combines compressed memory, stress tests and hibernation checks in one place." xml:space="preserve">
-    <value>Mint забезпечує стандартні засоби керування пам’яттю Linux і підтримку Swap. У документації до розглянутого випуску не підтверджено наявність вбудованої програми, яка поєднує стиснення пам’яті, стрес-тести та перевірки режиму гібернації в одному місці.</value>
+  <data name="Mint provides standard Linux memory management and Swap support, plus a Sleep Modes page in System Administration for hibernation setup. The reviewed release documentation does not confirm a bundled app that combines compressed memory (Zram/Zswap) controls with memory stress tests in one place." xml:space="preserve">
+    <value>Mint забезпечує стандартне керування пам'яттю й Swap у Linux, а також сторінку «Режими сну» в Адмініструванні системи для налаштування глибокого сну. Перевірена документація не підтверджує вбудованого застосунку, що поєднує керування Zram/Zswap зі стрес-тестами пам'яті.</value>
   </data>
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Mint рекомендує створити знімок Timeshift перед оновленням до нового випуску, щоб за потреби можна було відновити попередній стан системи. Цей ручний захід захисту відрізняється від автоматичного створення знімків до та після кожної операції APT із пакетами.</value>
   </data>
-  <data name="Mint tests releases and installation images, including its HWE images for newer hardware. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Mint тестує випуски та інсталяційні образи, зокрема образи HWE для новішого обладнання. У перевірених публічних джерелах не знайдено таких самих опублікованих звітів про автоматизоване встановлення та перевірку робочого столу, як в AnduinOS. Відмінність у звітності не означає відсутності тестування якості.</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
+    <value>Mint тестує випуски й інсталяційні образи редакцій Cinnamon, Xfce та MATE. У перевірених відкритих джерелах не виявлено аналогічних публічних звітів автоматизованого тестування встановлення й стільниці, як в AnduinOS; інший формат звітності не означає відсутності перевірок якості.</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint використовує пакунки Debian, метапакунки, що об’єднують залежності, та власні інструменти проєкту для створення робочого столу. Це усталений спосіб організації дистрибутива; використання іншого формату проєкту не означає, що користувачам бракуватиме функцій.</value>
@@ -633,14 +633,17 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Similar public test reports not found" xml:space="preserve">
     <value>Подібних публічних звітів про тестування не знайдено</value>
   </data>
+  <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
+    <value>Сторінка «Режими сну» для глибокого сну</value>
+  </data>
   <data name="Snapshots around installations and updates" xml:space="preserve">
     <value>Знімки системи під час встановлення та оновлень</value>
   </data>
   <data name="Standard Linux memory and Swap tools" xml:space="preserve">
     <value>Стандартні інструменти Linux для пам’яті та Swap</value>
   </data>
-  <data name="Standard Ubuntu 24.04 desktop defaults" xml:space="preserve">
-    <value>Стандартні параметри Ubuntu 24.04</value>
+  <data name="Standard Ubuntu 26.04 desktop defaults" xml:space="preserve">
+    <value>Стандартні параметри Ubuntu 26.04</value>
   </data>
   <data name="Still uses initramfs-tools and Casper" xml:space="preserve">
     <value>І досі використовує initramfs-tools і Casper</value>
@@ -705,14 +708,8 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>Спробувати робочий стіл без встановлення</value>
   </data>
-  <data name="Ubuntu 24.04 startup tools" xml:space="preserve">
-    <value>Інструменти запуску Ubuntu 24.04</value>
-  </data>
-  <data name="Ubuntu 24.04 · Linux 6.14 or 7.0 HWE" xml:space="preserve">
-    <value>Ubuntu 24.04 · Linux 6.14 або 7.0 HWE</value>
-  </data>
-  <data name="Ubuntu 24.04 · Linux 6.17" xml:space="preserve">
-    <value>Ubuntu 24.04 · Linux 6.17</value>
+  <data name="Ubuntu 24.04 · Linux 7.0" xml:space="preserve">
+    <value>Ubuntu 24.04 · Linux 7.0</value>
   </data>
   <data name="Ubuntu 26.04 LTS offers both standard passphrase LUKS encryption and generally available TPM-backed hardware disk encryption in its free desktop installer, requiring Secure Boot.\n\nTPM-backed encryption integrates with recovery keys and Security Center, though it requires compatible UEFI/TPM 2.0 hardware and currently restricts out-of-tree DKMS kernel modules beyond supported NVIDIA drivers." xml:space="preserve">
     <value>Ubuntu 26.04 LTS пропонує як стандартне шифрування LUKS за допомогою паролю, так і загальнодоступне апаратне шифрування диска на основі TPM у безкоштовному інсталяторі для робочих столів, що вимагає Secure Boot.\n\nШифрування на основі TPM інтегрується з ключами відновлення та Security Center, хоча для нього потрібне сумісне апаратне забезпечення UEFI/TPM 2.0, а також наразі воно обмежує завантаження модулів ядра DKMS, які не входять до стандартного складу, окрім підтримуваних драйверів NVIDIA.</value>
@@ -724,7 +721,7 @@ AnduinOS використовує Dracut і для встановленої си
     <value>Ubuntu 26.04 LTS постачається з універсальними налаштуваннями для серверів, робочих станцій і настільних ПК, а не зі спеціальними обмеженнями копіювання для стільниці, правилами за типом диска чи автоматичним регіональним налаштуванням Wi-Fi.</value>
   </data>
   <data name="Ubuntu 26.04 LTS ships systemd-oomd on the desktop to respond to severe memory pressure, but does not package or enable uresourced by default.\n\nWithout uresourced, Ubuntu relies on standard systemd slice defaults rather than reserving cgroup v2 MemoryMin for the active desktop session and dynamically boosting the focused window." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS постачає systemd-oomd на робочому столі для реагування на сильний тиск пам&apos;яті, але не пакує та не вмикає uresourced за замовчуванням.
+    <value>Ubuntu 26.04 LTS постачає systemd-oomd на робочому столі для реагування на сильний тиск пам'яті, але не пакує та не вмикає uresourced за замовчуванням.
 
 Без uresourced Ubuntu покладається на стандартні значення за замовчуванням для зрізів systemd, а не на резервування cgroup v2 MemoryMin для активного сеансу робочого столу та динамічне підвищення пріоритету активного вікна.</value>
   </data>
@@ -745,6 +742,9 @@ AnduinOS використовує Dracut і для встановленої си
   </data>
   <data name="Ubuntu 26.04 ships GNOME 50 with its Wayland display improvements, including optimized fractional scaling. HDR, variable refresh rate and color-management features depend on compatible graphics hardware, drivers, displays and applications." xml:space="preserve">
     <value>Ubuntu 26.04 постачається з GNOME 50 та вдосконаленнями Wayland для роботи з дисплеями, зокрема оптимізованим дробовим масштабуванням. Підтримка HDR, змінної частоти оновлення та керування кольором залежить від сумісних графічного обладнання, драйверів, дисплеїв і програм.</value>
+  </data>
+  <data name="Ubuntu 26.04 startup tools" xml:space="preserve">
+    <value>Інструменти запуску Ubuntu 26.04</value>
   </data>
   <data name="Ubuntu 26.04 uses Dracut by default to generate the installed system&apos;s initramfs, the small environment used during early startup. initramfs-tools remains supported. The installation USB is a separate case: its Live environment still uses initramfs-tools and Casper." xml:space="preserve">
     <value>Ubuntu 26.04 типово використовує Dracut для створення initramfs встановленої системи — невеликого середовища, що використовується на ранньому етапі запуску. Підтримка initramfs-tools зберігається. Інсталяційна USB-флешка — окремий випадок: її Live-середовище й надалі використовує initramfs-tools і Casper.</value>
@@ -850,14 +850,8 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Wayland handles how applications display windows and receive input. AnduinOS tests its desktop on Wayland and uses XWayland to run older X11 applications. It does not include an Xorg desktop session, so you cannot switch to Xorg to work around a Wayland-specific issue." xml:space="preserve">
     <value>Wayland керує тим, як програми відображають вікна та отримують введення. AnduinOS тестує своє робоче середовище у Wayland і використовує XWayland для запуску старіших програм X11. У системі немає сеансу робочого середовища Xorg, тож перейти на Xorg, щоб обійти проблему, пов’язану з Wayland, не вдасться.</value>
   </data>
-  <data name="Wayland still experimental" xml:space="preserve">
-    <value>Wayland усе ще експериментальний</value>
-  </data>
   <data name="Wayland support and Driver Center" xml:space="preserve">
     <value>Підтримка Wayland і Центр драйверів</value>
-  </data>
-  <data name="Wayland support still being improved" xml:space="preserve">
-    <value>Підтримку Wayland продовжують удосконалювати</value>
   </data>
   <data name="What happens when RAM fills up" xml:space="preserve">
     <value>Що відбувається, коли оперативна пам’ять заповнюється</value>
@@ -865,11 +859,14 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="What&apos;s new in GNOME 50" xml:space="preserve">
     <value>Що нового в GNOME 50</value>
   </data>
+  <data name="What&apos;s new in Linux Mint 27" xml:space="preserve">
+    <value>Що нового в Linux Mint 27</value>
+  </data>
   <data name="Wi-Fi region setup docs" xml:space="preserve">
     <value>Документація з налаштування регіону Wi-Fi</value>
   </data>
-  <data name="X11 by default; Wayland experimental" xml:space="preserve">
-    <value>X11 за замовчуванням; Wayland — експериментальний</value>
+  <data name="X11 and full Wayland supported" xml:space="preserve">
+    <value>Підтримка X11 і повноцінного Wayland</value>
   </data>
   <data name="You can return to a fresh Zorin installation using an installation USB. Back up personal files first and review the disk choices carefully. This is a reinstall, rather than restoring an installation-time snapshot through the AnduinOS reset tool." xml:space="preserve">
     <value>Ви можете повернутися до чистої інсталяції Zorin за допомогою інсталяційного USB-носія. Спершу створіть резервну копію особистих файлів і уважно перевірте параметри диска. Це повторне встановлення, а не відновлення знімка системи, створеного під час інсталяції, за допомогою засобу скидання AnduinOS.</value>
@@ -877,17 +874,20 @@ AnduinOS використовує Dracut і для встановленої си
   <data name="Zorin NVIDIA driver help" xml:space="preserve">
     <value>Zorin: довідка щодо драйверів NVIDIA</value>
   </data>
-  <data name="Zorin OS 18.1 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box." xml:space="preserve">
-    <value>Zorin OS 18.1 успадковує стандартні параметри Ubuntu 24.04 LTS. Переглянута документація не підтверджує вбудований захист від зависань під час копіювання на USB, налаштування за типом диска або автоматичний регіональний вибір діапазонів Wi-Fi.</value>
+  <data name="Zorin OS 18.2 inherits Ubuntu 24.04 LTS defaults. The reviewed documentation does not confirm built-in protections against USB copy stalls, per-drive storage tuning or automatic regional Wi-Fi band setup out of the box." xml:space="preserve">
+    <value>Zorin OS 18.2 успадковує стандартні параметри Ubuntu 24.04 LTS. Переглянута документація не підтверджує вбудований захист від зависань під час копіювання на USB, налаштування за типом диска або автоматичний регіональний вибір діапазонів Wi-Fi.</value>
   </data>
-  <data name="Zorin OS 18.1 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
-    <value>Zorin OS 18.1 пропонує образи настільної системи для 64-бітних процесорів Intel і AMD, також відомих як x86-64 або AMD64. Серед офіційних завантажень немає образу настільної системи для ARM64.</value>
+  <data name="Zorin OS 18.2 offers desktop images for 64-bit Intel and AMD processors, also called x86-64 or AMD64. Its official downloads do not list an ARM64 desktop image." xml:space="preserve">
+    <value>Zorin OS 18.2 пропонує образи настільної системи для 64-бітних процесорів Intel і AMD, також відомих як x86-64 або AMD64. Серед офіційних завантажень немає образу настільної системи для ARM64.</value>
   </data>
-  <data name="Zorin OS 18.1 uses Ubuntu 24.04 LTS and Linux 6.17. Its desktop and system software follow the Ubuntu 24.04 base; a newer kernel does not by itself bring the desktop features of Ubuntu 26.04 or GNOME 50." xml:space="preserve">
-    <value>Zorin OS 18.1 використовує Ubuntu 24.04 LTS і Linux 6.17. Середовище робочого столу та системне програмне забезпечення базуються на Ubuntu 24.04; новіше ядро саме по собі не додає функцій робочого столу з Ubuntu 26.04 або GNOME 50.</value>
+  <data name="Zorin OS 18.2 pairs an Ubuntu 24.04 LTS package base (supported until June 2029) with the Linux 7.0 kernel. A newer kernel improves hardware support, while the desktop and core system libraries remain on the Ubuntu 24.04 generation rather than Ubuntu 26.04 and GNOME 50." xml:space="preserve">
+    <value>Zorin OS 18.2 поєднує пакетну базу Ubuntu 24.04 LTS (підтримка до червня 2029 року) з ядром Linux 7.0. Новіше ядро покращує підтримку обладнання, але стільниця й базові системні бібліотеки залишаються на поколінні Ubuntu 24.04, а не Ubuntu 26.04 і GNOME 50.</value>
   </data>
-  <data name="Zorin OS 18.1 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
-    <value>Zorin OS 18.1 використовує стандартне планування Linux та обробку пам&apos;яті Ubuntu 24.04. Ані uresourced, ані вбудований інтерфейс резервування пам&apos;яті для робочого столу не підтверджено в переглянутих специфікаціях Zorin.</value>
+  <data name="Zorin OS 18.2 release notes" xml:space="preserve">
+    <value>Нотатки до випуску Zorin OS 18.2</value>
+  </data>
+  <data name="Zorin OS 18.2 uses Ubuntu 24.04&apos;s standard Linux scheduling and memory handling. Neither uresourced nor a built-in desktop memory-reservation interface is confirmed in the reviewed Zorin specifications." xml:space="preserve">
+    <value>Zorin OS 18.2 використовує стандартне планування Linux та обробку пам'яті Ubuntu 24.04. Ані uresourced, ані вбудований інтерфейс резервування пам'яті для робочого столу не підтверджено в переглянутих специфікаціях Zorin.</value>
   </data>
   <data name="Zorin OS Core is free. Optional Zorin OS Pro is a US$48 one-time purchase (+ applicable taxes) per major release that adds extra desktop layouts, bundled creative apps, and Zorin installation support. It does not bundle a year-round private SLA ticket portal." xml:space="preserve">
     <value>Zorin OS Core безкоштовна. Опціональна Zorin OS Pro — це одноразова покупка за US$48 (+ відповідні податки) за кожен основний випуск, яка додає додаткові макети робочого столу, вбудовані творчі програми та підтримку встановлення Zorin. Вона не включає цілорічний приватний портал тікетів з SLA.</value>
