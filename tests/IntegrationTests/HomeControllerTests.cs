@@ -1301,8 +1301,8 @@ public class HomeControllerTests : TestBase
         var sec11Html = html[sec11Idx..sec11End];
 
         Assert.Contains("Updates you can undo.", sec11Html, StringComparison.Ordinal);
-        Assert.Contains("Never fear deleting a file.", sec11Html, StringComparison.Ordinal);
-        Assert.Contains("Time travel file history.", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("Deleted a file by mistake?", sec11Html, StringComparison.Ordinal);
+        Assert.Contains("Step back in file history.", sec11Html, StringComparison.Ordinal);
         Assert.Contains("data-sec11-root", sec11Html, StringComparison.Ordinal);
         Assert.Contains("data-sec11-act-tab=\"0\"", sec11Html, StringComparison.Ordinal);
         Assert.Contains("data-sec11-act-tab=\"1\"", sec11Html, StringComparison.Ordinal);
@@ -1361,7 +1361,7 @@ public class HomeControllerTests : TestBase
 
         Assert.Contains("Busy in the background.", sec12Html, StringComparison.Ordinal);
         Assert.Contains("More apps open.", sec12Html, StringComparison.Ordinal);
-        Assert.Contains("Zero sudden freezes.", sec12Html, StringComparison.Ordinal);
+        Assert.Contains("Smooth under heavy load.", sec12Html, StringComparison.Ordinal);
         Assert.Contains("data-sec12-root", sec12Html, StringComparison.Ordinal);
         Assert.Contains("data-sec12-act-tab=\"0\"", sec12Html, StringComparison.Ordinal);
         Assert.Contains("data-sec12-act-tab=\"1\"", sec12Html, StringComparison.Ordinal);
