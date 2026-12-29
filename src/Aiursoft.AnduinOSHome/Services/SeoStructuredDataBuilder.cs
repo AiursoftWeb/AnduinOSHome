@@ -92,7 +92,7 @@ public static class SeoStructuredDataBuilder
             ),
             (
                 "How do I get help or contact the AnduinOS team?",
-                "For community help, use our docs (https://docs.anduinos.com/), GitHub Discussions (https://github.com/Anduin2017/AnduinOS/discussions), or Discord (https://discord.gg/YGBzvmyBrR). Because AnduinOS is Ubuntu-based, most Ubuntu and APT troubleshooting guides apply here too. Pro owners get 1 year of private ticket support (with log and screenshot uploads) in Licensing Center (https://licenses.anduinos.com/MySupport). For business or press inquiries, email leadership@aiursoft.com."
+                "For community help, use our docs (https://docs.anduinos.com/), GitHub Discussions (https://github.com/Anduin2017/AnduinOS/discussions), or Discord (https://discord.gg/YGBzvmyBrR). Because AnduinOS is Ubuntu-based, most Ubuntu and APT troubleshooting guides apply here too. Pro owners get 1 year of private ticket support (with log and screenshot uploads) in AnduinOS License Center (https://licenses.anduinos.com/MySupport). For business or press inquiries, email leadership@aiursoft.com."
             ),
             (
                 "Who is behind AnduinOS, and is it built to last?",
