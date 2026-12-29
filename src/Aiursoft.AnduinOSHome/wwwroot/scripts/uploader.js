@@ -7,7 +7,7 @@ class Uploader {
                     sizeInMb,
                     validExtensions,
                     uploadUrl,
-                    beforeUnloadMessage = "Your file is still uploading. Are you sure to quit?",
+                    beforeUnloadMessage = "Your file is still uploading. Are you sure you want to leave?",
                     onFile = () => {
                     },
                     onUploaded = () => {
