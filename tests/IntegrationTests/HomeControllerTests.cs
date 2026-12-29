@@ -692,7 +692,7 @@ public class HomeControllerTests : TestBase
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync();
         var decoded = System.Net.WebUtility.HtmlDecode(html);
-        Assert.Contains("Last updated: December 22, 2026", html, StringComparison.Ordinal);
+        Assert.Contains("Last updated: December 29, 2026", html, StringComparison.Ordinal);
         Assert.Contains("licenses.anduinos.com/Buy", decoded, StringComparison.Ordinal);
         Assert.Contains("cdn.paddle.com", decoded, StringComparison.Ordinal);
         Assert.Contains("claim_token", decoded, StringComparison.Ordinal);
@@ -718,6 +718,9 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://www.paddle.com/legal/privacy", html, StringComparison.Ordinal);
         Assert.Contains("Official Support Tickets", html, StringComparison.Ordinal);
         Assert.Contains("Optional Website AI Assistants", html, StringComparison.Ordinal);
+        Assert.Contains("Optional Welcome Center Rating", html, StringComparison.Ordinal);
+        Assert.Contains("www.anduinos.com/api/rating", decoded, StringComparison.Ordinal);
+        Assert.Contains("Optional Welcome Center ratings", decoded, StringComparison.Ordinal);
         Assert.Contains("automated AI system", decoded, StringComparison.Ordinal);
         Assert.Contains("self-hosted AI gateway", decoded, StringComparison.Ordinal);
         Assert.Contains("our official support portal (licenses.anduinos.com)", decoded, StringComparison.Ordinal);
