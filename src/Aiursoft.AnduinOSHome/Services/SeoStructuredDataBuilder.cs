@@ -76,7 +76,7 @@ public static class SeoStructuredDataBuilder
             ),
             (
                 "What apps and games can I run on AnduinOS?",
-                "Built on Ubuntu LTS, AnduinOS runs most Ubuntu software—install browsers, office suites, and dev tools via Software Center (Flatpak / Flathub) or APT. Games work via Steam and Proton, with one-click NVIDIA drivers in Driver Center. Some Windows-only apps (like Adobe Creative Cloud) and kernel anti-cheat games aren't natively supported."
+                "Built on Ubuntu LTS, AnduinOS runs most Ubuntu software—install browsers, office suites, and dev tools via GNOME Software (Flatpak / Flathub) or APT. Games work via Steam and Proton, with one-click NVIDIA drivers in Driver Center. Some Windows-only apps (like Adobe Creative Cloud) and kernel anti-cheat games aren't natively supported."
             ),
             (
                 "Can I try AnduinOS without erasing Windows, or dual-boot?",
