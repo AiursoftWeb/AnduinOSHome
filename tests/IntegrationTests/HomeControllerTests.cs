@@ -1419,7 +1419,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("aria-label=\"Select language\"", footerHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"/pro\"", footerHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"https://licenses.anduinos.com/\"", footerHtml, StringComparison.Ordinal);
-        Assert.Contains("Licensing Center", footerHtml, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS License Center", footerHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("Licensing Center", footerHtml, StringComparison.Ordinal);
+        Assert.Contains(">Legal</h4>", footerHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain(">Legals</h4>", footerHtml, StringComparison.Ordinal);
         Assert.Contains("href=\"/Container.html\"", footerHtml, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("href=\"https://docs.anduinos.com\"", footerHtml, StringComparison.Ordinal);
         Assert.DoesNotContain("https://docs.anduinos.com/index.html", footerHtml, StringComparison.Ordinal);
@@ -1450,7 +1453,7 @@ public class HomeControllerTests : TestBase
         var navbarLocalizer = localizerFactory.Create("Views.Shared.Components.MarketingNavbar.Default", assemblyName);
         var footerLocalizer = localizerFactory.Create("Views.Shared.Components.MarketingFooter.Default", assemblyName);
         var navKeys = new[] { "Main navigation", "Toggle navigation", "Pro", "Under the Hood", "Hardware", "Docs", "News", "Community", "Download", "Download AnduinOS" };
-        var footerKeys = new[] { "Select language", "Pro", "Licensing Center", "Under the Hood", "Hardware", "Container" };
+        var footerKeys = new[] { "Select language", "Pro", "AnduinOS License Center", "Legal", "Under the Hood", "Hardware", "Container" };
 
         var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
         try
