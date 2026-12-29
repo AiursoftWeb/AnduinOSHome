@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.Net;
 using Aiursoft.AnduinOSHome.Configuration;
+using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.AnduinOSHome.Tests.IntegrationTests;
 
@@ -46,6 +48,30 @@ public class ProPreviewTests : TestBase
         Assert.Contains("Already on AnduinOS 2?", decoded, StringComparison.Ordinal);
         Assert.Contains(CustomFeedbackUrl, html, StringComparison.Ordinal);
         Assert.Contains("How does the 30-day Public Preview work?", decoded, StringComparison.Ordinal);
+        Assert.Contains("Change Activation Code", decoded, StringComparison.Ordinal);
+        Assert.Contains("no need to reinstall or wait for the preview to expire", decoded, StringComparison.Ordinal);
+
+        // Localized preview FAQ upgrade guidance resolves in Views.Home.Pro resources
+        const string upgradeKey = "Ready to upgrade during or after the preview? Open About AnduinOS, click Change Activation Code, and enter a permanent code to switch to permanent Pro in place — no need to reinstall or wait for the preview to expire.";
+        var factory = GetService<IStringLocalizerFactory>();
+        var proLocalizer = factory.Create("Views.Home.Pro", typeof(Startup).Assembly.GetName().Name!);
+        var originalUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = new CultureInfo("zh-CN");
+            var zhUpgrade = proLocalizer[upgradeKey];
+            Assert.IsFalse(zhUpgrade.ResourceNotFound, "Expected zh-CN resource for preview upgrade FAQ.");
+            Assert.Contains("更换激活码", zhUpgrade.Value, StringComparison.Ordinal);
+
+            CultureInfo.CurrentUICulture = new CultureInfo("ar-SA");
+            var arUpgrade = proLocalizer[upgradeKey];
+            Assert.IsFalse(arUpgrade.ResourceNotFound, "Expected ar-SA resource for preview upgrade FAQ.");
+            Assert.Contains("تغيير رمز التفعيل", arUpgrade.Value, StringComparison.Ordinal);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = originalUiCulture;
+        }
 
         // No draft / in-development wording remaining
         Assert.DoesNotContain("In development", decoded, StringComparison.OrdinalIgnoreCase);
@@ -86,9 +112,9 @@ public class ProPreviewTests : TestBase
     public void ProPreviewDateFormattingMatchesCultureConventions()
     {
         var date = new DateOnly(2027, 2, 1);
-        Assert.AreEqual("Feb 1, 2027", ProPreviewOptions.FormatEndsOn(date, new System.Globalization.CultureInfo("en-US")));
-        Assert.AreEqual("2027年2月1日", ProPreviewOptions.FormatEndsOn(date, new System.Globalization.CultureInfo("zh-CN")));
-        Assert.AreEqual("1 de fev. de 2027", ProPreviewOptions.FormatEndsOn(date, new System.Globalization.CultureInfo("pt-BR")));
+        Assert.AreEqual("Feb 1, 2027", ProPreviewOptions.FormatEndsOn(date, new CultureInfo("en-US")));
+        Assert.AreEqual("2027年2月1日", ProPreviewOptions.FormatEndsOn(date, new CultureInfo("zh-CN")));
+        Assert.AreEqual("1 de fev. de 2027", ProPreviewOptions.FormatEndsOn(date, new CultureInfo("pt-BR")));
     }
 
     [TestMethod]
