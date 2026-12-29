@@ -285,6 +285,7 @@
                         <summary>@Localizer["How does the {0}-day Public Preview work?", Model.PreviewDurationDays]</summary>
                         <p>@Localizer["Enter the preview code {0} online—either during a fresh AnduinOS 2 install or inside About AnduinOS on an updated system. Each device gets one {1}-day window with no account required.", Model.PreviewActivationCode, Model.PreviewDurationDays]@if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn)){<text> </text>@Localizer["New preview activations close on {0}; any device activated before then still gets its full {1} days.", Model.FormattedPreviewEndsOn, Model.PreviewDurationDays]}</p>
                         <p>@Localizer["Public Preview does not include official support tickets. After {0} days, your system returns to standard AnduinOS 2 while keeping any disk encryption, Recovery Environment, and wallpapers you already installed.", Model.PreviewDurationDays]</p>
+                        <p>@Localizer["Ready to upgrade during or after the preview? Open About AnduinOS, click Change Activation Code, and enter a permanent code to switch to permanent Pro in place — no need to reinstall or wait for the preview to expire."]</p>
                         <p><a href="@Model.PreviewFeedbackUrl" target="_blank" rel="noopener noreferrer">@Localizer["Open community feedback"] <span aria-hidden="true">↗</span></a></p>
                     </details>
                 }
