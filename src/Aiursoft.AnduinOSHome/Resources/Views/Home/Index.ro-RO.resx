@@ -195,9 +195,6 @@
   <data name="AnduinOS prioritizes the window you&apos;re using—keeping your cursor smooth through large file copies, updates, and heavy workloads." xml:space="preserve">
     <value>AnduinOS prioritizează fereastra activă—păstrând cursorul fluid în timpul copierilor mari, actualizărilor și sarcinilor grele.</value>
   </data>
-  <data name="On default installs, restore an earlier version of an overwritten or deleted file right from Files—no restart needed." xml:space="preserve">
-    <value>Pe instalările implicite, restaurează o versiune anterioară a unui fișier suprascris sau șters direct din Fișiere—fără repornire.</value>
-  </data>
   <data name="AnduinOS took less than half an hour to install and set up with all my applications and tools. If you&apos;re looking for a clean, stress-free Linux desktop experience, you are in the right place." xml:space="preserve">
     <value>AnduinOS s-a instalat și configurat cu toate aplicațiile și instrumentele mele în mai puțin de o jumătate de oră. Dacă îți dorești o experiență de desktop Linux curată și fără stres, ai ajuns la locul potrivit.</value>
   </data>
@@ -221,6 +218,9 @@
   </data>
   <data name="Background load" xml:space="preserve">
     <value>Sarcină în fundal</value>
+  </data>
+  <data name="Bash built in — add Zsh or PowerShell and bring your dotfiles." xml:space="preserve">
+    <value>Bash integrat — adaugă Zsh sau PowerShell și adu-ți fișierele dotfiles.</value>
   </data>
   <data name="Before major updates, default installs save a restore point—so if an update or driver feels off, roll back on your next reboot with personal files untouched." xml:space="preserve">
     <value>Înaintea actualizărilor majore, instalările implicite salvează un punct de restaurare—dacă o actualizare sau un driver creează probleme, revii la următoarea repornire fără a atinge fișierele personale.</value>
@@ -348,8 +348,8 @@
   <data name="Default Filesystem" xml:space="preserve">
     <value>Sistem de fișiere implicit</value>
   </data>
-  <data name="Fluent Theme Author (Upstream)" xml:space="preserve">
-    <value>Autorul temei Fluent (upstream)</value>
+  <data name="Deleted a file by mistake? &lt;span class=&apos;sec11-undo-accent&apos;&gt;Step back in file history.&lt;/span&gt;" xml:space="preserve">
+    <value>Ai șters un fișier din greșeală? &lt;span class=&apos;sec11-undo-accent&apos;&gt;Revino din istoricul fișierelor.&lt;/span&gt;</value>
   </data>
   <data name="Desktop Environment" xml:space="preserve">
     <value>Mediu Desktop</value>
@@ -386,6 +386,9 @@
   </data>
   <data name="DistroWatch rating" xml:space="preserve">
     <value>Evaluare DistroWatch</value>
+  </data>
+  <data name="Docker and Podman ready, with GPU passthrough for container development." xml:space="preserve">
+    <value>Pregătit pentru Docker și Podman, cu GPU passthrough pentru dezvoltarea în containere.</value>
   </data>
   <data name="Docs" xml:space="preserve">
     <value>Documentație</value>
@@ -477,6 +480,9 @@
   <data name="First-class Python" xml:space="preserve">
     <value>Python de primă clasă</value>
   </data>
+  <data name="Fluent Theme Author (Upstream)" xml:space="preserve">
+    <value>Autorul temei Fluent (upstream)</value>
+  </data>
   <data name="For Snapdragon X laptops, Windows Dev Kit, and generic ARM64 UEFI devices." xml:space="preserve">
     <value>Pentru laptopurile Snapdragon X, Windows Dev Kit și dispozitivele UEFI ARM64 generice.</value>
   </data>
@@ -491,9 +497,6 @@
   </data>
   <data name="Free" xml:space="preserve">
     <value>Gratuit</value>
-  </data>
-  <data name="On default Btrfs installs, free AnduinOS 2 automatically takes snapshots before major updates and keeps rolling personal-file snapshots, so you can undo bad updates without touching documents." xml:space="preserve">
-    <value>Pe instalările implicite Btrfs, AnduinOS 2 gratuit creează automat snapshot-uri înaintea actualizărilor majore și păstrează un istoric continuu al fișierelor personale, astfel încât să poți anula actualizările problematice fără a-ți atinge documentele.</value>
   </data>
   <data name="Free Software" xml:space="preserve">
     <value>Software liber</value>
@@ -688,7 +691,7 @@
     <value>Modern, adaptabil, accelerat de GPU. Fără balastul moștenit din GTK3.</value>
   </data>
   <data name="More apps open. &lt;span class=&apos;sec12-perf-accent&apos;&gt;Smooth under heavy load.&lt;/span&gt;" xml:space="preserve">
-    <value>Mai multe aplicații deschise. &lt;span class='sec12-perf-accent'&gt;Fluid sub sarcină intensă.&lt;/span&gt;</value>
+    <value>Mai multe aplicații deschise. &lt;span class=&apos;sec12-perf-accent&apos;&gt;Fluid sub sarcină intensă.&lt;/span&gt;</value>
   </data>
   <data name="Most of the software you rely on runs perfectly on AnduinOS, alongside thousands of powerful, free, and open-source alternatives. AnduinOS provides instant, integrated access to the massive libraries of Flatpak and Ubuntu, making your perfect workflow just a click away." xml:space="preserve">
     <value>Majoritatea software-ului pe care te bazezi rulează perfect pe AnduinOS, alături de mii de alternative puternice, gratuite și open-source. AnduinOS oferă acces instant și integrat la masivele biblioteci Flatpak și Ubuntu, aducându-ți fluxul de lucru perfect la doar un clic distanță.</value>
@@ -707,9 +710,6 @@
   </data>
   <data name="Natively pre-installed, system-level integration, out-of-the-box." xml:space="preserve">
     <value>Preinstalat nativ, integrare la nivel de sistem, gata de utilizare.</value>
-  </data>
-  <data name="Deleted a file by mistake? &lt;span class=&apos;sec11-undo-accent&apos;&gt;Step back in file history.&lt;/span&gt;" xml:space="preserve">
-    <value>Ai șters un fișier din greșeală? &lt;span class='sec11-undo-accent'&gt;Revino din istoricul fișierelor.&lt;/span&gt;</value>
   </data>
   <data name="No Installation Needed" xml:space="preserve">
     <value>Fără instalare necesară</value>
@@ -735,8 +735,11 @@
   <data name="On Ask Ubuntu, you can search for and ask about very common issues. Solutions for almost all AnduinOS issues are identical to those for Ubuntu. You can rely entirely on Ubuntu&apos;s documentation and expertise to resolve problems with AnduinOS." xml:space="preserve">
     <value>Pe Ask Ubuntu, poți căuta și întreba despre probleme foarte comune. Soluțiile pentru aproape toate problemele AnduinOS sunt identice cu cele pentru Ubuntu. Poți conta în totalitate pe documentația și expertiza Ubuntu pentru a rezolva problemele cu AnduinOS.</value>
   </data>
-  <data name="Docker and Podman ready, with GPU passthrough for container development." xml:space="preserve">
-    <value>Pregătit pentru Docker și Podman, cu GPU passthrough pentru dezvoltarea în containere.</value>
+  <data name="On default Btrfs installs, free AnduinOS 2 automatically takes snapshots before major updates and keeps rolling personal-file snapshots, so you can undo bad updates without touching documents." xml:space="preserve">
+    <value>Pe instalările implicite Btrfs, AnduinOS 2 gratuit creează automat snapshot-uri înaintea actualizărilor majore și păstrează un istoric continuu al fișierelor personale, astfel încât să poți anula actualizările problematice fără a-ți atinge documentele.</value>
+  </data>
+  <data name="On default installs, restore an earlier version of an overwritten or deleted file right from Files—no restart needed." xml:space="preserve">
+    <value>Pe instalările implicite, restaurează o versiune anterioară a unui fișier suprascris sau șters direct din Fișiere—fără repornire.</value>
   </data>
   <data name="Open Source" xml:space="preserve">
     <value>Open Source</value>
@@ -884,9 +887,6 @@
   </data>
   <data name="Screen" xml:space="preserve">
     <value>Ecran</value>
-  </data>
-  <data name="Bash built in — add Zsh or PowerShell and bring your dotfiles." xml:space="preserve">
-    <value>Bash integrat — adaugă Zsh sau PowerShell și adu-ți fișierele dotfiles.</value>
   </data>
   <data name="Secure Boot" xml:space="preserve">
     <value>Încărcare securizată</value>
