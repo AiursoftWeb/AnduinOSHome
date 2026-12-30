@@ -24,7 +24,29 @@
                     }
                 </div>
 
-                <h1 class="h3 mb-3">@Localizer[Model.PageTitle ?? "Error"]</h1>
+                <h1 class="h3 mb-3">
+                    @switch (Model.ErrorCode)
+                    {
+                        case 400:
+                            @Localizer["Bad Request"]
+                            break;
+                        case 401:
+                            @Localizer["Unauthorized"]
+                            break;
+                        case 403:
+                            @Localizer["Access Denied"]
+                            break;
+                        case 404:
+                            @Localizer["Not Found"]
+                            break;
+                        case 500:
+                            @Localizer["Internal Server Error"]
+                            break;
+                        default:
+                            @Localizer["Error"]
+                            break;
+                    }
+                </h1>
 
                 <p class="lead">
                     @if (Model.ErrorCode == 400)
