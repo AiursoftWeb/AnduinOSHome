@@ -135,9 +135,6 @@ Kuka tahansa voi tarkastella tarkkaa lähdekoodia, paketin määrittelyjä ja ku
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>AnduinOSin tallennus- ja palautussuunnittelu</value>
   </data>
-  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
-    <value>AnduinOS-2:n avoimen lähdekoodin QEMU-testit käynnistävät oikeat ISOt, ohjaavat GTK4-asennusohjelmaa QMP:llä ja AT-SPI:llä ja tarkistavat asennetun työpöydän.</value>
-  </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>Automaattiset Btrfs-tilannekuvat; valinnainen Pro-käynnistyspalautus</value>
   </data>
@@ -178,11 +175,11 @@ AnduinOS käyttää Dracutia sekä asennetussa järjestelmässä että Live USB:
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs tukee tilannevedoksia eli tiedostojen tallennettuja tiloja, joita voidaan käyttää palauttamiseen. AnduinOS valitsee sen oletuksena ja erottaa järjestelmätiedostot, kotikansiot, lokit, kontit ja virtuaalikoneet omiin alitaltioihinsa, jotta ne voidaan palauttaa eri tavoin. Voit valita myös ext4:n, mutta siinä ei ole Btrfs:n sisäänrakennettuja tilannevedosominaisuuksia.</value>
   </data>
-  <data name="Free edition · Optional Pro" xml:space="preserve">
-    <value>Ilmainen versio · Valinnainen Pro</value>
-  </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Sisäänrakennettu Btrfs-tilannevedosten avulla</value>
+  </data>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>Sisäänrakennettu varmuuskopiotyökalu</value>
   </data>
   <data name="Built-in file history not confirmed" xml:space="preserve">
     <value>Sisäänrakennettua tiedostohistoriaa ei ole vahvistettu</value>
@@ -262,9 +259,6 @@ AnduinOS käyttää Dracutia sekä asennetussa järjestelmässä että Live USB:
   <data name="Download AnduinOS 2.0 LTS" xml:space="preserve">
     <value>Lataa AnduinOS 2.0 LTS</value>
   </data>
-  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
-    <value>Kokeile ilmaiseksi Live USB:llä tai asenna minuuteissa. Päivitä Pro-versioon milloin tahansa — levysalaus vaatii puhtaan asennuksen.</value>
-  </data>
   <data name="Dracut by default after installation" xml:space="preserve">
     <value>Dracut oletuksena asennuksen jälkeen</value>
   </data>
@@ -325,17 +319,20 @@ AnduinOS käyttää Dracutia sekä asennetussa järjestelmässä että Live USB:
   <data name="Free community edition; no paid SLA" xml:space="preserve">
     <value>Maksuton yhteisöversio; ei maksullista SLA:ta</value>
   </data>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>Ilmainen versio · Valinnainen Pro</value>
+  </data>
   <data name="Free personal (5 PCs); paid enterprise SLA" xml:space="preserve">
     <value>Ilmainen henkilökohtaiseen käyttöön (5 PC:tä); maksullinen yritys-SLA</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>Vertaile jokapäiväisistä sovelluksista järjestelmän palautukseen ulottuvia ominaisuuksia, joiden avulla tunnet olosi kotoisaksi ja pysyt tilanteen tasalla.</value>
   </data>
-  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
-    <value>Koko levyn salaus Secure Bootin kanssa on valinnainen AnduinOS 2 Pro -ominaisuus (29 US$ + sovellettavat verot kertaostoksena, mukana 30 päivän julkinen esikatselu), eikä se sisälly maksuttomaan AnduinOS 2 -asennukseen.\n\nAnduinOS 2 Pro salaa järjestelmätiedostot ja omat tiedostot LUKS2:lla sekä salaa levyn Swap-osion käynnistyskohtaisella satunnaisavaimella (automaattisella SSD/NVMe workqueue-virityksellä ja TRIM-tuella) pitäen Secure Bootin aktiivisena allekirjoitetuilla käynnistyskomponenteilla. Maksuton AnduinOS 2 sisältää Secure Bootin ja täydet tietoturvapäivitykset; ohjattu koko levyn salaus vaatii Pro-version.</value>
-  </data>
   <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
     <value>Koko levyn salaus Secure Bootin kanssa on valinnainen AnduinOS 2 Pro -ominaisuus (29 US$ + sovellettavat verot kertaostoksena), eikä se sisälly maksuttomaan AnduinOS 2 -asennukseen.\n\nAnduinOS 2 Pro salaa järjestelmätiedostot ja omat tiedostot LUKS2:lla sekä salaa levyn Swap-osion käynnistyskohtaisella satunnaisavaimella (automaattisella SSD/NVMe workqueue-virityksellä ja TRIM-tuella) pitäen Secure Bootin aktiivisena allekirjoitetuilla käynnistyskomponenteilla. Maksuton AnduinOS 2 sisältää Secure Bootin ja täydet tietoturvapäivitykset; ohjattu koko levyn salaus vaatii Pro-version.</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
+    <value>Koko levyn salaus Secure Bootin kanssa on valinnainen AnduinOS 2 Pro -ominaisuus (29 US$ + sovellettavat verot kertaostoksena, mukana 30 päivän julkinen esikatselu), eikä se sisälly maksuttomaan AnduinOS 2 -asennukseen.\n\nAnduinOS 2 Pro salaa järjestelmätiedostot ja omat tiedostot LUKS2:lla sekä salaa levyn Swap-osion käynnistyskohtaisella satunnaisavaimella (automaattisella SSD/NVMe workqueue-virityksellä ja TRIM-tuella) pitäen Secure Bootin aktiivisena allekirjoitetuilla käynnistyskomponenteilla. Maksuton AnduinOS 2 sisältää Secure Bootin ja täydet tietoturvapäivitykset; ohjattu koko levyn salaus vaatii Pro-version.</value>
   </data>
   <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
     <value>Koko levyn salaus, kun Secure Boot on edelleen käytössä</value>
@@ -403,6 +400,9 @@ AnduinOS käyttää Dracutia sekä asennetussa järjestelmässä että Live USB:
   <data name="Installing applications" xml:space="preserve">
     <value>Sovellusten asentaminen</value>
   </data>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>Sisäinen julkaisutestaus</value>
+  </data>
   <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
     <value>Virallista Ubuntu-ydintä muuttamatta AnduinOS tarjoaa käytännölliset työpöytäviritykset valmiina: suurten tiedostojen USB-kopiointi etenee sujuvasti jumiutumatta 99 %:iin, NVMe-, SSD- ja HDD-levyt käyttävät laitetyypilleen sopivia asetuksia, taustapäivitykset väistyvät työskennellessäsi, nopeat 5/6 GHz:n Wi-Fi-kaistat sovittuvat alueeseesi automaattisesti, ja peliohjaimet sekä nykyaikainen pelisynkronointi toimivat heti.\n\nJokainen säätö on dokumentoiduissa vakiomääritystiedostoissa, joita edistyneet käyttäjät voivat tarkastella, muuttaa tai poistaa milloin tahansa.</value>
   </data>
@@ -438,6 +438,9 @@ AnduinOS käyttää Dracutia sekä asennetussa järjestelmässä että Live USB:
   </data>
   <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
     <value>Linux Mint 27 sisältää Cinnamon 6.8:n, jossa on täysi Wayland-tuki X11:n rinnalla, mukaan lukien 3D-kiihdytys, HiDPI ja murtolukuskaalaus, syöttömenetelmät, eleet sekä uudelleenkirjoitettu näytönsäästäjä molemmille istunnoille.</value>
+  </data>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint sisältää varmuuskopiotyökalun (mintbackup) omille tiedostoille sekä Timeshiftin järjestelmän tilannevedoksille.</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Linux Mint on täysin ilmainen ja yhteisön tukema foorumien, dokumentaation ja chat-kanavien kautta. Se ei myy kaupallista Pro-versiota eikä maksullista SLA-tukisopimusta.</value>
@@ -545,6 +548,15 @@ Mintin virallinen asennusdokumentaatio varoittaa tunnetuista ongelmista koko-lev
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>Avoin lähdekoodi -käyttöjärjestelmä, ISO-luontityökalu ja APKG-työkaluketju</value>
   </data>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>Avoimen lähdekoodin QEMU-testisarja</value>
+  </data>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>AnduinOS-2:n avoimen lähdekoodin QEMU-testit käynnistävät oikeat ISOt, ohjaavat GTK4-asennusohjelmaa QMP:llä ja AT-SPI:llä ja tarkistavat asennetun työpöydän.</value>
+  </data>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>Avoimen lähdekoodin automaattitestit</value>
+  </data>
   <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
     <value>Avoin lähdekoodi komponentit; sisäinen ISO-orkestrointi</value>
   </data>
@@ -569,9 +581,6 @@ Mintin virallinen asennusdokumentaatio varoittaa tunnetuista ongelmista koko-lev
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>Maksulliset päivitykset, usean PC:n lisensointi ja tuki</value>
   </data>
-  <data name="Built-in Backup Tool" xml:space="preserve">
-    <value>Sisäänrakennettu varmuuskopiotyökalu</value>
-  </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Järjestelmän suunnittelu ja asennus</value>
   </data>
@@ -589,12 +598,6 @@ Mintin virallinen asennusdokumentaatio varoittaa tunnetuista ongelmista koko-lev
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>Suoja ohjelmistomuutosten aikana</value>
-  </data>
-  <data name="Open-source automated tests" xml:space="preserve">
-    <value>Avoimen lähdekoodin automaattitestit</value>
-  </data>
-  <data name="Open-source QEMU test suite" xml:space="preserve">
-    <value>Avoimen lähdekoodin QEMU-testisarja</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>Valmis kokeilemaan AnduinOS 2.0 LTS:ää?</value>
@@ -634,9 +637,6 @@ Mintin virallinen asennusdokumentaatio varoittaa tunnetuista ongelmista koko-lev
   </data>
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>Allekirjoitetut käynnistyskomponentit ja ajurityökalut</value>
-  </data>
-  <data name="Internal release testing" xml:space="preserve">
-    <value>Sisäinen julkaisutestaus</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>Lepotilat-sivu horrostilan määritykseen</value>
@@ -704,11 +704,11 @@ Mintin virallinen asennusdokumentaatio varoittaa tunnetuista ongelmista koko-lev
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift luo järjestelmän tilannevedoksia, tukee ajastuksia ja hallitsee säilytettävien tilannevedosten määrää. Sen avulla voit palauttaa järjestelmän aiempaan tilaan. Sen palautusprosessi eroaa AnduinOSin tavasta integroida palautus ohjelmistomuutoksiin ja käynnistyksen vahvistukseen.</value>
   </data>
-  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
-    <value>Linux Mint sisältää varmuuskopiotyökalun (mintbackup) omille tiedostoille sekä Timeshiftin järjestelmän tilannevedoksille.</value>
-  </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>Luotettu käynnistys ja ajurien allekirjoitukset</value>
+  </data>
+  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
+    <value>Kokeile ilmaiseksi Live USB:llä tai asenna minuuteissa. Päivitä Pro-versioon milloin tahansa — levysalaus vaatii puhtaan asennuksen.</value>
   </data>
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>Kokeile työpöytää asentamatta sitä</value>
@@ -934,9 +934,6 @@ Virallista ISO-luojaa ja automaattista kuvakokoonpanoputkea, jota käytetään j
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin tarjoaa nykyaikaisille NVIDIA-laitteille Live-käynnistysvaihtoehdon ja työkaluja suljettujen ajurien asentamiseen. Vianmääritysohjeissa neuvotaan myös vaihtamaan Xorgiin tai muuttamaan Secure Boot -asetuksia, jos ajuri ei toimi.</value>
   </data>
-  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
-    <value>Zorin suorittaa sisäistä julkaisutestausta versioilleen.</value>
-  </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin tarjoaa Ubuntun asennustyökaluihin perustuvan graafisen asennusohjelman. Se opastaa käyttäjiä järjestelmän asennuksessa. Tarkastellut lähteet eivät osoita, että siinä olisi käytössä sama erottelu tyypitetyn suunnitelman ja kiinteän, pääkäyttäjän oikeuksin toimivan suorittajan välillä kuin AnduinOSissa.</value>
   </data>
@@ -945,6 +942,9 @@ Virallista ISO-luojaa ja automaattista kuvakokoonpanoputkea, jota käytetään j
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Zorinin uudelleenasennusopas</value>
+  </data>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin suorittaa sisäistä julkaisutestausta versioilleen.</value>
   </data>
   <data name="Zorin supports APT, Flatpak and Snap, alongside AppImage and web apps. Optional Windows App Support can run some Windows software, but compatibility depends on the application. The aim is to offer several ways to install software." xml:space="preserve">
     <value>Zorin tukee APT:tä, Flatpakia ja Snapiä sekä AppImage-sovelluksia ja verkkosovelluksia. Valinnainen Windows App Support voi suorittaa joitakin Windows-ohjelmia, mutta yhteensopivuus riippuu sovelluksesta. Tavoitteena on tarjota useita tapoja asentaa ohjelmistoja.</value>

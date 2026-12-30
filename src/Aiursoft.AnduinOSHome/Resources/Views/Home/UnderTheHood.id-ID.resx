@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>Variasi perangkat keras ARM64: pengiriman gambar UEFI ARM64 native tidak menjamin dukungan boot atau periferal pada setiap papan ARM atau laptop tanpa dukungan firmware/inti vendor.</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>Reservasi memori desktop cgroups v2</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>Setelah instalasi Btrfs baru selesai, AnduinOS mengunci snapshot OS Baru yang dilindungi untuk kedua @root dan @home, yang dikecualikan dari setiap aturan pembersihan otomatis. Buka Factory Reset di Control Panel untuk memverifikasi baseline, menyimpan snapshot keselamatan, dan memulihkan sistem awal yang bersih saat restart—menjaga file pribadi tetap utuh secara default, dengan sakelar opt-in eksplisit jika Anda ingin mereset @home juga.</value>
   </data>
@@ -128,6 +125,9 @@
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS menyediakan nol paket Snap bawaan dan memblokir Snap melalui kebijakan APT standar sehingga pembaruan sistem tidak pernah secara diam-diam menariknya kembali. Paket-paket sistem inti tetap sebagai .deb asli melalui APT yang ditandatangani, sementara aplikasi desktop grafis diinstal secara terisolasi dari Flatpak &amp; Flathub dengan kontrol izin.</value>
+  </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>Pemicu systemd-oomd untuk slice aplikasi</value>
   </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>Dokumen Tampilan</value>
@@ -264,9 +264,6 @@
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>Batas I/O bawaan (10–10,000 MiB/s)</value>
   </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>Pemicu systemd-oomd untuk slice aplikasi</value>
-  </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Menunda &amp; melanjutkan checkpoint</value>
   </data>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>ISO UEFI kelas satu untuk kedua arsitektur.</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>Bobot CPU &amp; I/O jendela aktif</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>Empat tata letak desktop deklaratif dengan penyesuaian ukuran taskbar, pengalih taskbar multi-monitor, dan kontrol ikon desktop—semuanya telah dilokalisasi dalam 29 bahasa.</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>Grafik GNOME 50 modern dengan HDR dan VRR.</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>ISO Asli AMD64 &amp; ARM64 (~2.5 GB)</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>ARM64 + AMD64 Native</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>Klien Torrent Natif</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>ISO Asli AMD64 &amp; ARM64 (~2.5 GB)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>Firewall grafis bawaan: aktifkan/nonaktifkan perlindungan jaringan dan kelola aturan dengan rapi tanpa perlu menghafal sintaks firewall.</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>Pipeline Terbuka</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Sumber Terbuka</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>Pengemasan terbuka dan dapat direproduksi serta build ISO.</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>Pengujian Otomatis QEMU Sumber Terbuka</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>AnduinOS 2 Pro opsional menambahkan Lingkungan Pemulihan saat boot yang independen dan bertanda tangan ketika desktop tidak dapat dimulai.</value>
@@ -597,14 +603,8 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro &amp; Pemulihan Aman</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>Sumber Terbuka</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>OSS.md Publik &amp; Sumber GPLv3</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>Pengujian Otomatis QEMU Sumber Terbuka</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>Kode sumber publik &amp; inventaris lisensi pihak ketiga</value>
@@ -789,9 +789,6 @@
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>.deb native yang tidak dimodifikasi dengan izin Mozilla.</value>
   </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>Bobot CPU &amp; I/O jendela aktif</value>
-  </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>Kontrol Memori Virtual &amp; Swap</value>
   </data>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>Tanpa jalan pintas.</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>Reservasi memori desktop cgroups v2</value>
   </data>
 
 </root>

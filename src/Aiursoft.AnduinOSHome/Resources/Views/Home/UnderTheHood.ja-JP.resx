@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>ARM64ハードウェアのばらつき: ネイティブARM64 UEFIイメージの提供は、ベンダーのファームウェア/カーネルサポートがない場合、すべてのARMボードやラップトップでのブートや周辺機器のサポートを保証するものではありません。</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>cgroups v2 デスクトップメモリ保護</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>Btrfsの新しいインストールが完了すると、AnduinOSは@rootおよび@homeの両方に対して保護された「新規OS」スナップショットをピン留めし、すべての自動クリーンアップルールから除外します。コントロールパネルで「ファクトリーリセット」を開いてベースラインを確認し、安全スナップショットを保存してから、再起動時にクリーンな初期システムを復元します。デフォルトでは個人ファイルはそのまま保持されますが、@homeもリセットしたい場合は明示的なオプトインスイッチが用意されています。</value>
   </data>
@@ -128,6 +125,9 @@
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOSにはSnapパッケージがプリインストールされておらず、標準のAPTポリシーによりSnapがブロックされるため、システムアップグレード時に静かに再導入されることはありません。コアのシステムパッケージは署名付きAPT経由でネイティブの.debとして保持され、グラフィカルなデスクトップアプリはFlatpakおよびFlathubからサンドボックス化してインストールされ、権限制御が適用されます。</value>
+  </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>アプリスライス systemd-oomd 発動しきい値</value>
   </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>外観ドキュメント</value>
@@ -264,9 +264,6 @@
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>デフォルト I/O 上限（10〜10,000 MiB/s）</value>
   </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>アプリスライス systemd-oomd 発動しきい値</value>
-  </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>チェックポイントを保留し再開</value>
   </data>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>両アーキテクチャ向けの第一級 UEFI ISO。</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>アクティブウィンドウの CPU・I/O 優先重み</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>タスクバーサイズ調整、マルチモニタータスクバー切替、デスクトップアイコン制御を備えた4つの宣言的デスクトップレイアウト—すべて29言語に対応。</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>HDRとVRR対応のモダンなGNOME 50グラフィックス。</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>ネイティブ AMD64・ARM64 ISO（約 2.5 GB）</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>ネイティブ ARM64 + AMD64</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>ネイティブ Torrent クライアント</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>ネイティブ AMD64・ARM64 ISO（約 2.5 GB）</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>ネイティブのグラフィカルファイアウォール：ファイアウォールの構文を覚えることなく、ネットワーク保護の切り替えやルールの管理をすっきりと行えます。</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>オープンパイプライン</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>オープンソース</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>オープンで再現可能なパッケージングとISOビルド。</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>オープンソース QEMU 自動テスト</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>オプションの AnduinOS 2 Proは、デスクトップが起動しない場合に、署名済みの独立したブート時リカバリー環境を追加します。</value>
@@ -597,14 +603,8 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro &amp; 安全復旧</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>オープンソース</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>公開OSS.md &amp; GPLv3 ソース</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>オープンソース QEMU 自動テスト</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>公開ソースコードおよびサードパーティライセンス一覧</value>
@@ -789,9 +789,6 @@
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>Mozillaの許可を得た未変更のネイティブ .deb</value>
   </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>アクティブウィンドウの CPU・I/O 優先重み</value>
-  </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>仮想メモリ &amp; スワップ制御</value>
   </data>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>妥協なし。</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>cgroups v2 デスクトップメモリ保護</value>
   </data>
 
 </root>

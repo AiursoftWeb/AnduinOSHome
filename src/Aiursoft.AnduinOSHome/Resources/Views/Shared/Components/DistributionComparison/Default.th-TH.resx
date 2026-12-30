@@ -133,9 +133,6 @@ drop-ins ของ systemd-oomd แบบกำหนดขอบเขตจะ
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>การออกแบบพื้นที่จัดเก็บข้อมูลและการกู้คืนระบบของ AnduinOS</value>
   </data>
-  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
-    <value>ชุดทดสอบ QEMU แบบโอเพนซอร์สใน AnduinOS-2 บูต ISO จริง ควบคุมตัวติดตั้ง GTK4 ผ่าน QMP และ AT-SPI และตรวจสอบเดสก์ท็อปที่ติดตั้งแล้ว</value>
-  </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>สแนปช็อต Btrfs อัตโนมัติ; กู้คืนตอนบูตเสริมใน Pro</value>
   </data>
@@ -176,11 +173,11 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs รองรับสแนปช็อต ซึ่งเป็นมุมมองที่บันทึกไว้ของไฟล์และสามารถใช้กู้คืนข้อมูลได้ AnduinOS เลือกใช้ Btrfs เป็นค่าเริ่มต้น และแยกไฟล์ระบบ โฟลเดอร์ส่วนตัว บันทึก Container และเครื่องเสมือนออกเป็นซับโวลูม เพื่อให้การกู้คืนจัดการแต่ละส่วนได้แตกต่างกัน คุณสามารถเลือกใช้ ext4 แทนได้ แต่จะไม่มีฟีเจอร์สแนปช็อตในตัวของ Btrfs</value>
   </data>
-  <data name="Free edition · Optional Pro" xml:space="preserve">
-    <value>รุ่นฟรี · เสริม Pro ได้</value>
-  </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>มาพร้อมใช้งานด้วยสแนปช็อต Btrfs</value>
+  </data>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>มี Backup Tool ในตัว</value>
   </data>
   <data name="Built-in file history not confirmed" xml:space="preserve">
     <value>ไม่มีการยืนยันว่ามีประวัติเวอร์ชันไฟล์ในตัว</value>
@@ -260,9 +257,6 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Download AnduinOS 2.0 LTS" xml:space="preserve">
     <value>ดาวน์โหลด AnduinOS 2.0 LTS</value>
   </data>
-  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
-    <value>ลองใช้ฟรีผ่าน Live USB หรือติดตั้งในไม่กี่นาที อัปเกรดเป็น Pro ได้ทุกเมื่อ — การเข้ารหัสดิสก์ต้องติดตั้งใหม่</value>
-  </data>
   <data name="Dracut by default after installation" xml:space="preserve">
     <value>ใช้ Dracut เป็นค่าเริ่มต้นหลังติดตั้ง</value>
   </data>
@@ -323,17 +317,20 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Free community edition; no paid SLA" xml:space="preserve">
     <value>รุ่นชุมชนใช้งานฟรี; ไม่มี SLA แบบเสียค่าใช้จ่าย</value>
   </data>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>รุ่นฟรี · เสริม Pro ได้</value>
+  </data>
   <data name="Free personal (5 PCs); paid enterprise SLA" xml:space="preserve">
     <value>ฟรีสำหรับใช้ส่วนตัว (5 เครื่อง); SLA องค์กรแบบเสียค่าใช้จ่าย</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>ตั้งแต่แอปที่ใช้ในชีวิตประจำวันไปจนถึงการกู้คืนระบบ ลองเปรียบเทียบฟีเจอร์ต่าง ๆ ที่ช่วยให้คุณรู้สึกคุ้นเคยและควบคุมทุกอย่างได้</value>
   </data>
-  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
-    <value>การเข้ารหัสดิสก์ทั้งลูกพร้อมเปิดใช้งาน Secure Boot เป็นฟีเจอร์ทางเลือกของ AnduinOS 2 Pro (จ่ายครั้งเดียว US$29 + ภาษีที่เกี่ยวข้อง พร้อมพรีวิวสาธารณะ 30 วัน) ไม่รวมอยู่ในรุ่นฟรีของ AnduinOS 2\n\nAnduinOS 2 Pro เข้ารหัสไฟล์ระบบและไฟล์ส่วนตัวด้วย LUKS2 และเข้ารหัสพาร์ติชัน Swap ด้วยคีย์สุ่มใหม่ทุกครั้งที่บูต (พร้อมปรับแต่ง workqueue สำหรับ SSD/NVMe และเปิด TRIM อัตโนมัติ) โดยยังคงเปิด Secure Boot ผ่านองค์ประกอบการบูตที่ลงลายเซ็นดิจิทัล รุ่นฟรีมี Secure Boot และการอัปเดตความปลอดภัยครบถ้วน ส่วนการเข้ารหัสดิสก์ทั้งลูกแบบมีตัวช่วยต้องใช้รุ่น Pro</value>
-  </data>
   <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
     <value>การเข้ารหัสดิสก์ทั้งลูกพร้อมเปิดใช้งาน Secure Boot เป็นฟีเจอร์ทางเลือกของ AnduinOS 2 Pro (จ่ายครั้งเดียว US$29 + ภาษีที่เกี่ยวข้อง) ไม่รวมอยู่ในรุ่นฟรีของ AnduinOS 2\n\nAnduinOS 2 Pro เข้ารหัสไฟล์ระบบและไฟล์ส่วนตัวด้วย LUKS2 และเข้ารหัสพาร์ติชัน Swap ด้วยคีย์สุ่มใหม่ทุกครั้งที่บูต (พร้อมปรับแต่ง workqueue สำหรับ SSD/NVMe และเปิด TRIM อัตโนมัติ) โดยยังคงเปิด Secure Boot ผ่านองค์ประกอบการบูตที่ลงลายเซ็นดิจิทัล รุ่นฟรีมี Secure Boot และการอัปเดตความปลอดภัยครบถ้วน ส่วนการเข้ารหัสดิสก์ทั้งลูกแบบมีตัวช่วยต้องใช้รุ่น Pro</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
+    <value>การเข้ารหัสดิสก์ทั้งลูกพร้อมเปิดใช้งาน Secure Boot เป็นฟีเจอร์ทางเลือกของ AnduinOS 2 Pro (จ่ายครั้งเดียว US$29 + ภาษีที่เกี่ยวข้อง พร้อมพรีวิวสาธารณะ 30 วัน) ไม่รวมอยู่ในรุ่นฟรีของ AnduinOS 2\n\nAnduinOS 2 Pro เข้ารหัสไฟล์ระบบและไฟล์ส่วนตัวด้วย LUKS2 และเข้ารหัสพาร์ติชัน Swap ด้วยคีย์สุ่มใหม่ทุกครั้งที่บูต (พร้อมปรับแต่ง workqueue สำหรับ SSD/NVMe และเปิด TRIM อัตโนมัติ) โดยยังคงเปิด Secure Boot ผ่านองค์ประกอบการบูตที่ลงลายเซ็นดิจิทัล รุ่นฟรีมี Secure Boot และการอัปเดตความปลอดภัยครบถ้วน ส่วนการเข้ารหัสดิสก์ทั้งลูกแบบมีตัวช่วยต้องใช้รุ่น Pro</value>
   </data>
   <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
     <value>การเข้ารหัสทั้งดิสก์โดยยังคงเปิดใช้งาน Secure Boot</value>
@@ -401,6 +398,9 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Installing applications" xml:space="preserve">
     <value>การติดตั้งแอปพลิเคชัน</value>
   </data>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>การทดสอบรุ่นภายใน</value>
+  </data>
   <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
     <value>คงเคอร์เนล Ubuntu อย่างเป็นทางการไว้โดยไม่ดัดแปลง พร้อมเพิ่มการปรับแต่งเดสก์ท็อปที่ใช้งานได้จริงตั้งแต่เริ่มต้น: คัดลอกไฟล์ขนาดใหญ่ลง USB ได้ลื่นไหลไม่ค้างที่ 99% ปรับค่าการอ่านเขียนให้เหมาะกับ NVMe, SSD และ HDD อัตโนมัติ งานอัปเดตเบื้องหลังจะหลีกทางขณะคุณใช้งาน ย่านความถี่ Wi-Fi 5/6 GHz ความเร็วสูงปรับตามภูมิภาคอัตโนมัติ และจอยเกมรวมถึงระบบซิงก์เกมสมัยใหม่พร้อมใช้งานทันที\n\nทุกการปรับแต่งอยู่ในไฟล์ตั้งค่ามาตรฐานที่มีเอกสารชัดเจน ผู้ใช้ขั้นสูงสามารถตรวจสอบ แก้ไข หรือยกเลิกได้ทุกเมื่อ</value>
   </data>
@@ -436,6 +436,9 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
     <value>Linux Mint 27 มาพร้อม Cinnamon 6.8 ที่รองรับ Wayland เต็มรูปแบบควบคู่กับ X11 รวมถึงการเร่งความเร็ว 3D, HiDPI และการปรับสเกลแบบทศนิยม, วิธีป้อนข้อมูล, ท่าทางสัมผัส และโปรแกรมรักษาหน้าจอที่เขียนใหม่ให้ทำงานได้ทั้งสองเซสชัน</value>
+  </data>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint มี Backup Tool (mintbackup) สำหรับไฟล์ส่วนตัว ควบคู่กับ Timeshift สำหรับสแนปช็อตระบบ</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Linux Mint ใช้งานฟรีทั้งหมดและได้รับการสนับสนุนจากชุมชนผ่านฟอรัม เอกสารประกอบ และช่องทางแชท ไม่มีการจำหน่ายรุ่น Pro เชิงพาณิชย์หรือแผนซัพพอร์ต SLA แบบเสียค่าใช้จ่าย</value>
@@ -543,6 +546,15 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>ระบบปฏิบัติการโอเพนซอร์ส, ตัวสร้าง ISO และชุดเครื่องมือ APKG</value>
   </data>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>ชุดทดสอบ QEMU แบบโอเพนซอร์ส</value>
+  </data>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>ชุดทดสอบ QEMU แบบโอเพนซอร์สใน AnduinOS-2 บูต ISO จริง ควบคุมตัวติดตั้ง GTK4 ผ่าน QMP และ AT-SPI และตรวจสอบเดสก์ท็อปที่ติดตั้งแล้ว</value>
+  </data>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>ชุดทดสอบอัตโนมัติแบบโอเพนซอร์ส</value>
+  </data>
   <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
     <value>คอมโพเนนต์โอเพนซอร์ส; การจัดการ ISO ภายใน</value>
   </data>
@@ -567,9 +579,6 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>การอัปเกรดแบบมีค่าใช้จ่าย สิทธิ์การใช้งานหลายเครื่อง และการสนับสนุน</value>
   </data>
-  <data name="Built-in Backup Tool" xml:space="preserve">
-    <value>มี Backup Tool ในตัว</value>
-  </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>การวางแผนและติดตั้งระบบของคุณ</value>
   </data>
@@ -587,12 +596,6 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>การปกป้องเมื่อมีการเปลี่ยนแปลงซอฟต์แวร์</value>
-  </data>
-  <data name="Open-source automated tests" xml:space="preserve">
-    <value>ชุดทดสอบอัตโนมัติแบบโอเพนซอร์ส</value>
-  </data>
-  <data name="Open-source QEMU test suite" xml:space="preserve">
-    <value>ชุดทดสอบ QEMU แบบโอเพนซอร์ส</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>พร้อมลองใช้ AnduinOS 2.0 LTS แล้วหรือยัง?</value>
@@ -632,9 +635,6 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>องค์ประกอบการบูตที่ผ่านการลงนามและเครื่องมือจัดการไดรเวอร์</value>
-  </data>
-  <data name="Internal release testing" xml:space="preserve">
-    <value>การทดสอบรุ่นภายใน</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>หน้า Sleep Modes สำหรับตั้งค่าการจำศีล</value>
@@ -702,11 +702,11 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift สร้างสแนปช็อตของระบบ รองรับการตั้งเวลา และจัดการจำนวนสแนปช็อตที่เก็บไว้ คุณสามารถใช้เพื่อกู้คืนสถานะของระบบก่อนหน้าได้ กระบวนการกู้คืนของ Timeshift แตกต่างจากการผสานการทำงานของ AnduinOS ที่เกี่ยวข้องกับการเปลี่ยนแปลงซอฟต์แวร์และการยืนยันการเริ่มต้นระบบ</value>
   </data>
-  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
-    <value>Linux Mint มี Backup Tool (mintbackup) สำหรับไฟล์ส่วนตัว ควบคู่กับ Timeshift สำหรับสแนปช็อตระบบ</value>
-  </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>ลายเซ็นที่เชื่อถือได้สำหรับการเริ่มระบบและไดรเวอร์</value>
+  </data>
+  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
+    <value>ลองใช้ฟรีผ่าน Live USB หรือติดตั้งในไม่กี่นาที อัปเกรดเป็น Pro ได้ทุกเมื่อ — การเข้ารหัสดิสก์ต้องติดตั้งใหม่</value>
   </data>
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>ทดลองใช้เดสก์ท็อปโดยไม่ต้องติดตั้ง</value>
@@ -932,9 +932,6 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin มีตัวเลือกให้บูตแบบ Live สำหรับฮาร์ดแวร์ NVIDIA รุ่นใหม่ และมีเครื่องมือสำหรับติดตั้งไดรเวอร์แบบ proprietary นอกจากนี้ คำแนะนำในการแก้ไขปัญหายังครอบคลุมถึงการเปลี่ยนไปใช้ Xorg หรือการปรับการตั้งค่า Secure Boot เมื่อไดรเวอร์ทำงานไม่ได้</value>
   </data>
-  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
-    <value>Zorin ดำเนินการทดสอบรุ่นภายในสำหรับรุ่นต่าง ๆ ของตน</value>
-  </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin มีโปรแกรมติดตั้งแบบกราฟิกที่อิงตามเครื่องมือติดตั้งของ Ubuntu ซึ่งจะแนะนำผู้ใช้ตลอดขั้นตอนการติดตั้งระบบ แหล่งข้อมูลที่ตรวจสอบไม่ได้ยืนยันว่ามีการแยกแผนการติดตั้งที่ระบุประเภทไว้ออกจากตัวดำเนินการที่มีสิทธิ์ระดับผู้ดูแลระบบและกำหนดการทำงานไว้ตายตัวเช่นเดียวกับ AnduinOS</value>
   </data>
@@ -943,6 +940,9 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>คู่มือการติดตั้ง Zorin ใหม่</value>
+  </data>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin ดำเนินการทดสอบรุ่นภายในสำหรับรุ่นต่าง ๆ ของตน</value>
   </data>
   <data name="Zorin supports APT, Flatpak and Snap, alongside AppImage and web apps. Optional Windows App Support can run some Windows software, but compatibility depends on the application. The aim is to offer several ways to install software." xml:space="preserve">
     <value>Zorin รองรับ APT, Flatpak และ Snap รวมถึง AppImage และเว็บแอป นอกจากนี้ยังมี Windows App Support ให้เลือกใช้ ซึ่งสามารถเรียกใช้ซอฟต์แวร์ Windows บางตัวได้ แต่ความเข้ากันได้ขึ้นอยู่กับแต่ละแอปพลิเคชัน จุดมุ่งหมายคือการนำเสนอวิธีติดตั้งซอฟต์แวร์ที่หลากหลาย</value>

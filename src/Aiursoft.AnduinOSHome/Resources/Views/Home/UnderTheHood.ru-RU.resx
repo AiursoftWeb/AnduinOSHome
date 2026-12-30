@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>Особенности аппаратного обеспечения ARM64: поставка нативных образов UEFI для ARM64 не гарантирует загрузку или поддержку периферийных устройств на каждой ARM-плате или ноутбуке без поддержки прошивки/ядра со стороны производителя.</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>Резерв памяти рабочего стола cgroups v2</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>После завершения чистой установки Btrfs AnduinOS закрепляет защищённые снимки новой ОС для обоих разделов @root и @home, исключая их из всех правил автоматической очистки. Откройте «Сброс до заводских настроек» в Панели управления, чтобы проверить базовые снимки, сохранить резервный снимок и восстановить чистую исходную систему при перезагрузке — личные файлы по умолчанию сохраняются, а при желании сбросить и @home можно воспользоваться явным переключателем.</value>
   </data>
@@ -128,6 +125,9 @@
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS поставляется без предустановленных пакетов Snap и блокирует Snap через стандартную политику APT, чтобы системные обновления никогда не подтягивали его обратно незаметно. Основные системные пакеты остаются нативными .deb через подписанный APT, тогда как графические приложения рабочего стола устанавливаются в песочнице из Flatpak и Flathub с контролем разрешений.</value>
+  </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>Порог systemd-oomd для слайса приложений</value>
   </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>Документация по внешнему виду</value>
@@ -264,9 +264,6 @@
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>Ограничение I/O по умолчанию (10–10,000 MiB/s)</value>
   </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>Порог systemd-oomd для слайса приложений</value>
-  </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Приостанавливает и возобновляет контрольную точку</value>
   </data>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>Первоклассные UEFI ISO для обеих архитектур.</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>Вес CPU и I/O активного окна</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>Четыре декларативных макета рабочего стола с регулировкой размера панели задач, переключателем панели задач для нескольких мониторов и управлением значками на рабочем столе — всё локализовано на 29 языках.</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>Современная графика GNOME 50 с поддержкой HDR и VRR.</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>Нативные ISO для AMD64 и ARM64 (~2.5 ГБ)</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Нативные ARM64 + AMD64</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>Нативный торрент-клиент</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>Нативные ISO для AMD64 и ARM64 (~2.5 ГБ)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>Встроенный графический файрвол: переключайте сетевую защиту и управляйте правилами без необходимости запоминать синтаксис файрвола.</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>Открытый конвейер</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Открытый код</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>Открытая, воспроизводимая упаковка и сборка ISO.</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>Открытые автотесты QEMU</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>Необязательный AnduinOS 2 Pro добавляет подписанную независимую среду восстановления при загрузке на случай, если рабочий стол не запускается.</value>
@@ -597,14 +603,8 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro и безопасное восстановление</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>Открытый код</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>Открытый OSS.md и исходный код GPLv3</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>Открытые автотесты QEMU</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>Открытый исходный код и реестр лицензий сторонних компонентов</value>
@@ -789,9 +789,6 @@
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>Неизменённый нативный .deb с разрешения Mozilla.</value>
   </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>Вес CPU и I/O активного окна</value>
-  </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>Управление виртуальной памятью и подкачкой</value>
   </data>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>Ни одного компромисса.</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>Резерв памяти рабочего стола cgroups v2</value>
   </data>
 
 </root>

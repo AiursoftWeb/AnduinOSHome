@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>ARM64 donanım varyansı: Yerel ARM64 UEFI görüntülerinin dağıtılması, üretici yazılımı/çekirdek desteği olmadan her ARM anakartı veya dizüstü bilgisayarda önyükleme veya çevre birimi desteğini garanti etmez.</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>cgroups v2 masaüstü bellek ayırması</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>Yeni bir Btrfs kurulumu tamamlandığında, AnduinOS hem @root hem de @home için korumalı Yeni OS anlık görüntülerini sabitler; bunlar her otomatik temizlik kuralından hariç tutulur. Denetim Masası&apos;nda Fabrika Ayarlarına Sıfırlama&apos;yı açarak temel çizgileri doğrulayın, bir güvenlik anlık görüntüsü kaydedin ve yeniden başlatmada temiz başlangıç sistemini geri yükleyin—kişisel dosyalar varsayılan olarak olduğu gibi kalır, @home&apos;u da sıfırlamak isterseniz açık bir opt-in anahtarı mevcuttur.</value>
   </data>
@@ -129,6 +126,9 @@
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS, sıfır önceden yüklenmiş Snap paketi sunar ve Snap&apos;i standart APT politikasıyla engeller, böylece sistem yükseltmeleri onu sessizce geri çekmez. Çekirdek sistem paketleri, imzalı APT üzerinden yerel .deb olarak kalırken, grafik masaüstü uygulamaları izin kontrolleriyle Flatpak ve Flathub&apos;dan yalıtılmış ortamda (sandbox) yüklenir.</value>
   </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>Uygulama dilimi systemd-oomd eşiği</value>
+  </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>Görünüm Belgeleri</value>
   </data>
@@ -148,7 +148,7 @@
     <value>Otomatik QEMU testleri, her sürüm öncesi GNOME Shell, GTK, Qt 6 ve Firefox üzerinde açık ve koyu tema geçişini doğrular.</value>
   </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows." xml:space="preserve">
-    <value>Otomatik kabul testleri gerçek sürüm ISO'larını QEMU sanal makinelerinde başlatır, otomatik tıklama ve klavye girişiyle GTK4 kurucusundan geçer, kurulu masaüstüne yeniden başlatır ve temel akışları doğrular.</value>
+    <value>Otomatik kabul testleri gerçek sürüm ISO&apos;larını QEMU sanal makinelerinde başlatır, otomatik tıklama ve klavye girişiyle GTK4 kurucusundan geçer, kurulu masaüstüne yeniden başlatır ve temel akışları doğrular.</value>
   </data>
   <data name="Automatic snapshots, file history, and space guard." xml:space="preserve">
     <value>Otomatik anlık görüntüler, dosya geçmişi ve alan koruması.</value>
@@ -264,9 +264,6 @@
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>Varsayılan G/Ç sınırı (10–10,000 MiB/s)</value>
   </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>Uygulama dilimi systemd-oomd eşiği</value>
-  </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Kontrol noktasını erteler ve yeniden başlatır</value>
   </data>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>Her iki mimari için birinci sınıf UEFI ISO&apos;ları.</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>Aktif pencere CPU ve G/Ç ağırlığı</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>Görev çubuğu boyutlandırma, çoklu monitör görev çubuğu geçiş ve masaüstü simgesi kontrolleri içeren dört bildirimsel masaüstü düzeni—hepsi 29 dilde yerelleştirildi.</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>HDR ve VRR destekli modern GNOME 50 grafikleri.</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>Yerel AMD64 ve ARM64 ISO&apos;lar (~2.5 GB)</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Yerel ARM64 + AMD64</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>Yerel Torrent İstemcisi</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>Yerel AMD64 ve ARM64 ISO'lar (~2.5 GB)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>Yerel grafiksel Güvenlik Duvarı: Ağ korumasını aç/kapat ve güvenlik duvarı sözdizimini ezberlemeden kuralları temiz bir şekilde yönetin.</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>Açık Hat</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Açık Kaynak</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>Açık, yeniden üretilebilir paketleme ve ISO derlemeleri.</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>Açık Kaynaklı QEMU Otomatik Testleri</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>Opsiyonel AnduinOS 2 Pro, masaüstü başlatılmadığında imzalı, bağımsız bir açılış anı Kurtarma Ortamı ekler.</value>
@@ -565,7 +571,7 @@
     <value>İsteğe bağlı AnduinOS 2 Pro, otomatik SSD/NVMe performans ayarı ve TRIM ile yönlendirilmiş LUKS2 tam disk şifrelemesi ekler—şifreli sürücülerin hızını korurken güvenliği zayıflatmaz.</value>
   </data>
   <data name="Optional Why AI assistant: not preinstalled by default, keeping the base ISO lean (~2.5 GB) until you choose to install it." xml:space="preserve">
-    <value>İsteğe bağlı Why AI asistanı: varsayılan olarak önceden yüklü değildir; yüklemeyi seçene kadar temel ISO'nun hafif kalmasını (~2,5 GB) sağlar.</value>
+    <value>İsteğe bağlı Why AI asistanı: varsayılan olarak önceden yüklü değildir; yüklemeyi seçene kadar temel ISO&apos;nun hafif kalmasını (~2,5 GB) sağlar.</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
     <value>Birinci taraf kodlarımız aksi belirtilmedikçe GPLv3 lisansı altında lisanslanmıştır, üçüncü taraf bileşenler ise kendi üst akış (upstream) lisanslarını korur. OSS.md, üçüncü taraf SPDX lisans bildirimlerini, AnduinOS-Packages sürüm etiketlerimize ve .aosproj kaynak sabitlemelerine bağlı tam üretim ISO paket listeleriyle birlikte yayınlar. Hukuk, güvenlik ve uyumluluk ekipleri, AIURSOFT LIMITED ile leadership@aiursoft.com adresi üzerinden iletişime geçebilir.</value>
@@ -597,20 +603,14 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro ve Güvenli Kurtarma</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>Açık Kaynak</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>Herkese Açık OSS.md &amp; GPLv3 Kaynağı</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>Açık Kaynaklı QEMU Otomatik Testleri</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>Herkese açık kaynak kod &amp; üçüncü taraf lisans envanteri</value>
   </data>
   <data name="Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as Ubuntu 26.10&apos;s signed GRUB drops Btrfs support." xml:space="preserve">
-    <value>Saf Dracut initramfs ve AnduinOS tarafından sürdürülen GRUB, Ubuntu 26.10'un imzalı GRUB'u Btrfs desteğini kaldırsa bile çekirdeklerin her sistem anlık görüntüsüyle eşleşmesi için /boot dizinini Btrfs kök dosya sisteminde tutar.</value>
+    <value>Saf Dracut initramfs ve AnduinOS tarafından sürdürülen GRUB, Ubuntu 26.10&apos;un imzalı GRUB&apos;u Btrfs desteğini kaldırsa bile çekirdeklerin her sistem anlık görüntüsüyle eşleşmesi için /boot dizinini Btrfs kök dosya sisteminde tutar.</value>
   </data>
   <data name="Pure Wayland with GNOME 50 HDR, VRR &amp; fractional scaling" xml:space="preserve">
     <value>GNOME 50 ile Saf Wayland, HDR, VRR ve Kesirli Ölçeklendirme</value>
@@ -763,7 +763,7 @@
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
   </data>
   <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.5 GB ISO." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS, Linux 7.0 ve GNOME 50 — yerel AMD64 ve ARM64, HDR ve VRR destekli saf Wayland, birleşik GTK/Qt/Firefox temaları, bildirimsel GTK4 kurulum programı, Btrfs geri alma ve ~2.5 GB'lık ISO'da sıfır Snap.</value>
+    <value>Ubuntu 26.04 LTS, Linux 7.0 ve GNOME 50 — yerel AMD64 ve ARM64, HDR ve VRR destekli saf Wayland, birleşik GTK/Qt/Firefox temaları, bildirimsel GTK4 kurulum programı, Btrfs geri alma ve ~2.5 GB&apos;lık ISO&apos;da sıfır Snap.</value>
   </data>
   <data name="Under the Hood" xml:space="preserve">
     <value>Motorun Altında</value>
@@ -788,9 +788,6 @@
   </data>
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>Mozilla izniyle değiştirilmemiş yerel .deb</value>
-  </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>Aktif pencere CPU ve G/Ç ağırlığı</value>
   </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>Sanal Bellek ve Takas Denetimi</value>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>Kısayol yok.</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>cgroups v2 masaüstü bellek ayırması</value>
   </data>
 
 </root>

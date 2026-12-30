@@ -133,9 +133,6 @@ Drop-ins do systemd-oomd com escopo específico monitoram fatias de aplicativos 
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>Armazenamento e recuperação no AnduinOS</value>
   </data>
-  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
-    <value>Os testes QEMU abertos no AnduinOS-2 inicializam ISOs reais, operam o instalador GTK4 via QMP e AT-SPI e verificam o desktop instalado.</value>
-  </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>Snapshots Btrfs automáticos; recuperação de inicialização Pro opcional</value>
   </data>
@@ -176,11 +173,11 @@ O AnduinOS usa o Dracut tanto no sistema instalado quanto no Live USB. Seu pacot
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>O Btrfs permite criar snapshots: estados salvos dos arquivos que podem ser usados na recuperação. O AnduinOS o escolhe por padrão e separa sistema, pastas pessoais, registros, contêineres e máquinas virtuais em subvolumes para recuperá-los de formas diferentes. Você também pode escolher ext4, sem esses recursos integrados de snapshots Btrfs.</value>
   </data>
-  <data name="Free edition · Optional Pro" xml:space="preserve">
-    <value>Edição gratuita · Pro opcional</value>
-  </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Integrada com snapshots Btrfs</value>
+  </data>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>Ferramenta de Backup integrada</value>
   </data>
   <data name="Built-in file history not confirmed" xml:space="preserve">
     <value>Histórico de arquivos integrado não confirmado</value>
@@ -260,9 +257,6 @@ O AnduinOS usa o Dracut tanto no sistema instalado quanto no Live USB. Seu pacot
   <data name="Download AnduinOS 2.0 LTS" xml:space="preserve">
     <value>Baixar AnduinOS 2.0 LTS</value>
   </data>
-  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
-    <value>Teste grátis no Live USB ou instale em minutos. Faça upgrade para o Pro quando quiser — criptografia de disco exige instalação limpa.</value>
-  </data>
   <data name="Dracut by default after installation" xml:space="preserve">
     <value>Dracut por padrão após a instalação</value>
   </data>
@@ -323,17 +317,20 @@ O AnduinOS usa o Dracut tanto no sistema instalado quanto no Live USB. Seu pacot
   <data name="Free community edition; no paid SLA" xml:space="preserve">
     <value>Edição comunitária gratuita; sem SLA pago</value>
   </data>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>Edição gratuita · Pro opcional</value>
+  </data>
   <data name="Free personal (5 PCs); paid enterprise SLA" xml:space="preserve">
     <value>Gratuito para uso pessoal (5 PCs); SLA corporativo pago</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>Dos aplicativos do dia a dia à recuperação do sistema, compare os recursos que ajudam você a se sentir em casa e manter o controle.</value>
   </data>
-  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
-    <value>A criptografia completa de disco com Secure Boot ativo é um recurso opcional do AnduinOS 2 Pro (compra única de US$ 29 + impostos aplicáveis, com prévia pública de 30 dias), não incluído na instalação gratuita do AnduinOS 2.\n\nO AnduinOS 2 Pro criptografa arquivos do sistema e pessoais com LUKS2, e criptografa o swap em disco com uma chave aleatória a cada inicialização (com ajuste automático de filas SSD/NVMe e TRIM) mantendo o Secure Boot ativo via componentes de inicialização assinados. O AnduinOS 2 gratuito inclui Secure Boot e atualizações completas de segurança, enquanto a criptografia guiada de disco completo requer o Pro.</value>
-  </data>
   <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
     <value>A criptografia completa de disco com Secure Boot ativo é um recurso opcional do AnduinOS 2 Pro (compra única de US$ 29 + impostos aplicáveis), não incluído na instalação gratuita do AnduinOS 2.\n\nO AnduinOS 2 Pro criptografa arquivos do sistema e pessoais com LUKS2, e criptografa o swap em disco com uma chave aleatória a cada inicialização (com ajuste automático de filas SSD/NVMe e TRIM) mantendo o Secure Boot ativo via componentes de inicialização assinados. O AnduinOS 2 gratuito inclui Secure Boot e atualizações completas de segurança, enquanto a criptografia guiada de disco completo requer o Pro.</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
+    <value>A criptografia completa de disco com Secure Boot ativo é um recurso opcional do AnduinOS 2 Pro (compra única de US$ 29 + impostos aplicáveis, com prévia pública de 30 dias), não incluído na instalação gratuita do AnduinOS 2.\n\nO AnduinOS 2 Pro criptografa arquivos do sistema e pessoais com LUKS2, e criptografa o swap em disco com uma chave aleatória a cada inicialização (com ajuste automático de filas SSD/NVMe e TRIM) mantendo o Secure Boot ativo via componentes de inicialização assinados. O AnduinOS 2 gratuito inclui Secure Boot e atualizações completas de segurança, enquanto a criptografia guiada de disco completo requer o Pro.</value>
   </data>
   <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
     <value>Criptografia de disco completo mantendo o Secure Boot ativado</value>
@@ -401,6 +398,9 @@ O AnduinOS usa o Dracut tanto no sistema instalado quanto no Live USB. Seu pacot
   <data name="Installing applications" xml:space="preserve">
     <value>Instalação de aplicativos</value>
   </data>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>Testes internos de lançamento</value>
+  </data>
   <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
     <value>Mantendo intacto o kernel oficial do Ubuntu, o AnduinOS já vem com ajustes práticos para desktop: cópias grandes em USB continuam fluidas em vez de travar em 99%, unidades NVMe, SSD e HDD usam configurações adequadas a cada tipo, atualizações em segundo plano cedem espaço enquanto você trabalha, faixas Wi-Fi rápidas de 5/6 GHz se ajustam automaticamente à sua região, e controles e recursos modernos de jogos funcionam de imediato.\n\nCada ajuste fica em arquivos de configuração padrão e documentados que usuários avançados podem inspecionar, alterar ou remover quando quiserem.</value>
   </data>
@@ -436,6 +436,9 @@ O AnduinOS usa o Dracut tanto no sistema instalado quanto no Live USB. Seu pacot
   </data>
   <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
     <value>O Linux Mint 27 traz o Cinnamon 6.8 com suporte completo a Wayland ao lado do X11, incluindo aceleração 3D, HiDPI e escala fracionária, métodos de entrada, gestos e um protetor de tela reescrito compatível com ambas as sessões.</value>
+  </data>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>O Linux Mint inclui o Backup Tool (mintbackup) para arquivos pessoais, junto com o Timeshift para snapshots do sistema.</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>O Linux Mint é totalmente gratuito e mantido com suporte da comunidade por meio de fóruns, documentação e canais de chat. Ele não vende uma edição Pro comercial nem plano de suporte pago com SLA.</value>
@@ -541,6 +544,15 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>Sistema operacional de código aberto, criador de ISO e toolchain APKG</value>
   </data>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>Suíte de testes QEMU aberta</value>
+  </data>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>Os testes QEMU abertos no AnduinOS-2 inicializam ISOs reais, operam o instalador GTK4 via QMP e AT-SPI e verificam o desktop instalado.</value>
+  </data>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>Testes automatizados de código aberto</value>
+  </data>
   <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
     <value>Componentes de código aberto; orquestração interna de ISO</value>
   </data>
@@ -565,9 +577,6 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>Upgrades pagos, licenciamento para vários PCs e suporte</value>
   </data>
-  <data name="Built-in Backup Tool" xml:space="preserve">
-    <value>Ferramenta de Backup integrada</value>
-  </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Planejar e instalar o sistema</value>
   </data>
@@ -585,12 +594,6 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>Proteção durante mudanças de software</value>
-  </data>
-  <data name="Open-source automated tests" xml:space="preserve">
-    <value>Testes automatizados de código aberto</value>
-  </data>
-  <data name="Open-source QEMU test suite" xml:space="preserve">
-    <value>Suíte de testes QEMU aberta</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>Pronto para experimentar o AnduinOS 2.0 LTS?</value>
@@ -630,9 +633,6 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
   </data>
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>Componentes assinados e ferramentas de drivers</value>
-  </data>
-  <data name="Internal release testing" xml:space="preserve">
-    <value>Testes internos de lançamento</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>Página Modos de suspensão para hibernação</value>
@@ -700,11 +700,11 @@ A documentação oficial de instalação do Mint alerta para problemas conhecido
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>O Timeshift cria snapshots do sistema, permite agendá-los e gerencia quantos serão mantidos. Eles permitem restaurar um estado anterior. O processo difere da integração do AnduinOS com mudanças de software e confirmação de inicialização.</value>
   </data>
-  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
-    <value>O Linux Mint inclui o Backup Tool (mintbackup) para arquivos pessoais, junto com o Timeshift para snapshots do sistema.</value>
-  </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>Verificação da inicialização e assinaturas de drivers</value>
+  </data>
+  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
+    <value>Teste grátis no Live USB ou instale em minutos. Faça upgrade para o Pro quando quiser — criptografia de disco exige instalação limpa.</value>
   </data>
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>Experimentar o desktop sem instalar</value>
@@ -928,9 +928,6 @@ No entanto, o criador de ISOs oficial e o pipeline automatizado de montagem de i
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>O Zorin oferece uma opção de inicialização Live para hardware NVIDIA moderno e ferramentas para instalar drivers proprietários. Sua documentação também explica como trocar para Xorg ou ajustar Secure Boot quando um driver falha.</value>
   </data>
-  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
-    <value>O Zorin realiza testes internos de lançamento para suas edições.</value>
-  </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>O Zorin fornece um instalador gráfico baseado nas ferramentas Ubuntu para orientar a instalação. As fontes consultadas não confirmam a mesma separação do AnduinOS entre um plano tipado e um executor privilegiado com operações definidas.</value>
   </data>
@@ -939,6 +936,9 @@ No entanto, o criador de ISOs oficial e o pipeline automatizado de montagem de i
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Guia de reinstalação do Zorin</value>
+  </data>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>O Zorin realiza testes internos de lançamento para suas edições.</value>
   </data>
   <data name="Zorin supports APT, Flatpak and Snap, alongside AppImage and web apps. Optional Windows App Support can run some Windows software, but compatibility depends on the application. The aim is to offer several ways to install software." xml:space="preserve">
     <value>O Zorin suporta APT, Flatpak e Snap, além de AppImage e aplicativos web. O Windows App Support opcional executa alguns programas Windows, conforme a compatibilidade de cada aplicativo. Isso oferece várias formas de instalar software.</value>

@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>ความแตกต่างของฮาร์ดแวร์ ARM64: การส่งมอบภาพ UEFI ARM64 แบบเนทีฟไม่ได้การันตีการบูตหรือการรองรับอุปกรณ์ต่อพ่วงบนบอร์ด ARM หรือแล็ปท็อปทุกตัวหากไม่มีเฟิร์มแวร์/เคอร์เนลจากผู้ผลิต</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>การกันหน่วยความจำเดสก์ท็อป cgroups v2</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>เมื่อการติดตั้ง Btrfs ใหม่เสร็จสมบูรณ์ AnduinOS จะตรึง (pin) สแนปช็อตระบบปฏิบัติการใหม่ที่ได้รับการป้องกันไว้สำหรับทั้ง @root และ @home ซึ่งถูกยกเว้นจากกฎการทำความสะอาดอัตโนมัติทั้งหมด เปิด Factory Reset ใน Control Panel เพื่อตรวจสอบฐานข้อมูลต้นฉบับ บันทึกสแนปช็อตความปลอดภัย และกู้คืนระบบเริ่มต้นที่สะอาดเมื่อรีสตาร์ท—โดยจะคงไฟล์ส่วนตัวไว้ครบถ้วนตามค่าเริ่มต้น พร้อมสวิตช์เลือกเข้าร่วมอย่างชัดเจนหากคุณต้องการรีเซ็ต @home ด้วย</value>
   </data>
@@ -128,6 +125,9 @@
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS จัดส่งแพ็กเกจ Snap ที่ติดตั้งล่วงหน้าไว้เป็นศูนย์ และบล็อก Snap ผ่านนโยบาย APT มาตรฐาน เพื่อให้การอัปเกรดระบบไม่ดึงกลับเข้ามาโดยไม่รู้ตัว แพ็กเกจระบบหลักยังคงเป็น .deb แบบเนทีฟผ่าน APT ที่ลงลายเซ็น ส่วนแอปเดสก์ท็อปกราฟิกติดตั้งแบบแซนด์บ็อกซ์จาก Flatpak &amp; Flathub พร้อมการควบคุมสิทธิ์</value>
+  </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>เกณฑ์ทำงาน systemd-oomd ของสไลซ์แอป</value>
   </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>เอกสารรูปลักษณ์</value>
@@ -264,9 +264,6 @@
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>ขีดจำกัด I/O เริ่มต้น (10–10,000 MiB/s)</value>
   </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>เกณฑ์ทำงาน systemd-oomd ของสไลซ์แอป</value>
-  </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>เลื่อนและกลับมาตรวจสอบจุดควบคุม</value>
   </data>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>ISO UEFI ระดับพรีเมียมสำหรับสถาปัตยกรรมทั้งสอง</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>น้ำหนัก CPU และ I/O ของหน้าต่างที่ใช้งาน</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>เลย์เอาต์เดสก์ท็อปเชิงประกาศ 4 แบบ พร้อมการปรับขนาดแทสก์บาร์ สลับแทสก์บาร์สำหรับหลายจอภาพ และควบคุมไอคอนบนเดสก์ท็อป—ทั้งหมดรองรับภาษาท้องถิ่นครบ 29 ภาษา</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>กราฟิก GNOME 50 สมัยใหม่พร้อม HDR และ VRR</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>ISO แท้สำหรับ AMD64 และ ARM64 (~2.5 GB)</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>ARM64 + AMD64 แบบเนทีฟ</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>ไคลเอนต์ Torrent เนทีฟ</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>ISO แท้สำหรับ AMD64 และ ARM64 (~2.5 GB)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>ไฟร์วอลล์กราฟิกแบบเนทีฟ: เปิดปิดการป้องกันเครือข่ายและจัดการกฎได้อย่างเป็นระเบียบโดยไม่ต้องจำไวยากรณ์ของไฟร์วอลล์</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>สายพานการผลิตแบบเปิด</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>โอเพนซอร์ส</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>การแพ็กเกจแบบเปิดและทำซ้ำได้ และการสร้าง ISO</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>การทดสอบอัตโนมัติ QEMU แบบโอเพนซอร์ส</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>AnduinOS 2 Pro (เลือกได้) เพิ่มสภาพแวดล้อมกู้คืนระบบอิสระที่มีการลงลายเซ็นดิจิทัลในช่วงบูต เมื่อเดสก์ท็อปไม่สามารถเปิดได้</value>
@@ -597,14 +603,8 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro &amp; การกู้คืนข้อมูลอย่างปลอดภัย</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>โอเพนซอร์ส</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>OSS.md สาธารณะ &amp; แหล่งข้อมูล GPLv3</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>การทดสอบอัตโนมัติ QEMU แบบโอเพนซอร์ส</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>รหัสแหล่งข้อมูลสาธารณะและรายการใบอนุญาตของบุคคลที่สาม</value>
@@ -789,9 +789,6 @@
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>.deb มาตรฐานที่ไม่ได้แก้ไข พร้อมสิทธิ์จาก Mozilla</value>
   </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>น้ำหนัก CPU และ I/O ของหน้าต่างที่ใช้งาน</value>
-  </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>การควบคุมหน่วยความจำเสมือนและสวอป</value>
   </data>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>ไม่มีทางลัด</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>การกันหน่วยความจำเดสก์ท็อป cgroups v2</value>
   </data>
 
 </root>

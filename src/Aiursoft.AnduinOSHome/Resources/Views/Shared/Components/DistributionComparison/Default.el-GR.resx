@@ -131,9 +131,6 @@
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>Σχεδιασμός αποθήκευσης και ανάκτησης του AnduinOS</value>
   </data>
-  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
-    <value>Οι δοκιμές QEMU ανοιχτού κώδικα στο AnduinOS-2 εκκινούν πραγματικά ISO, χειρίζονται τον εγκαταστάτη GTK4 μέσω QMP και AT-SPI και ελέγχουν το εγκατεστημένο σύστημα.</value>
-  </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>Αυτόματα στιγμιότυπα Btrfs· προαιρετική ανάκτηση εκκίνησης Pro</value>
   </data>
@@ -174,11 +171,11 @@
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Το Btrfs υποστηρίζει στιγμιότυπα: αποθηκευμένες καταστάσεις αρχείων που μπορούν να χρησιμοποιηθούν για ανάκτηση. Το AnduinOS το επιλέγει από προεπιλογή και διαχωρίζει τα αρχεία συστήματος, τους προσωπικούς φακέλους, τα αρχεία καταγραφής, τα κοντέινερ και τις εικονικές μηχανές σε υποτόμους, ώστε η ανάκτηση να μπορεί να τα διαχειριστεί διαφορετικά. Μπορείτε να επιλέξετε αντί γι’ αυτό το ext4, χωρίς τις ενσωματωμένες δυνατότητες στιγμιότυπων του Btrfs.</value>
   </data>
-  <data name="Free edition · Optional Pro" xml:space="preserve">
-    <value>Δωρεάν έκδοση · Προαιρετικό Pro</value>
-  </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Ενσωματωμένη λειτουργία με στιγμιότυπα Btrfs</value>
+  </data>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>Ενσωματωμένο Backup Tool</value>
   </data>
   <data name="Built-in file history not confirmed" xml:space="preserve">
     <value>Δεν επιβεβαιώνεται ενσωματωμένο ιστορικό αρχείων</value>
@@ -258,9 +255,6 @@
   <data name="Download AnduinOS 2.0 LTS" xml:space="preserve">
     <value>Λήψη AnduinOS 2.0 LTS</value>
   </data>
-  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
-    <value>Δοκιμάστε δωρεάν μέσω Live USB ή εγκαταστήστε σε λίγα λεπτά. Αναβάθμιση σε Pro ανά πάσα στιγμή — η κρυπτογράφηση δίσκου απαιτεί καθαρή εγκατάσταση.</value>
-  </data>
   <data name="Dracut by default after installation" xml:space="preserve">
     <value>Το Dracut είναι προεπιλεγμένο μετά την εγκατάσταση</value>
   </data>
@@ -321,17 +315,20 @@
   <data name="Free community edition; no paid SLA" xml:space="preserve">
     <value>Δωρεάν έκδοση κοινότητας· χωρίς επί πληρωμή SLA</value>
   </data>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>Δωρεάν έκδοση · Προαιρετικό Pro</value>
+  </data>
   <data name="Free personal (5 PCs); paid enterprise SLA" xml:space="preserve">
     <value>Δωρεάν για προσωπική χρήση (5 PC)· επί πληρωμή εταιρικό SLA</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>Από τις καθημερινές εφαρμογές έως την επαναφορά του συστήματος, συγκρίνετε τις λειτουργίες που σας κάνουν να νιώθετε σαν στο σπίτι σας και να έχετε τον έλεγχο.</value>
   </data>
-  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
-    <value>Η κρυπτογράφηση ολόκληρου δίσκου με ενεργό Secure Boot είναι προαιρετική λειτουργία του AnduinOS 2 Pro (εφάπαξ αγορά 29 US$ + ισχύοντες φόροι, με δημόσια προεπισκόπηση 30 ημερών) και δεν περιλαμβάνεται στη δωρεάν εγκατάσταση του AnduinOS 2.\n\nΤο AnduinOS 2 Pro κρυπτογραφεί αρχεία συστήματος και προσωπικά αρχεία με LUKS2 και κρυπτογραφεί το Swap δίσκου με τυχαίο κλειδί σε κάθε εκκίνηση (με αυτόματη βελτιστοποίηση workqueue για SSD/NVMe και TRIM), διατηρώντας ενεργό το Secure Boot μέσω υπογεγραμμένων στοιχείων εκκίνησης. Το δωρεάν AnduinOS 2 περιλαμβάνει Secure Boot και πλήρεις ενημερώσεις ασφαλείας, ενώ η καθοδηγούμενη πλήρης κρυπτογράφηση απαιτεί Pro.</value>
-  </data>
   <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
     <value>Η κρυπτογράφηση ολόκληρου δίσκου με ενεργό Secure Boot είναι προαιρετική λειτουργία του AnduinOS 2 Pro (εφάπαξ αγορά 29 US$ + ισχύοντες φόροι) και δεν περιλαμβάνεται στη δωρεάν εγκατάσταση του AnduinOS 2.\n\nΤο AnduinOS 2 Pro κρυπτογραφεί αρχεία συστήματος και προσωπικά αρχεία με LUKS2 και κρυπτογραφεί το Swap δίσκου με τυχαίο κλειδί σε κάθε εκκίνηση (με αυτόματη βελτιστοποίηση workqueue για SSD/NVMe και TRIM), διατηρώντας ενεργό το Secure Boot μέσω υπογεγραμμένων στοιχείων εκκίνησης. Το δωρεάν AnduinOS 2 περιλαμβάνει Secure Boot και πλήρεις ενημερώσεις ασφαλείας, ενώ η καθοδηγούμενη πλήρης κρυπτογράφηση απαιτεί Pro.</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
+    <value>Η κρυπτογράφηση ολόκληρου δίσκου με ενεργό Secure Boot είναι προαιρετική λειτουργία του AnduinOS 2 Pro (εφάπαξ αγορά 29 US$ + ισχύοντες φόροι, με δημόσια προεπισκόπηση 30 ημερών) και δεν περιλαμβάνεται στη δωρεάν εγκατάσταση του AnduinOS 2.\n\nΤο AnduinOS 2 Pro κρυπτογραφεί αρχεία συστήματος και προσωπικά αρχεία με LUKS2 και κρυπτογραφεί το Swap δίσκου με τυχαίο κλειδί σε κάθε εκκίνηση (με αυτόματη βελτιστοποίηση workqueue για SSD/NVMe και TRIM), διατηρώντας ενεργό το Secure Boot μέσω υπογεγραμμένων στοιχείων εκκίνησης. Το δωρεάν AnduinOS 2 περιλαμβάνει Secure Boot και πλήρεις ενημερώσεις ασφαλείας, ενώ η καθοδηγούμενη πλήρης κρυπτογράφηση απαιτεί Pro.</value>
   </data>
   <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
     <value>Κρυπτογράφηση πλήρους δίσκου με ενεργοποιημένο το Secure Boot</value>
@@ -399,6 +396,9 @@
   <data name="Installing applications" xml:space="preserve">
     <value>Εγκατάσταση εφαρμογών</value>
   </data>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>Εσωτερικές δοκιμές εκδόσεων</value>
+  </data>
   <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
     <value>Κρατώντας ανέπαφο τον επίσημο πυρήνα του Ubuntu, το AnduinOS περιλαμβάνει από την αρχή πρακτικές βελτιστοποιήσεις για επιφάνεια εργασίας: οι μεγάλες αντιγραφές σε USB παραμένουν ομαλές αντί να κολλάνε στο 99%, οι δίσκοι NVMe, SSD και HDD χρησιμοποιούν ρυθμίσεις κατάλληλες για κάθε τύπο, οι ενημερώσεις παρασκηνίου υποχωρούν όσο εργάζεστε, οι γρήγορες ζώνες Wi-Fi 5/6 GHz προσαρμόζονται αυτόματα στην περιοχή σας και τα χειριστήρια και ο σύγχρονος συγχρονισμός παιχνιδιών λειτουργούν αμέσως.\n\nΚάθε ρύθμιση βρίσκεται σε τυπικά, τεκμηριωμένα αρχεία ρυθμίσεων που οι προχωρημένοι χρήστες μπορούν να ελέγξουν, να αλλάξουν ή να αφαιρέσουν ανά πάσα στιγμή.</value>
   </data>
@@ -434,6 +434,9 @@
   </data>
   <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
     <value>Το Linux Mint 27 διαθέτει Cinnamon 6.8 με πλήρη υποστήριξη Wayland παράλληλα με το X11, συμπεριλαμβανομένων επιτάχυνσης 3D, HiDPI και κλασματικής κλιμάκωσης, μεθόδων εισόδου, χειρονομιών και ανασχεδιασμένης προφύλαξης οθόνης και για τις δύο συνεδρίες.</value>
+  </data>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Το Linux Mint περιλαμβάνει το Backup Tool (mintbackup) για προσωπικά αρχεία, μαζί με το Timeshift για στιγμιότυπα συστήματος.</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Το Linux Mint είναι εντελώς δωρεάν και υποστηρίζεται από την κοινότητα μέσω φόρουμ, τεκμηρίωσης και καναλιών συνομιλίας. Δεν διαθέτει προς πώληση εμπορική έκδοση Pro ούτε πρόγραμμα υποστήριξης SLA επί πληρωμή.</value>
@@ -537,6 +540,15 @@
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>Λειτουργικό σύστημα ανοιχτού κώδικα, κατασκευαστής ISO και εργαλεία APKG</value>
   </data>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>Σουίτα δοκιμών QEMU ανοιχτού κώδικα</value>
+  </data>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>Οι δοκιμές QEMU ανοιχτού κώδικα στο AnduinOS-2 εκκινούν πραγματικά ISO, χειρίζονται τον εγκαταστάτη GTK4 μέσω QMP και AT-SPI και ελέγχουν το εγκατεστημένο σύστημα.</value>
+  </data>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>Αυτοματοποιημένες δοκιμές ανοιχτού κώδικα</value>
+  </data>
   <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
     <value>Συστοιχίες ανοιχτού κώδικα · εσωτερική οργάνωση ISO</value>
   </data>
@@ -561,9 +573,6 @@
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>Αναβαθμίσεις επί πληρωμή, αδειοδότηση πολλαπλών PC και υποστήριξη</value>
   </data>
-  <data name="Built-in Backup Tool" xml:space="preserve">
-    <value>Ενσωματωμένο Backup Tool</value>
-  </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Σχεδιασμός και εγκατάσταση του συστήματός σας</value>
   </data>
@@ -581,12 +590,6 @@
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>Προστασία κατά τις αλλαγές λογισμικού</value>
-  </data>
-  <data name="Open-source automated tests" xml:space="preserve">
-    <value>Αυτοματοποιημένες δοκιμές ανοιχτού κώδικα</value>
-  </data>
-  <data name="Open-source QEMU test suite" xml:space="preserve">
-    <value>Σουίτα δοκιμών QEMU ανοιχτού κώδικα</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>Έτοιμοι να δοκιμάσετε το AnduinOS 2.0 LTS;</value>
@@ -626,9 +629,6 @@
   </data>
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>Υπογεγραμμένα στοιχεία εκκίνησης και εργαλεία προγραμμάτων οδήγησης</value>
-  </data>
-  <data name="Internal release testing" xml:space="preserve">
-    <value>Εσωτερικές δοκιμές εκδόσεων</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>Σελίδα Λειτουργιών Ύπνου για ρύθμιση αδρανοποίησης</value>
@@ -696,11 +696,11 @@
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Το Timeshift δημιουργεί στιγμιότυπα συστήματος, υποστηρίζει χρονοδιαγράμματα και διαχειρίζεται πόσα στιγμιότυπα διατηρούνται. Μπορείτε να το χρησιμοποιήσετε για να επαναφέρετε το σύστημα σε μια προηγούμενη κατάσταση. Η διαδικασία ανάκτησής του διαφέρει από την ενσωμάτωση του AnduinOS με τις αλλαγές λογισμικού και την επιβεβαίωση κατά την εκκίνηση.</value>
   </data>
-  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
-    <value>Το Linux Mint περιλαμβάνει το Backup Tool (mintbackup) για προσωπικά αρχεία, μαζί με το Timeshift για στιγμιότυπα συστήματος.</value>
-  </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>Αξιόπιστη εκκίνηση και υπογραφές προγραμμάτων οδήγησης</value>
+  </data>
+  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
+    <value>Δοκιμάστε δωρεάν μέσω Live USB ή εγκαταστήστε σε λίγα λεπτά. Αναβάθμιση σε Pro ανά πάσα στιγμή — η κρυπτογράφηση δίσκου απαιτεί καθαρή εγκατάσταση.</value>
   </data>
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>Δοκιμάστε την επιφάνεια εργασίας χωρίς να την εγκαταστήσετε</value>
@@ -922,9 +922,6 @@
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Το Zorin προσφέρει τη δυνατότητα εκκίνησης σε ζωντανό περιβάλλον για σύγχρονο υλικό NVIDIA, καθώς και εργαλεία για την εγκατάσταση ιδιόκτητων οδηγών. Οι οδηγίες αντιμετώπισης προβλημάτων καλύπτουν επίσης τη μετάβαση στο Xorg ή την αλλαγή των ρυθμίσεων Secure Boot, όταν ένας οδηγός δεν λειτουργεί.</value>
   </data>
-  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
-    <value>Το Zorin εκτελεί εσωτερικές δοκιμές εκδόσεων.</value>
-  </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Το Zorin παρέχει ένα γραφικό πρόγραμμα εγκατάστασης που βασίζεται στα εργαλεία εγκατάστασης του Ubuntu. Καθοδηγεί τους χρήστες κατά την εγκατάσταση του συστήματος. Οι πηγές που εξετάστηκαν δεν τεκμηριώνουν τον ίδιο διαχωρισμό ανάμεσα σε ένα τυποποιημένο σχέδιο εγκατάστασης και έναν σταθερό εκτελεστή με δικαιώματα διαχειριστή που χρησιμοποιεί το AnduinOS.</value>
   </data>
@@ -933,6 +930,9 @@
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Οδηγός επανεγκατάστασης του Zorin</value>
+  </data>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Το Zorin εκτελεί εσωτερικές δοκιμές εκδόσεων.</value>
   </data>
   <data name="Zorin supports APT, Flatpak and Snap, alongside AppImage and web apps. Optional Windows App Support can run some Windows software, but compatibility depends on the application. The aim is to offer several ways to install software." xml:space="preserve">
     <value>Το Zorin υποστηρίζει APT, Flatpak και Snap, καθώς και AppImage και εφαρμογές ιστού. Η προαιρετική Υποστήριξη εφαρμογών Windows μπορεί να εκτελέσει ορισμένα προγράμματα των Windows, αλλά η συμβατότητα εξαρτάται από την εφαρμογή. Στόχος είναι να προσφέρονται διάφοροι τρόποι εγκατάστασης λογισμικού.</value>

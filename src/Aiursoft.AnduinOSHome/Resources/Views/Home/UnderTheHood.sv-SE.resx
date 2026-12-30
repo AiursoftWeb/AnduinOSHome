@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>ARM64-hårdvaruvariation: Att leverera inbygda ARM64-UEFI-bilder garanterar inte start eller stöd för periferiutrustning på alla ARM-plattor eller bärbara datorer utan tillverkarens stöd för firmware/kärna.</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>cgroups v2-minnesreservation för skrivbordet</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>När en ny Btrfs-installation är klar, fäster AnduinOS skyddade New OS-snapshots för både @root och @home, som undantas från alla automatiska städregler. Öppna Factory Reset i Kontrollpanelen för att verifiera baslinjerna, spara en säkerhetssnapshot och återställa det rena initiala systemet vid omstart—med personliga filer intakta som standard, med ett explicit opt-in-val om du också vill återställa @home.</value>
   </data>
@@ -128,6 +125,9 @@
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS levereras utan förinstallerade Snap-paket och blockerar Snap genom standardiserad APT-policy, så systemuppdateringar aldrig tyst hämtar tillbaka det. Kärnsystempaket förblir nativa .deb via signerad APT, medan grafiska skrivbordsappar installeras i en sandbox från Flatpak &amp; Flathub med behörighetskontroller.</value>
+  </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>App-slice systemd-oomd-tröskel</value>
   </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>Utseendedokumentation</value>
@@ -264,9 +264,6 @@
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>Standard I/O-gräns (10–10,000 MiB/s)</value>
   </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>App-slice systemd-oomd-tröskel</value>
-  </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Försenar och återupptar kontrollpunkt</value>
   </data>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>Förstklassiga UEFI-ISO:er för båda arkitekturerna.</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>CPU- och I/O-vikt för aktivt fönster</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>Fyra deklarativa skrivbordslayouter med storleksanpassning av aktivitetsfältet, växling av aktivitetsfält för flera skärmar och kontroll av skrivbordsikoner—allt lokaliserat till 29 språk.</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>Modern GNOME 50-grafik med HDR och VRR.</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>Inbyggda AMD64- &amp; ARM64-ISO:er (~2.5 GB)</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Native ARM64 + AMD64</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>Nativ Torrent-klient</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>Inbyggda AMD64- &amp; ARM64-ISO:er (~2.5 GB)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>Inbyggd grafisk brandvägg: växla nätverksskydd och hantera regler rent utan att behöva lära dig brandväggssyntax.</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>Öppen pipeline</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Öppen källkod</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>Öppen, reproducerbar paketering och ISO-byggen.</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>Automatiserade QEMU-tester med öppen källkod</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>Valfritt AnduinOS 2 Pro lägger till en signerad, oberoende återställningsmiljö vid uppstart när skrivbordet inte startar.</value>
@@ -597,14 +603,8 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro &amp; säker återställning</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>Öppen källkod</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>Offentlig OSS.md &amp; GPLv3-källkod</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>Automatiserade QEMU-tester med öppen källkod</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>Öppen källkod &amp; inventering av tredjepartslicenser</value>
@@ -789,9 +789,6 @@
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>Omodifierad inhemsk .deb med Mozillas tillstånd.</value>
   </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>CPU- och I/O-vikt för aktivt fönster</value>
-  </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>Virtuellt minne &amp; swap-kontroll</value>
   </data>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>Inga genvägar.</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>cgroups v2-minnesreservation för skrivbordet</value>
   </data>
 
 </root>
