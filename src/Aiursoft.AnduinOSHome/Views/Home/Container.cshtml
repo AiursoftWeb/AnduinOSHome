@@ -90,8 +90,8 @@
                         <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning bg-opacity-10 mb-3" style="width: 48px; height: 48px;">
                             <i class="fas fa-file-zipper fa-lg text-warning"></i>
                         </div>
-                        <h5 class="card-title">@Localizer["Ready for Any Archive"]</h5>
-                        <p class="card-text text-muted small">@FormatInlineCode(Localizer["zip, unzip, zstd, xz-utils — every compression format covered. Extract anything without `apt install` first."])</p>
+                        <h5 class="card-title">@Localizer["Archive Tools Included"]</h5>
+                        <p class="card-text text-muted small">@FormatInlineCode(Localizer["zip, unzip, zstd, xz-utils — common compression formats ready out of the box."])</p>
                     </div>
                 </div>
             </div>
@@ -354,7 +354,7 @@ CMD ["python3", "/app/main.py"]</pre>
     </div>
 </section>
 
-@* ── Hero: Zero-Layer Architecture ── *@
+@* ── Hero: Single-Layer Architecture ── *@
 <section class="py-6 bg-light">
     <div class="container">
         <div class="row align-items-center">
@@ -362,7 +362,7 @@ CMD ["python3", "/app/main.py"]</pre>
                 <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 mb-3" style="width: 56px; height: 56px;">
                     <i class="fas fa-layer-group fa-2x text-primary"></i>
                 </div>
-                <h2 class="h1 mb-3">@Localizer["Zero-Layer Architecture"]</h2>
+                <h2 class="h1 mb-3">@Localizer["Single-Layer Architecture"]</h2>
                 <p class="text-muted fs-lg mb-4">
                     @FormatInlineCode(Localizer["Most custom images stack `RUN apt install` on top of `ubuntu:latest` — generating hidden intermediate layers full of stale caches and deleted files. AnduinOS Container is built via debootstrap straight into `FROM scratch`: a single, atomic layer with zero intermediate artifacts."])
                 </p>

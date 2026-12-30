@@ -18,7 +18,7 @@
                             <i data-lucide="book-open" style="width: 14px; height: 14px;" class="me-1"></i>@Localizer["Installation Guide"]
                         </span>
                     }
-                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-50 px-3 py-2 me-2">@(string.IsNullOrWhiteSpace(Model.IsoSize) ? Localizer["~2.4 GB ISO"].Value : $"{Model.IsoSize} ISO")</span>
+                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-50 px-3 py-2 me-2">@(string.IsNullOrWhiteSpace(Model.IsoSize) ? Localizer["~2.5 GB ISO"].Value : $"{Model.IsoSize} ISO")</span>
                     <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-50 px-3 py-2">@Localizer["Open Source"]</span>
                 </div>
                 <h1 class="my-4 text-white" style="font-size: 3rem; font-weight: 800; line-height: 1.15;">
@@ -536,7 +536,7 @@
                     <li>@Localizer["Insert the USB drive and power on your computer."]</li>
                     <li>@Localizer["Press your manufacturer's boot menu key immediately."]</li>
                     <li>@Localizer["Select the USB drive in the boot menu."]</li>
-                    <li>@Localizer["In GRUB, select your language and choose"] <strong>@Localizer["Install AnduinOS"]</strong>.</li>
+                    <li>@Localizer["In GRUB, choose"] <strong>@Localizer["Try or Install AnduinOS"]</strong> @Localizer["and select your language."]</li>
                 </ol>
 
                 <div class="bg-white border-start border-4 border-primary rounded-2 p-3 small">

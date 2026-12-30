@@ -192,7 +192,7 @@ public static class VersionData
             LanguageCodes:   Base20,
 
             Kernel:          "6.8",
-            Gnome:           "46",
+            Gnome:           "42",
             UbuntuBase:      "22.04",
             SpecialNote:     null,
             IsLts:           true

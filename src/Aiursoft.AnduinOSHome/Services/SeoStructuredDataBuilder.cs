@@ -470,7 +470,6 @@ public static class SeoStructuredDataBuilder
                 "https://discord.gg/YGBzvmyBrR",
                 "https://x.com/anduin17",
                 "https://www.linkedin.com/company/aiursoft-limited/",
-                "https://reddit.com/r/AnduinOS/",
                 "https://news.aiursoft.com"
             }));
     }
