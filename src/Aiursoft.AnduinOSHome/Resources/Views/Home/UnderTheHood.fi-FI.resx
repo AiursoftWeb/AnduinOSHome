@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>ARM64-laitteistovaihtelu: natiivisten ARM64-UEFI-kuvien julkaiseminen ei takaa käynnistymistä tai laiteyhteensopivuutta kaikilla ARM-lautakorteilla tai kannettavilla ilman valmistajan firmwaren/tukijärjestelmän tukea.</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>cgroups v2 -työpöytämuistin varaus</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>Kun tuore Btrfs-asennus on valmis, AnduinOS kiinnittää suojatut New OS -tilannevedokset sekä @root- että @home-kansion, jotka on suljettu pois kaikista automaattisista siivouskäytännöistä. Avaa Tehtaanasetus-valinnasta ohjauspaneelista tarkistaaksesi perustason, tallentaaksesi varmuuskuvakkeen ja palauttaaksesi puhtaan alkuperäisen järjestelmän uudelleenkäynnistyksen yhteydessä — henkilökohtaiset tiedot säilyvät oletuksena, ja halutessasi nollata myös @home-kansion voit käyttää erillistä valinnaisen käytön kytkintä.</value>
   </data>
@@ -128,6 +125,9 @@
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS ei sisällä ennalta asennettuja Snap-paketteja ja estää Snapin standardin APT-asetuksen avulla, jotta järjestelmäpäivitykset eivät koskaan hae sitä takaisin hiljaisesti. Ydinjärjestelmän paketit pysyvät natiiveina .deb-paketteina allekirjoitetun APT:n kautta, kun taas graafiset työpöytäsovellukset asennetaan hiekkalaatikkoon Flatpakista ja Flathubista luvanhallinnolla.</value>
+  </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>Sovellusslicen systemd-oomd-raja</value>
   </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>Ulkonäkö-ohjeet</value>
@@ -264,9 +264,6 @@
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>Oletus-I/O-raja (10–10,000 MiB/s)</value>
   </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>Sovellusslicen systemd-oomd-raja</value>
-  </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Siirtää ja jatkaa tarkistuspisteestä</value>
   </data>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>Ensimmäisluokan UEFI-ISO-kuvat molemmille arkkitehtuureille.</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>Aktiivisen ikkunan CPU- ja I/O-paino</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>Neljä deklaratiivista työpöytäjärjestelyä tehtäväpalkin kokoittelun, monin näyttöin tehtäväpalkin vaihto-ohjaimen ja työpöytäkuvakkeiden hallinnan kanssa – kaikki lokalisoitu 29 kielelle.</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>Nykyajan GNOME 50 -grafiikka HDR- ja VRR-tuella.</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>Natiivit AMD64- &amp; ARM64-ISOt (~2.5 GB)</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Natiivit ARM64 + AMD64</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>Natiivi Torrent-asiakas</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>Natiivit AMD64- &amp; ARM64-ISOt (~2.5 GB)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>Natiivinen graafinen palomuuri: vaihda verkkosuojaus päälle ja pois ja hallitse sääntöjä siististi ilman palomuurin syntaksin muistamista.</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>Avoin putkisto</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Avoin lähdekoodi</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>Avoin, toistettava pakkaus ja ISO-koosteet.</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>Avoimen lähdekoodin QEMU-automaattitestit</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>Valinnainen AnduinOS 2 Pro lisää allekirjoitetun itsenäisen käynnistysvaiheen palautusympäristön tilanteessa, jossa työpöytä ei käynnisty.</value>
@@ -597,14 +603,8 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro &amp; Turvallinen palautus</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>Avoin lähdekoodi</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>Julkinen OSS.md &amp; GPLv3-lähdekoodi</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>Avoimen lähdekoodin QEMU-automaattitestit</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>Julkinen lähdekoodi &amp; kolmansien osapuolten lisenssien luettelo</value>
@@ -789,9 +789,6 @@
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>Muokkaamaton natiivi .deb Mozillan luvalla.</value>
   </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>Aktiivisen ikkunan CPU- ja I/O-paino</value>
-  </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>Virtuaalimuistin ja vaihtomuistin hallinta</value>
   </data>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>Ei pikaratkaisuja.</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>cgroups v2 -työpöytämuistin varaus</value>
   </data>
 
 </root>

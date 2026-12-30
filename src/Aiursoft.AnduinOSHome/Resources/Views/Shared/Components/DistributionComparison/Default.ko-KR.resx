@@ -133,9 +133,6 @@ Dracut의 dmsquash-live가 이미지를 불러옵니다. AnduinOS Live Layers는
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>AnduinOS 저장 공간 및 복구 설계</value>
   </data>
-  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
-    <value>AnduinOS-2의 오픈소스 QEMU 테스트는 실제 ISO를 부팅하고 QMP와 AT-SPI로 GTK4 설치 프로그램을 조작해 설치된 데스크톱을 검증합니다.</value>
-  </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>자동 Btrfs 스냅샷; 선택적 Pro 부팅 복구</value>
   </data>
@@ -176,11 +173,11 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs는 복구에 사용할 파일 상태를 스냅샷으로 저장할 수 있습니다. AnduinOS는 이를 기본으로 선택하고 시스템 파일, 홈 폴더, 로그, 컨테이너, 가상 머신을 별도 하위 볼륨에 나눠 복구 시 다르게 처리합니다. ext4를 선택할 수도 있지만 통합된 Btrfs 스냅샷 기능은 사용할 수 없습니다.</value>
   </data>
-  <data name="Free edition · Optional Pro" xml:space="preserve">
-    <value>무료 에디션 · 선택형 Pro</value>
-  </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Btrfs 스냅샷으로 초기화</value>
+  </data>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>기본 백업 도구 내장</value>
   </data>
   <data name="Built-in file history not confirmed" xml:space="preserve">
     <value>내장 파일 기록은 미확인</value>
@@ -260,9 +257,6 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Download AnduinOS 2.0 LTS" xml:space="preserve">
     <value>AnduinOS 2.0 LTS 다운로드</value>
   </data>
-  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
-    <value>Live USB로 무료 체험하거나 몇 분 만에 설치하세요. 언제든 Pro 업그레이드 가능 — 디스크 암호화는 새로 설치 시 설정됩니다.</value>
-  </data>
   <data name="Dracut by default after installation" xml:space="preserve">
     <value>설치 후에는 기본으로 Dracut</value>
   </data>
@@ -323,17 +317,20 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Free community edition; no paid SLA" xml:space="preserve">
     <value>무료 커뮤니티 에디션; 유료 SLA 없음</value>
   </data>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>무료 에디션 · 선택형 Pro</value>
+  </data>
   <data name="Free personal (5 PCs); paid enterprise SLA" xml:space="preserve">
     <value>개인용 무료(PC 5대); 유료 엔터프라이즈 SLA</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>일상적인 앱부터 시스템 복구까지, 편하게 사용하고 직접 관리하는 데 도움이 되는 기능을 비교합니다.</value>
   </data>
-  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
-    <value>Secure Boot를 유지한 전체 디스크 암호화는 선택형 AnduinOS 2 Pro 기능(US$29 + 해당 세금 일회성 결제, 30일 공개 미리보기 제공)이며 무료 AnduinOS 2 설치에는 포함되지 않습니다.\n\nAnduinOS 2 Pro는 서명된 부트 구성 요소로 Secure Boot를 유지하면서 시스템 파일과 개인 파일을 LUKS2로 암호화하고, 디스크 Swap은 부팅마다 생성되는 무작위 키로 암호화합니다(자동 SSD/NVMe workqueue 튜닝 및 TRIM 포함). 무료 AnduinOS 2도 Secure Boot와 전체 보안 업데이트를 제공하지만, 기본 안내형 전체 디스크 암호화에는 Pro가 필요합니다.</value>
-  </data>
   <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
     <value>Secure Boot를 유지한 전체 디스크 암호화는 선택형 AnduinOS 2 Pro 기능(US$29 + 해당 세금 일회성 결제)이며 무료 AnduinOS 2 설치에는 포함되지 않습니다.\n\nAnduinOS 2 Pro는 서명된 부트 구성 요소로 Secure Boot를 유지하면서 시스템 파일과 개인 파일을 LUKS2로 암호화하고, 디스크 Swap은 부팅마다 생성되는 무작위 키로 암호화합니다(자동 SSD/NVMe workqueue 튜닝 및 TRIM 포함). 무료 AnduinOS 2도 Secure Boot와 전체 보안 업데이트를 제공하지만, 기본 안내형 전체 디스크 암호화에는 Pro가 필요합니다.</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
+    <value>Secure Boot를 유지한 전체 디스크 암호화는 선택형 AnduinOS 2 Pro 기능(US$29 + 해당 세금 일회성 결제, 30일 공개 미리보기 제공)이며 무료 AnduinOS 2 설치에는 포함되지 않습니다.\n\nAnduinOS 2 Pro는 서명된 부트 구성 요소로 Secure Boot를 유지하면서 시스템 파일과 개인 파일을 LUKS2로 암호화하고, 디스크 Swap은 부팅마다 생성되는 무작위 키로 암호화합니다(자동 SSD/NVMe workqueue 튜닝 및 TRIM 포함). 무료 AnduinOS 2도 Secure Boot와 전체 보안 업데이트를 제공하지만, 기본 안내형 전체 디스크 암호화에는 Pro가 필요합니다.</value>
   </data>
   <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
     <value>Secure Boot를 활성화한 상태로 전체 디스크 암호화</value>
@@ -401,6 +398,9 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   <data name="Installing applications" xml:space="preserve">
     <value>앱 설치</value>
   </data>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>내부 릴리스 테스트</value>
+  </data>
   <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
     <value>공식 Ubuntu 커널을 그대로 유지하면서 실용적인 데스크톱 최적화를 기본 적용했습니다. 대용량 USB 파일 복사가 99%에서 멈추지 않고 부드럽게 진행되며, NVMe·SSD·HDD에 맞는 저장장치 설정이 자동 적용되고, 작업 중에는 백그라운드 업데이트가 방해하지 않도록 양보합니다. 지역에 맞는 고속 5/6 GHz Wi-Fi 대역도 자동 설정되며 게임 컨트롤러와 최신 게임 동기화도 바로 작동합니다.\n\n모든 설정은 문서화된 표준 구성 파일에 들어 있어 고급 사용자가 언제든 확인, 수정 또는 해제할 수 있습니다.</value>
   </data>
@@ -436,6 +436,9 @@ AnduinOS는 설치된 시스템과 Live USB 모두에 Dracut을 사용합니다.
   </data>
   <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
     <value>Linux Mint 27은 X11과 함께 완전한 Wayland를 지원하는 Cinnamon 6.8을 탑재하며, 3D 가속, HiDPI 및 소수점 배율, 입력기, 제스처, 두 세션 모두에서 동작하는 새로 작성된 화면 보호기를 제공합니다.</value>
+  </data>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint는 개인 파일용 백업 도구(mintbackup)와 시스템 스냅샷용 Timeshift를 함께 제공합니다.</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Linux Mint는 완전히 무료이며 포럼, 문서 및 채팅 채널을 통해 커뮤니티 지원을 받습니다. 상용 Pro 에디션이나 유료 SLA 지원 플랜은 판매하지 않습니다.</value>
@@ -543,6 +546,15 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>오픈소스 OS, ISO 빌더 및 APKG 툴체인</value>
   </data>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>오픈소스 QEMU 테스트 스위트</value>
+  </data>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>AnduinOS-2의 오픈소스 QEMU 테스트는 실제 ISO를 부팅하고 QMP와 AT-SPI로 GTK4 설치 프로그램을 조작해 설치된 데스크톱을 검증합니다.</value>
+  </data>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>오픈소스 자동화 테스트</value>
+  </data>
   <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
     <value>오픈소스 구성 요소; 내부 ISO 오케스트레이션</value>
   </data>
@@ -567,9 +579,6 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>유료 업그레이드, 다중 PC 라이선스 및 지원</value>
   </data>
-  <data name="Built-in Backup Tool" xml:space="preserve">
-    <value>기본 백업 도구 내장</value>
-  </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>구성을 정하고 시스템 설치</value>
   </data>
@@ -587,12 +596,6 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>소프트웨어 변경 시 보호</value>
-  </data>
-  <data name="Open-source automated tests" xml:space="preserve">
-    <value>오픈소스 자동화 테스트</value>
-  </data>
-  <data name="Open-source QEMU test suite" xml:space="preserve">
-    <value>오픈소스 QEMU 테스트 스위트</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>AnduinOS 2.0 LTS를 사용해 보시겠습니까?</value>
@@ -632,9 +635,6 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   </data>
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>서명된 부팅 구성 요소와 드라이버 도구</value>
-  </data>
-  <data name="Internal release testing" xml:space="preserve">
-    <value>내부 릴리스 테스트</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>최대 절전 설정용 절전 모드 페이지</value>
@@ -702,11 +702,11 @@ Mint의 공식 설치 문서에는 전체 디스크 암호화와 일부 NVIDIA �
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift는 시스템 스냅샷을 만들고 일정과 보관 개수를 관리합니다. 이전 시스템 상태로 복원할 수 있습니다. 소프트웨어 변경 및 정상 부팅 확인과 연동하는 AnduinOS와는 복구 과정이 다릅니다.</value>
   </data>
-  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
-    <value>Linux Mint는 개인 파일용 백업 도구(mintbackup)와 시스템 스냅샷용 Timeshift를 함께 제공합니다.</value>
-  </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>신뢰할 수 있는 시작과 드라이버 서명</value>
+  </data>
+  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
+    <value>Live USB로 무료 체험하거나 몇 분 만에 설치하세요. 언제든 Pro 업그레이드 가능 — 디스크 암호화는 새로 설치 시 설정됩니다.</value>
   </data>
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>설치하지 않고 데스크톱 체험</value>
@@ -932,9 +932,6 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin은 최신 NVIDIA 하드웨어용 Live 부팅 옵션과 독점 드라이버 설치 도구를 제공합니다. 드라이버 문제 해결 안내에는 Xorg로 전환하거나 보안 부팅 설정을 바꾸는 방법도 포함됩니다.</value>
   </data>
-  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
-    <value>Zorin은 각 에디션에 대해 내부 릴리스 테스트를 수행합니다.</value>
-  </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin은 Ubuntu 설치 도구를 바탕으로 화면 안내에 따라 시스템을 설치하는 프로그램을 제공합니다. AnduinOS처럼 형식이 정해진 계획과 고정된 권한 실행부를 분리하는 구조는 확인한 자료에서 확인되지 않았습니다.</value>
   </data>
@@ -943,6 +940,9 @@ Ubuntu와 AnduinOS 모두 이미지 빌드 파이프라인을 공개적으로 �
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Zorin 재설치 안내</value>
+  </data>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin은 각 에디션에 대해 내부 릴리스 테스트를 수행합니다.</value>
   </data>
   <data name="Zorin supports APT, Flatpak and Snap, alongside AppImage and web apps. Optional Windows App Support can run some Windows software, but compatibility depends on the application. The aim is to offer several ways to install software." xml:space="preserve">
     <value>Zorin은 APT, Flatpak, Snap과 함께 AppImage 및 웹 앱을 지원합니다. 선택적인 Windows App Support로 일부 Windows 소프트웨어도 실행할 수 있지만 호환성은 앱마다 다릅니다. 여러 설치 방법을 제공하는 것이 목표입니다.</value>

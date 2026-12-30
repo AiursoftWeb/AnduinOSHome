@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>Variations matérielles ARM64 : la fourniture d&apos;images UEFI ARM64 natives ne garantit pas le démarrage ou la prise en charge des périphériques sur chaque carte ou ordinateur portable ARM sans le support du firmware/noyau du fabricant.</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>Réservation mémoire bureau cgroups v2</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>Une fois l’installation Btrfs effectuée, AnduinOS verrouille des instantanés du nouveau système d’exploitation protégés pour @root et @home, exclus de toute règle de nettoyage automatique. Ouvrez la remise à zéro d’usine dans le Panneau de configuration pour vérifier les références, enregistrer un instantané de sécurité et restaurer le système initial propre au redémarrage, en conservant les fichiers personnels par défaut, avec une option explicite pour réinitialiser également @home.</value>
   </data>
@@ -129,6 +126,9 @@
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS est livré sans aucun paquet Snap préinstallé et bloque Snap par une politique APT standard afin que les mises à niveau du système ne le réintègrent jamais silencieusement. Les paquets système de base restent natifs au format .deb via APT signé, tandis que les applications graphiques de bureau s&apos;installent en environnement isolé depuis Flatpak et Flathub, avec des contrôles de permissions.</value>
   </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>Seuil systemd-oomd pour app-slice</value>
+  </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>Documentation Apparence</value>
   </data>
@@ -148,7 +148,7 @@
     <value>Les tests QEMU automatisés vérifient le basculement entre les thèmes clair et sombre sur GNOME Shell, GTK, Qt 6 et Firefox avant chaque publication.</value>
   </data>
   <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows." xml:space="preserve">
-    <value>Des tests d'acceptation automatisés démarrent de vraies ISO de version dans des machines virtuelles QEMU, parcourent l'installateur GTK4 par clics et saisies clavier automatisés, redémarrent sur le bureau installé et vérifient les parcours clés.</value>
+    <value>Des tests d&apos;acceptation automatisés démarrent de vraies ISO de version dans des machines virtuelles QEMU, parcourent l&apos;installateur GTK4 par clics et saisies clavier automatisés, redémarrent sur le bureau installé et vérifient les parcours clés.</value>
   </data>
   <data name="Automatic snapshots, file history, and space guard." xml:space="preserve">
     <value>Instantanés automatiques, historique des fichiers et protection de l&apos;espace disque.</value>
@@ -235,7 +235,7 @@
     <value>Fermer les détails</value>
   </data>
   <data name="Compact ~2.5 GB ISO with instant Live USB try-before-you-install support." xml:space="preserve">
-    <value>ISO compacte d'environ 2,5 Go avec prise en charge instantanée du test avant installation via clé USB live.</value>
+    <value>ISO compacte d&apos;environ 2,5 Go avec prise en charge instantanée du test avant installation via clé USB live.</value>
   </data>
   <data name="Control Panel &amp; Voice Typing" xml:space="preserve">
     <value>Panneau de configuration &amp; Saisie vocale</value>
@@ -263,9 +263,6 @@
   </data>
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>Plafond I/O par défaut (10–10,000 MiB/s)</value>
-  </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>Seuil systemd-oomd pour app-slice</value>
   </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Diffère et reprend le point de contrôle</value>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>Images ISO UEFI de premier ordre pour les deux architectures.</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>Priorité CPU et E/S de la fenêtre active</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>Quatre dispositions de bureau déclaratives avec redimensionnement de la barre des tâches, bascule de la barre des tâches sur multi-écrans et contrôles des icônes du bureau — le tout localisé dans 29 langues.</value>
@@ -457,7 +457,7 @@
     <value>Signature MOK locale à la machine : la signature des modules GRUB et DKMS natifs avec un MOK local est un compromis documenté par rapport à une clé de signature de distribution hors ligne.</value>
   </data>
   <data name="Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel &amp; AMD PCs) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines)—each around 2.5 GB, covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures." xml:space="preserve">
-    <value>De nombreuses distributions Linux de bureau ne proposent que l'architecture x86_64. AnduinOS crée des images d'installation de bureau natives pour les architectures AMD64 (PC Intel et AMD 64 bits) et ARM64 (PC, stations de travail et machines virtuelles ARM64 compatibles UEFI) — chacune d'environ 2,5 Go, couvrant l'installeur GTK4, les fichiers de démarrage UEFI signés, les définitions de paquets APKG et les tests QEMU automatisés sur les deux architectures.</value>
+    <value>De nombreuses distributions Linux de bureau ne proposent que l&apos;architecture x86_64. AnduinOS crée des images d&apos;installation de bureau natives pour les architectures AMD64 (PC Intel et AMD 64 bits) et ARM64 (PC, stations de travail et machines virtuelles ARM64 compatibles UEFI) — chacune d&apos;environ 2,5 Go, couvrant l&apos;installeur GTK4, les fichiers de démarrage UEFI signés, les définitions de paquets APKG et les tests QEMU automatisés sur les deux architectures.</value>
   </data>
   <data name="Matching is based on installer filenames and curated rules rather than executing untrusted binaries; specialized Windows software with kernel-level anti-cheat or hardware-specific drivers may still require Windows." xml:space="preserve">
     <value>La détection repose sur les noms de fichiers d&apos;installation et des règles vérifiées, sans exécuter de binaires non fiables ; certains logiciels Windows exigeant un anti-triche noyau ou des pilotes spécifiques peuvent encore nécessiter Windows.</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>Graphismes GNOME 50 modernes avec HDR et VRR.</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>ISO natives AMD64 et ARM64 (~2.5 Go)</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Natif ARM64 + AMD64</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>Client Torrent natif</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>ISO natives AMD64 et ARM64 (~2.5 Go)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>Pare-feu graphique natif : activez la protection du réseau et gérez les règles proprement, sans avoir à mémoriser la syntaxe du pare-feu.</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>Pipeline ouvert</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Open source</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>Emballage ouvert et reproductible et builds ISO.</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>Tests automatisés QEMU open source</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>L’option AnduinOS 2 Pro ajoute un environnement de récupération indépendant et signé au démarrage lorsque le bureau ne démarre pas.</value>
@@ -565,7 +571,7 @@
     <value>AnduinOS 2 Pro optionnel ajoute un chiffrement complet du disque LUKS2 guidé avec optimisation automatique des performances SSD/NVMe et TRIM, garantissant des disques chiffrés rapides sans compromettre la sécurité.</value>
   </data>
   <data name="Optional Why AI assistant: not preinstalled by default, keeping the base ISO lean (~2.5 GB) until you choose to install it." xml:space="preserve">
-    <value>Assistant Why AI facultatif : non préinstallé par défaut, ce qui permet de maintenir l'ISO de base légère (~2,5 Go) jusqu'à ce que vous choisissiez de l'installer.</value>
+    <value>Assistant Why AI facultatif : non préinstallé par défaut, ce qui permet de maintenir l&apos;ISO de base légère (~2,5 Go) jusqu&apos;à ce que vous choisissiez de l&apos;installer.</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
     <value>Notre code de première partie est sous licence GPLv3, sauf indication contraire, tandis que les composants tiers conservent leurs licences amont respectives. OSS.md publie les avis de licence SPDX des tiers aux côtés des manifestes complets des paquets ISO de production, liés à nos étiquettes de publication AnduinOS-Packages et aux références source .aosproj. Les équipes juridiques, de sécurité et de conformité peuvent contacter AIURSOFT LIMITED à l&apos;adresse leadership@aiursoft.com.</value>
@@ -597,20 +603,14 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro et récupération sûre</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>Open source</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>OSS.md public &amp; source GPLv3</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>Tests automatisés QEMU open source</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>Code source public et inventaire des licences tierces</value>
   </data>
   <data name="Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as Ubuntu 26.10&apos;s signed GRUB drops Btrfs support." xml:space="preserve">
-    <value>Un initramfs 100 % Dracut et le GRUB maintenu par AnduinOS gardent /boot dans la racine Btrfs afin que les noyaux accompagnent chaque instantané—même lorsque le GRUB signé d'Ubuntu 26.10 abandonne Btrfs.</value>
+    <value>Un initramfs 100 % Dracut et le GRUB maintenu par AnduinOS gardent /boot dans la racine Btrfs afin que les noyaux accompagnent chaque instantané—même lorsque le GRUB signé d&apos;Ubuntu 26.10 abandonne Btrfs.</value>
   </data>
   <data name="Pure Wayland with GNOME 50 HDR, VRR &amp; fractional scaling" xml:space="preserve">
     <value>Wayland pur avec GNOME 50, HDR, VRR et mise à l&apos;échelle fractionnaire</value>
@@ -763,7 +763,7 @@
     <value>Ubuntu 26.04 LTS · Linux 7.0</value>
   </data>
   <data name="Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 &amp; ARM64, pure Wayland with HDR &amp; VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.5 GB ISO." xml:space="preserve">
-    <value>Ubuntu 26.04 LTS, Linux 7.0 et GNOME 50 — natif AMD64 et ARM64, Wayland pur avec HDR et VRR, thèmes unifiés GTK/Qt/Firefox, installateur déclaratif GTK4, retour arrière Btrfs et zéro Snap dans une ISO d'environ 2,5 Go.</value>
+    <value>Ubuntu 26.04 LTS, Linux 7.0 et GNOME 50 — natif AMD64 et ARM64, Wayland pur avec HDR et VRR, thèmes unifiés GTK/Qt/Firefox, installateur déclaratif GTK4, retour arrière Btrfs et zéro Snap dans une ISO d&apos;environ 2,5 Go.</value>
   </data>
   <data name="Under the Hood" xml:space="preserve">
     <value>Sous le capot</value>
@@ -788,9 +788,6 @@
   </data>
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>Paquet .deb natif non modifié avec l&apos;autorisation de Mozilla.</value>
-  </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>Priorité CPU et E/S de la fenêtre active</value>
   </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>Contrôle de la mémoire virtuelle et du swap</value>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>Aucun raccourci.</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>Réservation mémoire bureau cgroups v2</value>
   </data>
 
 </root>

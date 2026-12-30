@@ -135,9 +135,6 @@ Dracut 的 dmsquash-live 负责加载镜像。AnduinOS Live Layers 会管理一�
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>AnduinOS 存储与恢复设计</value>
   </data>
-  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
-    <value>AnduinOS-2 中的开源 QEMU 测试套件会启动真实镜像，通过 QMP 与 AT-SPI 驱动 GTK4 安装器，并验证已安装桌面。</value>
-  </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>自动 Btrfs 快照；可选 Pro 启动恢复环境</value>
   </data>
@@ -178,11 +175,11 @@ AnduinOS 在已安装的系统和 Live USB 中都使用 Dracut。它的核心软
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs 支持快照，也就是保留某一时刻的文件状态，供以后恢复。AnduinOS 默认使用 Btrfs，将系统文件、个人文件夹、日志、容器和虚拟机分到不同子卷中，方便分别处理恢复。也可以选择 ext4，但不具备这套集成的 Btrfs 快照功能。</value>
   </data>
-  <data name="Free edition · Optional Pro" xml:space="preserve">
-    <value>免费版 · 可选 Pro</value>
-  </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>支持，基于 Btrfs 快照</value>
+  </data>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>内置备份工具</value>
   </data>
   <data name="Built-in file history not confirmed" xml:space="preserve">
     <value>暂未确认内置文件历史功能</value>
@@ -262,9 +259,6 @@ AnduinOS 在已安装的系统和 Live USB 中都使用 Dracut。它的核心软
   <data name="Download AnduinOS 2.0 LTS" xml:space="preserve">
     <value>下载 AnduinOS 2.0 LTS</value>
   </data>
-  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
-    <value>免费试用或快速安装，随时可升 Pro；全盘加密需全新安装。</value>
-  </data>
   <data name="Dracut by default after installation" xml:space="preserve">
     <value>安装后的系统默认使用 Dracut</value>
   </data>
@@ -325,17 +319,20 @@ AnduinOS 在已安装的系统和 Live USB 中都使用 Dracut。它的核心软
   <data name="Free community edition; no paid SLA" xml:space="preserve">
     <value>免费社区版；无付费 SLA</value>
   </data>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>免费版 · 可选 Pro</value>
+  </data>
   <data name="Free personal (5 PCs); paid enterprise SLA" xml:space="preserve">
     <value>个人免费（5 台电脑）；企业版提供付费 SLA</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>从日常应用到系统恢复，比较各个系统提供的功能，找到用起来顺手、管理起来省心的选择。</value>
   </data>
-  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
-    <value>在保持 Secure Boot 启用状态下进行全盘加密属于可选的 AnduinOS 2 Pro 功能（一次性买断 29 美元 + 适用税费，提供 30 天公开预览），不包含在免费版 AnduinOS 2 安装中。\n\nAnduinOS 2 Pro 使用 LUKS2 加密系统文件和个人文件，并在每次开机时用随机密钥加密磁盘 Swap（并针对 SSD/NVMe 自动启用工作队列性能优化与 TRIM），同时通过已签名引导组件保持 Secure Boot 生效。免费版 AnduinOS 2 包含完整的 Secure Boot 支持与安全更新，向导式全盘加密需使用 Pro。</value>
-  </data>
   <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
     <value>在保持 Secure Boot 启用状态下进行全盘加密属于可选的 AnduinOS 2 Pro 功能（一次性买断 29 美元 + 适用税费），不包含在免费版 AnduinOS 2 安装中。\n\nAnduinOS 2 Pro 使用 LUKS2 加密系统文件和个人文件，并在每次开机时用随机密钥加密磁盘 Swap（并针对 SSD/NVMe 自动启用工作队列性能优化与 TRIM），同时通过已签名引导组件保持 Secure Boot 生效。免费版 AnduinOS 2 包含完整的 Secure Boot 支持与安全更新，向导式全盘加密需使用 Pro。</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
+    <value>在保持 Secure Boot 启用状态下进行全盘加密属于可选的 AnduinOS 2 Pro 功能（一次性买断 29 美元 + 适用税费，提供 30 天公开预览），不包含在免费版 AnduinOS 2 安装中。\n\nAnduinOS 2 Pro 使用 LUKS2 加密系统文件和个人文件，并在每次开机时用随机密钥加密磁盘 Swap（并针对 SSD/NVMe 自动启用工作队列性能优化与 TRIM），同时通过已签名引导组件保持 Secure Boot 生效。免费版 AnduinOS 2 包含完整的 Secure Boot 支持与安全更新，向导式全盘加密需使用 Pro。</value>
   </data>
   <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
     <value>启用安全启动的同时进行全盘加密</value>
@@ -403,6 +400,9 @@ AnduinOS 在已安装的系统和 Live USB 中都使用 Dracut。它的核心软
   <data name="Installing applications" xml:space="preserve">
     <value>软件安装方式</value>
   </data>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>内部发布测试</value>
+  </data>
   <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
     <value>在保持官方 Ubuntu 内核原封不动的前提下，AnduinOS 开箱内置了多项实用桌面优化：向 U 盘拷贝大文件时不再卡在 99%，自动按 NVMe、SSD 或机械硬盘匹配读写策略，后台系统更新在您操作时主动让路，按地区自动匹配更快的 5/6 GHz Wi-Fi 频段，游戏手柄与现代游戏同步机制开箱即用。\n\n所有调优均写在标准、可查的配置文件中，进阶用户随时可以查看、修改或移除。</value>
   </data>
@@ -438,6 +438,9 @@ AnduinOS 在已安装的系统和 Live USB 中都使用 Dracut。它的核心软
   </data>
   <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
     <value>Linux Mint 27 搭载 Cinnamon 6.8，在 X11 之外提供完整的 Wayland 支持，涵盖 3D 加速、HiDPI 与小数缩放、输入法、触控手势，以及同时适配两个会话的重写锁屏保护程序。</value>
+  </data>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint 预装了备份工具（mintbackup）用于备份个人文件，配合 Timeshift 管理系统快照。</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Linux Mint 完全免费，并通过论坛、文档和聊天频道提供社区支持。其不出售商业 Pro 版本或付费 SLA 支持计划。</value>
@@ -543,6 +546,15 @@ Mint 的官方安装文档警告了全盘加密与某些 NVIDIA 驱动之间的�
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>开源操作系统、ISO 构建工具和 APKG 工具链</value>
   </data>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>开源 QEMU 自动化测试套件</value>
+  </data>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>AnduinOS-2 中的开源 QEMU 测试套件会启动真实镜像，通过 QMP 与 AT-SPI 驱动 GTK4 安装器，并验证已安装桌面。</value>
+  </data>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>开源自动化测试</value>
+  </data>
   <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
     <value>开源组件；内部 ISO 编排</value>
   </data>
@@ -567,9 +579,6 @@ Mint 的官方安装文档警告了全盘加密与某些 NVIDIA 驱动之间的�
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>付费升级、多台电脑授权与技术支持</value>
   </data>
-  <data name="Built-in Backup Tool" xml:space="preserve">
-    <value>内置备份工具</value>
-  </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>如何规划并安装系统</value>
   </data>
@@ -587,12 +596,6 @@ Mint 的官方安装文档警告了全盘加密与某些 NVIDIA 驱动之间的�
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>软件变更保护</value>
-  </data>
-  <data name="Open-source automated tests" xml:space="preserve">
-    <value>开源自动化测试</value>
-  </data>
-  <data name="Open-source QEMU test suite" xml:space="preserve">
-    <value>开源 QEMU 自动化测试套件</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>准备好体验 AnduinOS 2.0 LTS 了吗？</value>
@@ -632,9 +635,6 @@ Mint 的官方安装文档警告了全盘加密与某些 NVIDIA 驱动之间的�
   </data>
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>签名启动组件与驱动管理工具</value>
-  </data>
-  <data name="Internal release testing" xml:space="preserve">
-    <value>内部发布测试</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>系统管理新增睡眠模式休眠设置页</value>
@@ -702,11 +702,11 @@ Mint 的官方安装文档警告了全盘加密与某些 NVIDIA 驱动之间的�
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift 可以创建系统快照、设置定时任务，并管理保留的快照数量，用于恢复到较早的系统状态。其恢复过程与 AnduinOS 结合软件变更和启动确认的方式不同。</value>
   </data>
-  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
-    <value>Linux Mint 预装了备份工具（mintbackup）用于备份个人文件，配合 Timeshift 管理系统快照。</value>
-  </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>启动验证与驱动签名</value>
+  </data>
+  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
+    <value>免费试用或快速安装，随时可升 Pro；全盘加密需全新安装。</value>
   </data>
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>从 U 盘启动，无需安装即可试用</value>
@@ -926,9 +926,6 @@ Ubuntu 和 AnduinOS 都公开了其镜像构建流水线，不过 Ubuntu 的基�
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin 提供面向较新 NVIDIA 硬件的 Live 启动选项，以及安装专有驱动的工具。驱动无法正常工作时，官方指南也介绍了切换 Xorg 或调整安全启动设置的方法。</value>
   </data>
-  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
-    <value>Zorin 对各版本执行内部发布测试。</value>
-  </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin 提供基于 Ubuntu 安装工具的图形安装程序，引导用户完成系统安装。现有资料未说明它采用了与 AnduinOS 相同的类型化安装计划与固定高权限执行组件的划分方式。</value>
   </data>
@@ -937,6 +934,9 @@ Ubuntu 和 AnduinOS 都公开了其镜像构建流水线，不过 Ubuntu 的基�
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Zorin 重装指南</value>
+  </data>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin 对各版本执行内部发布测试。</value>
   </data>
   <data name="Zorin supports APT, Flatpak and Snap, alongside AppImage and web apps. Optional Windows App Support can run some Windows software, but compatibility depends on the application. The aim is to offer several ways to install software." xml:space="preserve">
     <value>Zorin 支持 APT、Flatpak 和 Snap，也支持 AppImage 和网页应用。可选的 Windows App Support 能运行部分 Windows 软件，但兼容性因应用而异。这些选择让用户可以用多种方式安装软件。</value>

@@ -133,9 +133,6 @@ Drop-in systemd-oomd dengan cakupan terbatas memantau slice aplikasi pengguna da
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>Desain penyimpanan dan pemulihan AnduinOS</value>
   </data>
-  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
-    <value>Pengujian QEMU sumber terbuka di AnduinOS-2 mem-boot ISO asli, menjalankan pemasang GTK4 melalui QMP dan AT-SPI, serta memverifikasi desktop terpasang.</value>
-  </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>Snapshot Btrfs otomatis; pemulihan boot Pro opsional</value>
   </data>
@@ -176,11 +173,11 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs mendukung snapshot, yaitu keadaan berkas yang disimpan untuk pemulihan. AnduinOS memilihnya secara bawaan dan memisahkan berkas sistem, folder pribadi, log, kontainer, serta mesin virtual ke subvolume agar pemulihannya dapat ditangani terpisah. Anda bisa memilih ext4, tetapi tanpa fitur snapshot Btrfs terintegrasi ini.</value>
   </data>
-  <data name="Free edition · Optional Pro" xml:space="preserve">
-    <value>Edisi gratis · Pro opsional</value>
-  </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Terintegrasi dengan snapshot Btrfs</value>
+  </data>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>Alat Cadangan bawaan</value>
   </data>
   <data name="Built-in file history not confirmed" xml:space="preserve">
     <value>Riwayat berkas bawaan belum dikonfirmasi</value>
@@ -260,9 +257,6 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
   <data name="Download AnduinOS 2.0 LTS" xml:space="preserve">
     <value>Unduh AnduinOS 2.0 LTS</value>
   </data>
-  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
-    <value>Coba gratis lewat Live USB atau pasang dalam hitungan menit. Tingkatkan ke Pro kapan saja — enkripsi disk perlu instalasi baru.</value>
-  </data>
   <data name="Dracut by default after installation" xml:space="preserve">
     <value>Dracut secara bawaan setelah pemasangan</value>
   </data>
@@ -323,17 +317,20 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
   <data name="Free community edition; no paid SLA" xml:space="preserve">
     <value>Edisi komunitas gratis; tanpa SLA berbayar</value>
   </data>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>Edisi gratis · Pro opsional</value>
+  </data>
   <data name="Free personal (5 PCs); paid enterprise SLA" xml:space="preserve">
     <value>Gratis untuk penggunaan pribadi (5 PC); SLA perusahaan berbayar</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>Dari aplikasi sehari-hari hingga pemulihan sistem, bandingkan fitur yang membantu Anda cepat terbiasa dan tetap memegang kendali.</value>
   </data>
-  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
-    <value>Enkripsi disk penuh dengan Secure Boot aktif adalah fitur opsional AnduinOS 2 Pro (pembelian satu kali US$29 + pajak yang berlaku, dengan pratinjau publik 30 hari), tidak termasuk dalam instalasi gratis AnduinOS 2.\n\nAnduinOS 2 Pro mengenkripsi berkas sistem dan pribadi dengan LUKS2, serta mengenkripsi swap disk dengan kunci acak pada setiap boot (dengan penyetelan workqueue SSD/NVMe otomatis dan TRIM) sembari menjaga Secure Boot tetap aktif melalui komponen boot bertanda tangan. AnduinOS 2 gratis menyertakan Secure Boot dan pembaruan keamanan penuh, sedangkan enkripsi disk penuh terpandu memerlukan Pro.</value>
-  </data>
   <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
     <value>Enkripsi disk penuh dengan Secure Boot aktif adalah fitur opsional AnduinOS 2 Pro (pembelian satu kali US$29 + pajak yang berlaku), tidak termasuk dalam instalasi gratis AnduinOS 2.\n\nAnduinOS 2 Pro mengenkripsi berkas sistem dan pribadi dengan LUKS2, serta mengenkripsi swap disk dengan kunci acak pada setiap boot (dengan penyetelan workqueue SSD/NVMe otomatis dan TRIM) sembari menjaga Secure Boot tetap aktif melalui komponen boot bertanda tangan. AnduinOS 2 gratis menyertakan Secure Boot dan pembaruan keamanan penuh, sedangkan enkripsi disk penuh terpandu memerlukan Pro.</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
+    <value>Enkripsi disk penuh dengan Secure Boot aktif adalah fitur opsional AnduinOS 2 Pro (pembelian satu kali US$29 + pajak yang berlaku, dengan pratinjau publik 30 hari), tidak termasuk dalam instalasi gratis AnduinOS 2.\n\nAnduinOS 2 Pro mengenkripsi berkas sistem dan pribadi dengan LUKS2, serta mengenkripsi swap disk dengan kunci acak pada setiap boot (dengan penyetelan workqueue SSD/NVMe otomatis dan TRIM) sembari menjaga Secure Boot tetap aktif melalui komponen boot bertanda tangan. AnduinOS 2 gratis menyertakan Secure Boot dan pembaruan keamanan penuh, sedangkan enkripsi disk penuh terpandu memerlukan Pro.</value>
   </data>
   <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
     <value>Enkripsi disk penuh dengan tetap mengaktifkan Secure Boot</value>
@@ -401,6 +398,9 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
   <data name="Installing applications" xml:space="preserve">
     <value>Pemasangan aplikasi</value>
   </data>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>Pengujian rilis internal</value>
+  </data>
   <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
     <value>Dengan tetap mempertahankan kernel resmi Ubuntu tanpa diubah, AnduinOS menyertakan penyetelan desktop praktis sejak awal: menyalin file besar ke USB tetap mulus tanpa macet di 99%, drive NVMe, SSD, dan HDD memakai setelan sesuai jenisnya, pembaruan latar belakang mengalah saat Anda bekerja, pita Wi-Fi 5/6 GHz cepat menyesuaikan wilayah Anda secara otomatis, dan pengontrol game serta sinkronisasi game modern langsung berfungsi.\n\nSetiap penyesuaian tersimpan di berkas konfigurasi standar yang terdokumentasi sehingga pengguna lanjut dapat memeriksa, mengubah, atau menghapusnya kapan saja.</value>
   </data>
@@ -436,6 +436,9 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
   </data>
   <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
     <value>Linux Mint 27 hadir dengan Cinnamon 6.8 yang mendukung Wayland secara penuh bersama X11, mencakup akselerasi 3D, HiDPI dan penskalaan pecahan, metode input, gestur, serta pelindung layar yang ditulis ulang untuk kedua sesi.</value>
+  </data>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint menyertakan Backup Tool (mintbackup) untuk berkas pribadi, bersama Timeshift untuk snapshot sistem.</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Linux Mint sepenuhnya gratis dan didukung komunitas melalui forum, dokumentasi, dan saluran obrolan. Linux Mint tidak menjual edisi Pro komersial atau paket dukungan SLA berbayar.</value>
@@ -541,6 +544,15 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>OS open-source, pembuat ISO, dan toolchain APKG</value>
   </data>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>Suite uji QEMU sumber terbuka</value>
+  </data>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>Pengujian QEMU sumber terbuka di AnduinOS-2 mem-boot ISO asli, menjalankan pemasang GTK4 melalui QMP dan AT-SPI, serta memverifikasi desktop terpasang.</value>
+  </data>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>Pengujian otomatis sumber terbuka</value>
+  </data>
   <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
     <value>Komponen sumber terbuka; orkestrasi ISO internal</value>
   </data>
@@ -565,9 +577,6 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>Peningkatan berbayar, lisensi multi-PC, dan dukungan</value>
   </data>
-  <data name="Built-in Backup Tool" xml:space="preserve">
-    <value>Alat Cadangan bawaan</value>
-  </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Merencanakan dan memasang sistem</value>
   </data>
@@ -585,12 +594,6 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>Perlindungan saat mengubah perangkat lunak</value>
-  </data>
-  <data name="Open-source automated tests" xml:space="preserve">
-    <value>Pengujian otomatis sumber terbuka</value>
-  </data>
-  <data name="Open-source QEMU test suite" xml:space="preserve">
-    <value>Suite uji QEMU sumber terbuka</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>Siap mencoba AnduinOS 2.0 LTS?</value>
@@ -630,9 +633,6 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   </data>
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>Komponen bertanda tangan dan alat pengandar</value>
-  </data>
-  <data name="Internal release testing" xml:space="preserve">
-    <value>Pengujian rilis internal</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>Halaman Mode Tidur untuk pengaturan hibernasi</value>
@@ -700,11 +700,11 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift membuat snapshot sistem, mendukung penjadwalan, dan mengatur jumlah snapshot yang disimpan. Anda dapat memulihkan keadaan sistem sebelumnya. Prosesnya berbeda dari integrasi AnduinOS dengan perubahan perangkat lunak dan konfirmasi boot.</value>
   </data>
-  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
-    <value>Linux Mint menyertakan Backup Tool (mintbackup) untuk berkas pribadi, bersama Timeshift untuk snapshot sistem.</value>
-  </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>Boot tepercaya dan tanda tangan pengandar</value>
+  </data>
+  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
+    <value>Coba gratis lewat Live USB atau pasang dalam hitungan menit. Tingkatkan ke Pro kapan saja — enkripsi disk perlu instalasi baru.</value>
   </data>
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>Mencoba desktop tanpa memasangnya</value>
@@ -928,9 +928,6 @@ Baik Ubuntu maupun AnduinOS menerbitkan pipeline pembuatan gambar mereka secara 
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin menawarkan pilihan boot Live untuk perangkat NVIDIA modern dan alat pemasangan pengandar berpemilik. Panduannya juga menjelaskan perpindahan ke Xorg atau pengaturan Secure Boot saat pengandar tidak bekerja.</value>
   </data>
-  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
-    <value>Zorin menjalankan pengujian rilis internal untuk edisinya.</value>
-  </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin menyediakan pemasang grafis berbasis alat Ubuntu untuk memandu pemasangan. Sumber yang ditinjau belum mengonfirmasi pemisahan seperti AnduinOS antara rencana bertipe dan pelaksana berhak tinggi dengan operasi yang sudah ditentukan.</value>
   </data>
@@ -939,6 +936,9 @@ Baik Ubuntu maupun AnduinOS menerbitkan pipeline pembuatan gambar mereka secara 
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Panduan pemasangan ulang Zorin</value>
+  </data>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin menjalankan pengujian rilis internal untuk edisinya.</value>
   </data>
   <data name="Zorin supports APT, Flatpak and Snap, alongside AppImage and web apps. Optional Windows App Support can run some Windows software, but compatibility depends on the application. The aim is to offer several ways to install software." xml:space="preserve">
     <value>Zorin mendukung APT, Flatpak, dan Snap, serta AppImage dan aplikasi web. Windows App Support opsional dapat menjalankan sebagian perangkat lunak Windows, bergantung pada aplikasinya. Tujuannya menyediakan beberapa cara memasang aplikasi.</value>

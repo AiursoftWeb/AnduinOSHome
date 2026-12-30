@@ -42,9 +42,6 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>Різноманітність апаратного забезпечення ARM64: постачання нативних ARM64 UEFI-образів не гарантує завантаження або підтримки периферійних пристроїв на кожній ARM-платі чи ноутбуці без підтримки прошивки/ядра від виробника.</value>
   </data>
-  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
-    <value>Резерв пам’яті робочого столу cgroups v2</value>
-  </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>Після завершення встановлення нової системи Btrfs AnduinOS фіксує захищені знімки нової ОС для @root та @home, виключені з усіх автоматичних правил очищення. Відкрийте «Скидання до заводських налаштувань» у Панелі керування, щоб перевірити базові знімки, зберегти страховий знімок і відновити чисту початкову систему при перезавантаженні — особисті файли за замовчуванням зберігаються, а якщо потрібно скинути також @home, є явний перемикач для цього.</value>
   </data>
@@ -128,6 +125,9 @@
   </data>
   <data name="AnduinOS ships zero preinstalled Snap packages and blocks Snap through standard APT policy so system upgrades never silently pull it back in. Core system packages stay native .deb via signed APT, while graphical desktop apps install sandboxed from Flatpak &amp; Flathub with permission controls." xml:space="preserve">
     <value>AnduinOS постачається без жодних попередньо встановлених пакетів Snap і блокує Snap за допомогою стандартної політики APT, щоб оновлення системи ніколи не встановлювали його знову непомітно. Основні системні пакети залишаються нативними .deb через підписаний APT, тоді як графічні застосунки для робочого столу встановлюються в ізольованому середовищі з Flatpak та Flathub із керуванням дозволами.</value>
+  </data>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>Поріг systemd-oomd для слайса програм</value>
   </data>
   <data name="Appearance Docs" xml:space="preserve">
     <value>Документація з зовнішнього вигляду</value>
@@ -264,9 +264,6 @@
   <data name="Default I/O cap (10–10,000 MiB/s)" xml:space="preserve">
     <value>Типовий обмежувач I/O (10–10,000 MiB/s)</value>
   </data>
-  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
-    <value>Поріг systemd-oomd для слайса програм</value>
-  </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Тримає та відновлює контрольну точку</value>
   </data>
@@ -350,6 +347,9 @@
   </data>
   <data name="First-class UEFI ISOs for both architectures." xml:space="preserve">
     <value>Повноцінні UEFI ISO для обох архітектур.</value>
+  </data>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>Вага CPU та I/O активного вікна</value>
   </data>
   <data name="Four declarative desktop layouts with taskbar sizing, multi-monitor taskbar toggle, and desktop icon controls—all localized in 29 languages." xml:space="preserve">
     <value>Чотири декларативні розкладки робочого столу з налаштуванням розміру панелі задач, перемикачем панелі задач для багатомоніторних систем та керуванням іконками робочого столу — все локалізовано 29 мовами.</value>
@@ -480,6 +480,9 @@
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>Сучасна графіка GNOME 50 з HDR та VRR.</value>
   </data>
+  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
+    <value>Нативні ISO для AMD64 та ARM64 (~2.5 ГБ)</value>
+  </data>
   <data name="Native ARM64 + AMD64" xml:space="preserve">
     <value>Нативний ARM64 + AMD64</value>
   </data>
@@ -491,9 +494,6 @@
   </data>
   <data name="Native Torrent Client" xml:space="preserve">
     <value>Нативний торент-клієнт</value>
-  </data>
-  <data name="Native AMD64 &amp; ARM64 ISOs (~2.5 GB)" xml:space="preserve">
-    <value>Нативні ISO для AMD64 та ARM64 (~2.5 ГБ)</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
     <value>Вбудований графічний файрвол: перемикайте мережевий захист і керуйте правилами зручно, без потреби запам&apos;ятовувати синтаксис файрвола.</value>
@@ -555,8 +555,14 @@
   <data name="Open Pipeline" xml:space="preserve">
     <value>Відкрита конвеєрна лінія</value>
   </data>
+  <data name="Open Source" xml:space="preserve">
+    <value>Відкритий код</value>
+  </data>
   <data name="Open, reproducible packaging and ISO builds." xml:space="preserve">
     <value>Відкрите, відтворюване пакування та збірки ISO.</value>
+  </data>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>Відкриті автотести QEMU</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>Необов&apos;язковий AnduinOS 2 Pro додає підписане незалежне середовище відновлення на етапі завантаження, якщо робочий стіл не запускається.</value>
@@ -565,7 +571,7 @@
     <value>Необов&apos;язковий AnduinOS 2 Pro додає кероване шифрування всього диска LUKS2 з автоматичним налаштуванням продуктивності SSD/NVMe та TRIM — зберігаючи швидкість зашифрованих дисків без ослаблення безпеки.</value>
   </data>
   <data name="Optional Why AI assistant: not preinstalled by default, keeping the base ISO lean (~2.5 GB) until you choose to install it." xml:space="preserve">
-    <value>Необов'язковий асистент Why AI: не встановлений за замовчуванням, що зберігає базовий ISO компактним (~2,5 ГБ), доки ви не вирішите його встановити.</value>
+    <value>Необов&apos;язковий асистент Why AI: не встановлений за замовчуванням, що зберігає базовий ISO компактним (~2,5 ГБ), доки ви не вирішите його встановити.</value>
   </data>
   <data name="Our first-party code is licensed under GPLv3 unless otherwise stated, while third-party components retain their respective upstream licenses. OSS.md publishes third-party SPDX license notices alongside full production ISO package manifests linked to our AnduinOS-Packages release tags and .aosproj source pins. Legal, security, and compliance teams can reach AIURSOFT LIMITED at leadership@aiursoft.com." xml:space="preserve">
     <value>Наш власний код ліцензовано за GPLv3, якщо не зазначено інше, тоді як сторонні компоненти зберігають свої відповідні вихідні ліцензії. Файл OSS.md публікує повідомлення про сторонні ліцензії SPDX разом із повними манифестами пакетів продукційного ISO, пов&apos;язаними з тегами релізів нашого AnduinOS-Packages та закріпленнями джерела .aosproj. Юридичні, безпекові та комплаєнс-команди можуть зв&apos;язатися з AIURSOFT LIMITED за адресою leadership@aiursoft.com.</value>
@@ -597,14 +603,8 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Pro та безпечне відновлення</value>
   </data>
-  <data name="Open Source" xml:space="preserve">
-    <value>Відкритий код</value>
-  </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>Публічний OSS.md та вихідний код GPLv3</value>
-  </data>
-  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
-    <value>Відкриті автотести QEMU</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>Відкритий код джерел та реєстр ліцензій сторонніх компонентів</value>
@@ -789,9 +789,6 @@
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>Незмінений нативний .deb за дозволом Mozilla.</value>
   </data>
-  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
-    <value>Вага CPU та I/O активного вікна</value>
-  </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>Керування віртуальною пам&apos;яттю та Swap</value>
   </data>
@@ -851,6 +848,9 @@
   </data>
   <data name="Zero shortcuts." xml:space="preserve">
     <value>Без компромісів.</value>
+  </data>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>Резерв пам’яті робочого столу cgroups v2</value>
   </data>
 
 </root>

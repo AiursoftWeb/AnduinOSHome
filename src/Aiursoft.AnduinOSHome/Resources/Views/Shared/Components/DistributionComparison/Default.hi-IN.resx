@@ -133,9 +133,6 @@ Dracut का dmsquash-live इमेज लोड करता है। Anduin
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>AnduinOS की स्टोरेज और रिकवरी डिज़ाइन</value>
   </data>
-  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
-    <value>AnduinOS-2 में ओपन-सोर्स QEMU परीक्षण वास्तविक ISO बूट करते हैं, QMP और AT-SPI से GTK4 इंस्टॉलर चलाते हैं और इंस्टॉल डेस्कटॉप सत्यापित करते हैं।</value>
-  </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>स्वचालित Btrfs स्नैपशॉट; वैकल्पिक Pro बूट रिकवरी</value>
   </data>
@@ -176,11 +173,11 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs स्नैपशॉट का समर्थन करता है: फ़ाइलों की ऐसी सुरक्षित स्थितियाँ, जिनका उपयोग पुनर्प्राप्ति के लिए किया जा सकता है। AnduinOS इसे डिफ़ॉल्ट रूप से चुनता है और सिस्टम फ़ाइलों, होम फ़ोल्डरों, लॉग, कंटेनरों और वर्चुअल मशीनों को अलग-अलग सबवॉल्यूम में रखता है, ताकि पुनर्प्राप्ति के दौरान उन्हें अलग-अलग तरीके से संभाला जा सके। आप इसके बजाय ext4 चुन सकते हैं, लेकिन उसमें Btrfs की एकीकृत स्नैपशॉट सुविधाएँ उपलब्ध नहीं होंगी।</value>
   </data>
-  <data name="Free edition · Optional Pro" xml:space="preserve">
-    <value>निःशुल्क संस्करण · वैकल्पिक Pro</value>
-  </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Btrfs स्नैपशॉट के साथ अंतर्निर्मित</value>
+  </data>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>अंतर्निहित बैकअप टूल</value>
   </data>
   <data name="Built-in file history not confirmed" xml:space="preserve">
     <value>अंतर्निहित फ़ाइल इतिहास की पुष्टि नहीं हुई</value>
@@ -260,9 +257,6 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Download AnduinOS 2.0 LTS" xml:space="preserve">
     <value>AnduinOS 2.0 LTS डाउनलोड करें</value>
   </data>
-  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
-    <value>Live USB से मुफ़्त आज़माएँ या मिनटों में इंस्टॉल करें। कभी भी Pro में अपग्रेड करें — डिस्क एन्क्रिप्शन के लिए नई इंस्टॉलेशन ज़रूरी है।</value>
-  </data>
   <data name="Dracut by default after installation" xml:space="preserve">
     <value>इंस्टॉलेशन के बाद डिफ़ॉल्ट रूप से Dracut</value>
   </data>
@@ -323,17 +317,20 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Free community edition; no paid SLA" xml:space="preserve">
     <value>मुफ़्त कम्युनिटी संस्करण; कोई सशुल्क SLA नहीं</value>
   </data>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>निःशुल्क संस्करण · वैकल्पिक Pro</value>
+  </data>
   <data name="Free personal (5 PCs); paid enterprise SLA" xml:space="preserve">
     <value>व्यक्तिगत उपयोग के लिए मुफ़्त (5 PC); सशुल्क एंटरप्राइज़ SLA</value>
   </data>
   <data name="From everyday apps to system recovery, compare the features that help you feel at home and stay in control." xml:space="preserve">
     <value>रोज़मर्रा के ऐप्स से लेकर सिस्टम रिकवरी तक, उन सुविधाओं की तुलना करें जो आपको अपनापन महसूस कराएँ और नियंत्रण बनाए रखने में मदद करें।</value>
   </data>
-  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
-    <value>Secure Boot सक्रिय रखते हुए पूर्ण-डिस्क एन्क्रिप्शन AnduinOS 2 Pro की एक वैकल्पिक सुविधा है (US$29 + लागू कर एकमुश्त खरीद, 30-दिवसीय पब्लिक प्रीव्यू सहित), जो मुफ़्त AnduinOS 2 इंस्टॉलेशन में शामिल नहीं है।\n\nAnduinOS 2 Pro हस्ताक्षरित बूट घटकों के साथ Secure Boot को सक्रिय रखते हुए सिस्टम और व्यक्तिगत फ़ाइलों को LUKS2 से एन्क्रिप्ट करता है, तथा डिस्क Swap को हर बूट पर एक रैंडम कुंजी से एन्क्रिप्ट करता है (स्वचालित SSD/NVMe workqueue ट्यूनिंग और TRIM सहित)। मुफ़्त AnduinOS 2 में Secure Boot और पूर्ण सुरक्षा अपडेट शामिल हैं, जबकि निर्देशित पूर्ण-डिस्क एन्क्रिप्शन के लिए Pro आवश्यक है।</value>
-  </data>
   <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
     <value>Secure Boot सक्रिय रखते हुए पूर्ण-डिस्क एन्क्रिप्शन AnduinOS 2 Pro की एक वैकल्पिक सुविधा है (US$29 + लागू कर एकमुश्त खरीद), जो मुफ़्त AnduinOS 2 इंस्टॉलेशन में शामिल नहीं है।\n\nAnduinOS 2 Pro हस्ताक्षरित बूट घटकों के साथ Secure Boot को सक्रिय रखते हुए सिस्टम और व्यक्तिगत फ़ाइलों को LUKS2 से एन्क्रिप्ट करता है, तथा डिस्क Swap को हर बूट पर एक रैंडम कुंजी से एन्क्रिप्ट करता है (स्वचालित SSD/NVMe workqueue ट्यूनिंग और TRIM सहित)। मुफ़्त AnduinOS 2 में Secure Boot और पूर्ण सुरक्षा अपडेट शामिल हैं, जबकि निर्देशित पूर्ण-डिस्क एन्क्रिप्शन के लिए Pro आवश्यक है।</value>
+  </data>
+  <data name="Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro." xml:space="preserve">
+    <value>Secure Boot सक्रिय रखते हुए पूर्ण-डिस्क एन्क्रिप्शन AnduinOS 2 Pro की एक वैकल्पिक सुविधा है (US$29 + लागू कर एकमुश्त खरीद, 30-दिवसीय पब्लिक प्रीव्यू सहित), जो मुफ़्त AnduinOS 2 इंस्टॉलेशन में शामिल नहीं है।\n\nAnduinOS 2 Pro हस्ताक्षरित बूट घटकों के साथ Secure Boot को सक्रिय रखते हुए सिस्टम और व्यक्तिगत फ़ाइलों को LUKS2 से एन्क्रिप्ट करता है, तथा डिस्क Swap को हर बूट पर एक रैंडम कुंजी से एन्क्रिप्ट करता है (स्वचालित SSD/NVMe workqueue ट्यूनिंग और TRIM सहित)। मुफ़्त AnduinOS 2 में Secure Boot और पूर्ण सुरक्षा अपडेट शामिल हैं, जबकि निर्देशित पूर्ण-डिस्क एन्क्रिप्शन के लिए Pro आवश्यक है।</value>
   </data>
   <data name="Full-disk encryption while keeping Secure Boot enabled" xml:space="preserve">
     <value>सुरक्षित बूट सक्षम रखते हुए पूर्ण-डिस्क एन्क्रिप्शन</value>
@@ -401,6 +398,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   <data name="Installing applications" xml:space="preserve">
     <value>एप्लिकेशन इंस्टॉल करना</value>
   </data>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>आंतरिक रिलीज़ परीक्षण</value>
+  </data>
   <data name="Keeping the official Ubuntu kernel untouched, AnduinOS ships practical desktop tuning out of the box: large USB file copies stay smooth instead of stalling at 99%, storage drives use settings matched to NVMe, SSD or HDD hardware, background system updates step aside while you work, faster 5/6 GHz Wi-Fi bands match your region automatically, and gaming controllers and modern game sync work right away.\n\nEvery adjustment lives in standard, documented configuration files that advanced users can inspect, change or remove anytime." xml:space="preserve">
     <value>आधिकारिक Ubuntu कर्नेल को बिना छेड़े, AnduinOS शुरू से ही व्यावहारिक डेस्कटॉप ट्यूनिंग देता है: बड़ी USB फ़ाइल कॉपी 99% पर अटकने के बजाय सुचारू चलती है, NVMe, SSD और HDD ड्राइव के अनुसार उपयुक्त सेटिंग्स लागू होती हैं, आपके काम करते समय बैकग्राउंड अपडेट रास्ता देते हैं, तेज़ 5/6 GHz Wi-Fi बैंड आपके क्षेत्र के अनुसार अपने-आप सेट हो जाते हैं, और गेम कंट्रोलर व आधुनिक गेम सिंक तुरंत काम करते हैं।\n\nहर बदलाव मानक और प्रलेखित कॉन्फ़िगरेशन फ़ाइलों में रहता है जिन्हें उन्नत उपयोगकर्ता कभी भी देख, बदल या हटा सकते हैं।</value>
   </data>
@@ -436,6 +436,9 @@ AnduinOS, इंस्टॉल किए गए सिस्टम और Live 
   </data>
   <data name="Linux Mint 27 ships Cinnamon 6.8 with full Wayland support alongside X11, including 3D acceleration, HiDPI and fractional scaling, input methods, gestures and a rewritten screensaver that works on both sessions." xml:space="preserve">
     <value>Linux Mint 27 में Cinnamon 6.8 शामिल है, जो X11 के साथ पूर्ण Wayland समर्थन देता है—जिसमें 3D त्वरण, HiDPI व भिन्नात्मक स्केलिंग, इनपुट विधियाँ, जेस्चर और दोनों सत्रों पर काम करने वाला नया स्क्रीनसेवर शामिल है।</value>
+  </data>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint में व्यक्तिगत फ़ाइलों के लिए Backup Tool (mintbackup) और सिस्टम स्नैपशॉट के लिए Timeshift शामिल है।</value>
   </data>
   <data name="Linux Mint is completely free and community-supported via forums, documentation and chat channels. It does not sell a commercial Pro edition or paid SLA support plan." xml:space="preserve">
     <value>Linux Mint पूरी तरह मुफ़्त है और फ़ोरम, दस्तावेज़ों व चैट चैनलों के माध्यम से समुदाय द्वारा समर्थित है। यह कोई व्यावसायिक Pro संस्करण या सशुल्क SLA सहायता योजना नहीं बेचता है।</value>
@@ -543,6 +546,15 @@ Mint की आधिकारिक इंस्टॉलेशन दस्त
   <data name="Open-source OS, ISO builder and APKG toolchain" xml:space="preserve">
     <value>ओपन-सोर्स OS, ISO बिल्डर और APKG टूलचेन</value>
   </data>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>ओपन-सोर्स QEMU टेस्ट सूट</value>
+  </data>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>AnduinOS-2 में ओपन-सोर्स QEMU परीक्षण वास्तविक ISO बूट करते हैं, QMP और AT-SPI से GTK4 इंस्टॉलर चलाते हैं और इंस्टॉल डेस्कटॉप सत्यापित करते हैं।</value>
+  </data>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>ओपन-सोर्स स्वचालित परीक्षण</value>
+  </data>
   <data name="Open-source components; internal ISO orchestration" xml:space="preserve">
     <value>ओपन-सोर्स घटक; आंतरिक ISO ऑर्केस्ट्रेशन</value>
   </data>
@@ -567,9 +579,6 @@ Mint की आधिकारिक इंस्टॉलेशन दस्त
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>सशुल्क अपग्रेड, मल्टी-PC लाइसेंसिंग और सहायता</value>
   </data>
-  <data name="Built-in Backup Tool" xml:space="preserve">
-    <value>अंतर्निहित बैकअप टूल</value>
-  </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>अपने सिस्टम की योजना बनाना और उसे इंस्टॉल करना</value>
   </data>
@@ -587,12 +596,6 @@ Mint की आधिकारिक इंस्टॉलेशन दस्त
   </data>
   <data name="Protection during software changes" xml:space="preserve">
     <value>सॉफ़्टवेयर में बदलावों के दौरान सुरक्षा</value>
-  </data>
-  <data name="Open-source automated tests" xml:space="preserve">
-    <value>ओपन-सोर्स स्वचालित परीक्षण</value>
-  </data>
-  <data name="Open-source QEMU test suite" xml:space="preserve">
-    <value>ओपन-सोर्स QEMU टेस्ट सूट</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>AnduinOS 2.0 LTS आज़माने के लिए तैयार हैं?</value>
@@ -632,9 +635,6 @@ Mint की आधिकारिक इंस्टॉलेशन दस्त
   </data>
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>हस्ताक्षरित बूट घटक और ड्राइवर टूल</value>
-  </data>
-  <data name="Internal release testing" xml:space="preserve">
-    <value>आंतरिक रिलीज़ परीक्षण</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>हाइबरनेशन सेटअप हेतु Sleep Modes पृष्ठ</value>
@@ -702,11 +702,11 @@ Mint की आधिकारिक इंस्टॉलेशन दस्त
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift सिस्टम स्नैपशॉट बनाता है, उन्हें बनाने का समय निर्धारित करने और सहेजे जाने वाले स्नैपशॉट की संख्या प्रबंधित करने की सुविधा देता है। आप इसका उपयोग सिस्टम को उसकी किसी पिछली स्थिति में वापस लाने के लिए कर सकते हैं। इसकी पुनर्प्राप्ति प्रक्रिया, सॉफ़्टवेयर में बदलावों और स्टार्टअप की पुष्टि के साथ AnduinOS के एकीकरण से अलग है।</value>
   </data>
-  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
-    <value>Linux Mint में व्यक्तिगत फ़ाइलों के लिए Backup Tool (mintbackup) और सिस्टम स्नैपशॉट के लिए Timeshift शामिल है।</value>
-  </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>विश्वसनीय स्टार्टअप और ड्राइवर हस्ताक्षर</value>
+  </data>
+  <data name="Try free via Live USB or install in minutes. Upgrade to Pro anytime — fresh install needed for disk encryption." xml:space="preserve">
+    <value>Live USB से मुफ़्त आज़माएँ या मिनटों में इंस्टॉल करें। कभी भी Pro में अपग्रेड करें — डिस्क एन्क्रिप्शन के लिए नई इंस्टॉलेशन ज़रूरी है।</value>
   </data>
   <data name="Trying the desktop without installing it" xml:space="preserve">
     <value>इंस्टॉल किए बिना डेस्कटॉप आज़माना</value>
@@ -932,9 +932,6 @@ uresourced के बिना, Ubuntu सक्रिय डेस्कटॉ�
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin आधुनिक NVIDIA हार्डवेयर के लिए Live बूट विकल्प और प्रोप्राइटरी ड्राइवर इंस्टॉल करने के टूल देता है। ड्राइवर काम न करने पर, उसकी समस्या-निवारण मार्गदर्शिका में Xorg पर स्विच करने या Secure Boot की सेटिंग बदलने के तरीके भी शामिल हैं।</value>
   </data>
-  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
-    <value>Zorin अपने संस्करणों के लिए आंतरिक रिलीज़ परीक्षण करता है।</value>
-  </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin, Ubuntu के इंस्टॉलेशन टूल पर आधारित एक ग्राफ़िकल इंस्टॉलर प्रदान करता है। यह उपयोगकर्ताओं को सिस्टम इंस्टॉल करने की प्रक्रिया में मार्गदर्शन देता है। समीक्षा किए गए स्रोत यह स्थापित नहीं करते कि इसमें टाइप की गई योजना और AnduinOS द्वारा उपयोग किए जाने वाले पूर्वनिर्धारित विशेषाधिकार-प्राप्त निष्पादक के बीच वही पृथक्करण है।</value>
   </data>
@@ -943,6 +940,9 @@ uresourced के बिना, Ubuntu सक्रिय डेस्कटॉ�
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>ज़ोरिन को दोबारा इंस्टॉल करने की मार्गदर्शिका</value>
+  </data>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin अपने संस्करणों के लिए आंतरिक रिलीज़ परीक्षण करता है।</value>
   </data>
   <data name="Zorin supports APT, Flatpak and Snap, alongside AppImage and web apps. Optional Windows App Support can run some Windows software, but compatibility depends on the application. The aim is to offer several ways to install software." xml:space="preserve">
     <value>Zorin APT, Flatpak और Snap के साथ-साथ AppImage और वेब ऐप्स का समर्थन करता है। वैकल्पिक Windows App Support से कुछ Windows सॉफ़्टवेयर चलाए जा सकते हैं, लेकिन संगतता ऐप्लिकेशन पर निर्भर करती है। इसका उद्देश्य सॉफ़्टवेयर इंस्टॉल करने के कई तरीके देना है।</value>
