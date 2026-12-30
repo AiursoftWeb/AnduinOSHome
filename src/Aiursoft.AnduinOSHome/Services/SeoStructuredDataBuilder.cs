@@ -88,7 +88,7 @@ public static class SeoStructuredDataBuilder
             ),
             (
                 "Does AnduinOS collect my data, show ads, or require an account?",
-                "No. Zero ads, zero tracking telemetry, and no forced sign-in. Download and use AnduinOS anonymously—our packaging and scripts are open-source for anyone to audit. You can buy AnduinOS 2 Pro via guest checkout without an account; an AIURSOFT account is only needed to manage licenses or submit support tickets."
+                "No. AnduinOS has no ads, no OS telemetry, and no forced sign-in. Download and use AnduinOS anonymously—our packaging and scripts are open-source for anyone to audit. You can buy AnduinOS 2 Pro via guest checkout without an account; an AIURSOFT account is only needed to manage licenses or submit support tickets."
             ),
             (
                 "How do I get help or contact the AnduinOS team?",
