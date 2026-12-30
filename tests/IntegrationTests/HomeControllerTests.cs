@@ -693,6 +693,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Sections 6–8", html, StringComparison.Ordinal);
         Assert.Contains("one individual user on up to seven (7) active devices", html, StringComparison.Ordinal);
         Assert.Contains("Reinstalling on the same hardware does not use an additional device slot.", html, StringComparison.Ordinal);
+        Assert.Contains("Automated anti-abuse limits apply to unusually high hardware turnover", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("45 distinct devices", html, StringComparison.Ordinal);
         Assert.Contains("at no extra cost", html, StringComparison.Ordinal);
         Assert.Contains("including commercial use", html, StringComparison.Ordinal);
         Assert.DoesNotContain("non-commercial", html, StringComparison.Ordinal);
