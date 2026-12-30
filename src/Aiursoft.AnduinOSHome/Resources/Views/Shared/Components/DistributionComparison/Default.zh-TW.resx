@@ -133,8 +133,8 @@ Dracut 的 dmsquash-live 會載入映像檔。AnduinOS Live Layers 會管理可�
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>AnduinOS 存儲與恢復設計</value>
   </data>
-  <data name="Automated tests boot real installation images in QEMU virtual machines, run the installer, restart the installed system and check the desktop. QMP controls the virtual machine; AT-SPI exposes interface controls so tests can interact with them. Published results include screenshots and logs. Virtual-machine tests do not cover every physical device." xml:space="preserve">
-    <value>自動化測試會在 QEMU 虛擬機中啓動真實安裝映像檔，執行安裝、重新啟動已安裝系統並檢查桌面。QMP 用於控制虛擬機，AT-SPI 提供介面控件資訊供測試操作。公開結果包括截圖和日誌。虛擬機測試無法覆蓋所有實體設備。</value>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>AnduinOS-2 中的開源 QEMU 測試套件會啟動真實映像檔，透過 QMP 與 AT-SPI 驅動 GTK4 安裝程式，並驗證已安裝桌面。</value>
   </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>自動 Btrfs 快照；可選 Pro 開機復原環境</value>
@@ -176,8 +176,8 @@ AnduinOS 在已安裝的系統和 Live USB 上都使用 Dracut。其核心套件
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs 支援快照，也就是保留某一時刻的檔案狀態，供以後恢復。AnduinOS 預設使用 Btrfs，將系統檔案、個人資料夾、日誌、容器和虛擬機分到不同子卷中，方便分別處理恢復。也可以選擇 ext4，但不具備這套集成的 Btrfs 快照功能。</value>
   </data>
-  <data name="Built in and ready to use" xml:space="preserve">
-    <value>系統內置，開箱即用</value>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>免費版 · 可選 Pro</value>
   </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>支援，基於 Btrfs 快照</value>
@@ -191,8 +191,8 @@ AnduinOS 在已安裝的系統和 Live USB 上都使用 Dracut。其核心套件
   <data name="Built-in system tools" xml:space="preserve">
     <value>系統自帶工具</value>
   </data>
-  <data name="Canonical tests software archives, installation images, hardware and releases at a broad scale. Its testing and reporting systems differ from AnduinOS&apos;s QEMU-based installer and desktop tests. The comparison is about available reports, not a claim that one test framework covers all quality concerns." xml:space="preserve">
-    <value>Canonical 對軟體倉庫、安裝映像檔、硬體和發行版進行大規模測試。其測試和報告系統與 AnduinOS 基於 QEMU 的安裝、桌面測試不同。這裡比較可查看的報告，不是說某一種測試框架能覆蓋全部品質問題。</value>
+  <data name="Canonical tests software archives, installation images, hardware and releases at broad scale." xml:space="preserve">
+    <value>Canonical 對軟體儲存庫、安裝映像檔、硬體與發行版進行大規模測試。</value>
   </data>
   <data name="Checking space and resume settings" xml:space="preserve">
     <value>檢查容量與休眠恢復設定</value>
@@ -497,8 +497,8 @@ AnduinOS 在已安裝的系統和 Live USB 上都使用 Dracut。其核心套件
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Mint 建議在發行版升級前通過 Timeshift 創建快照，方便需要時恢復原有系統。這種手動保護措施，與每次 APT 套件操作前後都自動創建快照有所不同。</value>
   </data>
-  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Mint 會針對 Cinnamon、Xfce 與 MATE 版本進行發行與安裝映像測試。所查閱公開來源未見如 AnduinOS 般公開的自動化安裝與桌面報告。公開方式不同並不代表未執行品質測試。</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions." xml:space="preserve">
+    <value>Mint 對 Cinnamon、Xfce 與 MATE 各版本及安裝映像檔進行發布測試。</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint 使用 Debian 套件、用於組合依賴的元套件，以及自己的項目工具建置桌面。這是一種成熟的發行版組織方式；項目格式不同並不意味著缺少使用者功能。</value>
@@ -565,8 +565,8 @@ Mint 的官方安裝文件警告了完整磁碟加密與某些 NVIDIA 驅動程�
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>付費升級、多部電腦授權與技術支援</value>
   </data>
-  <data name="Personal files need a separate backup" xml:space="preserve">
-    <value>個人檔案需要單獨備份</value>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>內建備份工具</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>如何規劃並安裝系統</value>
@@ -586,11 +586,11 @@ Mint 的官方安裝文件警告了完整磁碟加密與某些 NVIDIA 驅動程�
   <data name="Protection during software changes" xml:space="preserve">
     <value>軟體變更保護</value>
   </data>
-  <data name="Public automated tests" xml:space="preserve">
-    <value>公開自動化測試</value>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>開源自動化測試</value>
   </data>
-  <data name="Published install, boot and desktop reports" xml:space="preserve">
-    <value>公開安裝、啓動和桌面測試報告</value>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>開源 QEMU 自動化測試套件</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>準備好試用 AnduinOS 2.0 LTS 了嗎？</value>
@@ -631,8 +631,8 @@ Mint 的官方安裝文件警告了完整磁碟加密與某些 NVIDIA 驅動程�
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>簽名啓動元件與驅動程式管理工具</value>
   </data>
-  <data name="Similar public test reports not found" xml:space="preserve">
-    <value>暫未找到同類公開測試報告</value>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>內部發布測試</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>系統管理提供睡眠模式休眠設定頁</value>
@@ -700,8 +700,8 @@ Mint 的官方安裝文件警告了完整磁碟加密與某些 NVIDIA 驅動程�
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift 可以創建系統快照、設定定時任務，並管理保留的快照數量，用於恢復到較早的系統狀態。其恢復過程與 AnduinOS 結合軟體變更和啓動確認的方式不同。</value>
   </data>
-  <data name="Timeshift is designed to restore system state, not serve as a personal-file backup tool. Use a separate backup method for documents and other personal data. The presence of system snapshots should not be mistaken for saved versions of your files." xml:space="preserve">
-    <value>Timeshift 用於恢復系統狀態，並非個人檔案備份工具。文件和其他個人資料需要採用獨立備份方法。有系統快照，不等於也保存了個人檔案的舊版本。</value>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint 預裝了備份工具（mintbackup）用於備份個人檔案，配合 Timeshift 管理系統快照。</value>
   </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>啓動驗證與驅動程式簽名</value>
@@ -788,8 +788,8 @@ TPM 支援的加密功能與復原金鑰及安全中心整合，但需要相容�
   <data name="Ubuntu offers backup applications and filesystem tools. The reviewed default desktop setup does not confirm the same integrated file-history feature in the file manager. Personal backups can still be configured separately." xml:space="preserve">
     <value>Ubuntu 提供備份應用程式和檔案系統工具。目前查閱的預設桌面配置未確認其在檔案管理器中集成同類檔案歷史功能。使用者仍可另行配置個人資料備份。</value>
   </data>
-  <data name="Ubuntu offers recovery mechanisms and optional backup tools. The reviewed desktop documentation does not confirm a default feature combining Btrfs snapshots, APT changes and startup confirmation. Users can build their own backup and recovery setup." xml:space="preserve">
-    <value>Ubuntu 提供系統恢復機制和可選備份工具。目前查閱的桌面文件未確認其預設整合 Btrfs 快照、APT 軟體變更和啓動確認。使用者可以自行搭建備份與恢復方案。</value>
+  <data name="Ubuntu offers recovery tools and optional backup software, without default APT-triggered Btrfs snapshots." xml:space="preserve">
+    <value>Ubuntu 提供系統還原與選用備份工具，預設不含 APT 觸發的 Btrfs 快照。</value>
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu 提供 Swap 空間所需的核心和安裝工具。目前查閱的桌面配置未確認其內置整合 Swap 空間分配和休眠診斷的應用程式。使用休眠前，需要檢查硬體支援與恢復配置。</value>
@@ -930,14 +930,14 @@ Ubuntu 和 AnduinOS 都公開發布其映像建置管線，不過 Ubuntu 的基�
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin 提供面向較新 NVIDIA 硬體的 Live 啓動選項，以及安裝專有驅動程式的工具。驅動程式無法正常工作時，官方指南也介紹了切換 Xorg 或調整安全啓動設定的方法。</value>
   </data>
-  <data name="Zorin performs release testing. In the official sources reviewed for this comparison, we did not find a comparable public set of automated installer and desktop reports. This concerns what users can inspect publicly, not whether Zorin tests its releases internally." xml:space="preserve">
-    <value>Zorin 會進行發佈測試。在本次查閱的官方資料中，暫未找到同類公開的自動化安裝和桌面測試報告。這裡比較的是使用者能夠公開查閱的內容，不代表 Zorin 內部不測試版本。</value>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin 對各版本執行內部發布測試。</value>
   </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin 提供基於 Ubuntu 安裝工具的圖形安裝程序，引導使用者完成系統安裝。現有資料未說明它採用了與 AnduinOS 相同的類型化安裝計畫與固定高權限執行元件的劃分方式。</value>
   </data>
-  <data name="Zorin provides recovery options, but the reviewed sources do not confirm automatic software-change snapshots linked to boot-menu recovery and boot confirmation. Other backup tools may be installed or configured separately." xml:space="preserve">
-    <value>Zorin 提供系統恢復選項，但目前的資料未確認其預設將軟體變更自動快照、啓動菜單恢復和啓動確認整合到一起。其他備份工具可以另行安裝或配置。</value>
+  <data name="Zorin provides recovery options; separate backup tools can be added for automatic APT snapshots." xml:space="preserve">
+    <value>Zorin 提供系統還原選項，可另行安裝備份工具實現 APT 自動快照。</value>
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Zorin 重新安裝指南</value>

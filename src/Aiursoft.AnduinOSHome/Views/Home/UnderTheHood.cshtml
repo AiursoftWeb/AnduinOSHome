@@ -438,16 +438,16 @@
                     <p class="sc-drawer-lead">@Localizer["AnduinOS ships upstream uresourced wired into Linux cgroups to protect 250 MiB of desktop memory and give your active window higher CPU and I/O priority over heavy background tasks. When memory runs out, targeted out-of-memory handling stops only the runaway app instead of freezing your whole desktop—tunable anytime in Swap Control."]</p>
                     <div class="sc-drawer-metrics">
                         <div class="sc-drawer-metric">
-                            <strong>-24.3%</strong>
-                            <span>@Localizer["Active window latency in GNOME VM stress tests (20.2→15.3 ms, 4/4 pairs)"]</span>
-                        </div>
-                        <div class="sc-drawer-metric">
-                            <strong>8/8</strong>
-                            <span>@Localizer["VM OOM stress rounds keeping GNOME Shell responsive"]</span>
-                        </div>
-                        <div class="sc-drawer-metric">
                             <strong>250 MiB</strong>
-                            <span>@Localizer["Default cgroups v2 MemoryMin reservation"]</span>
+                            <span>@Localizer["cgroups v2 desktop memory reservation"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>300</strong>
+                            <span>@Localizer["Foreground window CPU & I/O weight"]</span>
+                        </div>
+                        <div class="sc-drawer-metric">
+                            <strong>80% / 20s</strong>
+                            <span>@Localizer["App-slice systemd-oomd trigger"]</span>
                         </div>
                     </div>
                     <div class="sc-drawer-boundary">
@@ -681,16 +681,16 @@
                 </div>
 
                 <button type="button" class="sc-ledger-row" data-detail-id="qa" aria-expanded="false">
-                    <span class="sc-row-title">@Localizer["Public QEMU Automated Tests"]</span>
+                    <span class="sc-row-title">@Localizer["Open-Source QEMU Automated Tests"]</span>
                     <span class="sc-row-brief">@Localizer["Real ISOs tested via UI clicks on every release."]</span>
                     <span class="sc-row-end">
-                        <span class="sc-scope-tag">@Localizer["Public CI"]</span>
+                        <span class="sc-scope-tag">@Localizer["Open Source"]</span>
                         <i class="sc-row-arrow" data-lucide="chevron-right" aria-hidden="true"></i>
                     </span>
                 </button>
-                <div class="sc-drawer-payload" data-payload-id="qa" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["Public CI"]" hidden>
+                <div class="sc-drawer-payload" data-payload-id="qa" data-category="@Localizer["Packages, Apps & Build Chain"]" data-scope="@Localizer["Open Source"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["End-to-end QEMU install, boot & desktop verification"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly."]</p>
+                    <p class="sc-drawer-lead">@Localizer["Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows."]</p>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Dual-architecture QEMU matrix: validates both AMD64 and ARM64 across BIOS, UEFI, Secure Boot, LUKS2 encryption, online, offline, Wi-Fi, and offline recovery scenarios."]</li>
                         <li>@Localizer["Real Windows 10 dual-boot stress tests: runs guided alongside-Windows installation on copy-on-write clones of real Windows 10 disk images to verify intact NTFS partitions, untouched Windows Boot Manager, and clean firmware BootNext handoff."]</li>

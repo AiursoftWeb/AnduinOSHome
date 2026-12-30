@@ -133,8 +133,8 @@ Drop-in systemd-oomd dengan cakupan terbatas memantau slice aplikasi pengguna da
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>Desain penyimpanan dan pemulihan AnduinOS</value>
   </data>
-  <data name="Automated tests boot real installation images in QEMU virtual machines, run the installer, restart the installed system and check the desktop. QMP controls the virtual machine; AT-SPI exposes interface controls so tests can interact with them. Published results include screenshots and logs. Virtual-machine tests do not cover every physical device." xml:space="preserve">
-    <value>Pengujian otomatis mem-boot citra pemasangan asli di mesin virtual QEMU, menjalankan pemasang, memulai ulang sistem terpasang, dan memeriksa desktop. QMP mengontrol mesin virtual; AT-SPI menyediakan kontrol antarmuka agar dapat dioperasikan pengujian. Hasil publik mencakup tangkapan layar dan log. Pengujian virtual tidak mencakup semua perangkat fisik.</value>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>Pengujian QEMU sumber terbuka di AnduinOS-2 mem-boot ISO asli, menjalankan pemasang GTK4 melalui QMP dan AT-SPI, serta memverifikasi desktop terpasang.</value>
   </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>Snapshot Btrfs otomatis; pemulihan boot Pro opsional</value>
@@ -176,8 +176,8 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs mendukung snapshot, yaitu keadaan berkas yang disimpan untuk pemulihan. AnduinOS memilihnya secara bawaan dan memisahkan berkas sistem, folder pribadi, log, kontainer, serta mesin virtual ke subvolume agar pemulihannya dapat ditangani terpisah. Anda bisa memilih ext4, tetapi tanpa fitur snapshot Btrfs terintegrasi ini.</value>
   </data>
-  <data name="Built in and ready to use" xml:space="preserve">
-    <value>Terintegrasi dan siap digunakan</value>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>Edisi gratis · Pro opsional</value>
   </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Terintegrasi dengan snapshot Btrfs</value>
@@ -191,8 +191,8 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
   <data name="Built-in system tools" xml:space="preserve">
     <value>Alat sistem bawaan</value>
   </data>
-  <data name="Canonical tests software archives, installation images, hardware and releases at a broad scale. Its testing and reporting systems differ from AnduinOS&apos;s QEMU-based installer and desktop tests. The comparison is about available reports, not a claim that one test framework covers all quality concerns." xml:space="preserve">
-    <value>Canonical menguji arsip perangkat lunak, citra pemasangan, perangkat keras, dan rilis pada skala luas. Sistem pengujian dan laporannya berbeda dari pengujian pemasang serta desktop berbasis QEMU AnduinOS. Perbandingan ini membahas laporan yang tersedia, bukan klaim bahwa satu kerangka pengujian mencakup seluruh mutu.</value>
+  <data name="Canonical tests software archives, installation images, hardware and releases at broad scale." xml:space="preserve">
+    <value>Canonical menguji arsip perangkat lunak, citra instalasi, perangkat keras, dan rilis dalam skala luas.</value>
   </data>
   <data name="Checking space and resume settings" xml:space="preserve">
     <value>Memeriksa ruang dan pengaturan pemulihan sesi</value>
@@ -497,8 +497,8 @@ AnduinOS menggunakan Dracut untuk sistem yang terpasang maupun Live USB. Paket i
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Mint menyarankan membuat snapshot Timeshift sebelum meningkatkan rilis agar sistem sebelumnya dapat dipulihkan bila perlu. Perlindungan manual ini berbeda dari snapshot otomatis sebelum dan sesudah setiap operasi paket APT.</value>
   </data>
-  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Mint menguji rilis dan image instalasi pada edisi Cinnamon, Xfce, dan MATE. Sumber publik yang ditinjau tidak menunjukkan laporan pengujian otomatis instalasi dan desktop yang dipublikasikan seperti AnduinOS; perbedaan pelaporan tidak berarti tanpa pengujian kualitas.</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions." xml:space="preserve">
+    <value>Mint menguji rilis dan citra instalasi untuk edisi Cinnamon, Xfce, dan MATE.</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint memakai paket Debian, metapaket yang mengelompokkan dependensi, dan alat proyek sendiri untuk membangun desktop. Ini cara yang mapan untuk menyusun distribusi; perbedaan format proyek tidak berarti fitur pengguna tidak tersedia.</value>
@@ -565,8 +565,8 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>Peningkatan berbayar, lisensi multi-PC, dan dukungan</value>
   </data>
-  <data name="Personal files need a separate backup" xml:space="preserve">
-    <value>Berkas pribadi perlu cadangan terpisah</value>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>Alat Cadangan bawaan</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Merencanakan dan memasang sistem</value>
@@ -586,11 +586,11 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   <data name="Protection during software changes" xml:space="preserve">
     <value>Perlindungan saat mengubah perangkat lunak</value>
   </data>
-  <data name="Public automated tests" xml:space="preserve">
-    <value>Pengujian otomatis yang terbuka</value>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>Pengujian otomatis sumber terbuka</value>
   </data>
-  <data name="Published install, boot and desktop reports" xml:space="preserve">
-    <value>Laporan pemasangan, boot, dan desktop dipublikasikan</value>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>Suite uji QEMU sumber terbuka</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>Siap mencoba AnduinOS 2.0 LTS?</value>
@@ -631,8 +631,8 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>Komponen bertanda tangan dan alat pengandar</value>
   </data>
-  <data name="Similar public test reports not found" xml:space="preserve">
-    <value>Laporan publik serupa belum ditemukan</value>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>Pengujian rilis internal</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>Halaman Mode Tidur untuk pengaturan hibernasi</value>
@@ -700,8 +700,8 @@ Dokumentasi instalasi resmi Mint memperingatkan tentang masalah yang diketahui a
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift membuat snapshot sistem, mendukung penjadwalan, dan mengatur jumlah snapshot yang disimpan. Anda dapat memulihkan keadaan sistem sebelumnya. Prosesnya berbeda dari integrasi AnduinOS dengan perubahan perangkat lunak dan konfirmasi boot.</value>
   </data>
-  <data name="Timeshift is designed to restore system state, not serve as a personal-file backup tool. Use a separate backup method for documents and other personal data. The presence of system snapshots should not be mistaken for saved versions of your files." xml:space="preserve">
-    <value>Timeshift dirancang untuk memulihkan keadaan sistem, bukan sebagai cadangan berkas pribadi. Gunakan metode lain untuk dokumen dan data pribadi. Adanya snapshot sistem tidak berarti versi lama berkas Anda ikut disimpan.</value>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint menyertakan Backup Tool (mintbackup) untuk berkas pribadi, bersama Timeshift untuk snapshot sistem.</value>
   </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>Boot tepercaya dan tanda tangan pengandar</value>
@@ -788,8 +788,8 @@ Tanpa uresourced, Ubuntu mengandalkan nilai default slice systemd standar alih-a
   <data name="Ubuntu offers backup applications and filesystem tools. The reviewed default desktop setup does not confirm the same integrated file-history feature in the file manager. Personal backups can still be configured separately." xml:space="preserve">
     <value>Ubuntu menyediakan aplikasi cadangan dan alat sistem berkas. Konfigurasi desktop bawaan yang ditinjau belum mengonfirmasi fitur riwayat serupa pada pengelola berkas. Cadangan pribadi tetap dapat diatur terpisah.</value>
   </data>
-  <data name="Ubuntu offers recovery mechanisms and optional backup tools. The reviewed desktop documentation does not confirm a default feature combining Btrfs snapshots, APT changes and startup confirmation. Users can build their own backup and recovery setup." xml:space="preserve">
-    <value>Ubuntu menyediakan mekanisme pemulihan dan alat cadangan opsional. Dokumentasi desktop yang ditinjau belum mengonfirmasi fitur bawaan yang menggabungkan snapshot Btrfs, perubahan APT, dan konfirmasi boot. Pengguna tetap dapat menyiapkan solusi sendiri.</value>
+  <data name="Ubuntu offers recovery tools and optional backup software, without default APT-triggered Btrfs snapshots." xml:space="preserve">
+    <value>Ubuntu menyediakan alat pemulihan dan cadangan opsional, tanpa snapshot Btrfs otomatis saat perubahan APT.</value>
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu menyediakan dukungan kernel dan alat pemasangan untuk Swap. Pengaturan desktop yang ditinjau belum mengonfirmasi aplikasi bawaan yang menyatukan penentuan ukuran Swap dan diagnosis hibernasi. Periksa perangkat keras dan konfigurasi resume sebelum mengandalkan hibernasi.</value>
@@ -928,14 +928,14 @@ Baik Ubuntu maupun AnduinOS menerbitkan pipeline pembuatan gambar mereka secara 
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin menawarkan pilihan boot Live untuk perangkat NVIDIA modern dan alat pemasangan pengandar berpemilik. Panduannya juga menjelaskan perpindahan ke Xorg atau pengaturan Secure Boot saat pengandar tidak bekerja.</value>
   </data>
-  <data name="Zorin performs release testing. In the official sources reviewed for this comparison, we did not find a comparable public set of automated installer and desktop reports. This concerns what users can inspect publicly, not whether Zorin tests its releases internally." xml:space="preserve">
-    <value>Zorin melakukan pengujian rilis. Dalam sumber resmi yang ditinjau, kami belum menemukan kumpulan laporan publik otomatis pemasang dan desktop yang sebanding. Ini membahas hasil yang dapat dilihat publik, bukan apakah Zorin melakukan pengujian internal.</value>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin menjalankan pengujian rilis internal untuk edisinya.</value>
   </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin menyediakan pemasang grafis berbasis alat Ubuntu untuk memandu pemasangan. Sumber yang ditinjau belum mengonfirmasi pemisahan seperti AnduinOS antara rencana bertipe dan pelaksana berhak tinggi dengan operasi yang sudah ditentukan.</value>
   </data>
-  <data name="Zorin provides recovery options, but the reviewed sources do not confirm automatic software-change snapshots linked to boot-menu recovery and boot confirmation. Other backup tools may be installed or configured separately." xml:space="preserve">
-    <value>Zorin menyediakan pilihan pemulihan, tetapi sumber yang ditinjau belum mengonfirmasi snapshot otomatis perubahan perangkat lunak yang terhubung ke menu dan konfirmasi boot. Alat cadangan lain dapat dipasang atau diatur secara terpisah.</value>
+  <data name="Zorin provides recovery options; separate backup tools can be added for automatic APT snapshots." xml:space="preserve">
+    <value>Zorin menyediakan opsi pemulihan; alat cadangan terpisah dapat ditambahkan untuk snapshot APT otomatis.</value>
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Panduan pemasangan ulang Zorin</value>

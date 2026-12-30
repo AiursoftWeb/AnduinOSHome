@@ -266,7 +266,11 @@ public class HomeControllerTests : TestBase
         Assert.Contains("js/compare.js", html, StringComparison.Ordinal);
         Assert.Contains("comparison-status--first", html, StringComparison.Ordinal);
         Assert.Contains("comparison-status--provided", html, StringComparison.Ordinal);
-        Assert.Contains("comparison-status--none", html, StringComparison.Ordinal);
+        Assert.Contains("comparison-status--supported", html, StringComparison.Ordinal);
+        Assert.Contains("comparison-status--undocumented", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("comparison-status--none", html, StringComparison.Ordinal);
+        Assert.Contains("Free edition · Optional Pro", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Built in and ready to use", html, StringComparison.Ordinal);
         Assert.Contains("data-comparison-mobile-selected-label", html, StringComparison.Ordinal);
         Assert.Contains("Zorin OS 18.2", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Zorin OS 18.1", html, StringComparison.Ordinal);
@@ -300,7 +304,12 @@ public class HomeControllerTests : TestBase
             "Sleep Modes page for hibernation setup",
             "Zorin OS 18.2 release notes",
             "Linux Mint 27 release notes",
-            "What's new in Linux Mint 27"
+            "What's new in Linux Mint 27",
+            "Free edition · Optional Pro",
+            "Open-source automated tests",
+            "Open-source QEMU test suite",
+            "Internal release testing",
+            "Built-in Backup Tool"
         };
         var originalUiCulture = System.Globalization.CultureInfo.CurrentUICulture;
         try
@@ -329,8 +338,12 @@ public class HomeControllerTests : TestBase
         Assert.Contains("It does not include an Xorg desktop session", html, StringComparison.Ordinal);
         Assert.Contains("GTK4 across our graphical system tools", html, StringComparison.Ordinal);
         Assert.Contains("Built-in snapshot recovery not confirmed", html, StringComparison.Ordinal);
-        Assert.Contains("Public automated tests", html, StringComparison.Ordinal);
-        Assert.Contains("Similar public test reports not found", html, StringComparison.Ordinal);
+        Assert.Contains("Open-source automated tests", html, StringComparison.Ordinal);
+        Assert.Contains("Open-source QEMU test suite", html, StringComparison.Ordinal);
+        Assert.Contains("Internal release testing", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Published install, boot and desktop reports", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Similar public test reports not found", html, StringComparison.Ordinal);
+        Assert.Contains("Built-in Backup Tool", html, StringComparison.Ordinal);
         Assert.Contains("data-comparison-methodology", html, StringComparison.Ordinal);
         Assert.Contains("We did not install each competing system for this comparison", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Deployment rollback not documented", html, StringComparison.Ordinal);
@@ -947,7 +960,12 @@ public class HomeControllerTests : TestBase
         Assert.Contains("29 Languages", decoded, StringComparison.Ordinal);
         Assert.Contains("Btrfs Rollback", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("Declarative installer tests", decoded, StringComparison.Ordinal);
-        Assert.Contains("-24.3%", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("-24.3%", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("8/8", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("publishing screenshots and logs openly", decoded, StringComparison.Ordinal);
+        Assert.Contains("250 MiB", decoded, StringComparison.Ordinal);
+        Assert.Contains("80% / 20s", decoded, StringComparison.Ordinal);
+        Assert.Contains("Open-Source QEMU Automated Tests", decoded, StringComparison.Ordinal);
         Assert.Contains("LUKS2", decoded, StringComparison.Ordinal);
         Assert.Contains("Secure Boot", decoded, StringComparison.Ordinal);
         Assert.Contains("Unmodified Firefox .deb with written Mozilla trademark permission", decoded, StringComparison.Ordinal);
@@ -963,7 +981,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/anduinos-why-ai/MODEL-NOTICE", html, StringComparison.Ordinal);
         Assert.Contains("user-initiated, one-time online step", decoded, StringComparison.Ordinal);
         Assert.Contains("one-time guided machine key", decoded, StringComparison.Ordinal);
-        Assert.Contains("GNOME VM stress tests", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("GNOME VM stress tests", decoded, StringComparison.Ordinal);
+        Assert.Contains("Foreground window CPU & I/O weight", decoded, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", decoded, StringComparison.Ordinal);
         Assert.Contains("Honest engineering boundaries.", decoded, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-no-snapd", html, StringComparison.Ordinal);

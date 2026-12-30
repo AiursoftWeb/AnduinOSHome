@@ -131,8 +131,8 @@
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>Σχεδιασμός αποθήκευσης και ανάκτησης του AnduinOS</value>
   </data>
-  <data name="Automated tests boot real installation images in QEMU virtual machines, run the installer, restart the installed system and check the desktop. QMP controls the virtual machine; AT-SPI exposes interface controls so tests can interact with them. Published results include screenshots and logs. Virtual-machine tests do not cover every physical device." xml:space="preserve">
-    <value>Οι αυτοματοποιημένες δοκιμές εκκινούν πραγματικές εικόνες εγκατάστασης σε εικονικές μηχανές QEMU, εκτελούν το πρόγραμμα εγκατάστασης, επανεκκινούν το εγκατεστημένο σύστημα και ελέγχουν την επιφάνεια εργασίας. Το QMP ελέγχει την εικονική μηχανή· το AT-SPI εκθέτει στοιχεία ελέγχου της διεπαφής, ώστε οι δοκιμές να μπορούν να αλληλεπιδρούν με αυτά. Τα δημοσιευμένα αποτελέσματα περιλαμβάνουν στιγμιότυπα οθόνης και αρχεία καταγραφής. Οι δοκιμές σε εικονικές μηχανές δεν καλύπτουν όλες τις φυσικές συσκευές.</value>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>Οι δοκιμές QEMU ανοιχτού κώδικα στο AnduinOS-2 εκκινούν πραγματικά ISO, χειρίζονται τον εγκαταστάτη GTK4 μέσω QMP και AT-SPI και ελέγχουν το εγκατεστημένο σύστημα.</value>
   </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>Αυτόματα στιγμιότυπα Btrfs· προαιρετική ανάκτηση εκκίνησης Pro</value>
@@ -174,8 +174,8 @@
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Το Btrfs υποστηρίζει στιγμιότυπα: αποθηκευμένες καταστάσεις αρχείων που μπορούν να χρησιμοποιηθούν για ανάκτηση. Το AnduinOS το επιλέγει από προεπιλογή και διαχωρίζει τα αρχεία συστήματος, τους προσωπικούς φακέλους, τα αρχεία καταγραφής, τα κοντέινερ και τις εικονικές μηχανές σε υποτόμους, ώστε η ανάκτηση να μπορεί να τα διαχειριστεί διαφορετικά. Μπορείτε να επιλέξετε αντί γι’ αυτό το ext4, χωρίς τις ενσωματωμένες δυνατότητες στιγμιότυπων του Btrfs.</value>
   </data>
-  <data name="Built in and ready to use" xml:space="preserve">
-    <value>Ενσωματωμένο και έτοιμο προς χρήση</value>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>Δωρεάν έκδοση · Προαιρετικό Pro</value>
   </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Ενσωματωμένη λειτουργία με στιγμιότυπα Btrfs</value>
@@ -189,8 +189,8 @@
   <data name="Built-in system tools" xml:space="preserve">
     <value>Ενσωματωμένα εργαλεία συστήματος</value>
   </data>
-  <data name="Canonical tests software archives, installation images, hardware and releases at a broad scale. Its testing and reporting systems differ from AnduinOS&apos;s QEMU-based installer and desktop tests. The comparison is about available reports, not a claim that one test framework covers all quality concerns." xml:space="preserve">
-    <value>Η Canonical δοκιμάζει αποθετήρια λογισμικού, εικόνες εγκατάστασης, υλικό και εκδόσεις σε μεγάλη κλίμακα. Τα συστήματα δοκιμών και αναφορών της διαφέρουν από τις δοκιμές εγκατάστασης και επιφάνειας εργασίας του AnduinOS που βασίζονται στο QEMU. Η σύγκριση αφορά τις διαθέσιμες αναφορές και δεν υποστηρίζει ότι ένα πλαίσιο δοκιμών καλύπτει όλες τις πτυχές της ποιότητας.</value>
+  <data name="Canonical tests software archives, installation images, hardware and releases at broad scale." xml:space="preserve">
+    <value>Η Canonical δοκιμάζει αποθετήρια λογισμικού, εικόνες εγκατάστασης, υλικό και εκδόσεις σε μεγάλη κλίμακα.</value>
   </data>
   <data name="Checking space and resume settings" xml:space="preserve">
     <value>Έλεγχος χώρου και ρυθμίσεων επαναφοράς</value>
@@ -495,8 +495,8 @@
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Το Mint συνιστά να δημιουργήσετε ένα στιγμιότυπο Timeshift πριν από την αναβάθμιση σε νέα έκδοση, ώστε να μπορέσετε να επαναφέρετε το προηγούμενο σύστημα αν χρειαστεί. Αυτή η χειροκίνητη προφύλαξη διαφέρει από την αυτόματη δημιουργία στιγμιότυπων πριν και μετά από κάθε λειτουργία πακέτων μέσω APT.</value>
   </data>
-  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Το Mint δοκιμάζει τις εκδόσεις και τα είδωλα εγκατάστασης για Cinnamon, Xfce και MATE. Στις δημόσιες πηγές που εξετάστηκαν δεν εντοπίστηκαν αντίστοιχες δημοσιευμένες αναφορές αυτοματοποιημένων δοκιμών εγκατάστασης και επιφάνειας εργασίας όπως του AnduinOS. Διαφορετική δημοσιοποίηση δεν σημαίνει απουσία δοκιμών.</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions." xml:space="preserve">
+    <value>Το Mint δοκιμάζει εκδόσεις και εικόνες εγκατάστασης για Cinnamon, Xfce και MATE.</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Το Mint χρησιμοποιεί πακέτα Debian, μεταπακέτα που ομαδοποιούν εξαρτήσεις και τα δικά του εργαλεία έργων για τη δημιουργία του περιβάλλοντος εργασίας. Αυτός είναι ένας καθιερωμένος τρόπος οργάνωσης μιας διανομής· η χρήση διαφορετικής μορφής έργου δεν σημαίνει ότι λείπουν λειτουργίες για τους χρήστες.</value>
@@ -561,8 +561,8 @@
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>Αναβαθμίσεις επί πληρωμή, αδειοδότηση πολλαπλών PC και υποστήριξη</value>
   </data>
-  <data name="Personal files need a separate backup" xml:space="preserve">
-    <value>Τα προσωπικά αρχεία χρειάζονται ξεχωριστό αντίγραφο ασφαλείας</value>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>Ενσωματωμένο Backup Tool</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Σχεδιασμός και εγκατάσταση του συστήματός σας</value>
@@ -582,11 +582,11 @@
   <data name="Protection during software changes" xml:space="preserve">
     <value>Προστασία κατά τις αλλαγές λογισμικού</value>
   </data>
-  <data name="Public automated tests" xml:space="preserve">
-    <value>Δημόσιες αυτοματοποιημένες δοκιμές</value>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>Αυτοματοποιημένες δοκιμές ανοιχτού κώδικα</value>
   </data>
-  <data name="Published install, boot and desktop reports" xml:space="preserve">
-    <value>Δημοσιευμένες αναφορές εγκατάστασης, εκκίνησης και επιφάνειας εργασίας</value>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>Σουίτα δοκιμών QEMU ανοιχτού κώδικα</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>Έτοιμοι να δοκιμάσετε το AnduinOS 2.0 LTS;</value>
@@ -627,8 +627,8 @@
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>Υπογεγραμμένα στοιχεία εκκίνησης και εργαλεία προγραμμάτων οδήγησης</value>
   </data>
-  <data name="Similar public test reports not found" xml:space="preserve">
-    <value>Δεν βρέθηκαν παρόμοιες δημόσιες αναφορές δοκιμών</value>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>Εσωτερικές δοκιμές εκδόσεων</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>Σελίδα Λειτουργιών Ύπνου για ρύθμιση αδρανοποίησης</value>
@@ -696,8 +696,8 @@
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Το Timeshift δημιουργεί στιγμιότυπα συστήματος, υποστηρίζει χρονοδιαγράμματα και διαχειρίζεται πόσα στιγμιότυπα διατηρούνται. Μπορείτε να το χρησιμοποιήσετε για να επαναφέρετε το σύστημα σε μια προηγούμενη κατάσταση. Η διαδικασία ανάκτησής του διαφέρει από την ενσωμάτωση του AnduinOS με τις αλλαγές λογισμικού και την επιβεβαίωση κατά την εκκίνηση.</value>
   </data>
-  <data name="Timeshift is designed to restore system state, not serve as a personal-file backup tool. Use a separate backup method for documents and other personal data. The presence of system snapshots should not be mistaken for saved versions of your files." xml:space="preserve">
-    <value>Το Timeshift έχει σχεδιαστεί για την επαναφορά της κατάστασης του συστήματος και όχι για τη δημιουργία αντιγράφων ασφαλείας προσωπικών αρχείων. Χρησιμοποιήστε ξεχωριστή μέθοδο δημιουργίας αντιγράφων ασφαλείας για έγγραφα και άλλα προσωπικά δεδομένα. Η ύπαρξη στιγμιότυπων του συστήματος δεν πρέπει να εκλαμβάνεται ως αποθηκευμένες εκδόσεις των αρχείων σας.</value>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Το Linux Mint περιλαμβάνει το Backup Tool (mintbackup) για προσωπικά αρχεία, μαζί με το Timeshift για στιγμιότυπα συστήματος.</value>
   </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>Αξιόπιστη εκκίνηση και υπογραφές προγραμμάτων οδήγησης</value>
@@ -782,8 +782,8 @@
   <data name="Ubuntu offers backup applications and filesystem tools. The reviewed default desktop setup does not confirm the same integrated file-history feature in the file manager. Personal backups can still be configured separately." xml:space="preserve">
     <value>Το Ubuntu προσφέρει εφαρμογές δημιουργίας αντιγράφων ασφαλείας και εργαλεία συστήματος αρχείων. Η προεπιλεγμένη διαμόρφωση επιφάνειας εργασίας που εξετάστηκε δεν επιβεβαιώνει την ύπαρξη της ίδιας ενσωματωμένης λειτουργίας ιστορικού αρχείων στον διαχειριστή αρχείων. Μπορείτε, ωστόσο, να ρυθμίσετε ξεχωριστά τη δημιουργία αντιγράφων ασφαλείας των προσωπικών σας αρχείων.</value>
   </data>
-  <data name="Ubuntu offers recovery mechanisms and optional backup tools. The reviewed desktop documentation does not confirm a default feature combining Btrfs snapshots, APT changes and startup confirmation. Users can build their own backup and recovery setup." xml:space="preserve">
-    <value>Το Ubuntu προσφέρει μηχανισμούς ανάκτησης και προαιρετικά εργαλεία δημιουργίας αντιγράφων ασφαλείας. Η τεκμηρίωση για την επιτραπέζια έκδοση που εξετάστηκε δεν επιβεβαιώνει την ύπαρξη προεπιλεγμένης λειτουργίας που συνδυάζει στιγμιότυπα Btrfs, αλλαγές μέσω APT και επιβεβαίωση κατά την εκκίνηση. Οι χρήστες μπορούν να διαμορφώσουν τη δική τους λύση δημιουργίας αντιγράφων ασφαλείας και ανάκτησης.</value>
+  <data name="Ubuntu offers recovery tools and optional backup software, without default APT-triggered Btrfs snapshots." xml:space="preserve">
+    <value>Το Ubuntu προσφέρει εργαλεία αποκατάστασης και αντιγράφων ασφαλείας, χωρίς προεπιλεγμένα στιγμιότυπα Btrfs σε αλλαγές APT.</value>
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Το Ubuntu παρέχει τον υποκείμενο πυρήνα και τα εργαλεία εγκατάστασης για το Swap. Η επιτραπέζια διαμόρφωση που εξετάστηκε δεν επιβεβαιώνει την ύπαρξη ενσωματωμένης εφαρμογής που συνδυάζει τη ρύθμιση του μεγέθους του Swap με διαγνωστικούς ελέγχους αδρανοποίησης. Πριν βασιστείτε στην αδρανοποίηση, ελέγξτε την υποστήριξη του υλικού και τη διαμόρφωση επαναφοράς.</value>
@@ -922,14 +922,14 @@
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Το Zorin προσφέρει τη δυνατότητα εκκίνησης σε ζωντανό περιβάλλον για σύγχρονο υλικό NVIDIA, καθώς και εργαλεία για την εγκατάσταση ιδιόκτητων οδηγών. Οι οδηγίες αντιμετώπισης προβλημάτων καλύπτουν επίσης τη μετάβαση στο Xorg ή την αλλαγή των ρυθμίσεων Secure Boot, όταν ένας οδηγός δεν λειτουργεί.</value>
   </data>
-  <data name="Zorin performs release testing. In the official sources reviewed for this comparison, we did not find a comparable public set of automated installer and desktop reports. This concerns what users can inspect publicly, not whether Zorin tests its releases internally." xml:space="preserve">
-    <value>Το Zorin πραγματοποιεί δοκιμές εκδόσεων. Στις επίσημες πηγές που εξετάσαμε για αυτήν τη σύγκριση, δεν εντοπίσαμε αντίστοιχο δημόσιο σύνολο αυτοματοποιημένων αναφορών για το πρόγραμμα εγκατάστασης και το περιβάλλον επιφάνειας εργασίας. Αυτό αφορά όσα μπορούν να ελέγξουν δημόσια οι χρήστες και όχι το αν το Zorin δοκιμάζει εσωτερικά τις εκδόσεις του.</value>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Το Zorin εκτελεί εσωτερικές δοκιμές εκδόσεων.</value>
   </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Το Zorin παρέχει ένα γραφικό πρόγραμμα εγκατάστασης που βασίζεται στα εργαλεία εγκατάστασης του Ubuntu. Καθοδηγεί τους χρήστες κατά την εγκατάσταση του συστήματος. Οι πηγές που εξετάστηκαν δεν τεκμηριώνουν τον ίδιο διαχωρισμό ανάμεσα σε ένα τυποποιημένο σχέδιο εγκατάστασης και έναν σταθερό εκτελεστή με δικαιώματα διαχειριστή που χρησιμοποιεί το AnduinOS.</value>
   </data>
-  <data name="Zorin provides recovery options, but the reviewed sources do not confirm automatic software-change snapshots linked to boot-menu recovery and boot confirmation. Other backup tools may be installed or configured separately." xml:space="preserve">
-    <value>Το Zorin παρέχει επιλογές ανάκτησης, αλλά οι πηγές που εξετάστηκαν δεν επιβεβαιώνουν τη δημιουργία αυτόματων στιγμιότυπων κατά τις αλλαγές λογισμικού, σε συνδυασμό με ανάκτηση μέσω του μενού εκκίνησης και επιβεβαίωση επιτυχούς εκκίνησης. Μπορείτε να εγκαταστήσετε ή να ρυθμίσετε ξεχωριστά άλλα εργαλεία δημιουργίας αντιγράφων ασφαλείας.</value>
+  <data name="Zorin provides recovery options; separate backup tools can be added for automatic APT snapshots." xml:space="preserve">
+    <value>Το Zorin παρέχει επιλογές αποκατάστασης· μπορούν να προστεθούν ξεχωριστά εργαλεία για αυτόματα στιγμιότυπα APT.</value>
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Οδηγός επανεγκατάστασης του Zorin</value>

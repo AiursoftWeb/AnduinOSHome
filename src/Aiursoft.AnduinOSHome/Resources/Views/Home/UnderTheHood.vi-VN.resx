@@ -42,8 +42,8 @@
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>Sự khác biệt phần cứng ARM64: việc phát hành các hình ảnh UEFI ARM64 bản địa không đảm bảo khả năng khởi động hoặc hỗ trợ thiết bị ngoại vi trên mọi bo mạch ARM hoặc laptop mà không có sự hỗ trợ firmware/kernel từ nhà cung cấp.</value>
   </data>
-  <data name="Active window latency in GNOME VM stress tests (20.2→15.3 ms, 4/4 pairs)" xml:space="preserve">
-    <value>Độ trễ cửa sổ hoạt động trong các bài kiểm tra áp lực VM GNOME (20.2→15.3 ms, 4/4 cặp)</value>
+  <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
+    <value>Dự trữ bộ nhớ desktop bằng cgroups v2</value>
   </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>Sau khi cài đặt Btrfs mới hoàn tất, AnduinOS sẽ ghim các bản sao lưu hệ điều hành mới được bảo vệ cho cả @root và @home, được loại trừ khỏi mọi quy tắc dọn dẹp tự động. Mở Factory Reset trong Control Panel để xác minh các bản sao lưu cơ sở, lưu một bản sao lưu an toàn và khôi phục hệ thống ban đầu sạch sẽ khi khởi động lại—giữ nguyên các tệp cá nhân theo mặc định, với một công tắc chọn tham gia rõ ràng nếu bạn muốn đặt lại cả @home.</value>
@@ -147,8 +147,8 @@
   <data name="Automated QEMU tests verify light and dark theme switching across GNOME Shell, GTK, Qt 6, and Firefox before every release." xml:space="preserve">
     <value>Các bài kiểm tra QEMU tự động xác minh việc chuyển đổi giữa giao diện sáng và tối trên GNOME Shell, GTK, Qt 6 và Firefox trước mỗi lần phát hành.</value>
   </data>
-  <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows—publishing screenshots and logs openly." xml:space="preserve">
-    <value>Các bài kiểm thử chấp nhận tự động khởi động các ISO phát hành thực tế trong các máy ảo QEMU, thực hiện các bước cài đặt qua trình cài đặt GTK4 bằng cách nhấp chuột và nhập bàn phím tự động, khởi động lại vào màn hình desktop đã cài đặt và xác minh các quy trình cốt lõi—đồng thời công bố công khai các ảnh chụp màn hình và nhật ký.</value>
+  <data name="Automated acceptance tests boot real release ISOs in QEMU virtual machines, step through the GTK4 installer with automated clicks and keyboard input, reboot into the installed desktop, and verify core workflows." xml:space="preserve">
+    <value>Các kiểm thử nghiệm thu tự động khởi động ISO phát hành thật trong máy ảo QEMU, thực hiện trình cài đặt GTK4 bằng thao tác nhấp chuột và bàn phím tự động, khởi động lại vào màn hình đã cài và xác minh các luồng cốt lõi.</value>
   </data>
   <data name="Automatic snapshots, file history, and space guard." xml:space="preserve">
     <value>Chụp ảnh nhanh tự động, lịch sử tệp và bảo vệ dung lượng.</value>
@@ -264,8 +264,8 @@
   <data name="Default I/O cap (10–500)" xml:space="preserve">
     <value>Giới hạn I/O mặc định (10–500)</value>
   </data>
-  <data name="Default cgroups v2 MemoryMin reservation" xml:space="preserve">
-    <value>Dự trữ MemoryMin mặc định của cgroups v2</value>
+  <data name="App-slice systemd-oomd trigger" xml:space="preserve">
+    <value>Ngưỡng kích hoạt systemd-oomd cho slice ứng dụng</value>
   </data>
   <data name="Defers &amp; resumes checkpoint" xml:space="preserve">
     <value>Tạm hoãn &amp; tiếp tục điểm kiểm tra</value>
@@ -597,14 +597,14 @@
   <data name="Pro &amp; Safe Recovery" xml:space="preserve">
     <value>Phiên bản Pro &amp; Khôi phục an toàn</value>
   </data>
-  <data name="Public CI" xml:space="preserve">
-    <value>CI công khai</value>
+  <data name="Open Source" xml:space="preserve">
+    <value>Mã nguồn mở</value>
   </data>
   <data name="Public OSS.md &amp; GPLv3 Source" xml:space="preserve">
     <value>OSS.md công khai &amp; Mã nguồn GPLv3</value>
   </data>
-  <data name="Public QEMU Automated Tests" xml:space="preserve">
-    <value>Kiểm thử tự động QEMU công khai</value>
+  <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
+    <value>Kiểm thử tự động QEMU mã nguồn mở</value>
   </data>
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>Mã nguồn công khai &amp; danh mục giấy phép bên thứ ba</value>
@@ -789,8 +789,8 @@
   <data name="Unmodified native .deb with Mozilla permission." xml:space="preserve">
     <value>.deb bản địa không bị chỉnh sửa, có sự cho phép của Mozilla.</value>
   </data>
-  <data name="VM OOM stress rounds keeping GNOME Shell responsive" xml:space="preserve">
-    <value>Vòng kiểm tra OOM trên máy ảo duy trì GNOME Shell phản hồi nhanh</value>
+  <data name="Foreground window CPU &amp; I/O weight" xml:space="preserve">
+    <value>Trọng số CPU &amp; I/O cửa sổ đang dùng</value>
   </data>
   <data name="Virtual Memory &amp; Swap Control" xml:space="preserve">
     <value>Kiểm soát bộ nhớ ảo &amp; Swap</value>
