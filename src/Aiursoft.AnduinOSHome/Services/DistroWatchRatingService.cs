@@ -18,7 +18,7 @@ public sealed partial class DistroWatchRatingService(
     public const string CacheKey = "DistroWatch:AnduinOS:Rating";
     private static readonly TimeSpan CacheDuration = TimeSpan.FromHours(24);
 
-    [GeneratedRegex(@"Average\s+rating\s+(\d+\.\d+)\s+from\s+(\d+)\s+review", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"Average\s+rating(?:<[^>]+>|\s)+(\d+(?:\.\d+)?)(?:<[^>]+>|\s)+from(?:<[^>]+>|\s)+([\d,]+)(?:<[^>]+>|\s)+review", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex RatingRegex();
 
     public DistroWatchRating? GetCachedRating()
@@ -44,8 +44,9 @@ public sealed partial class DistroWatchRatingService(
             return null;
         }
 
+        var normalizedReviewCount = match.Groups[2].Value.Replace(",", string.Empty, StringComparison.Ordinal);
         if (!decimal.TryParse(match.Groups[1].Value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var score) ||
-            !int.TryParse(match.Groups[2].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var reviewCount))
+            !int.TryParse(normalizedReviewCount, NumberStyles.Integer, CultureInfo.InvariantCulture, out var reviewCount))
         {
             return null;
         }

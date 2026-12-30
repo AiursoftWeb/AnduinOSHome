@@ -17,6 +17,34 @@ public class DistroWatchRatingServiceTests
     }
 
     [TestMethod]
+    public void ParseRating_RealDistroWatchHtmlWithInlineTags_ExtractsScoreAndReviewCount()
+    {
+        const string html = """
+            <td>Average rating<br /><div style="font-size: 64px; text-align: left">9.0</div>from <b>53</b> review(s)<br /></td>
+            """;
+
+        var rating = DistroWatchRatingService.ParseRating(html);
+
+        Assert.IsNotNull(rating);
+        Assert.AreEqual(9.0m, rating.Score);
+        Assert.AreEqual("9.0", rating.FormattedScore);
+        Assert.AreEqual(53, rating.ReviewCount);
+    }
+
+    [TestMethod]
+    public void ParseRating_IntegerScoreAndCommaSeparatedReviewCount_Succeeds()
+    {
+        const string html = "Average rating<br /><div>9</div>from <b>1,234</b> review(s)<br />";
+
+        var rating = DistroWatchRatingService.ParseRating(html);
+
+        Assert.IsNotNull(rating);
+        Assert.AreEqual(9m, rating.Score);
+        Assert.AreEqual("9.0", rating.FormattedScore);
+        Assert.AreEqual(1234, rating.ReviewCount);
+    }
+
+    [TestMethod]
     public void ParseRating_ValidDistroWatchHtml_ExtractsScoreAndReviewCount()
     {
         const string html = """
