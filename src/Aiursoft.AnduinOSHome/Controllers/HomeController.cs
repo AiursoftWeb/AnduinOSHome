@@ -73,7 +73,7 @@ public class HomeController : Controller
             BuyUrl = _proPreview.BuyUrl,
             Seo = new UiStackSeoViewModel
             {
-                JsonLdScripts = SeoStructuredDataBuilder.BuildProScripts()
+                JsonLdScripts = SeoStructuredDataBuilder.BuildProScripts(_proPreview.Enabled)
             }
         });
     }

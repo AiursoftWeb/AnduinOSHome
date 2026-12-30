@@ -1,9 +1,12 @@
+using Aiursoft.AnduinOSHome.Configuration;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 
 namespace Aiursoft.AnduinOSHome.Views.Shared.Components.DistributionComparison;
 
-public class DistributionComparison : ViewComponent
+public class DistributionComparison(IOptions<ProPreviewOptions>? proPreview = null) : ViewComponent
 {
+    private readonly ProPreviewOptions _proPreview = proPreview?.Value ?? new ProPreviewOptions();
     private const string AnduinPackages = "https://github.com/AiursoftWeb/AnduinOS-Packages";
     private const string AnduinIso = "https://github.com/AiursoftWeb/AnduinOS-2";
     private const string AnduinApkg = "https://github.com/AiursoftWeb/Apkg";
@@ -48,11 +51,11 @@ public class DistributionComparison : ViewComponent
     {
         return View(new DistributionComparisonViewModel
         {
-            Items = BuildItems()
+            Items = BuildItems(_proPreview.Enabled)
         });
     }
 
-    private static IReadOnlyList<ComparisonItem> BuildItems()
+    private static IReadOnlyList<ComparisonItem> BuildItems(bool previewEnabled)
     {
         return
         [
@@ -269,7 +272,9 @@ public class DistributionComparison : ViewComponent
             new ComparisonItem(
                 "disk-encryption", "lock-keyhole", "Disk encryption", "Full-disk encryption while keeping Secure Boot enabled", false,
                 Cell(ComparisonLevel.Supported, "AnduinOS 2 Pro feature",
-                    "Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature ($29 USD one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system files, personal files and disk swap with LUKS2 (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro.",
+                    previewEnabled
+                        ? "Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase, with a 30-day public preview), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro."
+                        : "Full-disk encryption under Secure Boot is an optional AnduinOS 2 Pro feature (US$29 + applicable taxes one-time purchase), not included in the free AnduinOS 2 installation.\n\nAnduinOS 2 Pro encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key (with automatic SSD/NVMe workqueue tuning and TRIM) while keeping Secure Boot active through signed boot components. Free AnduinOS 2 includes Secure Boot and full security updates, while guided full-disk encryption out of the box requires Pro.",
                     Source("AnduinOS 2 Pro", AnduinPro), Source("AnduinOS Secure Boot architecture", AnduinSecureBootDocs)),
                 Cell(ComparisonLevel.DefaultProvided, "Free LUKS option; Secure Boot caveats",
                     "Zorin's free installer includes guided LVM and LUKS full-disk encryption under Erase disk -> Advanced features, using Ubuntu's signed Secure Boot shim.\n\nOfficial Zorin help guides note that Secure Boot may need to be disabled when proprietary NVIDIA or third-party Wi-Fi drivers fail to load, and dual-boot encryption requires manual partitioning.",

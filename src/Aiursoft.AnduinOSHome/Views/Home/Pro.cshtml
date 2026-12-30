@@ -542,7 +542,7 @@
                         </button>
                     </div>
                     <h2 class="pro-modal-title" id="pro-buy-modal-title">@Localizer["AnduinOS 2 Pro is in Public Preview"]</h2>
-                    <p class="pro-modal-lead">@string.Format(@Localizer["Try all Pro features free for {0} days right now—no account or payment required."].Value, Model.PreviewDurationDays)</p>
+                    <p class="pro-modal-lead">@string.Format(@Localizer["Try Pro features free for {0} days right now—no account or payment required."].Value, Model.PreviewDurationDays)</p>
 
                     <div class="pro-key-vault pro-modal-vault">
                         <div class="pro-key-vault-copy">
@@ -604,7 +604,14 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section styles {
-    <meta name="description" content="@Localizer["Meet AnduinOS 2 Pro: extra features for the 2.x series and one year of official support for US$29 plus applicable taxes, one-time. Explore the preview and try AnduinOS free today."]">
+    @if (Model.PreviewEnabled)
+    {
+        <meta name="description" content="@Localizer["Meet AnduinOS 2 Pro: extra features for the 2.x series and one year of official support for US$29 plus applicable taxes, one-time. Explore the preview and try AnduinOS free today."]">
+    }
+    else
+    {
+        <meta name="description" content="@Localizer["Meet AnduinOS 2 Pro: extra features for the 2.x series and one year of official support for US$29 plus applicable taxes, one-time. Try AnduinOS free today."]">
+    }
     <link rel="canonical" href="https://www.anduinos.com/pro">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AnduinOS">

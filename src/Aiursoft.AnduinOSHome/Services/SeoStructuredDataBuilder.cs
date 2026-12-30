@@ -111,8 +111,11 @@ public static class SeoStructuredDataBuilder
         ];
     }
 
-    public static List<string> BuildProScripts()
+    public static List<string> BuildProScripts(bool previewEnabled = false)
     {
+        var proDescription = previewEnabled
+            ? "Meet AnduinOS 2 Pro: extra features for the 2.x series and one year of official support for US$29 plus applicable taxes, one-time. Explore the preview and try AnduinOS free today."
+            : "Meet AnduinOS 2 Pro: extra features for the 2.x series and one year of official support for US$29 plus applicable taxes, one-time. Try AnduinOS free today.";
         var graph = Obj(
             ("@context", SchemaContext),
             ("@graph", new object[]
@@ -121,7 +124,7 @@ public static class SeoStructuredDataBuilder
                 Obj(
                     ("@type", "SoftwareApplication"),
                     ("name", "AnduinOS 2 Pro"),
-                    ("description", "Meet AnduinOS 2 Pro: extra features for the 2.x series and one year of official support for US$29 plus applicable taxes, one-time. Explore the preview and try AnduinOS free today."),
+                    ("description", proDescription),
                     ("url", $"{PublicBaseUrl}/pro"),
                     ("softwareVersion", VersionData.Resolute.LatestPatch),
                     ("applicationCategory", "OperatingSystem"),
