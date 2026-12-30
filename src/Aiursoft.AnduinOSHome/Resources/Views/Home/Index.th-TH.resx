@@ -201,9 +201,6 @@
   <data name="AnduinOS prioritizes the window you&apos;re using—keeping your cursor smooth through large file copies, updates, and heavy workloads." xml:space="preserve">
     <value>AnduinOS จัดลำดับความสำคัญให้หน้าต่างที่คุณกำลังใช้งาน—ช่วยให้เคอร์เซอร์ยังลื่นไหลระหว่างคัดลอกไฟล์ใหญ่ อัปเดต หรือทำงานหนัก</value>
   </data>
-  <data name="On default installs, restore an earlier version of an overwritten or deleted file right from Files—no restart needed." xml:space="preserve">
-    <value>ในการติดตั้งแบบมาตรฐาน คุณสามารถกู้คืนเวอร์ชันก่อนหน้าของไฟล์ที่ถูกเขียนทับหรือลบได้จากแอป Files โดยตรง—ไม่ต้องรีสตาร์ต</value>
-  </data>
   <data name="AnduinOS took less than half an hour to install and set up with all my applications and tools. If you&apos;re looking for a clean, stress-free Linux desktop experience, you are in the right place." xml:space="preserve">
     <value>AnduinOS ใช้เวลาติดตั้งและตั้งค่าพร้อมแอปพลิเคชันและเครื่องมือทั้งหมดน้อยกว่าครึ่งชั่วโมง หากคุณกำลังมองหาประสบการณ์เดสก์ท็อป Linux ที่เรียบง่ายและไร้ความเครียด คุณมาถูกที่แล้ว</value>
   </data>
@@ -230,6 +227,9 @@
   </data>
   <data name="Background load" xml:space="preserve">
     <value>โหลดเบื้องหลัง</value>
+  </data>
+  <data name="Bash built in — add Zsh or PowerShell and bring your dotfiles." xml:space="preserve">
+    <value>มี Bash มาให้ในตัว — เพิ่ม Zsh หรือ PowerShell แล้วนำ dotfiles ของคุณมาใช้ได้ทันที</value>
   </data>
   <data name="Before major updates, default installs save a restore point—so if an update or driver feels off, roll back on your next reboot with personal files untouched." xml:space="preserve">
     <value>ก่อนการอัปเดตใหญ่ การติดตั้งแบบมาตรฐานจะบันทึกจุดคืนค่าไว้—หากอัปเดตหรือไดรเวอร์มีปัญหา สามารถย้อนกลับได้ในการรีสตาร์ตครั้งถัดไปโดยไม่แตะต้องไฟล์ส่วนตัว</value>
@@ -363,8 +363,8 @@
   <data name="Default Filesystem" xml:space="preserve">
     <value>ระบบไฟล์เริ่มต้น</value>
   </data>
-  <data name="Fluent Theme Author (Upstream)" xml:space="preserve">
-    <value>ผู้พัฒนาธีม Fluent (ต้นทาง)</value>
+  <data name="Deleted a file by mistake? &lt;span class=&apos;sec11-undo-accent&apos;&gt;Step back in file history.&lt;/span&gt;" xml:space="preserve">
+    <value>เผลอลบไฟล์ไปใช่ไหม? &lt;span class=&apos;sec11-undo-accent&apos;&gt;ย้อนดูประวัติไฟล์ได้ทันที&lt;/span&gt;</value>
   </data>
   <data name="Desktop Environment" xml:space="preserve">
     <value>สภาพแวดล้อมเดสก์ท็อป</value>
@@ -404,6 +404,9 @@
   </data>
   <data name="DistroWatch rating" xml:space="preserve">
     <value>คะแนน DistroWatch</value>
+  </data>
+  <data name="Docker and Podman ready, with GPU passthrough for container development." xml:space="preserve">
+    <value>พร้อมสำหรับ Docker และ Podman รองรับ GPU passthrough เพื่อการพัฒนาคอนเทนเนอร์</value>
   </data>
   <data name="Docs" xml:space="preserve">
     <value>เอกสาร</value>
@@ -498,6 +501,9 @@
   <data name="First-class Python" xml:space="preserve">
     <value>Python ชั้นนำ</value>
   </data>
+  <data name="Fluent Theme Author (Upstream)" xml:space="preserve">
+    <value>ผู้พัฒนาธีม Fluent (ต้นทาง)</value>
+  </data>
   <data name="For Snapdragon X laptops, Windows Dev Kit, and generic ARM64 UEFI devices." xml:space="preserve">
     <value>สำหรับแล็ปท็อป Snapdragon X, Windows Dev Kit และอุปกรณ์ UEFI แบบ ARM64 ทั่วไป</value>
   </data>
@@ -512,9 +518,6 @@
   </data>
   <data name="Free" xml:space="preserve">
     <value>ฟรี</value>
-  </data>
-  <data name="On default Btrfs installs, free AnduinOS 2 automatically takes snapshots before major updates and keeps rolling personal-file snapshots, so you can undo bad updates without touching documents." xml:space="preserve">
-    <value>ในการติดตั้งแบบ Btrfs มาตรฐาน AnduinOS 2 รุ่นฟรีจะสร้างสแนปช็อตอัตโนมัติก่อนอัปเดตใหญ่และเก็บสแนปช็อตไฟล์ส่วนตัวต่อเนื่อง เพื่อให้คุณย้อนกลับการอัปเดตที่มีปัญหาได้โดยไม่กระทบเอกสาร</value>
   </data>
   <data name="Free Software" xml:space="preserve">
     <value>ซอฟต์แวร์เสรี</value>
@@ -712,7 +715,7 @@
     <value>ทันสมัย ตอบสนองเร็ว เร่งความเร็วด้วย GPU ไม่มี GTK3 แบบเก่าที่ล้าสมัย</value>
   </data>
   <data name="More apps open. &lt;span class=&apos;sec12-perf-accent&apos;&gt;Smooth under heavy load.&lt;/span&gt;" xml:space="preserve">
-    <value>เปิดแอปได้มากขึ้น &lt;span class='sec12-perf-accent'&gt;ลื่นไหลแม้โหลดหนัก&lt;/span&gt;</value>
+    <value>เปิดแอปได้มากขึ้น &lt;span class=&apos;sec12-perf-accent&apos;&gt;ลื่นไหลแม้โหลดหนัก&lt;/span&gt;</value>
   </data>
   <data name="Most of the software you rely on runs perfectly on AnduinOS, alongside thousands of powerful, free, and open-source alternatives. AnduinOS provides instant, integrated access to the massive libraries of Flatpak and Ubuntu, making your perfect workflow just a click away." xml:space="preserve">
     <value>ซอฟต์แวร์ส่วนใหญ่ที่คุณพึ่งพาสามารถทำงานได้อย่างสมบูรณ์แบบบน AnduinOS พร้อมกับทางเลือกอันทรงพลัง ฟรี และโอเพนซอร์สนับพัน AnduinOS ให้การเข้าถึงคลังขนาดใหญ่ของ Flatpak และ Ubuntu อย่างทันทีและบูรณาการ ทำให้เวิร์กโฟลว์ที่สมบูรณ์แบบของคุณอยู่ห่างเพียงคลิกเดียว</value>
@@ -731,9 +734,6 @@
   </data>
   <data name="Natively pre-installed, system-level integration, out-of-the-box." xml:space="preserve">
     <value>ติดตั้งล่วงหน้าโดยธรรมชาติ ความเข้ากันได้ระดับระบบ พร้อมใช้งานทันที</value>
-  </data>
-  <data name="Deleted a file by mistake? &lt;span class=&apos;sec11-undo-accent&apos;&gt;Step back in file history.&lt;/span&gt;" xml:space="preserve">
-    <value>เผลอลบไฟล์ไปใช่ไหม? &lt;span class='sec11-undo-accent'&gt;ย้อนดูประวัติไฟล์ได้ทันที&lt;/span&gt;</value>
   </data>
   <data name="No Installation Needed" xml:space="preserve">
     <value>ไม่ต้องติดตั้ง</value>
@@ -759,8 +759,11 @@
   <data name="On Ask Ubuntu, you can search for and ask about very common issues. Solutions for almost all AnduinOS issues are identical to those for Ubuntu. You can rely entirely on Ubuntu&apos;s documentation and expertise to resolve problems with AnduinOS." xml:space="preserve">
     <value>บน Ask Ubuntu คุณสามารถค้นหาและถามเกี่ยวกับปัญหาที่พบบ่อยมาก แนวทางแก้ไขปัญหาของ AnduinOS เกือบทั้งหมดเหมือนกับของ Ubuntu คุณสามารถพึ่งพาเอกสารและความเชี่ยวชาญของ Ubuntu เพื่อแก้ไขปัญหากับ AnduinOS ได้อย่างสมบูรณ์</value>
   </data>
-  <data name="Docker and Podman ready, with GPU passthrough for container development." xml:space="preserve">
-    <value>พร้อมสำหรับ Docker และ Podman รองรับ GPU passthrough เพื่อการพัฒนาคอนเทนเนอร์</value>
+  <data name="On default Btrfs installs, free AnduinOS 2 automatically takes snapshots before major updates and keeps rolling personal-file snapshots, so you can undo bad updates without touching documents." xml:space="preserve">
+    <value>ในการติดตั้งแบบ Btrfs มาตรฐาน AnduinOS 2 รุ่นฟรีจะสร้างสแนปช็อตอัตโนมัติก่อนอัปเดตใหญ่และเก็บสแนปช็อตไฟล์ส่วนตัวต่อเนื่อง เพื่อให้คุณย้อนกลับการอัปเดตที่มีปัญหาได้โดยไม่กระทบเอกสาร</value>
+  </data>
+  <data name="On default installs, restore an earlier version of an overwritten or deleted file right from Files—no restart needed." xml:space="preserve">
+    <value>ในการติดตั้งแบบมาตรฐาน คุณสามารถกู้คืนเวอร์ชันก่อนหน้าของไฟล์ที่ถูกเขียนทับหรือลบได้จากแอป Files โดยตรง—ไม่ต้องรีสตาร์ต</value>
   </data>
   <data name="Open Source" xml:space="preserve">
     <value>โอเพนซอร์ส</value>
@@ -917,9 +920,6 @@
   </data>
   <data name="Screen" xml:space="preserve">
     <value>หน้าจอ</value>
-  </data>
-  <data name="Bash built in — add Zsh or PowerShell and bring your dotfiles." xml:space="preserve">
-    <value>มี Bash มาให้ในตัว — เพิ่ม Zsh หรือ PowerShell แล้วนำ dotfiles ของคุณมาใช้ได้ทันที</value>
   </data>
   <data name="Secure Boot" xml:space="preserve">
     <value>Secure Boot</value>
