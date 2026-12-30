@@ -135,8 +135,8 @@ Herkes, resmi AMD64 ve ARM64 ISO&apos;larını oluşturmak için kullanılan tam
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>AnduinOS depolama ve kurtarma tasarımı</value>
   </data>
-  <data name="Automated tests boot real installation images in QEMU virtual machines, run the installer, restart the installed system and check the desktop. QMP controls the virtual machine; AT-SPI exposes interface controls so tests can interact with them. Published results include screenshots and logs. Virtual-machine tests do not cover every physical device." xml:space="preserve">
-    <value>Otomatik testler, gerçek kurulum kalıplarını QEMU sanal makinelerinde başlatır, yükleyiciyi çalıştırır, kurulan sistemi yeniden başlatır ve masaüstünü denetler. QMP sanal makineyi kontrol eder; AT-SPI, testlerin arayüzle etkileşime girebilmesi için arayüz denetimlerini sunar. Yayımlanan sonuçlar ekran görüntülerini ve günlükleri içerir. Sanal makine testleri tüm fiziksel aygıtları kapsamaz.</value>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>AnduinOS-2'deki açık kaynaklı QEMU testleri gerçek ISO'ları başlatır, QMP ve AT-SPI ile GTK4 kurucusunu yürütür ve kurulu masaüstünü doğrular.</value>
   </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>Otomatik Btrfs anlık görüntüleri; isteğe bağlı Pro önyükleme kurtarma</value>
@@ -178,8 +178,8 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs anlık görüntüleri destekler: kurtarma amacıyla kullanılabilecek dosya görünümlerini kaydeder. AnduinOS, varsayılan olarak Btrfs’yi seçer ve kurtarma işleminin bunları farklı şekilde ele alabilmesi için sistem dosyalarını, ana klasörleri, günlükleri, kapsayıcıları ve sanal makineleri alt birimlere ayırır. Bunun yerine, Btrfs’nin yerleşik anlık görüntü özelliklerini sunmayan ext4’ü seçebilirsiniz.</value>
   </data>
-  <data name="Built in and ready to use" xml:space="preserve">
-    <value>Dahili olarak sunulur ve kullanıma hazırdır</value>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>Ücretsiz sürüm · İsteğe bağlı Pro</value>
   </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Btrfs anlık görüntüleriyle yerleşik</value>
@@ -193,8 +193,8 @@ AnduinOS, hem kurulu sistem hem de Live USB için Dracut kullanır. Temel paketi
   <data name="Built-in system tools" xml:space="preserve">
     <value>Yerleşik sistem araçları</value>
   </data>
-  <data name="Canonical tests software archives, installation images, hardware and releases at a broad scale. Its testing and reporting systems differ from AnduinOS&apos;s QEMU-based installer and desktop tests. The comparison is about available reports, not a claim that one test framework covers all quality concerns." xml:space="preserve">
-    <value>Canonical, yazılım depolarını, kurulum kalıplarını, donanımı ve sürümleri geniş ölçekte test eder. Test ve raporlama sistemleri, AnduinOS&apos;un QEMU tabanlı kurulum ve masaüstü testlerinden farklıdır. Bu karşılaştırma mevcut raporlarla ilgilidir; herhangi bir test çerçevesinin tüm kalite unsurlarını kapsadığı iddiası değildir.</value>
+  <data name="Canonical tests software archives, installation images, hardware and releases at broad scale." xml:space="preserve">
+    <value>Canonical yazılım arşivlerini, kurulum kalıplarını, donanımı ve sürümleri geniş ölçekte test eder.</value>
   </data>
   <data name="Checking space and resume settings" xml:space="preserve">
     <value>Alan ve hazırda bekletme ayarlarını kontrol etme</value>
@@ -501,8 +501,8 @@ Yukarı akış (upstream) live-build yazılımı ve Mint&apos;in paketleri açı
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Mint, sürüm yükseltmesinden önce gerekirse önceki sisteme geri dönebilmeniz için bir Timeshift anlık görüntüsü oluşturmanızı önerir. Bu elle alınan önlem, her APT paket işlemi öncesinde ve sonrasında otomatik olarak anlık görüntü alınmasından farklıdır.</value>
   </data>
-  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Mint, Cinnamon, Xfce ve MATE sürümleri genelinde sürümlerini ve kurulum kalıplarını test eder. İncelenen kamuya açık kaynaklarda AnduinOS&apos;taki gibi yayımlanmış otomatik kurulum ve masaüstü test raporlarına rastlanmamıştır; farklı raporlama kalite testi yapılmadığı anlamına gelmez.</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions." xml:space="preserve">
+    <value>Mint; Cinnamon, Xfce ve MATE sürümlerinin yayınlarını ve kurulum kalıplarını test eder.</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint, masaüstünü oluşturmak için Debian paketlerini, bağımlılıkları gruplandıran meta paketleri ve kendi proje araçlarını kullanır. Bu, bir dağıtımı düzenlemenin yerleşik bir yoludur; farklı bir proje biçimi kullanılması, kullanıcı özelliklerinin eksik olduğu anlamına gelmez.</value>
@@ -569,8 +569,8 @@ Mint&apos;in resmi kurulum belgeleri, tüm disk şifrelemesi ile bazı NVIDIA s�
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>Ücretli yükseltmeler, çoklu bilgisayar lisanslama ve destek</value>
   </data>
-  <data name="Personal files need a separate backup" xml:space="preserve">
-    <value>Kişisel dosyalar için ayrı bir yedekleme gerekir</value>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>Yerleşik Yedekleme Aracı</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Sisteminizi planlama ve kurma</value>
@@ -590,11 +590,11 @@ Mint&apos;in resmi kurulum belgeleri, tüm disk şifrelemesi ile bazı NVIDIA s�
   <data name="Protection during software changes" xml:space="preserve">
     <value>Yazılım değişiklikleri sırasında koruma</value>
   </data>
-  <data name="Public automated tests" xml:space="preserve">
-    <value>Herkese açık otomatik testler</value>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>Açık kaynaklı otomatik testler</value>
   </data>
-  <data name="Published install, boot and desktop reports" xml:space="preserve">
-    <value>Yayımlanan kurulum, başlatma ve masaüstü raporları</value>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>Açık kaynaklı QEMU test paketi</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>AnduinOS 2.0 LTS’yi denemeye hazır mısınız?</value>
@@ -635,8 +635,8 @@ Mint&apos;in resmi kurulum belgeleri, tüm disk şifrelemesi ile bazı NVIDIA s�
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>İmzalı önyükleme bileşenleri ve sürücü araçları</value>
   </data>
-  <data name="Similar public test reports not found" xml:space="preserve">
-    <value>Benzer herkese açık test raporları bulunamadı</value>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>Dahili sürüm testleri</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>Hazırda bekletme için Uyku Modları sayfası</value>
@@ -704,8 +704,8 @@ Mint&apos;in resmi kurulum belgeleri, tüm disk şifrelemesi ile bazı NVIDIA s�
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift sistem anlık görüntüleri oluşturur, zamanlama desteği sunar ve kaç anlık görüntünün saklanacağını yönetir. Önceki bir sistem durumuna dönmek için kullanabilirsiniz. Kurtarma süreci, yazılım değişiklikleriyle bütünleşen ve başlangıçta açılışın başarılı olduğunu doğrulayan AnduinOS çözümünden farklıdır.</value>
   </data>
-  <data name="Timeshift is designed to restore system state, not serve as a personal-file backup tool. Use a separate backup method for documents and other personal data. The presence of system snapshots should not be mistaken for saved versions of your files." xml:space="preserve">
-    <value>Timeshift, kişisel dosyaları yedeklemek için değil, sistem durumunu geri yüklemek için tasarlanmıştır. Belgeler ve diğer kişisel veriler için ayrı bir yedekleme yöntemi kullanın. Sistem anlık görüntülerinin bulunması, dosyalarınızın kayıtlı sürümleri olduğu anlamına gelmez.</value>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint kişisel dosyalar için Backup Tool (mintbackup) ve sistem anlık görüntüleri için Timeshift içerir.</value>
   </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>Güvenilir açılış ve sürücü imzaları</value>
@@ -792,8 +792,8 @@ uresourced olmadan Ubuntu, etkin masaüstü oturumu için cgroup v2 MemoryMin ay
   <data name="Ubuntu offers backup applications and filesystem tools. The reviewed default desktop setup does not confirm the same integrated file-history feature in the file manager. Personal backups can still be configured separately." xml:space="preserve">
     <value>Ubuntu yedekleme uygulamaları ve dosya sistemi araçları sunar. İncelenen varsayılan masaüstü kurulumu, dosya yöneticisine entegre edilmiş aynı dosya geçmişi özelliğini doğrulamamaktadır. Kişisel yedeklemeler yine de ayrıca yapılandırılabilir.</value>
   </data>
-  <data name="Ubuntu offers recovery mechanisms and optional backup tools. The reviewed desktop documentation does not confirm a default feature combining Btrfs snapshots, APT changes and startup confirmation. Users can build their own backup and recovery setup." xml:space="preserve">
-    <value>Ubuntu kurtarma mekanizmaları ve isteğe bağlı yedekleme araçları sunar. İncelenen masaüstü belgeleri, Btrfs anlık görüntülerini, APT değişikliklerini ve başlangıç onayını bir araya getiren varsayılan bir özelliği doğrulamamaktadır. Kullanıcılar kendi yedekleme ve kurtarma düzenlerini oluşturabilir.</value>
+  <data name="Ubuntu offers recovery tools and optional backup software, without default APT-triggered Btrfs snapshots." xml:space="preserve">
+    <value>Ubuntu kurtarma araçları ve isteğe bağlı yedekleme yazılımları sunar; varsayılan APT tetiklemeli Btrfs anlık görüntüleri yoktur.</value>
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu, Swap için gerekli çekirdek altyapısını ve kurulum araçlarını sağlar. İncelenen masaüstü kurulumunda, Swap boyutlandırma ve hazırda bekletme tanılamasını bir arada sunan yerleşik bir uygulama olduğu doğrulanmamıştır. Hazırda bekletmeye güvenmeden önce donanım desteğini ve devam etme yapılandırmasını kontrol edin.</value>
@@ -934,14 +934,14 @@ Ancak, sürüm ISO&apos;larını oluşturmak için kullanılan resmi ISO oluştu
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin, modern NVIDIA donanımları için Canlı başlatma seçeneği ve tescilli sürücüleri yüklemeye yönelik araçlar sunar. Sorun giderme yönergelerinde, sürücü çalışmadığında Xorg&apos;a geçme veya Secure Boot ayarlarını değiştirme adımları da yer alır.</value>
   </data>
-  <data name="Zorin performs release testing. In the official sources reviewed for this comparison, we did not find a comparable public set of automated installer and desktop reports. This concerns what users can inspect publicly, not whether Zorin tests its releases internally." xml:space="preserve">
-    <value>Zorin sürüm testleri gerçekleştirir. Bu karşılaştırma için incelenen resmî kaynaklarda, benzer nitelikte, yükleyici ve masaüstünü kapsayan herkese açık bir otomatik test raporları dizisi bulamadık. Bu durum, kullanıcıların herkese açık olarak inceleyebilecekleri bilgilerle ilgilidir; Zorin’in sürümlerini kendi içinde test edip etmediğiyle değil.</value>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin sürümleri için dahili yayın testleri yürütür.</value>
   </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin, Ubuntu’nun kurulum araçlarını temel alan grafik arayüzlü bir yükleyici sunar. Kullanıcılara sistemi kurma sürecinde rehberlik eder. İncelenen kaynaklar, AnduinOS’ta kullanılan türü belirlenmiş bir plan ile sabit ve ayrıcalıklı bir yürütücü arasındaki ayrımın aynısının bulunduğunu ortaya koymamaktadır.</value>
   </data>
-  <data name="Zorin provides recovery options, but the reviewed sources do not confirm automatic software-change snapshots linked to boot-menu recovery and boot confirmation. Other backup tools may be installed or configured separately." xml:space="preserve">
-    <value>Zorin kurtarma seçenekleri sunar; ancak incelenen kaynaklar, yazılım değişiklikleriyle bağlantılı otomatik anlık görüntülerin önyükleme menüsünden kurtarma ve açılış onayıyla birlikte sunulduğunu doğrulamamaktadır. Diğer yedekleme araçları ayrıca yüklenebilir veya yapılandırılabilir.</value>
+  <data name="Zorin provides recovery options; separate backup tools can be added for automatic APT snapshots." xml:space="preserve">
+    <value>Zorin kurtarma seçenekleri sunar; otomatik APT anlık görüntüleri için ayrı yedekleme araçları eklenebilir.</value>
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Zorin yeniden kurulum kılavuzu</value>

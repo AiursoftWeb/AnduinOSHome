@@ -135,8 +135,8 @@ Dracut の dmsquash-live がイメージを読み込みます。AnduinOS Live La
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>AnduinOS のストレージと復元の設計</value>
   </data>
-  <data name="Automated tests boot real installation images in QEMU virtual machines, run the installer, restart the installed system and check the desktop. QMP controls the virtual machine; AT-SPI exposes interface controls so tests can interact with them. Published results include screenshots and logs. Virtual-machine tests do not cover every physical device." xml:space="preserve">
-    <value>自動テストは実際のインストールイメージを QEMU 仮想マシンで起動し、インストール後に再起動してデスクトップを確認します。QMP で仮想マシンを制御し、AT-SPI で画面の操作部品を扱います。結果にはスクリーンショットとログを含みます。仮想マシンのテストですべての実機を網羅するわけではありません。</value>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>AnduinOS-2 のオープンソース QEMU テストは実際の ISO を起動し、QMP と AT-SPI で GTK4 インストーラを操作してインストール済みデスクトップを検証します。</value>
   </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>自動 Btrfs スナップショット・オプションの Pro 起動時リカバリ</value>
@@ -178,8 +178,8 @@ AnduinOSは、インストール済みシステムとLive USBの両方でDracut�
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs は復元に使えるファイルの状態をスナップショットとして保存できます。AnduinOS は標準で Btrfs を選び、システム、ホームフォルダー、ログ、コンテナー、仮想マシンを別々のサブボリュームに分けて復元しやすくします。ext4 も選べますが、統合された Btrfs スナップショット機能は使えません。</value>
   </data>
-  <data name="Built in and ready to use" xml:space="preserve">
-    <value>標準搭載ですぐに使える</value>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>無料版 · オプションで Pro</value>
   </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Btrfs スナップショットで初期化</value>
@@ -193,8 +193,8 @@ AnduinOSは、インストール済みシステムとLive USBの両方でDracut�
   <data name="Built-in system tools" xml:space="preserve">
     <value>標準搭載のシステムツール</value>
   </data>
-  <data name="Canonical tests software archives, installation images, hardware and releases at a broad scale. Its testing and reporting systems differ from AnduinOS&apos;s QEMU-based installer and desktop tests. The comparison is about available reports, not a claim that one test framework covers all quality concerns." xml:space="preserve">
-    <value>Canonical はソフトウェアアーカイブ、インストールイメージ、ハードウェア、リリースを広範囲にテストします。AnduinOS の QEMU ベースのインストーラー・デスクトップテストとは仕組みや報告方法が異なります。一つの方式が品質上のすべての課題を扱えるという比較ではありません。</value>
+  <data name="Canonical tests software archives, installation images, hardware and releases at broad scale." xml:space="preserve">
+    <value>Canonical はソフトウェアアーカイブ、インストール ISO、ハードウェア、リリースを大規模にテストしています。</value>
   </data>
   <data name="Checking space and resume settings" xml:space="preserve">
     <value>容量と復帰設定の確認</value>
@@ -499,8 +499,8 @@ AnduinOSは、インストール済みシステムとLive USBの両方でDracut�
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Mint はリリースのアップグレード前に Timeshift スナップショットを作ることを推奨しています。問題があれば以前のシステムに戻せます。この手動の備えは、すべての APT 操作の前後に自動作成する方式とは異なります。</value>
   </data>
-  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Mint は Cinnamon、Xfce、MATE の各エディションについてリリースおよびインストールイメージの検証を行っています。公開資料上、AnduinOS と同種の自動インストール・デスクトップ検証レポートの公開は確認できませんでしたが、品質検証がないことを意味しません。</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions." xml:space="preserve">
+    <value>Mint は Cinnamon・Xfce・MATE 各エディションのリリースとインストール ISO をテストしています。</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint は Debian パッケージ、依存関係をまとめるメタパッケージ、独自の開発ツールでデスクトップを作ります。広く使われる構成方法であり、プロジェクト形式が違うからといって利用者向け機能が不足するわけではありません。</value>
@@ -567,8 +567,8 @@ Mintの公式インストールドキュメントでは、ディスク全体暗�
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>有料アップグレード、複数 PC ライセンス、サポート</value>
   </data>
-  <data name="Personal files need a separate backup" xml:space="preserve">
-    <value>個人ファイルは別途バックアップ</value>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>標準バックアップツール搭載</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>構成を決めてシステムをインストール</value>
@@ -588,11 +588,11 @@ Mintの公式インストールドキュメントでは、ディスク全体暗�
   <data name="Protection during software changes" xml:space="preserve">
     <value>ソフトウェア変更時の保護</value>
   </data>
-  <data name="Public automated tests" xml:space="preserve">
-    <value>公開された自動テスト</value>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>オープンソース自動テスト</value>
   </data>
-  <data name="Published install, boot and desktop reports" xml:space="preserve">
-    <value>インストール・起動・画面のテスト結果を公開</value>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>オープンソース QEMU テストスイート</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>AnduinOS 2.0 LTS を試してみますか？</value>
@@ -633,8 +633,8 @@ Mintの公式インストールドキュメントでは、ディスク全体暗�
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>署名済み起動部品とドライバー管理</value>
   </data>
-  <data name="Similar public test reports not found" xml:space="preserve">
-    <value>同様の公開テスト結果は見つからず</value>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>社内リリーステスト</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>ハイバネーション設定用スリープモード画面</value>
@@ -702,8 +702,8 @@ Mintの公式インストールドキュメントでは、ディスク全体暗�
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift はシステムのスナップショットを作成し、スケジュールや保存数を管理します。以前の状態への復元に使えます。ソフトウェア変更や起動確認と連携する AnduinOS とは復元の手順が異なります。</value>
   </data>
-  <data name="Timeshift is designed to restore system state, not serve as a personal-file backup tool. Use a separate backup method for documents and other personal data. The presence of system snapshots should not be mistaken for saved versions of your files." xml:space="preserve">
-    <value>Timeshift はシステム状態を復元するためのツールで、個人ファイルのバックアップ用ではありません。文書などは別の方法で保存してください。システムスナップショットがあっても、個人ファイルの過去の版が保存されているとは限りません。</value>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint には個人ファイル用の Backup Tool（mintbackup）とシステムスナップショット用の Timeshift が付属しています。</value>
   </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>起動時の信頼性とドライバーの署名</value>
@@ -790,8 +790,8 @@ uresourced が存在しない場合、Ubuntu はアクティブなデスクト�
   <data name="Ubuntu offers backup applications and filesystem tools. The reviewed default desktop setup does not confirm the same integrated file-history feature in the file manager. Personal backups can still be configured separately." xml:space="preserve">
     <value>Ubuntu にはバックアップアプリやファイルシステムツールがあります。参照した標準デスクトップ構成では、同様のファイルマネージャー統合履歴機能は確認できませんでした。個人ファイルのバックアップは別途設定できます。</value>
   </data>
-  <data name="Ubuntu offers recovery mechanisms and optional backup tools. The reviewed desktop documentation does not confirm a default feature combining Btrfs snapshots, APT changes and startup confirmation. Users can build their own backup and recovery setup." xml:space="preserve">
-    <value>Ubuntu には復旧機能や追加のバックアップツールがあります。Btrfs スナップショット、APT の変更、正常起動の確認を組み合わせた標準機能は、参照したデスクトップ文書では確認できませんでした。独自のバックアップ・復元環境は構築できます。</value>
+  <data name="Ubuntu offers recovery tools and optional backup software, without default APT-triggered Btrfs snapshots." xml:space="preserve">
+    <value>Ubuntu には回復機能と任意のバックアップツールがありますが、APT 連動の Btrfs スナップショットは標準搭載していません。</value>
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu は Swap に必要なカーネル機能とインストールツールを提供します。容量調整と休止状態の診断をまとめた標準アプリは確認できませんでした。休止状態を使う前にハードウェアと復帰設定を確認してください。</value>
@@ -930,14 +930,14 @@ uresourced が存在しない場合、Ubuntu はアクティブなデスクト�
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin は新しい NVIDIA 機器向けの Live 起動オプションと、専用ドライバーのインストールツールを提供します。問題がある場合の Xorg への切り替えや、セキュアブート設定の変更も案内しています。</value>
   </data>
-  <data name="Zorin performs release testing. In the official sources reviewed for this comparison, we did not find a comparable public set of automated installer and desktop reports. This concerns what users can inspect publicly, not whether Zorin tests its releases internally." xml:space="preserve">
-    <value>Zorin はリリースをテストしています。今回参照した公式資料では、同様のインストーラー・デスクトップ自動テスト結果の公開一式は見つかりませんでした。これは公開情報の比較であり、内部テストの有無を判断するものではありません。</value>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin は各エディション向けに社内リリーステストを実施しています。</value>
   </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin は Ubuntu のインストールツールをベースに、画面の案内に沿って操作できるインストーラーを提供します。AnduinOS と同じ、型を定めた計画と固定の特権実行部を分ける設計は参照資料で確認できませんでした。</value>
   </data>
-  <data name="Zorin provides recovery options, but the reviewed sources do not confirm automatic software-change snapshots linked to boot-menu recovery and boot confirmation. Other backup tools may be installed or configured separately." xml:space="preserve">
-    <value>Zorin には復旧手段がありますが、ソフトウェア変更時の自動スナップショット、起動メニューでの復元、正常起動の確認を組み合わせた機能は参照資料で確認できませんでした。ほかのバックアップツールを追加・設定することはできます。</value>
+  <data name="Zorin provides recovery options; separate backup tools can be added for automatic APT snapshots." xml:space="preserve">
+    <value>Zorin には回復オプションがあり、APT 自動スナップショットには別途バックアップツールを導入できます。</value>
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Zorin の再インストールガイド</value>

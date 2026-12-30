@@ -133,8 +133,8 @@ Gezielte (bereichsbegrenzte) systemd-oomd-Drop-ins überwachen Benutzer- und Hin
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>Speicher- und Wiederherstellungsdesign von AnduinOS</value>
   </data>
-  <data name="Automated tests boot real installation images in QEMU virtual machines, run the installer, restart the installed system and check the desktop. QMP controls the virtual machine; AT-SPI exposes interface controls so tests can interact with them. Published results include screenshots and logs. Virtual-machine tests do not cover every physical device." xml:space="preserve">
-    <value>Automatisierte Tests starten echte Installationsabbilder in QEMU, führen die Installation aus, starten das installierte System neu und prüfen den Desktop. QMP steuert die virtuelle Maschine; AT-SPI macht Oberflächenelemente für Tests bedienbar. Veröffentlichte Ergebnisse enthalten Screenshots und Protokolle. Virtuelle Tests decken nicht jedes physische Gerät ab.</value>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>Quelloffene QEMU-Tests in AnduinOS-2 starten echte ISOs, steuern den GTK4-Installer über QMP und AT-SPI und prüfen den installierten Desktop.</value>
   </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>Automatische Btrfs-Schnappschüsse; optionale Pro-Startwiederherstellung</value>
@@ -176,8 +176,8 @@ AnduinOS verwendet Dracut sowohl für das installierte System als auch für den 
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs ermöglicht Snapshots: gespeicherte Dateizustände zur Wiederherstellung. AnduinOS wählt es standardmäßig und trennt Systemdateien, persönliche Ordner, Protokolle, Container und virtuelle Maschinen in Subvolumes, damit sie unterschiedlich wiederhergestellt werden können. Alternativ ist ext4 verfügbar, jedoch ohne diese integrierten Btrfs-Snapshot-Funktionen.</value>
   </data>
-  <data name="Built in and ready to use" xml:space="preserve">
-    <value>Integriert und sofort nutzbar</value>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>Kostenlose Edition · Optional Pro</value>
   </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>Mit Btrfs-Snapshots integriert</value>
@@ -191,8 +191,8 @@ AnduinOS verwendet Dracut sowohl für das installierte System als auch für den 
   <data name="Built-in system tools" xml:space="preserve">
     <value>Mitgelieferte Systemwerkzeuge</value>
   </data>
-  <data name="Canonical tests software archives, installation images, hardware and releases at a broad scale. Its testing and reporting systems differ from AnduinOS&apos;s QEMU-based installer and desktop tests. The comparison is about available reports, not a claim that one test framework covers all quality concerns." xml:space="preserve">
-    <value>Canonical testet Softwarearchive, Installationsabbilder, Hardware und Veröffentlichungen in großem Umfang. Test- und Berichtssysteme unterscheiden sich von AnduinOS&apos; QEMU-basierten Installations- und Desktop-Tests. Verglichen werden verfügbare Berichte, nicht die Behauptung, dass ein Testverfahren sämtliche Qualitätsfragen abdeckt.</value>
+  <data name="Canonical tests software archives, installation images, hardware and releases at broad scale." xml:space="preserve">
+    <value>Canonical testet Softwarearchive, Installationsabbilder, Hardware und Releases in großem Umfang.</value>
   </data>
   <data name="Checking space and resume settings" xml:space="preserve">
     <value>Platz und Einstellungen zum Fortsetzen prüfen</value>
@@ -499,8 +499,8 @@ Während die upstream live-build-Software und Mints Pakete quelloffen sind, werd
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Mint empfiehlt vor einem Versionsupgrade einen Timeshift-Snapshot, um bei Bedarf das vorherige System wiederherzustellen. Diese manuelle Vorsorge unterscheidet sich von automatischen Snapshots rund um jeden APT-Paketvorgang.</value>
   </data>
-  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Mint testet seine Veröffentlichungen und Abbilder für die Editionen Cinnamon, Xfce und MATE. In den geprüften öffentlichen Quellen fanden sich keine vergleichbaren veröffentlichten automatisierten Installations- und Desktop-Testberichte wie bei AnduinOS. Unterschiedliche Berichterstattung bedeutet nicht fehlende Qualitätstests.</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions." xml:space="preserve">
+    <value>Mint testet Releases und Installationsabbilder für Cinnamon, Xfce und MATE.</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint baut den Desktop mit Debian-Paketen, Metapaketen zum Gruppieren von Abhängigkeiten und eigenen Projektwerkzeugen. Dies ist eine bewährte Organisation einer Distribution. Ein anderes Projektformat bedeutet keine fehlenden Benutzerfunktionen.</value>
@@ -567,8 +567,8 @@ Die offiziellen Installationsdokumente von Mint warnen vor bekannten Problemen z
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>Kostenpflichtige Upgrades, Mehrfach-PC-Lizenzierung und Support</value>
   </data>
-  <data name="Personal files need a separate backup" xml:space="preserve">
-    <value>Persönliche Dateien separat sichern</value>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>Integriertes Backup-Tool</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>Das System planen und installieren</value>
@@ -588,11 +588,11 @@ Die offiziellen Installationsdokumente von Mint warnen vor bekannten Problemen z
   <data name="Protection during software changes" xml:space="preserve">
     <value>Schutz bei Softwareänderungen</value>
   </data>
-  <data name="Public automated tests" xml:space="preserve">
-    <value>Öffentliche automatisierte Tests</value>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>Quelloffene automatisierte Tests</value>
   </data>
-  <data name="Published install, boot and desktop reports" xml:space="preserve">
-    <value>Veröffentlichte Installations-, Start- und Desktop-Berichte</value>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>Quelloffene QEMU-Testsuite</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>Bereit, AnduinOS 2.0 LTS auszuprobieren?</value>
@@ -633,8 +633,8 @@ Die offiziellen Installationsdokumente von Mint warnen vor bekannten Problemen z
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>Signierte Startkomponenten und Treiberwerkzeuge</value>
   </data>
-  <data name="Similar public test reports not found" xml:space="preserve">
-    <value>Ähnliche öffentliche Testberichte nicht gefunden</value>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>Interne Release-Tests</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>Seite „Schlafmodi“ für die Ruhezustandseinrichtung</value>
@@ -702,8 +702,8 @@ Die offiziellen Installationsdokumente von Mint warnen vor bekannten Problemen z
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift erstellt System-Snapshots, unterstützt Zeitpläne und verwaltet die Anzahl aufbewahrter Snapshots. Damit lässt sich ein früherer Systemzustand wiederherstellen. Der Ablauf unterscheidet sich von AnduinOS&apos; Verbindung mit Softwareänderungen und Startbestätigung.</value>
   </data>
-  <data name="Timeshift is designed to restore system state, not serve as a personal-file backup tool. Use a separate backup method for documents and other personal data. The presence of system snapshots should not be mistaken for saved versions of your files." xml:space="preserve">
-    <value>Timeshift ist für die Wiederherstellung des Systems gedacht, nicht als Sicherung persönlicher Dateien. Dokumente und andere persönliche Daten benötigen eine eigene Sicherungsmethode. System-Snapshots sind nicht automatisch gespeicherte Versionen deiner Dateien.</value>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint enthält das Backup-Tool (mintbackup) für persönliche Dateien sowie Timeshift für System-Snapshots.</value>
   </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>Geprüfter Systemstart und Treibersignaturen</value>
@@ -788,8 +788,8 @@ Ohne uresourced verlässt sich Ubuntu auf die Standard-Slice-Einstellungen von s
   <data name="Ubuntu offers backup applications and filesystem tools. The reviewed default desktop setup does not confirm the same integrated file-history feature in the file manager. Personal backups can still be configured separately." xml:space="preserve">
     <value>Ubuntu bietet Sicherungsprogramme und Dateisystemwerkzeuge. Die geprüfte Standard-Desktop-Einrichtung bestätigt nicht dieselbe integrierte Verlaufsfunktion im Dateimanager. Persönliche Sicherungen können dennoch separat eingerichtet werden.</value>
   </data>
-  <data name="Ubuntu offers recovery mechanisms and optional backup tools. The reviewed desktop documentation does not confirm a default feature combining Btrfs snapshots, APT changes and startup confirmation. Users can build their own backup and recovery setup." xml:space="preserve">
-    <value>Ubuntu bietet Wiederherstellungsmechanismen und optionale Sicherungsprogramme. Die geprüfte Desktop-Dokumentation bestätigt keine Standardfunktion, die Btrfs-Snapshots, APT-Änderungen und Startbestätigung verbindet. Eigene Sicherungs- und Wiederherstellungslösungen sind möglich.</value>
+  <data name="Ubuntu offers recovery tools and optional backup software, without default APT-triggered Btrfs snapshots." xml:space="preserve">
+    <value>Ubuntu bietet Wiederherstellungs- und optionale Backup-Tools ohne standardmäßige APT-ausgelöste Btrfs-Snapshots.</value>
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu bietet die zugrunde liegenden Kernel- und Installationswerkzeuge für Swap. Die geprüfte Desktop-Einrichtung bestätigt keine integrierte App für Swap-Bemessung und Ruhezustandsdiagnose zusammen. Prüfe Hardware-Unterstützung und Fortsetzungseinstellungen, bevor du dich auf den Ruhezustand verlässt.</value>
@@ -930,14 +930,14 @@ Allerdings werden der offizielle ISO-Builder und die automatisierte Image-Assemb
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin bietet eine Live-Startoption für moderne NVIDIA-Hardware und Werkzeuge für proprietäre Treiber. Die Fehlerhilfe behandelt auch den Wechsel zu Xorg oder Änderungen an Secure Boot, falls ein Treiber nicht funktioniert.</value>
   </data>
-  <data name="Zorin performs release testing. In the official sources reviewed for this comparison, we did not find a comparable public set of automated installer and desktop reports. This concerns what users can inspect publicly, not whether Zorin tests its releases internally." xml:space="preserve">
-    <value>Zorin testet seine Veröffentlichungen. In den geprüften offiziellen Quellen fanden wir keine vergleichbare öffentliche Sammlung automatisierter Installations- und Desktop-Berichte. Es geht um öffentlich einsehbare Ergebnisse, nicht darum, ob Zorin intern testet.</value>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin führt interne Release-Tests für seine Editionen durch.</value>
   </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin bietet ein grafisches Installationsprogramm auf Basis der Ubuntu-Werkzeuge, das durch die Einrichtung führt. Die geprüften Quellen bestätigen nicht dieselbe Trennung zwischen typisiertem Plan und festgelegter privilegierter Ausführung wie bei AnduinOS.</value>
   </data>
-  <data name="Zorin provides recovery options, but the reviewed sources do not confirm automatic software-change snapshots linked to boot-menu recovery and boot confirmation. Other backup tools may be installed or configured separately." xml:space="preserve">
-    <value>Zorin bietet Wiederherstellungsoptionen. Die geprüften Quellen bestätigen jedoch keine automatischen Software-Snapshots mit Wiederherstellung im Startmenü und Startbestätigung. Andere Sicherungswerkzeuge können zusätzlich installiert oder eingerichtet werden.</value>
+  <data name="Zorin provides recovery options; separate backup tools can be added for automatic APT snapshots." xml:space="preserve">
+    <value>Zorin bietet Wiederherstellungsoptionen; für automatische APT-Snapshots lassen sich separate Backup-Tools ergänzen.</value>
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>Zorins Anleitung zur Neuinstallation</value>

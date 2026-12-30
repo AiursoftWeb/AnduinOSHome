@@ -133,8 +133,8 @@ drop-ins ของ systemd-oomd แบบกำหนดขอบเขตจะ
   <data name="AnduinOS storage and recovery design" xml:space="preserve">
     <value>การออกแบบพื้นที่จัดเก็บข้อมูลและการกู้คืนระบบของ AnduinOS</value>
   </data>
-  <data name="Automated tests boot real installation images in QEMU virtual machines, run the installer, restart the installed system and check the desktop. QMP controls the virtual machine; AT-SPI exposes interface controls so tests can interact with them. Published results include screenshots and logs. Virtual-machine tests do not cover every physical device." xml:space="preserve">
-    <value>การทดสอบอัตโนมัติบูตอิมเมจติดตั้งจริงในเครื่องเสมือน QEMU เรียกใช้โปรแกรมติดตั้ง รีสตาร์ทระบบที่ติดตั้งแล้ว และตรวจสอบเดสก์ท็อป QMP ใช้ควบคุมเครื่องเสมือน ส่วน AT-SPI เปิดให้เข้าถึงตัวควบคุมส่วนติดต่อผู้ใช้เพื่อให้การทดสอบโต้ตอบกับส่วนดังกล่าวได้ ผลการทดสอบที่เผยแพร่มีภาพหน้าจอและบันทึกการทำงาน การทดสอบในเครื่องเสมือนไม่ครอบคลุมอุปกรณ์จริงทุกชนิด</value>
+  <data name="Open-source QEMU tests in AnduinOS-2 boot real ISOs, drive the GTK4 installer via QMP and AT-SPI, and verify the installed desktop." xml:space="preserve">
+    <value>ชุดทดสอบ QEMU แบบโอเพนซอร์สใน AnduinOS-2 บูต ISO จริง ควบคุมตัวติดตั้ง GTK4 ผ่าน QMP และ AT-SPI และตรวจสอบเดสก์ท็อปที่ติดตั้งแล้ว</value>
   </data>
   <data name="Automatic Btrfs snapshots; optional Pro boot recovery" xml:space="preserve">
     <value>สแนปช็อต Btrfs อัตโนมัติ; กู้คืนตอนบูตเสริมใน Pro</value>
@@ -176,8 +176,8 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Btrfs supports snapshots: saved views of files that can be used for recovery. AnduinOS selects it by default and separates system files, home folders, logs, containers and virtual machines into subvolumes so recovery can treat them differently. You can choose ext4 instead, without the integrated Btrfs snapshot features." xml:space="preserve">
     <value>Btrfs รองรับสแนปช็อต ซึ่งเป็นมุมมองที่บันทึกไว้ของไฟล์และสามารถใช้กู้คืนข้อมูลได้ AnduinOS เลือกใช้ Btrfs เป็นค่าเริ่มต้น และแยกไฟล์ระบบ โฟลเดอร์ส่วนตัว บันทึก Container และเครื่องเสมือนออกเป็นซับโวลูม เพื่อให้การกู้คืนจัดการแต่ละส่วนได้แตกต่างกัน คุณสามารถเลือกใช้ ext4 แทนได้ แต่จะไม่มีฟีเจอร์สแนปช็อตในตัวของ Btrfs</value>
   </data>
-  <data name="Built in and ready to use" xml:space="preserve">
-    <value>ติดตั้งมาให้พร้อมใช้งาน</value>
+  <data name="Free edition · Optional Pro" xml:space="preserve">
+    <value>รุ่นฟรี · เสริม Pro ได้</value>
   </data>
   <data name="Built in with Btrfs snapshots" xml:space="preserve">
     <value>มาพร้อมใช้งานด้วยสแนปช็อต Btrfs</value>
@@ -191,8 +191,8 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Built-in system tools" xml:space="preserve">
     <value>เครื่องมือระบบที่มีมาให้ในตัว</value>
   </data>
-  <data name="Canonical tests software archives, installation images, hardware and releases at a broad scale. Its testing and reporting systems differ from AnduinOS&apos;s QEMU-based installer and desktop tests. The comparison is about available reports, not a claim that one test framework covers all quality concerns." xml:space="preserve">
-    <value>Canonical ทดสอบคลังซอฟต์แวร์ อิมเมจติดตั้ง ฮาร์ดแวร์ และรุ่นต่าง ๆ ในวงกว้าง ระบบทดสอบและรายงานของ Canonical แตกต่างจากการทดสอบตัวติดตั้งและเดสก์ท็อปของ AnduinOS ที่ใช้ QEMU การเปรียบเทียบนี้กล่าวถึงรายงานที่เปิดให้ดูได้ ไม่ได้หมายความว่ากรอบการทดสอบใดกรอบหนึ่งจะครอบคลุมข้อกังวลด้านคุณภาพทั้งหมด</value>
+  <data name="Canonical tests software archives, installation images, hardware and releases at broad scale." xml:space="preserve">
+    <value>Canonical ทดสอบคลังซอฟต์แวร์ อิมเมจติดตั้ง ฮาร์ดแวร์ และรุ่นต่าง ๆ ในวงกว้าง</value>
   </data>
   <data name="Checking space and resume settings" xml:space="preserve">
     <value>การตรวจสอบพื้นที่และการตั้งค่าการกลับมาทำงานต่อ</value>
@@ -499,8 +499,8 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Mint recommends creating a Timeshift snapshot before a release upgrade so you can restore the earlier system if needed. That manual safeguard differs from automatically taking snapshots around every APT package operation." xml:space="preserve">
     <value>Mint แนะนำให้สร้างสแนปช็อตด้วย Timeshift ก่อนอัปเกรดรุ่น เพื่อให้สามารถกู้คืนระบบก่อนหน้าได้หากจำเป็น การป้องกันด้วยตนเองนี้แตกต่างจากการสร้างสแนปช็อตโดยอัตโนมัติก่อนและหลังการดำเนินการกับแพ็กเกจ APT ทุกครั้ง</value>
   </data>
-  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions. The reviewed public sources did not identify the same kind of published automated installation and desktop reports as AnduinOS. Different reporting does not mean no quality testing." xml:space="preserve">
-    <value>Mint ทดสอบรุ่นเปิดตัวและอิมเมจติดตั้งในรุ่น Cinnamon, Xfce และ MATE แหล่งข้อมูลสาธารณะที่ตรวจสอบไม่พบรายงานการทดสอบการติดตั้งและเดสก์ท็อปอัตโนมัติแบบเผยแพร่ในลักษณะเดียวกับ AnduinOS ซึ่งรูปแบบการรายงานที่ต่างกันไม่ได้หมายความว่าไม่มีการทดสอบคุณภาพ</value>
+  <data name="Mint tests releases and installation images across its Cinnamon, Xfce and MATE editions." xml:space="preserve">
+    <value>Mint ทดสอบรุ่นและอิมเมจติดตั้งสำหรับรุ่น Cinnamon, Xfce และ MATE</value>
   </data>
   <data name="Mint uses Debian packages, metapackages that group dependencies, and its own project tools to build the desktop. This is an established way to organize a distribution; using a different project format does not imply missing user features." xml:space="preserve">
     <value>Mint ใช้แพ็กเกจ Debian, เมตาแพ็กเกจที่จัดกลุ่มการพึ่งพา และเครื่องมือโปรเจกต์ของตนเองในการสร้างเดสก์ท็อป วิธีนี้เป็นแนวทางที่ใช้กันมานานในการจัดระเบียบดิสโทร การใช้รูปแบบโปรเจกต์ที่แตกต่างออกไปไม่ได้หมายความว่าฟีเจอร์สำหรับผู้ใช้จะขาดหายไป</value>
@@ -567,8 +567,8 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Paid upgrades, multi-PC licensing and support" xml:space="preserve">
     <value>การอัปเกรดแบบมีค่าใช้จ่าย สิทธิ์การใช้งานหลายเครื่อง และการสนับสนุน</value>
   </data>
-  <data name="Personal files need a separate backup" xml:space="preserve">
-    <value>ไฟล์ส่วนตัวจำเป็นต้องมีการสำรองข้อมูลแยกต่างหาก</value>
+  <data name="Built-in Backup Tool" xml:space="preserve">
+    <value>มี Backup Tool ในตัว</value>
   </data>
   <data name="Planning and installing your system" xml:space="preserve">
     <value>การวางแผนและติดตั้งระบบของคุณ</value>
@@ -588,11 +588,11 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Protection during software changes" xml:space="preserve">
     <value>การปกป้องเมื่อมีการเปลี่ยนแปลงซอฟต์แวร์</value>
   </data>
-  <data name="Public automated tests" xml:space="preserve">
-    <value>การทดสอบอัตโนมัติที่เผยแพร่สู่สาธารณะ</value>
+  <data name="Open-source automated tests" xml:space="preserve">
+    <value>ชุดทดสอบอัตโนมัติแบบโอเพนซอร์ส</value>
   </data>
-  <data name="Published install, boot and desktop reports" xml:space="preserve">
-    <value>รายงานผลการติดตั้ง การบูต และเดสก์ท็อปที่เผยแพร่แล้ว</value>
+  <data name="Open-source QEMU test suite" xml:space="preserve">
+    <value>ชุดทดสอบ QEMU แบบโอเพนซอร์ส</value>
   </data>
   <data name="Ready to try AnduinOS 2.0 LTS?" xml:space="preserve">
     <value>พร้อมลองใช้ AnduinOS 2.0 LTS แล้วหรือยัง?</value>
@@ -633,8 +633,8 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Signed boot components and driver tools" xml:space="preserve">
     <value>องค์ประกอบการบูตที่ผ่านการลงนามและเครื่องมือจัดการไดรเวอร์</value>
   </data>
-  <data name="Similar public test reports not found" xml:space="preserve">
-    <value>ไม่พบรายงานผลการทดสอบสาธารณะที่คล้ายกัน</value>
+  <data name="Internal release testing" xml:space="preserve">
+    <value>การทดสอบรุ่นภายใน</value>
   </data>
   <data name="Sleep Modes page for hibernation setup" xml:space="preserve">
     <value>หน้า Sleep Modes สำหรับตั้งค่าการจำศีล</value>
@@ -702,8 +702,8 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Timeshift creates system snapshots, supports schedules and manages how many snapshots are kept. You can use it to restore an earlier system state. Its recovery process differs from AnduinOS&apos;s integration with software changes and startup confirmation." xml:space="preserve">
     <value>Timeshift สร้างสแนปช็อตของระบบ รองรับการตั้งเวลา และจัดการจำนวนสแนปช็อตที่เก็บไว้ คุณสามารถใช้เพื่อกู้คืนสถานะของระบบก่อนหน้าได้ กระบวนการกู้คืนของ Timeshift แตกต่างจากการผสานการทำงานของ AnduinOS ที่เกี่ยวข้องกับการเปลี่ยนแปลงซอฟต์แวร์และการยืนยันการเริ่มต้นระบบ</value>
   </data>
-  <data name="Timeshift is designed to restore system state, not serve as a personal-file backup tool. Use a separate backup method for documents and other personal data. The presence of system snapshots should not be mistaken for saved versions of your files." xml:space="preserve">
-    <value>Timeshift ออกแบบมาเพื่อกู้คืนสถานะของระบบ ไม่ใช่ใช้เป็นเครื่องมือสำรองไฟล์ส่วนบุคคล โปรดใช้วิธีสำรองข้อมูลแยกต่างหากสำหรับเอกสารและข้อมูลส่วนตัวอื่น ๆ การมีสแนปช็อตของระบบไม่ได้หมายความว่าจะมีไฟล์เวอร์ชันที่บันทึกไว้</value>
+  <data name="Linux Mint includes Backup Tool (mintbackup) for personal files, alongside Timeshift for system snapshots." xml:space="preserve">
+    <value>Linux Mint มี Backup Tool (mintbackup) สำหรับไฟล์ส่วนตัว ควบคู่กับ Timeshift สำหรับสแนปช็อตระบบ</value>
   </data>
   <data name="Trusted startup and driver signatures" xml:space="preserve">
     <value>ลายเซ็นที่เชื่อถือได้สำหรับการเริ่มระบบและไดรเวอร์</value>
@@ -790,8 +790,8 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Ubuntu offers backup applications and filesystem tools. The reviewed default desktop setup does not confirm the same integrated file-history feature in the file manager. Personal backups can still be configured separately." xml:space="preserve">
     <value>Ubuntu มีแอปพลิเคชันสำรองข้อมูลและเครื่องมือจัดการระบบไฟล์ เอกสารที่ตรวจสอบเกี่ยวกับการตั้งค่าเดสก์ท็อปเริ่มต้นไม่ได้ยืนยันว่ามีฟีเจอร์ประวัติไฟล์ที่ผสานรวมไว้ในตัวจัดการไฟล์เช่นเดียวกัน อย่างไรก็ตาม ยังสามารถตั้งค่าการสำรองข้อมูลส่วนบุคคลแยกต่างหากได้</value>
   </data>
-  <data name="Ubuntu offers recovery mechanisms and optional backup tools. The reviewed desktop documentation does not confirm a default feature combining Btrfs snapshots, APT changes and startup confirmation. Users can build their own backup and recovery setup." xml:space="preserve">
-    <value>Ubuntu มีกลไกการกู้คืนและเครื่องมือสำรองข้อมูลที่เลือกใช้ได้ เอกสารเดสก์ท็อปที่ตรวจสอบไม่ได้ยืนยันว่ามีฟีเจอร์เริ่มต้นที่รวมสแนปช็อต Btrfs การเปลี่ยนแปลงของ APT และการยืนยันหลังเริ่มระบบไว้ด้วยกัน ผู้ใช้สามารถตั้งค่าระบบสำรองและกู้คืนข้อมูลได้เอง</value>
+  <data name="Ubuntu offers recovery tools and optional backup software, without default APT-triggered Btrfs snapshots." xml:space="preserve">
+    <value>Ubuntu มีเครื่องมือกู้คืนและสำรองข้อมูลเสริม โดยไม่มีสแนปช็อต Btrfs อัตโนมัติจาก APT เป็นค่าเริ่มต้น</value>
   </data>
   <data name="Ubuntu provides the underlying kernel and installation tools for Swap. The reviewed desktop setup does not confirm a built-in app combining Swap sizing and hibernation diagnostics. Check hardware support and resume configuration before relying on hibernation." xml:space="preserve">
     <value>Ubuntu มีเคอร์เนลพื้นฐานและเครื่องมือติดตั้งสำหรับ Swap แต่จากการตรวจสอบการตั้งค่าเดสก์ท็อปไม่พบการยืนยันว่ามีแอปในตัวที่รวมการตรวจสอบขนาด Swap และการวินิจฉัยการไฮเบอร์เนตไว้ด้วยกัน ก่อนใช้งานการไฮเบอร์เนต ควรตรวจสอบการรองรับของฮาร์ดแวร์และการตั้งค่าการกลับมาทำงานจากโหมดไฮเบอร์เนต</value>
@@ -932,14 +932,14 @@ AnduinOS ใช้ Dracut ทั้งกับระบบที่ติดต
   <data name="Zorin offers a Live boot option for modern NVIDIA hardware and tools to install proprietary drivers. Its troubleshooting guidance also covers switching to Xorg or changing Secure Boot settings when a driver does not work." xml:space="preserve">
     <value>Zorin มีตัวเลือกให้บูตแบบ Live สำหรับฮาร์ดแวร์ NVIDIA รุ่นใหม่ และมีเครื่องมือสำหรับติดตั้งไดรเวอร์แบบ proprietary นอกจากนี้ คำแนะนำในการแก้ไขปัญหายังครอบคลุมถึงการเปลี่ยนไปใช้ Xorg หรือการปรับการตั้งค่า Secure Boot เมื่อไดรเวอร์ทำงานไม่ได้</value>
   </data>
-  <data name="Zorin performs release testing. In the official sources reviewed for this comparison, we did not find a comparable public set of automated installer and desktop reports. This concerns what users can inspect publicly, not whether Zorin tests its releases internally." xml:space="preserve">
-    <value>Zorin มีการทดสอบก่อนเผยแพร่รุ่น จากแหล่งข้อมูลอย่างเป็นทางการที่ตรวจสอบเพื่อใช้ในการเปรียบเทียบนี้ เราไม่พบชุดรายงานสาธารณะเกี่ยวกับการติดตั้งและเดสก์ท็อปแบบอัตโนมัติที่เทียบเคียงกันได้ ข้อสังเกตนี้กล่าวถึงข้อมูลที่ผู้ใช้ตรวจสอบได้ต่อสาธารณะ ไม่ได้หมายความว่า Zorin ไม่ได้ทดสอบรุ่นต่าง ๆ ภายในองค์กร</value>
+  <data name="Zorin runs internal release testing for its editions." xml:space="preserve">
+    <value>Zorin ดำเนินการทดสอบรุ่นภายในสำหรับรุ่นต่าง ๆ ของตน</value>
   </data>
   <data name="Zorin provides a graphical installer based on Ubuntu&apos;s installation tools. It guides users through installing the system. The reviewed sources do not establish the same separation between a typed plan and a fixed privileged executor used by AnduinOS." xml:space="preserve">
     <value>Zorin มีโปรแกรมติดตั้งแบบกราฟิกที่อิงตามเครื่องมือติดตั้งของ Ubuntu ซึ่งจะแนะนำผู้ใช้ตลอดขั้นตอนการติดตั้งระบบ แหล่งข้อมูลที่ตรวจสอบไม่ได้ยืนยันว่ามีการแยกแผนการติดตั้งที่ระบุประเภทไว้ออกจากตัวดำเนินการที่มีสิทธิ์ระดับผู้ดูแลระบบและกำหนดการทำงานไว้ตายตัวเช่นเดียวกับ AnduinOS</value>
   </data>
-  <data name="Zorin provides recovery options, but the reviewed sources do not confirm automatic software-change snapshots linked to boot-menu recovery and boot confirmation. Other backup tools may be installed or configured separately." xml:space="preserve">
-    <value>Zorin มีตัวเลือกการกู้คืน แต่แหล่งข้อมูลที่ตรวจสอบไม่ได้ยืนยันว่ามีการสร้างสแนปช็อตโดยอัตโนมัติเมื่อมีการเปลี่ยนแปลงซอฟต์แวร์ และเชื่อมโยงกับการกู้คืนผ่านเมนูบูตและการยืนยันว่าบูตสำเร็จ เครื่องมือสำรองข้อมูลอื่นอาจติดตั้งหรือตั้งค่าแยกต่างหากได้</value>
+  <data name="Zorin provides recovery options; separate backup tools can be added for automatic APT snapshots." xml:space="preserve">
+    <value>Zorin มีตัวเลือกการกู้คืน สามารถเพิ่มเครื่องมือสำรองข้อมูลแยกสำหรับสแนปช็อต APT อัตโนมัติได้</value>
   </data>
   <data name="Zorin reinstallation guide" xml:space="preserve">
     <value>คู่มือการติดตั้ง Zorin ใหม่</value>
