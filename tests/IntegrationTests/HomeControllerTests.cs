@@ -927,6 +927,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/Wi-Fi-Regulatory-Domain.html", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-network-tweaks", html, StringComparison.Ordinal);
         Assert.Contains("Voice Typing", decoded, StringComparison.Ordinal);
+        Assert.Contains("Optional offline Voice Typing", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("built-in offline Voice Typing", decoded, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("https://docs.anduinos.com/Applications/System/Control-Panel/Control-Panel.html", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-whisper-gtk", html, StringComparison.Ordinal);
         Assert.Contains("YubiKey Security Center", decoded, StringComparison.Ordinal);
