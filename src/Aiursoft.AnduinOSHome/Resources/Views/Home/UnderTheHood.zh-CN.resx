@@ -160,7 +160,7 @@
     <value>电池友好</value>
   </data>
   <data name="Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files." xml:space="preserve">
-    <value>在系统安装或升级软件包前——以及按你设定的定时计划——AnduinOS 都会瞬间创建几乎零开销的 Btrfs 快照。系统位于 @root、个人数据位于 @home，回滚系统前还会先留存一份安全快照，重启还原系统后文档、照片和桌面文件毫发无损。</value>
+    <value>在系统安装或升级软件包前——以及按你设定的定时计划——AnduinOS 都会快速创建轻量 Btrfs 快照。系统位于 @root、个人数据位于 @home，回滚系统前还会先留存一份安全快照，重启还原系统后文档、照片和桌面文件不受影响。</value>
   </data>
   <data name="BitLocker-Safe Windows Dual-Boot" xml:space="preserve">
     <value>BitLocker 友好的 Windows 双系统</value>
@@ -181,7 +181,7 @@
     <value>默认 Btrfs + 可选 ext4 双文件系统</value>
   </data>
   <data name="Btrfs Rollback" xml:space="preserve">
-    <value>Btrfs 秒级回滚</value>
+    <value>Btrfs 快照回滚</value>
   </data>
   <data name="Btrfs Scrub, S.M.A.R.T. Disk Health &amp; Honest Limits" xml:space="preserve">
     <value>Btrfs 在线校验、S.M.A.R.T. 硬盘健康与诚实边界</value>
@@ -367,7 +367,7 @@
     <value>GRUB 显示模式</value>
   </data>
   <data name="Gaming ready without 32-bit clutter: Control Panel → Gaming checks graphics, controllers, and kernel support in one place, installs sandboxed Flatpak Steam, Bottles, and ProtonUp-Qt without adding host i386 packages, manages Feral GameMode (preinstalled and ready out of the box on AnduinOS 2.1.2+), and offers a reversible Intel split-lock switch." xml:space="preserve">
-    <value>游戏就绪、零 32 位包污染：“控制面板 → 游戏”一站核查显卡、手柄与内核优化，通过纯 Flatpak 一键安装 Steam、Bottles 与 ProtonUp-Qt 而无需在宿主机引入 i386 软件包，支持管理 Feral GameMode（AnduinOS 2.1.2+ 默认预装并开箱即用）以及可逆的 Intel Split-Lock 开关。</value>
+    <value>游戏就绪、零 32 位包污染：“控制面板 → 游戏”一站核查显卡、手柄与内核优化，通过纯 Flatpak 安装 Steam、Bottles 与 ProtonUp-Qt 而无需在宿主机引入 i386 软件包，支持管理 Feral GameMode（AnduinOS 2.1.2+ 默认预装并开箱即用）以及可逆的 Intel Split-Lock 开关。</value>
   </data>
   <data name="Graphical Driver Center" xml:space="preserve">
     <value>图形化驱动中心</value>
@@ -382,7 +382,7 @@
     <value>向导式安全启动与面向 SSD 加速的全盘加密。</value>
   </data>
   <data name="Guided boot diagnosis highlights missing EFI loaders or boot entries right up front with live repair output." xml:space="preserve">
-    <value>一键体检直接标出缺失的 EFI 引导或启动项，并提供实时修复日志。</value>
+    <value>自动检查直接标出缺失的 EFI 引导或启动项，并提供实时修复日志。</value>
   </data>
   <data name="Guided choice" xml:space="preserve">
     <value>引导自选</value>
@@ -442,7 +442,7 @@
     <value>法律与商标声明</value>
   </data>
   <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other&apos;s light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
-    <value>Linux 桌面常见的割裂感来自 GTK 应用、Qt 应用、图标和浏览器各用各的深浅色与强调色。AnduinOS 外观设置让你一键切换四套桌面布局（经典、分离、居中、原生 GNOME）、深浅色模式与 9 种强调色，自动同步桌面外壳、GTK、Qt、图标、壁纸和 Firefox，同时所有自研应用均建立在标准原生 GTK4 与 Libadwaita 之上，简洁耐看且易于长期维护。</value>
+    <value>Linux 桌面常见的割裂感来自 GTK 应用、Qt 应用、图标和浏览器各用各的深浅色与强调色。AnduinOS 外观设置让你轻松切换四套桌面布局（经典、分离、居中、原生 GNOME）、深浅色模式与 9 种强调色，自动同步桌面外壳、GTK、Qt、图标、壁纸和 Firefox，同时所有自研应用均建立在标准原生 GTK4 与 Libadwaita 之上，简洁耐看且易于长期维护。</value>
   </data>
   <data name="Live USB" xml:space="preserve">
     <value>Live USB</value>
@@ -475,7 +475,7 @@
     <value>极简上游改动面：全系统约100+ 个声明式模块包中，只有 base-files 同名覆盖 Ubuntu 上游包，日常安全更新干净无冲突。</value>
   </data>
   <data name="Modern Btrfs by default, or classic ext4." xml:space="preserve">
-    <value>默认现代 Btrfs，也可一键选经典 ext4。</value>
+    <value>默认现代 Btrfs，也可选用经典 ext4。</value>
   </data>
   <data name="Modern GNOME 50 graphics with HDR and VRR." xml:space="preserve">
     <value>原生 GNOME 50 Wayland，支持 HDR 与可变刷新率。</value>
@@ -496,7 +496,7 @@
     <value>原生种子下载器</value>
   </data>
   <data name="Native graphical Firewall: toggle network protection and manage rules cleanly without memorizing firewall syntax." xml:space="preserve">
-    <value>原生图形化防火墙：无需死记硬背防火墙语法，可视化一键开关防护与管理规则。</value>
+    <value>原生图形化防火墙：无需死记硬背防火墙语法，可视化开关防护与管理规则。</value>
   </data>
   <data name="Next item" xml:space="preserve">
     <value>下一项</value>
@@ -541,10 +541,10 @@
     <value>一站式管理显卡、音频、固件与系统健康。</value>
   </data>
   <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system&apos;s verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
-    <value>换主板或重置 BIOS 后可一键恢复 Secure Boot 信任并补回启动项，全程不写入目标磁盘。</value>
+    <value>换主板或重置 BIOS 后可快速恢复 Secure Boot 信任并补回启动项，全程不写入目标磁盘。</value>
   </data>
   <data name="One-click recommended NVIDIA driver setup, repair, and offline switch to open-source drivers, curated Intel media acceleration, non-GPU hardware support (Intel IPU6/IPU7 webcams, Wi-Fi/Ethernet, VM guests, and OEM packages), and automatic right-click discrete-GPU launch on dual-GPU laptops." xml:space="preserve">
-    <value>支持一键安装/修复推荐的 NVIDIA 驱动及离线切回开源驱动、精选 Intel 媒体加速包、非 GPU 硬件驱动支持（Intel IPU6/IPU7 摄像头、Wi-Fi/有线网卡、虚拟机增强工具与 OEM 套件），以及双显卡笔记本右键调用独显启动。</value>
+    <value>支持安装/修复推荐的 NVIDIA 驱动及离线切回开源驱动、精选 Intel 媒体加速包、非 GPU 硬件驱动支持（Intel IPU6/IPU7 摄像头、Wi-Fi/有线网卡、虚拟机增强工具与 OEM 套件），以及双显卡笔记本右键调用独显启动。</value>
   </data>
   <data name="Online Scrub, S.M.A.R.T. &amp; Limits" xml:space="preserve">
     <value>在线校验、硬盘健康与边界</value>
@@ -586,7 +586,7 @@
     <value>平台与显示</value>
   </data>
   <data name="Plug-and-play game controller support for PlayStation, Nintendo Switch, and Flatpak Steam out of the box, alongside one-click installation for the optional Xbox Bluetooth controller driver." xml:space="preserve">
-    <value>开箱即用的 PlayStation、Nintendo Switch 与 Flatpak 版 Steam 游戏手柄支持，并提供可选 Xbox 蓝牙手柄增强驱动的一键安装。</value>
+    <value>开箱即用的 PlayStation、Nintendo Switch 与 Flatpak 版 Steam 游戏手柄支持，并提供可选 Xbox 蓝牙手柄增强驱动的便捷安装。</value>
   </data>
   <data name="Previous item" xml:space="preserve">
     <value>上一项</value>
@@ -697,7 +697,7 @@
     <value>智能分桶与 40 GiB 空间保护：系统与个人文件可独立定时，按近期/每日/每周/每月/每年自动整理历史；可用空间低于 40 GiB（可调）时自动暂停定时快照，但绝不阻断手动快照、更新前快照或已固定的“全新系统”基线。</value>
   </data>
   <data name="Snappier everyday responsiveness: low-latency kernel preemption, fixed writeback limits (64 / 256 MiB) to prevent USB copy freezes, per-drive I/O scheduling (NVMe, SSD, and HDD), and faster 10-second session shutdown." xml:space="preserve">
-    <value>日常操作更跟手：开启低延迟抢占、用固定回写上限（64 / 256 MiB）根治大内存拷 U 盘假死、按 NVMe / SSD / 机械盘自动匹配 I/O 调度，并把关机等待收紧至 10 秒。</value>
+    <value>日常操作更跟手：开启低延迟抢占、用固定回写上限（64 / 256 MiB）缓解大内存拷贝至 U 盘时的卡顿、按 NVMe / SSD / 机械盘自动匹配 I/O 调度，并把关机等待收紧至 10 秒。</value>
   </data>
   <data name="Snapshots, File History &amp; Space Guard" xml:space="preserve">
     <value>快照、文件历史与空间守护</value>
