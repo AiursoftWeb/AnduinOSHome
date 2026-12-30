@@ -24,7 +24,29 @@
                     }
                 </div>
 
-                <h1 class="h3 mb-3">@(Model.PageTitle ?? Localizer["Error"].Value)</h1>
+                <h1 class="h3 mb-3">
+                    @switch (Model.ErrorCode)
+                    {
+                        case 400:
+                            @Localizer["Bad Request"]
+                            break;
+                        case 401:
+                            @Localizer["Unauthorized"]
+                            break;
+                        case 403:
+                            @Localizer["Access Denied"]
+                            break;
+                        case 404:
+                            @Localizer["Not Found"]
+                            break;
+                        case 500:
+                            @Localizer["Internal Server Error"]
+                            break;
+                        default:
+                            @Localizer["Error"]
+                            break;
+                    }
+                </h1>
 
                 <p class="lead">
                     @if (Model.ErrorCode == 400)
@@ -49,10 +71,12 @@
                     @if (Model.ErrorCode == 400)
                     {
                         @Localizer["Please check your request and try again. If you believe this is a server error, please contact support."]
+                        <a href="https://licenses.anduinos.com/" target="_blank" rel="noopener noreferrer" class="ms-1">@Localizer["Contact Support"]</a>
                     }
                     else if (Model.ErrorCode == 404)
                     {
                         @Localizer["Please check the URL and try again. If you believe this is a server error, please contact support."]
+                        <a href="https://licenses.anduinos.com/" target="_blank" rel="noopener noreferrer" class="ms-1">@Localizer["Contact Support"]</a>
                     }
                     else if (Model.ErrorCode is 403 or 401)
                     {
@@ -61,6 +85,7 @@
                     else
                     {
                         @Localizer["Please try again later or contact support if the problem persists."]
+                        <a href="https://licenses.anduinos.com/" target="_blank" rel="noopener noreferrer" class="ms-1">@Localizer["Contact Support"]</a>
                     }
                 </p>
 
