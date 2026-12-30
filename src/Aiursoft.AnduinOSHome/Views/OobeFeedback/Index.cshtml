@@ -243,7 +243,7 @@
             </table>
         </div>
         <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <span class="small text-muted">@Localizer["Page"] @Model.Page / @Model.TotalPages · @Model.Summary.Count.ToString("N0", CultureInfo.CurrentCulture) @Localizer["Submissions"]</span>
+            <span class="small text-muted">@Localizer["Page {0} / {1} · {2} Submissions", Model.Page, Model.TotalPages, Model.Summary.Count.ToString("N0", CultureInfo.CurrentCulture)]</span>
             <nav aria-label="@Localizer["Feedback pages"]" class="d-flex gap-2">
                 @if (Model.Page > 1)
                 {
