@@ -990,17 +990,31 @@
             <p class="text-muted fs-lg">@Localizer["Here's what users around the world have to say about working with AnduinOS."]
             </p>
             <div class="mt-4">
+                @{
+                    var dwLabel = Localizer["DistroWatch rating"].Value;
+                    var dwDetail = Model.DistroWatchRating is { } dwInfo
+                        ? $"{dwLabel}: {dwInfo.FormattedScore} / 10 ({dwInfo.ReviewCount} reviews)"
+                        : dwLabel;
+                }
                 <a href="https://distrowatch.com/dwres.php?resource=ratings&amp;distro=anduin"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="dw-rating-seal"
-                   aria-label="@Localizer["DistroWatch rating"]">
+                   title="@(Model.DistroWatchRating is not null ? dwDetail : null)"
+                   aria-label="@dwDetail">
                     <span class="dw-rating-seal-emblem" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                             <path d="M12 2.4l2.75 5.57 6.15.89-4.45 4.34 1.05 6.12L12 16.43l-5.5 2.89 1.05-6.12L3.1 8.86l6.15-.89L12 2.4z" />
                         </svg>
                     </span>
                     <span class="dw-rating-seal-label">@Localizer["DistroWatch rating"]</span>
+                    @if (Model.DistroWatchRating is { } dwRating)
+                    {
+                        <span class="dw-rating-seal-sep" aria-hidden="true"></span>
+                        <span class="dw-rating-seal-score" dir="ltr">
+                            <strong>@dwRating.FormattedScore</strong><span class="dw-rating-seal-max">/ 10</span>
+                        </span>
+                    }
                     <svg class="dw-rating-seal-arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                         <path d="M5 11L11 5M6 5h5v5" />
                     </svg>

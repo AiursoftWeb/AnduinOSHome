@@ -1888,6 +1888,42 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Paddle's standard 14-day refund window applies", refundHtml, StringComparison.Ordinal);
     }
 
+    [TestMethod]
+    public async Task DistroWatchLiveRatingRendersWhenCachedAndFallsBackWhenCleared()
+    {
+        var cache = Server!.Services.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>();
+        var ratingService = Server.Services.GetRequiredService<Aiursoft.AnduinOSHome.Services.DistroWatchRatingService>();
+
+        try
+        {
+            // 1. Cold cache: graceful fallback pill without hardcoded score
+            cache.Remove(Aiursoft.AnduinOSHome.Services.DistroWatchRatingService.CacheKey);
+            foreach (var path in new[] { "/", "/press" })
+            {
+                var fallbackHtml = await Http.GetStringAsync(path);
+                Assert.Contains("dw-rating-seal", fallbackHtml, StringComparison.Ordinal);
+                Assert.DoesNotContain("dw-rating-seal-sep", fallbackHtml, StringComparison.Ordinal);
+                Assert.DoesNotContain("dw-rating-seal-score", fallbackHtml, StringComparison.Ordinal);
+            }
+
+            // 2. Populated cache: full pill with live score and review count tooltip/aria-label
+            ratingService.SetCachedRating(new Aiursoft.AnduinOSHome.Services.DistroWatchRating(9.1m, 57, DateTime.UtcNow));
+            foreach (var path in new[] { "/", "/press" })
+            {
+                var liveHtml = await Http.GetStringAsync(path);
+                Assert.Contains("dw-rating-seal-sep", liveHtml, StringComparison.Ordinal);
+                Assert.Contains("dw-rating-seal-score", liveHtml, StringComparison.Ordinal);
+                Assert.Contains("<strong>9.1</strong><span class=\"dw-rating-seal-max\">/ 10</span>", liveHtml, StringComparison.Ordinal);
+                Assert.Contains("title=\"DistroWatch rating: 9.1 / 10 (57 reviews)\"", liveHtml, StringComparison.Ordinal);
+                Assert.Contains("aria-label=\"DistroWatch rating: 9.1 / 10 (57 reviews)\"", liveHtml, StringComparison.Ordinal);
+            }
+        }
+        finally
+        {
+            cache.Remove(Aiursoft.AnduinOSHome.Services.DistroWatchRatingService.CacheKey);
+        }
+    }
+
     private static string GetAnchorHrefById(string html, string id)
     {
         var anchor = System.Text.RegularExpressions.Regex.Match(
