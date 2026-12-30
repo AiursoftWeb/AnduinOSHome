@@ -36,10 +36,17 @@ public class LocalizationQualityTests
 
     private static readonly Dictionary<string, (Regex Pattern, string Reason)[]> ForbiddenPatternsByCulture = new(StringComparer.OrdinalIgnoreCase)
     {
+        ["zh-CN"] =
+        [
+            (new Regex(@"在线自愈|在线校验自愈|校验自愈", RegexOptions.Compiled),
+                "Btrfs online scrub must not be translated as self-healing on single-disk desktop installs")
+        ],
         ["zh-HK"] =
         [
             (new Regex(@"[喺嘅嚟啲咗唔咩咁嘢冇乜佢撳]|呢[個啲樣度]|嗰[個啲樣度]|點樣|邊度|鍾意|Cookie 同帳戶|支援票務", RegexOptions.Compiled),
-                "Colloquial spoken Cantonese particle or mistranslated ticketing noun in formal Hong Kong written Chinese")
+                "Colloquial spoken Cantonese particle or mistranslated ticketing noun in formal Hong Kong written Chinese"),
+            (new Regex(@"在線自癒|線上自癒|校驗自癒", RegexOptions.Compiled),
+                "Btrfs online scrub must not be translated as self-healing on single-disk desktop installs")
         ],
         ["en-GB"] =
         [
@@ -79,7 +86,9 @@ public class LocalizationQualityTests
         ["zh-TW"] =
         [
             (new Regex(@"此訂閱|履約金資料", RegexOptions.Compiled),
-                "Contradictory 'this subscription' wording or mistranslated metadata ('履約金') in zh-TW copy")
+                "Contradictory 'this subscription' wording or mistranslated metadata ('履約金') in zh-TW copy"),
+            (new Regex(@"在線自癒|線上自癒|校驗自癒", RegexOptions.Compiled),
+                "Btrfs online scrub must not be translated as self-healing on single-disk desktop installs")
         ],
         ["ro-RO"] =
         [
