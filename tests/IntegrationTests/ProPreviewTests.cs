@@ -51,6 +51,21 @@ public class ProPreviewTests : TestBase
         Assert.Contains("Change Code…", decoded, StringComparison.Ordinal);
         Assert.Contains("Switch to Pro…", decoded, StringComparison.Ordinal);
         Assert.Contains("no need to reinstall or wait for the preview to expire", decoded, StringComparison.Ordinal);
+        Assert.Contains("Try Pro features free for 30 days", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Try all Pro features", decoded, StringComparison.Ordinal);
+        Assert.Contains("Explore the preview", decoded, StringComparison.Ordinal);
+
+        // /Compare.html reflects active public preview, tax-inclusive pricing note, and random-key encrypted swap
+        var compareResponse = await Http.GetAsync("/Compare.html");
+        compareResponse.EnsureSuccessStatusCode();
+        var compareHtml = await compareResponse.Content.ReadAsStringAsync();
+        var diskEncStart = compareHtml.IndexOf("<template id=\"comparison-detail-disk-encryption-anduinos\">", StringComparison.Ordinal);
+        var diskEncEnd = compareHtml.IndexOf("</template>", diskEncStart, StringComparison.Ordinal);
+        Assert.IsTrue(diskEncStart >= 0 && diskEncEnd > diskEncStart);
+        var diskEncDetail = WebUtility.HtmlDecode(compareHtml[diskEncStart..diskEncEnd]);
+        Assert.Contains("US$29 + applicable taxes one-time purchase, with a 30-day public preview", diskEncDetail, StringComparison.Ordinal);
+        Assert.Contains("encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key", diskEncDetail, StringComparison.Ordinal);
+        Assert.DoesNotContain("personal files and disk swap with LUKS2", diskEncDetail, StringComparison.Ordinal);
 
         // Localized preview FAQ upgrade guidance resolves in Views.Home.Pro resources
         const string upgradeKey = "Ready to upgrade during or after the preview? Open About AnduinOS, click Change Code…, and enter a permanent code to switch to permanent Pro in place — no need to reinstall or wait for the preview to expire.";

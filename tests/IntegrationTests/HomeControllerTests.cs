@@ -226,6 +226,14 @@ public class HomeControllerTests : TestBase
         Assert.Contains("comparison-detail-disk-encryption-anduinos", html, StringComparison.Ordinal);
         Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(html, @"<button\b[^>]*class=""comparison-status comparison-status--supported""[^>]*data-comparison-detail=""comparison-detail-disk-encryption-anduinos"""));
         Assert.Contains("AnduinOS 2 Pro feature", html, StringComparison.Ordinal);
+        var diskEncDetailStart = html.IndexOf("<template id=\"comparison-detail-disk-encryption-anduinos\">", StringComparison.Ordinal);
+        var diskEncDetailEnd = html.IndexOf("</template>", diskEncDetailStart, StringComparison.Ordinal);
+        Assert.IsTrue(diskEncDetailStart >= 0 && diskEncDetailEnd > diskEncDetailStart);
+        var diskEncDetail = System.Net.WebUtility.HtmlDecode(html[diskEncDetailStart..diskEncDetailEnd]);
+        Assert.Contains("US$29 + applicable taxes one-time purchase)", diskEncDetail, StringComparison.Ordinal);
+        Assert.Contains("encrypts system and personal files with LUKS2, and encrypts disk swap with a per-boot random key", diskEncDetail, StringComparison.Ordinal);
+        Assert.DoesNotContain("30-day public preview", diskEncDetail, StringComparison.Ordinal);
+        Assert.DoesNotContain("personal files and disk swap with LUKS2", diskEncDetail, StringComparison.Ordinal);
         Assert.Contains("https://www.anduinos.com/pro", html, StringComparison.Ordinal);
         Assert.Contains("Automatic Btrfs snapshots; optional Pro boot recovery", html, StringComparison.Ordinal);
         Assert.DoesNotContain("makes recovery available through the boot menu", html, StringComparison.Ordinal);
@@ -809,6 +817,8 @@ public class HomeControllerTests : TestBase
         Assert.DoesNotContain("Firefox and ordinary updates work without Pro activation.", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"pro-preview\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("11111-11111-11111-11111", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Explore the preview", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("30-day public preview", decoded, StringComparison.OrdinalIgnoreCase);
         var getIdx = html.IndexOf("id=\"pro-get\"", StringComparison.Ordinal);
         var ledgerIdx = html.IndexOf("id=\"pro-recovery-details\"", StringComparison.Ordinal);
         var notesIdx = html.IndexOf("id=\"pro-notes-heading\"", StringComparison.Ordinal);
