@@ -270,7 +270,7 @@
                     <h2 class="sc-drawer-title">@Localizer["Dual-boot alongside Windows without BitLocker surprises"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Dual-booting Linux alongside Windows often triggers BitLocker recovery screens or throws the Windows clock off by hours. When AnduinOS detects Windows on a UEFI PC, it offers a dedicated Install alongside Windows path, hands off directly to Windows through firmware (UEFI BootNext) instead of chainloading through GRUB, and automatically aligns the hardware clock so both systems stay in sync."]</p>
                     <ul class="sc-drawer-list">
-                        <li>@Localizer["Safety-gated guided coexistence: uses existing unallocated space without touching Windows—or, when shrinking NTFS, verifies BitLocker, Fast Startup, volume cleanliness, and MFT safety before unlocking a single-slider split with explicit backup confirmation."]</li>
+                        <li>@Localizer["Safety-gated guided coexistence: uses existing unallocated space without touching Windows—and starting in AnduinOS 2.0.8 / 2.1.2, when shrinking NTFS, verifies BitLocker, Fast Startup, volume cleanliness, and MFT safety before unlocking a single-slider split with explicit backup confirmation."]</li>
                         <li>@Localizer["Clean boot separation: reuses the EFI System Partition without overwriting Windows Boot Manager or WinRE, keeping AnduinOS as your default while letting you reboot straight into Windows without tripping Secure Boot or TPM measurements."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
@@ -499,7 +499,7 @@
                         <li>@Localizer["Snappier everyday responsiveness: low-latency kernel preemption, fixed writeback limits (64 / 256 MiB) to prevent USB copy freezes, per-drive I/O scheduling (NVMe, SSD, and HDD), and faster 10-second session shutdown."]</li>
                         <li>@Localizer["Quiet background maintenance & SSD protection: automatic package updates and manual-page indexing step aside when you are active, and system logs are capped at 1 GB so they never bloat your drive or snapshots."]</li>
                         <li>@Localizer["Wi-Fi, gaming & developer ready: offline time-zone Wi-Fi region matching for 5/6 GHz channels (adjustable anytime in Control Panel → Wireless Region), generous file-watch and memory-map limits, BBR networking, AppImage compatibility, and automatic Linux ntsync support for Wine, Proton, and Windows EXE Runner."]</li>
-                        <li>@Localizer["Gaming ready without 32-bit clutter: Control Panel → Gaming checks graphics, controllers, and kernel support in one place, installs sandboxed Flatpak Steam, Bottles, and ProtonUp-Qt without adding host i386 packages, manages Feral GameMode (preinstalled and ready out of the box on AnduinOS 2.1+), and offers a reversible Intel split-lock switch."]</li>
+                        <li>@Localizer["Gaming ready without 32-bit clutter: Control Panel → Gaming checks graphics, controllers, and kernel support in one place, installs sandboxed Flatpak Steam, Bottles, and ProtonUp-Qt without adding host i386 packages, manages Feral GameMode (preinstalled and ready out of the box on AnduinOS 2.1.2+), and offers a reversible Intel split-lock switch."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
@@ -743,7 +743,7 @@
                         <li>@Localizer["Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64."]</li>
                         <li>@Localizer["Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as Ubuntu 26.10's signed GRUB drops Btrfs support."]</li>
                         <li>@Localizer["Optional AnduinOS 2 Pro adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security."]</li>
-                        <li>@Localizer["Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out."]</li>
+                        <li>@Localizer["Built-in blank-screen protection for encrypted boot (AnduinOS 2.0.8+ / 2.1.2+): if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>

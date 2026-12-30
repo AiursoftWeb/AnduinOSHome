@@ -99,6 +99,8 @@ public class SeoControllerTests : TestBase
         Assert.Contains("/HistoryBuilds.html", body, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Differences-From-Ubuntu.html", body, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Install/Dual-Boot-With-Windows.html", body, StringComparison.Ordinal);
+        Assert.Contains("safety-gated guided NTFS shrink starting in AnduinOS 2.0.8 / 2.1.2", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("without auto-shrinking Windows partitions", body, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/Btrfs-Backup-and-Recovery.html", body, StringComparison.Ordinal);
         Assert.Contains("leadership@aiursoft.com", body, StringComparison.Ordinal);
     }
