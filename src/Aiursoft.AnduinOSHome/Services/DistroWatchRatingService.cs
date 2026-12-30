@@ -4,7 +4,7 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace Aiursoft.AnduinOSHome.Services;
 
-public sealed record DistroWatchRating(decimal Score, int ReviewCount, DateTime FetchedAtUtc)
+public sealed record DistroWatchRating(decimal Score, int ReviewCount)
 {
     public string FormattedScore => Score.ToString("0.0", CultureInfo.InvariantCulture);
 }
@@ -31,7 +31,7 @@ public sealed partial class DistroWatchRatingService(
         cache.Set(CacheKey, rating, CacheDuration);
     }
 
-    public static DistroWatchRating? ParseRating(string? html, DateTime? fetchedAtUtc = null)
+    public static DistroWatchRating? ParseRating(string? html)
     {
         if (string.IsNullOrWhiteSpace(html))
         {
@@ -56,7 +56,7 @@ public sealed partial class DistroWatchRatingService(
             return null;
         }
 
-        return new DistroWatchRating(score, reviewCount, fetchedAtUtc ?? DateTime.UtcNow);
+        return new DistroWatchRating(score, reviewCount);
     }
 
     public async Task<DistroWatchRating?> RefreshAsync(CancellationToken cancellationToken = default)

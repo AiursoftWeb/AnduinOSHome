@@ -126,7 +126,7 @@ public class DistroWatchRatingServiceTests
         Assert.IsNull(service.GetCachedRating());
 
         // Existing cached rating is preserved when a subsequent refresh fails
-        var existing = new DistroWatchRating(9.0m, 53, DateTime.UtcNow);
+        var existing = new DistroWatchRating(9.0m, 53);
         service.SetCachedRating(existing);
         Assert.IsNull(await service.RefreshAsync());
         Assert.AreEqual(existing, service.GetCachedRating());

@@ -1,8 +1,10 @@
 using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.AnduinOSHome.Models.HomeViewModels;
+using Aiursoft.AnduinOSHome.Services;
 using Aiursoft.AnduinOSHome.Views.Shared.Components.DistributionComparison;
 using Aiursoft.WebTools.OfficialPlugins;
 using Microsoft.AspNetCore.Mvc.ViewComponents;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 
 namespace Aiursoft.AnduinOSHome.Tests.IntegrationTests;
@@ -1891,13 +1893,13 @@ public class HomeControllerTests : TestBase
     [TestMethod]
     public async Task DistroWatchLiveRatingRendersWhenCachedAndFallsBackWhenCleared()
     {
-        var cache = Server!.Services.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>();
-        var ratingService = Server.Services.GetRequiredService<Aiursoft.AnduinOSHome.Services.DistroWatchRatingService>();
+        var cache = Server!.Services.GetRequiredService<IMemoryCache>();
+        var ratingService = Server.Services.GetRequiredService<DistroWatchRatingService>();
 
         try
         {
             // 1. Cold cache: graceful fallback pill without hardcoded score
-            cache.Remove(Aiursoft.AnduinOSHome.Services.DistroWatchRatingService.CacheKey);
+            cache.Remove(DistroWatchRatingService.CacheKey);
             foreach (var path in new[] { "/", "/press" })
             {
                 var fallbackHtml = await Http.GetStringAsync(path);
@@ -1907,7 +1909,7 @@ public class HomeControllerTests : TestBase
             }
 
             // 2. Populated cache: full pill with live score and review count tooltip/aria-label
-            ratingService.SetCachedRating(new Aiursoft.AnduinOSHome.Services.DistroWatchRating(9.1m, 57, DateTime.UtcNow));
+            ratingService.SetCachedRating(new DistroWatchRating(9.1m, 57));
             foreach (var path in new[] { "/", "/press" })
             {
                 var liveHtml = await Http.GetStringAsync(path);
@@ -1920,7 +1922,7 @@ public class HomeControllerTests : TestBase
         }
         finally
         {
-            cache.Remove(Aiursoft.AnduinOSHome.Services.DistroWatchRatingService.CacheKey);
+            cache.Remove(DistroWatchRatingService.CacheKey);
         }
     }
 
