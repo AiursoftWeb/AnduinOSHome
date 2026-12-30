@@ -58,6 +58,8 @@
                     <li><code>www.anduinos.com</code></li>
                     <li><code>anduinos.com</code></li>
                     <li><code>licenses.anduinos.com</code></li>
+                    <li><code>auth.aiursoft.com</code></li>
+                    <li><code>offline-update-packages.anduinos.com</code></li>
                     <li><code>docs.anduinos.com</code></li>
                     <li><code>news.aiursoft.com</code></li>
                 </ul>
@@ -95,14 +97,14 @@
                 <p>
                     @paddlePrivacyParts[0]<a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">@Localizer["Paddle's Privacy Policy"]</a>@(paddlePrivacyParts.Length > 1 ? paddlePrivacyParts[1] : string.Empty)
                 </p>
-                <p>@Localizer["Paddle shares order and fulfillment metadata with us—such as your order reference, buyer name and email address, billing country, transaction status, amounts, and refund/dispute events—so that we can issue and manage your activation code, deliver official support, and maintain accurate business and accounting records. You may purchase while signed in or via guest checkout without an AIURSOFT account: for guest orders, your browser holds a temporary order claim token (claim_token) so we can display your issued activation code on screen after payment, and we send a backup copy of your activation code and order summary via email to the checkout email address you provided to Paddle."]</p>
+                <p>@Localizer["Paddle shares order and fulfillment metadata with us—such as your order reference, buyer name and email address (including PayPal payer email when provided), billing country, transaction status, amounts, and refund/dispute events—so that we can issue and manage your activation code, deliver official support, and maintain accurate business and accounting records. You may purchase while signed in or via guest checkout without an AIURSOFT account: for guest orders, your browser stores a temporary order claim token (claim_token) in localStorage for up to 7 days so we can display or link your issued activation code after payment. We send a backup copy of your activation code and order summary to your checkout email, may send one-time email verification codes (OTP) for order lookup, and send a voluntary refund feedback email with a 30-day link after a refund."]</p>
 
                 <h3>@Localizer["Official Support Tickets"]</h3>
-                <p>@Localizer["When you submit a support ticket through our official support portal (licenses.anduinos.com) or communicate with us by email or Discord during support follow-up, we process the account information, diagnostic logs, screenshots, and messages you choose to provide in order to troubleshoot your issue, enforce annual ticket quotas, and improve our support quality."]</p>
+                <p>@Localizer["When you submit a support ticket through our official support portal (licenses.anduinos.com) or communicate with us by email or Discord during support follow-up, we process the account information, diagnostic logs, screenshots, and messages you choose to provide in order to troubleshoot your issue, enforce annual ticket quotas, and improve our support quality. Ticket summaries are also routed through our internal alerting system (AlertCenter) to notify on-call engineers."]</p>
                 <p>@Localizer["We may use AI-assisted tools—primarily self-hosted models operated by AIURSOFT LIMITED, or vetted service providers where necessary under confidentiality and non-training commitments—alongside human engineering review to help triage and respond to support tickets. We do not make solely automated decisions that produce legal or similarly significant effects on you. If you choose to continue troubleshooting via Discord, any information you share on Discord is also governed by Discord's own privacy policy."]</p>
 
                 <h3>@Localizer["Optional Website AI Assistants"]</h3>
-                <p>@Localizer["Some of our public documentation and web pages (such as docs.anduinos.com and news.aiursoft.com) offer an optional AI assistant widget. When you choose to interact with it, you are interacting with an automated AI system; its responses are generated automatically, may be inaccurate, and do not constitute official legal, technical, or warranty commitments. We process the prompts you submit and the context of the page you are viewing through our self-hosted AI gateway solely to generate your answer, and we do not sell or use your prompts for advertising."]</p>
+                <p>@Localizer["Some of our public documentation and web pages (such as docs.anduinos.com and news.aiursoft.com) offer an optional AI assistant widget. When you choose to interact with it, you are interacting with an automated AI system; its responses are generated automatically, may be inaccurate, and do not constitute official legal, technical, or warranty commitments. We process the prompts you submit and the context of the page you are viewing through our self-hosted AI gateway (with vetted cloud-model fallback when needed) solely to generate your answer, and we do not sell or use your prompts for advertising."]</p>
 
                 <h3>@Localizer["Optional Welcome Center Rating"]</h3>
                 <p>@Localizer["If you choose to submit a star rating at the end of the Welcome Center, it sends your star rating, optional comment, and whether you run Pro (stars, comment, isPro) to www.anduinos.com/api/rating. We store those fields without an account, device ID, or IP address; standard rate limiting and website access logs (up to 120 days) apply."]</p>
@@ -167,7 +169,7 @@
                             <tr>
                                 <td>@Localizer["Optional website AI assistant prompts (only when you use the widget: submitted prompt and current page context)"]</td>
                                 <td>@Localizer["Generating automated answers to your documentation or page questions"]</td>
-                                <td>@Localizer["AIURSOFT LIMITED (self-hosted AI gateway)"]</td>
+                                <td>@Localizer["AIURSOFT LIMITED (self-hosted AI gateway, with vetted cloud-model fallback when needed)"]</td>
                                 <td>@Localizer["Processed to generate the response; standard gateway access logs follow the 120-day limit"]</td>
                             </tr>
                             <tr>
