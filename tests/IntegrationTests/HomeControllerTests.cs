@@ -848,18 +848,31 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Ubuntu 25.04 (plucky) or 25.10 (questing) to Ubuntu 26.04 (resolute)", migrateHtml, StringComparison.Ordinal);
         Assert.DoesNotContain("Ubuntu 25.10 (plucky)", migrateHtml, StringComparison.Ordinal);
         Assert.DoesNotContain("Apkg Package Manager", migrateHtml, StringComparison.Ordinal);
+        Assert.Contains("tmux new -s anduinos-migration", migrateHtml, StringComparison.Ordinal);
+        Assert.Contains("sudo do_anduinos_upgrade", migrateHtml, StringComparison.Ordinal);
+        Assert.Contains("sudo apt update && sudo apt full-upgrade", migrateHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("no manual intervention needed", migrateHtml, StringComparison.OrdinalIgnoreCase);
 
         var historyResponse = await Http.GetAsync("/HistoryBuilds.html");
         historyResponse.EnsureSuccessStatusCode();
         var historyHtml = System.Net.WebUtility.HtmlDecode(await historyResponse.Content.ReadAsStringAsync());
         Assert.Contains("declarative packaging, signed APT repositories", historyHtml, StringComparison.Ordinal);
         Assert.DoesNotContain("Apkg package manager", historyHtml, StringComparison.Ordinal);
+        Assert.Contains("GNOME 42", historyHtml, StringComparison.Ordinal);
 
         var thankYouResponse = await Http.GetAsync("/thankyou.html?download=amd64&version=2.0.6");
         thankYouResponse.EnsureSuccessStatusCode();
         var thankYouHtml = System.Net.WebUtility.HtmlDecode(await thankYouResponse.Content.ReadAsStringAsync());
         Assert.Contains("erases the entire drive", thankYouHtml, StringComparison.Ordinal);
         Assert.DoesNotContain("Change LBA size to 4K for optimal performance", thankYouHtml, StringComparison.Ordinal);
+        Assert.Contains("Try or Install AnduinOS", thankYouHtml, StringComparison.Ordinal);
+
+        var containerResponse = await Http.GetAsync("/Container.html");
+        containerResponse.EnsureSuccessStatusCode();
+        var containerHtml = System.Net.WebUtility.HtmlDecode(await containerResponse.Content.ReadAsStringAsync());
+        Assert.Contains("Single-Layer Architecture", containerHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("Zero-Layer Architecture", containerHtml, StringComparison.Ordinal);
+        Assert.DoesNotContain("every compression format covered", containerHtml, StringComparison.Ordinal);
     }
 
     [TestMethod]
@@ -966,6 +979,11 @@ public class HomeControllerTests : TestBase
         Assert.Contains("250 MiB", decoded, StringComparison.Ordinal);
         Assert.Contains("80% / 20s", decoded, StringComparison.Ordinal);
         Assert.Contains("Open-Source QEMU Automated Tests", decoded, StringComparison.Ordinal);
+        Assert.Contains("10–10,000 MiB/s", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Default I/O cap (10–500)", decoded, StringComparison.Ordinal);
+        Assert.Contains("Ubuntu 26.10's signed GRUB drops Btrfs support", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("upstream GRUB drops Btrfs support", decoded, StringComparison.Ordinal);
+        Assert.Contains("100+ modular declarative packages", decoded, StringComparison.Ordinal);
         Assert.Contains("LUKS2", decoded, StringComparison.Ordinal);
         Assert.Contains("Secure Boot", decoded, StringComparison.Ordinal);
         Assert.Contains("Unmodified Firefox .deb with written Mozilla trademark permission", decoded, StringComparison.Ordinal);
@@ -1824,7 +1842,8 @@ public class HomeControllerTests : TestBase
         // 2. MigrateFrom1x: $ prompt excluded from all user-select: all code blocks
         var migrateHtml = await Http.GetStringAsync("/MigrateFrom1x.html");
         Assert.DoesNotContain(">$ ", migrateHtml, StringComparison.Ordinal);
-        Assert.Contains(">do_anduinos_upgrade</code>", migrateHtml, StringComparison.Ordinal);
+        Assert.Contains(">tmux new -s anduinos-migration</code>", migrateHtml, StringComparison.Ordinal);
+        Assert.Contains(">sudo do_anduinos_upgrade</code>", migrateHtml, StringComparison.Ordinal);
         Assert.Contains(">sudo reboot</code>", migrateHtml, StringComparison.Ordinal);
 
         // 3. HistoryBuilds: 1.0 Jammy Jellyfish uses Ubuntu 22.04 and footnote 1 is referenced in prose

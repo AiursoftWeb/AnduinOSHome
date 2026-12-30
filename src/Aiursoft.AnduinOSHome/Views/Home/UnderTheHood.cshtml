@@ -28,7 +28,7 @@
             <div class="sc-stat-strip" data-showcase-reveal>
                 <div class="sc-stat-cell">
                     <strong>AMD64 + ARM64</strong>
-                    <span>@Localizer["Native UEFI ISOs (~2.4 GB)"]</span>
+                    <span>@Localizer["Native AMD64 & ARM64 ISOs (~2.5 GB)"]</span>
                 </div>
                 <div class="sc-stat-cell">
                     <strong>@Localizer["4 Layouts · 9 Accents"]</strong>
@@ -89,14 +89,14 @@
                 </button>
                 <div class="sc-drawer-payload" data-payload-id="arm64" data-category="@Localizer["Platform & Display"]" data-scope="@Localizer["Dual-Arch"]" hidden>
                     <h2 class="sc-drawer-title">@Localizer["First-class AMD64 and ARM64 desktop builds"]</h2>
-                    <p class="sc-drawer-lead">@Localizer["Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel & AMD PCs) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines)—each around 2.4 GB, covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures."]</p>
+                    <p class="sc-drawer-lead">@Localizer["Many desktop Linux distributions ship x86_64 only. AnduinOS builds native desktop installation images for both AMD64 (64-bit Intel & AMD PCs) and ARM64 (UEFI-capable ARM64 PCs, workstations, and virtual machines)—each around 2.5 GB, covering the GTK4 installer, signed UEFI boot files, APKG package definitions, and automated QEMU testing across both architectures."]</p>
                     <div class="sc-drawer-metrics">
                         <div class="sc-drawer-metric">
-                            <strong>~2.4 GB</strong>
+                            <strong>~2.5 GB</strong>
                             <span>@Localizer["AnduinOS 2.0 LTS AMD64 ISO"]</span>
                         </div>
                         <div class="sc-drawer-metric">
-                            <strong>~2.4 GB</strong>
+                            <strong>~2.5 GB</strong>
                             <span>@Localizer["AnduinOS 2.0 LTS ARM64 ISO"]</span>
                         </div>
                     </div>
@@ -123,7 +123,7 @@
                     <p class="sc-drawer-lead">@Localizer["AnduinOS 2.0 LTS builds a clean, familiar desktop experience on top of Ubuntu 26.04 LTS and its upstream Linux 7.0 kernel—keeping that foundation intact through installation and normal updates, tracking Ubuntu 26.04 LTS standard maintenance through April 2031 rather than maintaining an isolated kernel fork."]</p>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Timely Ubuntu security patches and broad hardware/software compatibility without waiting for a custom kernel port."]</li>
-                        <li>@Localizer["Compact ~2.4 GB ISO with instant Live USB try-before-you-install support."]</li>
+                        <li>@Localizer["Compact ~2.5 GB ISO with instant Live USB try-before-you-install support."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
@@ -335,7 +335,7 @@
                         </div>
                         <div class="sc-drawer-metric">
                             <strong>50 MiB/s</strong>
-                            <span>@Localizer["Default I/O cap (10–500)"]</span>
+                            <span>@Localizer["Default I/O cap (10–10,000 MiB/s)"]</span>
                         </div>
                         <div class="sc-drawer-metric">
                             <strong>@Localizer["Battery-safe"]</strong>
@@ -558,7 +558,7 @@
                     <p class="sc-drawer-lead">@Localizer["Dictate into any app without sending audio to the cloud: Control Panel includes built-in offline Voice Typing with a floating Wayland microphone bar that never steals window focus. Want a local AI assistant too? Install the optional Why AI package to run Google DeepMind's Gemma 4 E2B model completely offline via llama.cpp."]</p>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Built-in offline Voice Typing: local speech recognition with guided microphone setup, customizable shortcut, and zero cloud uploads."]</li>
-                        <li>@Localizer["Optional Why AI assistant: not preinstalled by default, keeping the base ISO lean (~2.4 GB) until you choose to install it."]</li>
+                        <li>@Localizer["Optional Why AI assistant: not preinstalled by default, keeping the base ISO lean (~2.5 GB) until you choose to install it."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
@@ -670,7 +670,7 @@
                     <h2 class="sc-drawer-title">@Localizer["Declarative packaging & public first-party ISO build pipeline"]</h2>
                     <p class="sc-drawer-lead">@Localizer["Unlike desktop distributions that publish individual packages while keeping their ISO assembly pipeline private, AnduinOS publishes its entire first-party build chain openly: every native package is defined declaratively across releases and AMD64/ARM64 architectures, built with our MIT-licensed Apkg toolchain, and assembled by our public GPLv3 ISO builder. Third-party packages, hardware firmware, optional drivers, and separate Pro web services/artwork remain governed by their own terms and licenses."]</p>
                     <ul class="sc-drawer-list">
-                        <li>@Localizer["Minimal upstream override footprint: across ~96 modular declarative packages, only base-files overrides an upstream Ubuntu package by the same name—keeping routine Ubuntu security updates clean and conflict-free."]</li>
+                        <li>@Localizer["Minimal upstream override footprint: across 100+ modular declarative packages, only base-files overrides an upstream Ubuntu package by the same name—keeping routine Ubuntu security updates clean and conflict-free."]</li>
                         <li>@Localizer["No forked kernel or patched core libraries: every tweak ships in an independent, inspectable package that power users can audit or remove."]</li>
                     </ul>
                     <div class="sc-drawer-sources">
@@ -741,7 +741,7 @@
                     <p class="sc-drawer-lead">@Localizer["Every ISO publishes SHA-256 checksums and every AnduinOS package is verified by signed APT. Secure Boot keeps Microsoft-signed Ubuntu shim and officially signed Ubuntu kernels intact, using a one-time guided machine key to sign the AnduinOS bootloader and local driver modules."]</p>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64."]</li>
-                        <li>@Localizer["Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as upstream GRUB drops Btrfs support."]</li>
+                        <li>@Localizer["Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as Ubuntu 26.10's signed GRUB drops Btrfs support."]</li>
                         <li>@Localizer["Optional AnduinOS 2 Pro adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security."]</li>
                         <li>@Localizer["Built-in blank-screen protection for encrypted boot: if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out."]</li>
                     </ul>
@@ -911,7 +911,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AnduinOS">
     <meta property="og:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
-    <meta property="og:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
+    <meta property="og:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.5 GB ISO."]">
     <meta property="og:url" content="https://www.anduinos.com/under-the-hood">
     <meta property="og:image" content="https://www.anduinos.com/images/og/og-home.png">
     <meta property="og:image:type" content="image/png">
@@ -919,7 +919,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@Localizer["Under the Hood"].Value | AnduinOS">
-    <meta name="twitter:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.4 GB ISO."]">
+    <meta name="twitter:description" content="@Localizer["Ubuntu 26.04 LTS, Linux 7.0, and GNOME 50 — native AMD64 & ARM64, pure Wayland with HDR & VRR, unified GTK/Qt/Firefox themes, declarative GTK4 installer, Btrfs rollback, and zero Snap in a ~2.5 GB ISO."]">
     <meta name="twitter:image" content="https://www.anduinos.com/images/og/og-home.png">
     <link rel="stylesheet" href="~/css/showcase.css" asp-append-version="true">
 }
