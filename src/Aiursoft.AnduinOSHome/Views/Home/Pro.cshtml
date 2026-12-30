@@ -285,7 +285,7 @@
                         <summary>@Localizer["How does the {0}-day Public Preview work?", Model.PreviewDurationDays]</summary>
                         <p>@Localizer["Enter the preview code {0} online—either during a fresh AnduinOS 2 install or inside About AnduinOS on an updated system. Each device gets one {1}-day window with no account required.", Model.PreviewActivationCode, Model.PreviewDurationDays]@if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn)){<text> </text>@Localizer["New preview activations close on {0}; any device activated before then still gets its full {1} days.", Model.FormattedPreviewEndsOn, Model.PreviewDurationDays]}</p>
                         <p>@Localizer["Public Preview does not include official support tickets. After {0} days, your system returns to standard AnduinOS 2 while keeping any disk encryption, Recovery Environment, and wallpapers you already installed.", Model.PreviewDurationDays]</p>
-                        <p>@Localizer["Ready to upgrade during or after the preview? Open About AnduinOS, click Change Activation Code, and enter a permanent code to switch to permanent Pro in place — no need to reinstall or wait for the preview to expire."]</p>
+                        <p>@Localizer["Ready to upgrade during or after the preview? Open About AnduinOS, click Change Code…, and enter a permanent code to switch to permanent Pro in place — no need to reinstall or wait for the preview to expire."]</p>
                         <p><a href="@Model.PreviewFeedbackUrl" target="_blank" rel="noopener noreferrer">@Localizer["Open community feedback"] <span aria-hidden="true">↗</span></a></p>
                     </details>
                 }
@@ -401,7 +401,7 @@
                                 <ol class="pro-path-steps">
                                     <li><span class="pro-step-num" aria-hidden="true">01</span><span>@Localizer["Install latest updates"]</span></li>
                                     <li><span class="pro-step-num" aria-hidden="true">02</span><span>@Localizer["Open About AnduinOS"]</span></li>
-                                    <li><span class="pro-step-num" aria-hidden="true">03</span><span>@Localizer["Click Activate & enter code"]</span></li>
+                                    <li><span class="pro-step-num" aria-hidden="true">03</span><span>@Localizer["Click Switch to Pro… & enter code"]</span></li>
                                 </ol>
                             </article>
                         </div>
@@ -411,7 +411,7 @@
                                 <span class="pro-path-icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
                                 <div>
                                     <h3>@Localizer["Love the preview? Upgrade to permanent Pro"]</h3>
-                                    <p>@Localizer["Enter a permanent code in About AnduinOS anytime — no reinstall needed. Covers up to 7 devices and includes 1 year of official support."]</p>
+                                    <p>@Localizer["Upgrade in place anytime — up to 7 PCs, 1 yr support. Fresh install needed for encryption."]</p>
                                 </div>
                             </div>
                             <a class="pro-ghost-button pro-upgrade-btn" href="@Model.BuyUrl">
