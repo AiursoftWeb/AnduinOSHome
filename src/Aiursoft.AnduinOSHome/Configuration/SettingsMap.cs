@@ -43,7 +43,7 @@ public class SettingsMap
         {
             Key = BrandHomeUrl,
             Name = Localizer["Brand Home URL"],
-            Description = Localizer[" The link to the brand's home page."],
+            Description = Localizer["The link to the brand's home page."],
             Type = SettingType.Text,
             DefaultValue = "https://www.aiursoft.com/"
         },
