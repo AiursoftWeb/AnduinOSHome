@@ -662,6 +662,7 @@ public class HomeControllerTests : TestBase
         var decoded = System.Net.WebUtility.HtmlDecode(html);
         Assert.Contains("Last updated: December 7, 2026", html, StringComparison.Ordinal);
         Assert.Contains("licenses.anduinos.com/Buy", decoded, StringComparison.Ordinal);
+        Assert.Contains("Billing & Account tickets (free for all signed-in users):", decoded, StringComparison.Ordinal);
         Assert.Contains("guest checkout", decoded, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("paid add-ons, licensing services at licenses.anduinos.com, customer support, and community discussions", html, StringComparison.Ordinal);
         Assert.Contains("Section 11 applies only if you purchase, redeem, activate, or use AnduinOS Pro or official customer support; it does not apply to free AnduinOS users.", decoded, StringComparison.Ordinal);
