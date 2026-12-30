@@ -641,7 +641,9 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://www.paddle.com/legal/refund-policy", html, StringComparison.Ordinal);
         Assert.Contains("https://www.paddle.com/legal/buyer-terms", html, StringComparison.Ordinal);
         Assert.Contains("https://paddle.net/", html, StringComparison.Ordinal);
-        Assert.Contains("14-day withdrawal right", decoded, StringComparison.Ordinal);
+        Assert.Contains("14-day withdrawal right for eligible EU, EEA, and UK consumers", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("Switzerland, and UK consumers", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("access to future official offline update package downloads for that code", decoded, StringComparison.Ordinal);
         Assert.Contains("7-day unconditional right of withdrawal", decoded, StringComparison.Ordinal);
         Assert.Contains("online withdrawal button for eligible EU consumer transactions", decoded, StringComparison.Ordinal);
         Assert.Contains("AIURSOFT LIMITED", html, StringComparison.Ordinal);
@@ -762,6 +764,9 @@ public class HomeControllerTests : TestBase
         Assert.Contains("typically reviewed for deletion or anonymization within 24 months after ticket closure", decoded, StringComparison.Ordinal);
         Assert.Contains("Additional Retention and Legal Basis for Pro Purchases, Activation, and Support", html, StringComparison.Ordinal);
         Assert.Contains("Contract performance (Article 6(1)(b)):", html, StringComparison.Ordinal);
+        Assert.Contains("provide the online services and user account you request, under Article 6(1)(b)", decoded, StringComparison.Ordinal);
+        Assert.Contains("EU/UK GDPR Article 27(2)(a)", decoded, StringComparison.Ordinal);
+        Assert.Contains("LGPD Article 41", decoded, StringComparison.Ordinal);
         Assert.Contains("Brazil's LGPD, Law No. 13.709/2018", decoded, StringComparison.Ordinal);
         Assert.Contains("Article 7(V)", decoded, StringComparison.Ordinal);
         Assert.Contains("Autoridade Nacional de Proteção de Dados (ANPD)", decoded, StringComparison.Ordinal);

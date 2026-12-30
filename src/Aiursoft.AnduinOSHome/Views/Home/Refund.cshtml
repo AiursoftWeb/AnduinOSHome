@@ -16,7 +16,7 @@
                 <h2 id="1-purchases-completed-through-paddle">@Localizer["1. Purchases Completed Through Paddle"]</h2>
                 <p>@Localizer["For purchases made through our official website checkout powered by Paddle, Paddle (Paddle.com Market Limited or the applicable Paddle entity shown on your checkout screen and receipt) acts as our Merchant of Record and authorized reseller."]</p>
                 @{
-                    var paddleLawTemplate = Localizer["For purchases completed through Paddle, refund and withdrawal requests are handled under {0}, {1}, and applicable mandatory consumer law—including statutory withdrawal rights such as the 14-day withdrawal right for eligible EU, EEA, Switzerland, and UK consumers and the 7-day unconditional right of withdrawal for Brazilian consumers under Brazil's Consumer Defense Code (Código de Defesa do Consumidor)."].Value;
+                    var paddleLawTemplate = Localizer["For purchases completed through Paddle, refund and withdrawal requests are handled under {0}, {1}, and applicable mandatory consumer law—including statutory withdrawal rights such as the 14-day withdrawal right for eligible EU, EEA, and UK consumers and the 7-day unconditional right of withdrawal for Brazilian consumers under Brazil's Consumer Defense Code (Código de Defesa do Consumidor)."].Value;
                     var paddleLawParts0 = paddleLawTemplate.Split("{0}", 2);
                     var paddleLawAfter0 = paddleLawParts0.Length > 1 ? paddleLawParts0[1] : string.Empty;
                     var paddleLawParts1 = paddleLawAfter0.Split("{1}", 2);
@@ -43,7 +43,7 @@
                 <h2 id="3-effect-of-a-refund">@Localizer["3. Effect of a Refund"]</h2>
                 <p>@Localizer["When a full refund is completed:"]</p>
                 <ul>
-                    <li>@Localizer["Official commercial entitlements associated with the refunded activation code—including remaining official customer support (or the corresponding extended support year), future online Pro activations, and access to future official offline update package downloads for that code—will be revoked."]</li>
+                    <li>@Localizer["Official commercial entitlements associated with the refunded activation code—including remaining official customer support (or the corresponding extended support year) and future online Pro activations—will be revoked."]</li>
                     <li>@Localizer["Revoking commercial entitlements will never lock you out of your locally encrypted files or prevent you from unlocking your disk."]</li>
                     <li>@Localizer["A refund does not affect your rights under applicable open-source software licenses (such as GPLv3 or third-party component licenses)."]</li>
                 </ul>
