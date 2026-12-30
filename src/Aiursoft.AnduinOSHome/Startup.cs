@@ -69,6 +69,12 @@ public class Startup : IWebStartup
             client.MaxResponseContentBufferSize = 1024 * 1024;
             client.DefaultRequestHeaders.UserAgent.ParseAdd("AnduinOSHome/1.0");
         });
+        services.AddHttpClient<Services.DistroWatchRatingService>(client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.MaxResponseContentBufferSize = 2 * 1024 * 1024;
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("AnduinOSHome/1.0");
+        });
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
         services.AddSingleton<NavigationState<Startup>>();
 
@@ -85,6 +91,11 @@ public class Startup : IWebStartup
         services.RegisterScheduledTask(registration: hardwareTranslationJob, period: TimeSpan.FromMinutes(30), startDelay: TimeSpan.FromMinutes(30));
         var orphanAvatarCleanupJob = services.RegisterBackgroundJob<Services.BackgroundJobs.OrphanAvatarCleanupJob>();
         services.RegisterScheduledTask(registration: orphanAvatarCleanupJob, period: TimeSpan.FromHours(6), startDelay: TimeSpan.FromMinutes(5));
+        var distroWatchRatingJob = services.RegisterBackgroundJob<Services.BackgroundJobs.DistroWatchRatingRefreshJob>();
+        services.RegisterScheduledTask(
+            registration: distroWatchRatingJob,
+            period: TimeSpan.FromHours(6),
+            startDelay: EntryExtends.IsInUnitTests() ? TimeSpan.FromMinutes(10) : TimeSpan.FromSeconds(10));
 
         // Controllers and localization
         services.AddControllersWithViews()

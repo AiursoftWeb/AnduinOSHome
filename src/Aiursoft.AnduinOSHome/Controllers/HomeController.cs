@@ -15,13 +15,16 @@ public class HomeController : Controller
     private const string LegacyFastTrackChannel = "fast-track";
     private readonly ReleaseArtifactsOptions _releaseArtifacts;
     private readonly ProPreviewOptions _proPreview;
+    private readonly DistroWatchRatingService _distroWatchRating;
 
     public HomeController(
         IOptions<ReleaseArtifactsOptions> releaseArtifacts,
-        IOptions<ProPreviewOptions> proPreview)
+        IOptions<ProPreviewOptions> proPreview,
+        DistroWatchRatingService distroWatchRating)
     {
         _releaseArtifacts = releaseArtifacts.Value;
         _proPreview = proPreview.Value;
+        _distroWatchRating = distroWatchRating;
     }
 
     public IActionResult Index()
@@ -35,6 +38,7 @@ public class HomeController : Controller
             PreviewActivationCode = _proPreview.ActivationCode,
             PreviewDurationDays = _proPreview.DurationDays,
             PreviewEndsOn = _proPreview.ParsedEndsOn,
+            DistroWatchRating = _distroWatchRating.GetCachedRating(),
             Seo = new UiStackSeoViewModel
             {
                 JsonLdScripts = SeoStructuredDataBuilder.BuildHomeScripts(resoluteArtifacts)
@@ -114,6 +118,7 @@ public class HomeController : Controller
             PreviewDurationDays = _proPreview.DurationDays,
             PreviewEndsOn = _proPreview.ParsedEndsOn,
             PreviewFeedbackUrl = _proPreview.FeedbackUrl,
+            DistroWatchRating = _distroWatchRating.GetCachedRating(),
             Seo = new UiStackSeoViewModel
             {
                 JsonLdScripts = SeoStructuredDataBuilder.BuildPressScripts()

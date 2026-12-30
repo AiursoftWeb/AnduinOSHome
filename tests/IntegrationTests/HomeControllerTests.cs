@@ -1,8 +1,10 @@
 using Aiursoft.AnduinOSHome.Configuration;
 using Aiursoft.AnduinOSHome.Models.HomeViewModels;
+using Aiursoft.AnduinOSHome.Services;
 using Aiursoft.AnduinOSHome.Views.Shared.Components.DistributionComparison;
 using Aiursoft.WebTools.OfficialPlugins;
 using Microsoft.AspNetCore.Mvc.ViewComponents;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 
 namespace Aiursoft.AnduinOSHome.Tests.IntegrationTests;
@@ -1886,6 +1888,42 @@ public class HomeControllerTests : TestBase
 
         var refundHtml = System.Net.WebUtility.HtmlDecode(await Http.GetStringAsync("/refund.html"));
         Assert.Contains("Paddle's standard 14-day refund window applies", refundHtml, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    public async Task DistroWatchLiveRatingRendersWhenCachedAndFallsBackWhenCleared()
+    {
+        var cache = Server!.Services.GetRequiredService<IMemoryCache>();
+        var ratingService = Server.Services.GetRequiredService<DistroWatchRatingService>();
+
+        try
+        {
+            // 1. Cold cache: graceful fallback pill without hardcoded score
+            cache.Remove(DistroWatchRatingService.CacheKey);
+            foreach (var path in new[] { "/", "/press" })
+            {
+                var fallbackHtml = await Http.GetStringAsync(path);
+                Assert.Contains("dw-rating-seal", fallbackHtml, StringComparison.Ordinal);
+                Assert.DoesNotContain("dw-rating-seal-sep", fallbackHtml, StringComparison.Ordinal);
+                Assert.DoesNotContain("dw-rating-seal-score", fallbackHtml, StringComparison.Ordinal);
+            }
+
+            // 2. Populated cache: full pill with live score and review count tooltip/aria-label
+            ratingService.SetCachedRating(new DistroWatchRating(9.1m, 57));
+            foreach (var path in new[] { "/", "/press" })
+            {
+                var liveHtml = await Http.GetStringAsync(path);
+                Assert.Contains("dw-rating-seal-sep", liveHtml, StringComparison.Ordinal);
+                Assert.Contains("dw-rating-seal-score", liveHtml, StringComparison.Ordinal);
+                Assert.Contains("<strong>9.1</strong><span class=\"dw-rating-seal-max\">/ 10</span>", liveHtml, StringComparison.Ordinal);
+                Assert.Contains("title=\"DistroWatch rating: 9.1 / 10 (57 reviews)\"", liveHtml, StringComparison.Ordinal);
+                Assert.Contains("aria-label=\"DistroWatch rating: 9.1 / 10 (57 reviews)\"", liveHtml, StringComparison.Ordinal);
+            }
+        }
+        finally
+        {
+            cache.Remove(DistroWatchRatingService.CacheKey);
+        }
     }
 
     private static string GetAnchorHrefById(string html, string id)

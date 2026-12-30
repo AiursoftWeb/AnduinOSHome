@@ -1,5 +1,6 @@
 using System.Globalization;
 using Aiursoft.AnduinOSHome.Configuration;
+using Aiursoft.AnduinOSHome.Services;
 using Aiursoft.UiStack.Layout;
 
 namespace Aiursoft.AnduinOSHome.Models.HomeViewModels;
@@ -19,6 +20,7 @@ public class PressViewModel : UiStackLayoutViewModel
     public int PreviewDurationDays { get; init; } = 30;
     public DateOnly? PreviewEndsOn { get; init; }
     public string PreviewFeedbackUrl { get; init; } = string.Empty;
+    public DistroWatchRating? DistroWatchRating { get; init; }
 
     public string? FormattedPreviewEndsOn => ProPreviewOptions.FormatEndsOn(PreviewEndsOn, CultureInfo.CurrentUICulture);
 }
