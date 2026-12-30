@@ -173,8 +173,9 @@ public class HomeControllerTests : TestBase
         var reviewGridStart = html.IndexOf("class=\"review-bento-grid\"", StringComparison.Ordinal);
         var reviewGridEnd = html.IndexOf("id=\"sec10-showcase\"", reviewGridStart, StringComparison.Ordinal);
         Assert.IsTrue(reviewGridStart > 0 && reviewGridEnd > reviewGridStart);
-        Assert.AreEqual(6, CountOccurrences(html[reviewGridStart..reviewGridEnd], "<blockquote class=\"review-card"));
-        Assert.AreEqual(30, CountOccurrences(html[reviewGridStart..reviewGridEnd], "fa-star"));
+        Assert.AreEqual(7, CountOccurrences(html[reviewGridStart..reviewGridEnd], "<blockquote class=\"review-card"));
+        Assert.AreEqual(2, CountOccurrences(html[reviewGridStart..reviewGridEnd], "review-card--wide"));
+        Assert.AreEqual(35, CountOccurrences(html[reviewGridStart..reviewGridEnd], "fa-star"));
     }
 
     [TestMethod]
@@ -1424,6 +1425,11 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Fluent Theme Author (Upstream)", html, StringComparison.Ordinal);
         Assert.Contains("Yuyuyuyu", html, StringComparison.Ordinal);
         Assert.Contains("Cody Ray", html, StringComparison.Ordinal);
+        Assert.Contains("coderay.webp", html, StringComparison.Ordinal);
+        Assert.Contains("Khalid", html, StringComparison.Ordinal);
+        Assert.Contains("khalid.webp", html, StringComparison.Ordinal);
+        Assert.Contains("Community Member", html, StringComparison.Ordinal);
+        Assert.Contains("AnduinOS made me divorce Windows after 22 years of marriage and divorce Linux Mint after 2 years of marriage.", html, StringComparison.Ordinal);
         Assert.DoesNotContain(">Aimer<", html, StringComparison.Ordinal);
 
         var sec12End = html.IndexOf("</section>", sec12Idx, StringComparison.Ordinal);
