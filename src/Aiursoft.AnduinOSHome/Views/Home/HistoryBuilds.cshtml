@@ -136,11 +136,11 @@
                                                 data-codename="@v.Codename"
                                                 data-status="@statusText"
                                                 data-released="@v.Released.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
-                                                data-support-end="@v.SupportEndLabel"
+                                                data-support-end="@v.FormatSupportEndMonth(CultureInfo.CurrentUICulture)"
                                                 data-ubuntu="@v.UbuntuBase"
                                                 data-kernel="@v.Kernel"
                                                 data-gnome="@v.Gnome"
-                                                aria-label="AnduinOS @v.Version (@v.Codename): @v.Released.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) – @v.SupportEndLabel">
+                                                aria-label="AnduinOS @v.Version (@v.Codename): @v.Released.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) – @v.FormatSupportEndMonth(CultureInfo.CurrentUICulture)">
                                             @if (labelInside)
                                             {
                                                 <span class="gantt-bar-text">@rangeText</span>
@@ -191,7 +191,7 @@
                                 </td>
                                 <td>@v.Released.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
                                 <td>@v.Codename</td>
-                                <td>@v.SupportEndLabel</td>
+                                <td>@v.FormatSupportEndMonth(CultureInfo.CurrentUICulture)</td>
                             </tr>
                         }
                     </tbody>
@@ -322,11 +322,11 @@
                                             <dd class="col-sm-7">
                                                 @if (v.Status == VersionStatus.Active)
                                                 {
-                                                    <span class="text-success">@Localizer["Supported until"] @v.SupportEndLabel</span>
+                                                    <span class="text-success">@Localizer["Supported until"] @v.FormatSupportEndMonth(CultureInfo.CurrentUICulture)</span>
                                                 }
                                                 else
                                                 {
-                                                    <span class="text-danger">@Localizer["End of Life (since"] @v.SupportEndLabel@Localizer[")"]</span>
+                                                    <span class="text-danger">@Localizer["End of Life (since"] @v.FormatSupportEndMonth(CultureInfo.CurrentUICulture)@Localizer[")"]</span>
                                                 }
                                             </dd>
 
