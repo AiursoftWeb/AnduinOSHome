@@ -938,7 +938,10 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-ufwall-gtk", html, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Install/Update-Your-System.html", html, StringComparison.Ordinal);
         Assert.Contains("SSD/NVMe performance tuning and TRIM", decoded, StringComparison.Ordinal);
-        Assert.Contains("blank-screen protection", decoded, StringComparison.Ordinal);
+        Assert.Contains("starting in AnduinOS 2.0.8 / 2.1.2, when shrinking NTFS", decoded, StringComparison.Ordinal);
+        Assert.Contains("on AnduinOS 2.1.2+", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("on AnduinOS 2.1+)", decoded, StringComparison.Ordinal);
+        Assert.Contains("blank-screen protection for encrypted boot (AnduinOS 2.0.8+ / 2.1.2+)", decoded, StringComparison.Ordinal);
         Assert.Contains("https://docs.anduinos.com/Skills/System-Management/LUKS2-Disk-Encryption-Performance.html", html, StringComparison.Ordinal);
         Assert.Contains("home-suite/snapshots.webp", html, StringComparison.Ordinal);
         Assert.Contains("snapshots-scheduled.png", html, StringComparison.Ordinal);
