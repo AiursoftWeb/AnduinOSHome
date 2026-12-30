@@ -20,7 +20,7 @@ else
     <div class="card-body">
         <h5 class="text-danger">@Localizer["Are you sure you want to delete your account?"]</h5>
         <p>
-            @Localizer["This action will permanently erase all your data from our servers. This includes your profile, comments, likes, and favorites. This action cannot be undone."]
+            @Localizer["This permanently deletes your local profile on this site and cannot be undone. Your Aiursoft SSO account (auth.aiursoft.com) is not affected."]
         </p>
         <form asp-action="DeleteAccountPost" method="post" id="delete-form">
             <button type="submit" class="btn btn-danger" id="delete-btn" disabled>
