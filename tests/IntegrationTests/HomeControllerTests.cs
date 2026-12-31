@@ -924,7 +924,8 @@ public class HomeControllerTests : TestBase
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-exe-runner", html, StringComparison.Ordinal);
         Assert.Contains("only base-files overrides an upstream Ubuntu package", decoded, StringComparison.Ordinal);
         Assert.Contains("Pure Dracut initramfs", decoded, StringComparison.Ordinal);
-        Assert.Contains("alpha48", decoded, StringComparison.Ordinal);
+        Assert.Contains("48-character emergency recovery key that works across keyboard layouts", decoded, StringComparison.Ordinal);
+        Assert.DoesNotContain("alpha48", decoded, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("migrate in place from Driver Center without changing their password", decoded, StringComparison.Ordinal);
         Assert.Contains("Real Windows 10 dual-boot stress tests", decoded, StringComparison.Ordinal);
         Assert.Contains("64 / 256 MiB", decoded, StringComparison.Ordinal);
