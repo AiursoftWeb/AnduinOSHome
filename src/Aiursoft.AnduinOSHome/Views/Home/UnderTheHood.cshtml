@@ -296,7 +296,7 @@
                     <p class="sc-drawer-lead">@Localizer["Before APT installs or upgrades system packages—and on your chosen schedule—AnduinOS takes an instant, low-overhead Btrfs snapshot. Your OS lives in @root while personal files live in @home, so desktop rollback (which takes a safety snapshot first) restores the OS on reboot without touching documents, photos, or desktop files."]</p>
                     <figure class="sc-drawer-figure">
                         <img src="~/images/home-suite/snapshots.webp" asp-append-version="true" width="1300" height="850" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager overview showing system and personal file snapshots"]">
-                        <figcaption>@Localizer["Disk Snapshots Manager: System Recovery (@root) and Personal Files (@home) side by side."]</figcaption>
+                        <figcaption>@Localizer["Disk Snapshots Manager (AnduinOS Time Machine): System Snapshots, User Data, and inline Browse and Roll Back controls."]</figcaption>
                     </figure>
                     <figure class="sc-drawer-figure" data-sc-focus-target="sc-figure-snapshots-scheduled">
                         <img src="~/images/showcase/snapshots-scheduled.png" asp-append-version="true" width="1280" height="720" loading="lazy" alt="@Localizer["AnduinOS Snapshot Manager scheduled snapshot retention settings"]">
@@ -304,7 +304,8 @@
                     </figure>
                     <ul class="sc-drawer-list">
                         <li>@Localizer["Smart retention & 40 GiB floor: independent System and Home schedules organize history into recent, daily, weekly, monthly, and yearly buckets—automatically pausing scheduled snapshots below 40 GiB free space (configurable) while never blocking manual, pre-update, or pinned New OS baselines."]</li>
-                        <li>@Localizer["Read-only single-file rescue: right-click any file or folder in Files ('View File History…') or open Disk Snapshots Manager to inspect and restore earlier versions with no reboot."]</li>
+                        <li>@Localizer["File Time Machine & cross-snapshot rescue: right-click any file or folder in Files ('Previous Versions…' or 'Restore Earlier or Deleted Files…') to scan deleted files across history, compare live text diffs or side-by-side images, and restore non-destructive copies with no reboot."]</li>
+                        <li>@Localizer["Administrator read-only system file history: administrators can right-click system files or folders in Files ('View System File History…' or 'Browse System Folder in Snapshots…') to compare historical OS configurations against the live system and export safe copies to Home without a full rollback."]</li>
                         <li>@Localizer["Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won't start."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
@@ -312,6 +313,7 @@
                         @Localizer["Factory reset and snapshot-history deletion are recovery features, not cryptographic data erasure for device disposal."]
                     </div>
                     <div class="sc-drawer-sources">
+                        <a class="sc-source-pill" href="https://docs.anduinos.com/Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.html" target="_blank" rel="noopener noreferrer"><i data-lucide="book-open" aria-hidden="true"></i>@Localizer["Disk Snapshots Docs"]</a>
                         <a class="sc-source-pill" href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-btrfs-snapshots-manager" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2" aria-hidden="true"></i>anduinos-btrfs-snapshots-manager</a>
                         <a class="sc-source-pill" asp-controller="Home" asp-action="Pro" asp-fragment="pro-foundation"><i data-lucide="rotate-ccw" aria-hidden="true"></i>@Localizer["Pro & Safe Recovery"]</a>
                     </div>
