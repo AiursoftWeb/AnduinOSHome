@@ -53,7 +53,7 @@
                             <button type="button" class="pro-button pro-buy-btn" data-pro-buy-trigger>
                                 @Localizer["Try Pro Free"] <i data-lucide="key-round" aria-hidden="true"></i>
                             </button>
-                            <a class="pro-text-link" href="@Model.BuyUrl">@Localizer["Buy permanent Pro"] <span aria-hidden="true">↗</span></a>
+                            <a class="pro-text-link" href="@Model.BuyUrl">@Localizer["Buy permanent Pro"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a>
                         }
                         else
                         {
@@ -149,13 +149,13 @@
                                     </ul>
                                     <div class="pro-support-panel-actions">
                                         <a class="pro-button pro-support-portal-btn" href="@Model.BuyUrl">
-                                            @(Model.PreviewEnabled ? Localizer["Buy permanent Pro"] : Localizer["Buy AnduinOS 2 Pro"]) <span aria-hidden="true">↗</span>
+                                            @(Model.PreviewEnabled ? Localizer["Buy permanent Pro"] : Localizer["Buy AnduinOS 2 Pro"]) <span class="pro-dir-arrow" aria-hidden="true">↗</span>
                                         </a>
                                         <a class="pro-text-link" href="https://licenses.anduinos.com/MySupport" target="_blank" rel="noopener noreferrer">
-                                            @Localizer["Open support portal"] <span aria-hidden="true">↗</span>
+                                            @Localizer["Open support portal"] <span class="pro-dir-arrow" aria-hidden="true">↗</span>
                                         </a>
                                         <a class="pro-text-link" asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">
-                                            @Localizer["Support Terms"] <span aria-hidden="true">↗</span>
+                                            @Localizer["Support Terms"] <span class="pro-dir-arrow" aria-hidden="true">↗</span>
                                         </a>
                                     </div>
                                 </div>
@@ -182,7 +182,7 @@
                     <p class="pro-recovery-description">@Localizer["When your system won’t start, Pro’s independent recovery environment helps you restore it to working order, while keeping your personal files in place."]<sup class="pro-inline-reference"><a id="pro-note-ref-4-copy" href="#pro-note-4" class="pro-note-link" aria-label="@Localizer["Notes"] 4">4</a></sup></p>
                     <div class="pro-actions">
                         <button type="button" class="pro-text-link pro-text-btn" data-pro-detail-id="pro-env">
-                            @Localizer["Inspect recovery architecture"] <span aria-hidden="true">→</span>
+                            @Localizer["Inspect recovery architecture"] <span class="pro-dir-arrow" aria-hidden="true">→</span>
                         </button>
                     </div>
                 </div>
@@ -195,7 +195,7 @@
                 <h2>@Localizer["Stay up to date."]<br><span>@Localizer["Even offline."]</span></h2>
                 <p class="pro-everyday-description">@Localizer["Bring updates to computers without a live internet connection."]</p>
                 <a class="pro-text-link pro-offline-link" asp-controller="OfflineUpdates" asp-action="Index">
-                    @Localizer["Browse offline update packages"] <span aria-hidden="true">→</span>
+                    @Localizer["Browse offline update packages"] <span class="pro-dir-arrow" aria-hidden="true">→</span>
                 </a>
                 <figure class="pro-offline-preview">
                     <div class="pro-offline-screen">
@@ -227,8 +227,8 @@
                     <h2 id="pro-freedom-heading">@Localizer["More secure."]<br><span>@Localizer["Still completely yours."]</span></h2>
                     <p class="pro-freedom-description">@Localizer["Edit your files. Build your tools. Make the desktop your own."]<sup class="pro-inline-reference"><a id="pro-note-ref-6" href="#pro-note-6" class="pro-note-link" aria-label="@Localizer["Notes"] 6">6</a></sup></p>
                     <div class="pro-actions">
-                        <a class="pro-text-link" asp-controller="Home" asp-action="UnderTheHood">@Localizer["Under the Hood"] <span aria-hidden="true">↗</span></a>
-                        <a class="pro-text-link" href="https://github.com/aiursoftweb/anduinos-2">@Localizer["Explore the source"] <span aria-hidden="true">↗</span></a>
+                        <a class="pro-text-link" asp-controller="Home" asp-action="UnderTheHood">@Localizer["Under the Hood"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a>
+                        <a class="pro-text-link" href="https://github.com/aiursoftweb/anduinos-2">@Localizer["Explore the source"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a>
                     </div>
                 </div>
                 <div class="pro-freedom-art" data-pro-reveal>
@@ -252,12 +252,12 @@
                     <thead>
                         <tr>
                             <th scope="col"><span class="pro-visually-hidden">@Localizer["Features"]</span></th>
-                            <th scope="col"><span class="pro-edition">AnduinOS 2</span><span class="pro-edition-price">@Localizer["Free"]</span><a class="pro-text-link" href="/#download-links">@Localizer["Download"] <span aria-hidden="true">↗</span></a></th>
+                            <th scope="col"><span class="pro-edition">AnduinOS 2</span><span class="pro-edition-price">@Localizer["Free"]</span><a class="pro-text-link" href="/#download-links">@Localizer["Download"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a></th>
                             <th scope="col">
                                 <span class="pro-edition">AnduinOS 2 Pro</span>
                                 <span class="pro-edition-price">$29 <small>USD</small></span>
                                 <span class="pro-table-status">@Localizer["+ applicable taxes · One-time purchase"]<sup class="pro-inline-reference"><a id="pro-note-ref-1-compare" href="#pro-note-1" class="pro-note-link" aria-label="@Localizer["Notes"] 1">1</a></sup></span>
-                                <a class="pro-compare-preview-pill" href="@Model.BuyUrl">@Localizer["Buy AnduinOS 2 Pro"] <span aria-hidden="true">↗</span></a>
+                                <a class="pro-compare-preview-pill" href="@Model.BuyUrl">@Localizer["Buy AnduinOS 2 Pro"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a>
                             </th>
                         </tr>
                     </thead>
@@ -286,7 +286,7 @@
                         <p>@Localizer["Enter the preview code {0} online—either during a fresh AnduinOS 2 install or inside About AnduinOS on an updated system. Each device gets one {1}-day window with no account required.", Model.PreviewActivationCode, Model.PreviewDurationDays]@if (!string.IsNullOrEmpty(Model.FormattedPreviewEndsOn)){<text> </text>@Localizer["New preview activations close on {0}; any device activated before then still gets its full {1} days.", Model.FormattedPreviewEndsOn, Model.PreviewDurationDays]}</p>
                         <p>@Localizer["Public Preview does not include official support tickets. After {0} days, your system returns to standard AnduinOS 2 while keeping any disk encryption, Recovery Environment, and wallpapers you already installed.", Model.PreviewDurationDays]</p>
                         <p>@Localizer["Ready to upgrade during or after the preview? Open About AnduinOS, click Change Code…, and enter a permanent code to switch to permanent Pro in place — no need to reinstall or wait for the preview to expire."]</p>
-                        <p><a href="@Model.PreviewFeedbackUrl" target="_blank" rel="noopener noreferrer">@Localizer["Open community feedback"] <span aria-hidden="true">↗</span></a></p>
+                        <p><a href="@Model.PreviewFeedbackUrl" target="_blank" rel="noopener noreferrer">@Localizer["Open community feedback"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a></p>
                     </details>
                 }
                 <details>
@@ -311,9 +311,9 @@
                     <summary>@Localizer["How do refunds work?"]</summary>
                     <p>@Localizer["For website purchases completed through Paddle, refunds and cancellations are handled under Paddle's Refund Policy, Paddle's Buyer Terms, and applicable consumer law. Revoking Pro entitlements after a refund will never lock you out of your locally encrypted files."]</p>
                     <p>
-                        <a asp-controller="Home" asp-action="Refund">@Localizer["Read the Refund Policy"] <span aria-hidden="true">↗</span></a>
+                        <a asp-controller="Home" asp-action="Refund">@Localizer["Read the Refund Policy"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a>
                         ·
-                        <a asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">@Localizer["Read Terms of Service"] <span aria-hidden="true">↗</span></a>
+                        <a asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">@Localizer["Read Terms of Service"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a>
                     </p>
                 </details>
             </div>
@@ -433,7 +433,7 @@
                     </div>
                     <div class="pro-get-actions">
                         <a class="pro-button" href="@Model.BuyUrl">@Localizer["Buy AnduinOS 2 Pro"] <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-                        <a class="pro-text-link" href="/#download-links">@Localizer["Try AnduinOS for free"] <span aria-hidden="true">↗</span></a>
+                        <a class="pro-text-link" href="/#download-links">@Localizer["Try AnduinOS for free"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a>
                     </div>
                 </div>
             </section>
@@ -503,7 +503,7 @@
                     <div class="pro-ledger-foot">
                         <span>@Localizer["Pre-update Btrfs snapshots, 40 GiB retention floor, and 30-day online scrub are built into free AnduinOS 2."]</span>
                         <a class="pro-text-link" asp-controller="Home" asp-action="UnderTheHood" asp-fragment="uth-storage">
-                            @Localizer["Explore Under the Hood"] <span aria-hidden="true">→</span>
+                            @Localizer["Explore Under the Hood"] <span class="pro-dir-arrow" aria-hidden="true">→</span>
                         </a>
                     </div>
                 </div>
@@ -518,7 +518,7 @@
                 <li id="pro-note-3" tabindex="-1">@Localizer["One year of official support for official, unmodified AnduinOS for one individual user on up to seven (7) active devices under one AIURSOFT account (manageable at licenses.anduinos.com/MyLicenses). Annual ticket quotas: up to 4 Urgent tickets (24/7 coverage, 25-minute initial response target) and 25 Standard tickets (24-hour initial response target) per support year; purchasing again under the same account automatically extends support by one year without stacking same-year ticket quotas. Tickets are submitted via our official support portal at licenses.anduinos.com (follow-up may also use email or Discord). Official support does not guarantee resolving every issue, adding new features, or covering third-party software or security outside official AnduinOS packaging."] <a asp-controller="Home" asp-action="Terms" asp-fragment="11-anduinos-pro-purchases-and-official-support">@Localizer["Terms of Service"]</a> · <a asp-controller="Home" asp-action="Refund">@Localizer["Refund Policy"]</a> <a href="#pro-note-ref-3" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 3">↩</a></li>
                 <li id="pro-note-4" tabindex="-1">@Localizer["Recovery needs a supported installation, readable storage and a usable snapshot. Keep independent backups."] <a href="#pro-note-ref-4" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 4">↩</a></li>
                 <li id="pro-note-5" tabindex="-1">@Localizer["Extra wallpapers shown are from the AnduinOS 2 Pro wallpaper pack. While AnduinOS packaging scripts remain GPLv3, the bundled wallpaper images are NOT licensed under the GNU GPL and are provided for personal desktop wallpaper use only (no third-party commercial redistribution). New Zealand landscape photographs © aimeeking (used under non-exclusive written license to AIURSOFT LIMITED and its affiliates; all rights reserved by the photographer); Suzhou Yinshan Lake photograph © Anduin Xue / AIURSOFT LIMITED; abstract crystal and geometric artworks are AI-generated visual assets curated by AIURSOFT LIMITED. Full per-file attribution is included in /usr/share/doc/anduinos-wallpapers-pro/copyright."] <a asp-controller="Home" asp-action="Terms" asp-fragment="4-intellectual-property">@Localizer["Terms of Service"]</a> <a href="#pro-note-ref-5" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 5">↩</a></li>
-                <li id="pro-note-6" tabindex="-1">Secure Boot: @Localizer["On supported installations"]. @Localizer["Secure Boot may require key enrollment; modified boot components may need signing."] <a href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html">@Localizer["Read the documentation"] <span aria-hidden="true">↗</span></a> <a href="#pro-note-ref-6" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 6">↩</a></li>
+                <li id="pro-note-6" tabindex="-1">Secure Boot: @Localizer["On supported installations"]. @Localizer["Secure Boot may require key enrollment; modified boot components may need signing."] <a href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html">@Localizer["Read the documentation"] <span class="pro-dir-arrow" aria-hidden="true">↗</span></a> <a href="#pro-note-ref-6" class="pro-note-backlink" aria-label="@Localizer["Back to reference"] 6">↩</a></li>
             </ol>
         </section>
 

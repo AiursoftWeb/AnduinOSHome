@@ -191,6 +191,8 @@ body.sc-drawer-open { overflow: hidden; }
     transition: transform 0.18s ease, color 0.18s ease;
 }
 .sc-flow-pill:hover svg { color: var(--sc-accent); transform: translateX(3px); }
+[dir="rtl"] .sc-flow-pill svg { transform: scaleX(-1); }
+[dir="rtl"] .sc-flow-pill:hover svg { transform: translateX(-3px) scaleX(-1); }
 
 /* Visual Gallery Strip (frameless dark elegance) */
 .sc-gallery {
@@ -240,6 +242,7 @@ body.sc-drawer-open { overflow: hidden; }
     font-weight: 550;
 }
 .sc-shot-meta svg { width: 12px; height: 12px; }
+[dir="rtl"] .sc-shot-meta svg { transform: scaleX(-1); }
 
 /* Hero single frame (/recovery) */
 .sc-hero-frame {
@@ -416,6 +419,21 @@ body.sc-drawer-open { overflow: hidden; }
     color: var(--sc-accent);
     transform: translateX(3px);
 }
+[dir="rtl"] .sc-row-arrow {
+    transform: scaleX(-1);
+}
+[dir="rtl"] .sc-ledger-row:hover .sc-row-arrow,
+[dir="rtl"] .sc-ledger-row[aria-expanded="true"] .sc-row-arrow {
+    transform: translateX(-3px) scaleX(-1);
+}
+[dir="rtl"] .aos-showcase .sc-btn svg.lucide-arrow-up-right,
+[dir="rtl"] .aos-showcase .sc-btn svg.lucide-arrow-right,
+[dir="rtl"] .aos-showcase .sc-btn svg[data-lucide="arrow-up-right"],
+[dir="rtl"] .aos-showcase .sc-btn svg[data-lucide="arrow-right"],
+[dir="rtl"] .aos-showcase [data-sc-drawer-prev] svg,
+[dir="rtl"] .aos-showcase [data-sc-drawer-next] svg {
+    transform: scaleX(-1);
+}
 
 /* Compact Dark Comparison Table (/recovery) */
 .sc-table-card {
@@ -522,14 +540,14 @@ body.sc-drawer-open { overflow: hidden; }
 
 .sc-drawer {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inset-inline-start: auto;
     z-index: 1090;
     width: min(560px, 95vw);
     background: var(--sc-drawer-bg);
     backdrop-filter: blur(24px);
-    border-left: 1px solid var(--sc-line-strong);
+    border-inline-start: 1px solid var(--sc-line-strong);
     box-shadow: -24px 0 80px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
@@ -537,7 +555,12 @@ body.sc-drawer-open { overflow: hidden; }
     visibility: hidden;
     transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.34s ease;
 }
-.sc-drawer.is-open {
+[dir="rtl"] .sc-drawer {
+    box-shadow: 24px 0 80px rgba(0, 0, 0, 0.65);
+    transform: translateX(-100%);
+}
+.sc-drawer.is-open,
+[dir="rtl"] .sc-drawer.is-open {
     transform: translateX(0);
     visibility: visible;
 }
@@ -581,7 +604,7 @@ body.sc-drawer-open { overflow: hidden; }
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 .sc-drawer-counter {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

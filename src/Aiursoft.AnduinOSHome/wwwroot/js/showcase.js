@@ -173,15 +173,16 @@
 
     document.addEventListener('keydown', event => {
         if (!activeId) return;
+        const isRtl = document.documentElement.dir === 'rtl' || getComputedStyle(root).direction === 'rtl';
         if (event.key === 'Escape') {
             event.preventDefault();
             closeDetail();
         } else if (event.key === 'ArrowLeft') {
             event.preventDefault();
-            stepDetail(-1);
+            stepDetail(isRtl ? 1 : -1);
         } else if (event.key === 'ArrowRight') {
             event.preventDefault();
-            stepDetail(1);
+            stepDetail(isRtl ? -1 : 1);
         }
     });
 

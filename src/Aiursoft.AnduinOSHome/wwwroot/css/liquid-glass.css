@@ -260,6 +260,13 @@ nav.landing-navbar::after {
         #070c18;
 }
 
+[dir="rtl"] .ai-section {
+    background:
+        radial-gradient(ellipse 52% 46% at 26% 62%, rgba(56, 189, 248, 0.13) 0%, rgba(99, 102, 241, 0.08) 44%, transparent 74%),
+        radial-gradient(ellipse 40% 34% at 46% 24%, rgba(59, 130, 246, 0.09) 0%, transparent 70%),
+        #070c18;
+}
+
 .ai-section .icon-box-sm {
     width: 40px;
     height: 40px;
@@ -397,6 +404,12 @@ nav.landing-navbar::after {
         inset 1px 0 0 rgba(255, 255, 255, 0.88);
 }
 
+[dir="rtl"] .pro-drawer {
+    box-shadow:
+        24px 0 68px rgba(15, 42, 74, 0.22),
+        inset -1px 0 0 rgba(255, 255, 255, 0.88);
+}
+
 /* ── 6. /under-the-hood, /Compare.html & Floating Cinema Pills ─────────── */
 .sc-flow-pill {
     position: relative;
@@ -412,10 +425,16 @@ nav.landing-navbar::after {
     background: rgba(11, 17, 30, 0.82);
     -webkit-backdrop-filter: blur(30px) saturate(175%);
     backdrop-filter: blur(30px) saturate(175%);
-    border-left: 1px solid rgba(148, 163, 184, 0.22);
+    border-inline-start: 1px solid rgba(148, 163, 184, 0.22);
     box-shadow:
         -24px 0 72px rgba(2, 6, 23, 0.65),
         inset 1px 0 0 rgba(255, 255, 255, 0.20);
+}
+
+[dir="rtl"] .sc-drawer {
+    box-shadow:
+        24px 0 72px rgba(2, 6, 23, 0.65),
+        inset -1px 0 0 rgba(255, 255, 255, 0.20);
 }
 
 .comparison-page-back {
