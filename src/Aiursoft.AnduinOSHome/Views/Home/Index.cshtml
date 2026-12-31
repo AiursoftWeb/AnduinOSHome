@@ -1586,8 +1586,10 @@
     </div>
 </section>
 
+@* Unified dark editorial canvas housing Section 11 (Time Machine) + Section 13 (Verified Startup Chain & Optional Encrypted /boot) *@
+<div class="aos-dark-canvas aos-dark-canvas--emerald-trust position-relative overflow-hidden">
 @* Section 11: Undoable updates & automatic personal file snapshots (2-act auto-playing dual-track cinema) *@
-<section id="sec11-undo-updates" class="sec11-undo-editorial aos-dark-canvas aos-dark-canvas--emerald position-relative overflow-hidden" data-sec11-root data-sec11-active-act="0">
+<section id="sec11-undo-updates" class="sec11-undo-editorial position-relative" data-sec11-root data-sec11-active-act="0">
     <div class="container position-relative z-2">
         <div class="row g-5 align-items-center">
             @* Left: Minimal 2-act editorial copy (auto-synced to the dual-track timeline, zero layout shift) *@
@@ -1712,7 +1714,266 @@
     </div>
 </section>
 
-@* FAQ section *@
+<div class="aos-canvas-divider aos-canvas-divider--trust" aria-hidden="true"></div>
+
+@* Section 13: Live 60fps Cryptographic Startup Chain of Trust & Optional Encrypted /boot (RTL-native) *@
+<section id="sec13-security-trust" class="sec13-trust-editorial position-relative" data-sec13-root data-sec13-active-act="0">
+    <div class="container position-relative z-2">
+        <div class="row g-5 align-items-center flex-lg-row-reverse">
+            @* Right Column (Mirrored Z-Pattern vs Section 11): Beginner-Friendly 2-Act Editorial Copy *@
+            <div class="col-lg-5">
+                <div class="sec13-story-nav mb-4 mb-lg-5" role="tablist" aria-label="@Localizer["Startup security highlights"]">
+                    <button type="button" class="sec13-story-tab is-active" data-sec13-act-tab="0" role="tab" aria-selected="true" aria-controls="sec13-slide-0">
+                        <span class="sec13-story-tab-label">01 · @Localizer["Verified startup"]</span>
+                        <span class="sec13-story-bar" aria-hidden="true"><span class="sec13-story-bar-fill sec13-bar--ice" data-sec13-bar="0"></span></span>
+                    </button>
+                    <button type="button" class="sec13-story-tab" data-sec13-act-tab="1" role="tab" aria-selected="false" aria-controls="sec13-slide-1">
+                        <span class="sec13-story-tab-label">02 · @Localizer["Encrypted startup (Optional)"]</span>
+                        <span class="sec13-story-bar" aria-hidden="true"><span class="sec13-story-bar-fill sec13-bar--amber" data-sec13-bar="1"></span></span>
+                    </button>
+                </div>
+
+                <div class="sec13-copy-stage mb-4 mb-lg-5">
+                    <div id="sec13-slide-0" class="sec13-copy-slide is-active" data-sec13-slide="0" role="tabpanel">
+                        <h2 class="sec13-sec-title text-white mb-4">
+                            @Localizer["Trusted at every step. <span class='sec13-accent--ice'>From power-on to desktop.</span>"]
+                        </h2>
+                        <p class="sec13-sec-lead mb-0">
+                            @Localizer["From the moment you press power, each step verifies the next before it runs—blocking tampered startup code and keeping everyday apps isolated, built right into every free AnduinOS install with zero OS telemetry."]
+                        </p>
+                    </div>
+
+                    <div id="sec13-slide-1" class="sec13-copy-slide" data-sec13-slide="1" role="tabpanel" aria-hidden="true">
+                        <h2 class="sec13-sec-title text-white mb-4">
+                            @Localizer["Even startup files, <span class='sec13-accent--amber'>locked inside encryption.</span>"]
+                        </h2>
+                        <p class="sec13-sec-lead mb-0">
+                            @Localizer["Free AnduinOS already checks every startup step. When you also want protection against a lost or stolen PC, optional AnduinOS 2 Pro encrypts your startup files—including boot settings (grub.cfg) and early boot image (initrd)—right alongside your personal data."]
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sec13-links">
+                    <button type="button" class="sec13-sec-link" data-sec13-open-details aria-expanded="false" aria-controls="sec13-tech-inspector">
+                        @Localizer["How the chain works"] <span aria-hidden="true">↓</span>
+                    </button>
+                    <a asp-controller="Home" asp-action="Trust" class="sec13-sec-link sec13-sec-link--muted">@Localizer["Trust Center"]</a>
+                    <a href="/under-the-hood#uth-compliance" class="sec13-sec-link sec13-sec-link--muted">@Localizer["Under the Hood"]</a>
+                </div>
+            </div>
+
+            @* Left Column: Native RTL-Proof Clickable 5-Stage Startup Chain + Expandable Power-User Inspector *@
+            <div class="col-lg-7">
+                <div class="sec13-chain-stage">
+                    <div class="sec13-chain-diagram">
+                        <div class="sec13-spine-track" data-sec13-spine-track aria-hidden="true">
+                            <span class="sec13-spine-fill" data-sec13-spine-fill></span>
+                        </div>
+                        <span class="sec13-spine-orb" data-sec13-spine-orb aria-hidden="true"></span>
+
+                        @* Stages 0–2: Pre-OS Verified Boot Chain *@
+                        <div class="sec13-chain-group sec13-chain-group--efi">
+                            <div class="sec13-stage-row is-reached" data-sec13-stage-row="0">
+                                <span class="sec13-node-dot" aria-hidden="true"></span>
+                                <span class="sec13-node-tick" aria-hidden="true"></span>
+                                <button type="button" class="sec13-stage-btn" data-sec13-stage-hit="0" aria-expanded="false" aria-controls="sec13-tech-inspector">
+                                    <span class="sec13-stage-ico" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
+                                            <rect x="6" y="6" width="4" height="4" rx="0.8" fill="currentColor" />
+                                        </svg>
+                                    </span>
+                                    <span class="sec13-stage-copy">
+                                        <span class="sec13-stage-title">@Localizer["Hardware Check · UEFI Secure Boot"]</span>
+                                        <span class="sec13-stage-sub">@Localizer["Your PC checks signatures before running anything"]</span>
+                                    </span>
+                                    <span class="sec13-stage-badge" dir="ltr">PK / KEK ✓</span>
+                                </button>
+                            </div>
+
+                            <div class="sec13-stage-row" data-sec13-stage-row="1">
+                                <span class="sec13-node-dot" aria-hidden="true"></span>
+                                <span class="sec13-node-tick" aria-hidden="true"></span>
+                                <button type="button" class="sec13-stage-btn" data-sec13-stage-hit="1" aria-expanded="false" aria-controls="sec13-tech-inspector">
+                                    <span class="sec13-stage-ico" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="5.8" cy="8" r="2.8" stroke="currentColor" stroke-width="1.5" />
+                                            <path d="M8.8 8H13.5M11.6 8V10.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                        </svg>
+                                    </span>
+                                    <span class="sec13-stage-copy">
+                                        <span class="sec13-stage-title">@Localizer["Trusted Handoff · Signed Shim"]</span>
+                                        <span class="sec13-stage-sub">@Localizer["UEFI-signed upstream shim verifies the bootloader"]</span>
+                                    </span>
+                                    <span class="sec13-stage-badge">@Localizer["Verified"] ✓</span>
+                                </button>
+                            </div>
+
+                            <div class="sec13-stage-row" data-sec13-stage-row="2">
+                                <span class="sec13-node-dot" aria-hidden="true"></span>
+                                <span class="sec13-node-tick" aria-hidden="true"></span>
+                                <button type="button" class="sec13-stage-btn" data-sec13-stage-hit="2" aria-expanded="false" aria-controls="sec13-tech-inspector">
+                                    <span class="sec13-stage-ico sec13-stage-ico--indigo" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8 2.2L13 4.2V8.2C13 11.2 10.9 13.3 8 14.4C5.1 13.3 3 11.2 3 8.2V4.2L8 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                                        </svg>
+                                    </span>
+                                    <span class="sec13-stage-copy">
+                                        <span class="sec13-stage-title">@Localizer["Signed Bootloader · AnduinOS GRUB"]</span>
+                                        <span class="sec13-stage-sub">@Localizer["Verifies recovery & unlocks encrypted drives"]</span>
+                                    </span>
+                                    <span class="sec13-stage-badge" dir="ltr">MOK Sig ✓</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        @* Act 0 Tamper-Rejection Gate *@
+                        <div class="sec13-tamper-bar" aria-hidden="true">
+                            <span class="sec13-tamper-pill" data-sec13-tamper-pill>@Localizer["Untrusted code · Blocked"] ✕</span>
+                        </div>
+
+                        @* Stages 3–4 wrapped in LUKS2 Vault Envelope (morphs cleanly on Act 1 with zero layout shift) *@
+                        <div class="sec13-vault-wrap">
+                            <div class="sec13-vault-header" aria-hidden="true">
+                                <span class="sec13-vault-keyhole">
+                                    <svg width="10" height="10" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="6" cy="4.8" r="1.9" fill="currentColor" />
+                                        <path d="M6 6.5V9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                                    </svg>
+                                </span>
+                                <span class="sec13-vault-pill">
+                                    <svg width="11" height="11" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M4.5 6.2V4.5C4.5 3.1 5.6 2 7 2C8.4 2 9.5 3.1 9.5 4.5V6.2M3.2 6.2H10.8V11.8H3.2V6.2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+                                    </svg>
+                                    <span>@Localizer["LUKS2 Vault · Sealed /boot"]</span>
+                                </span>
+                                <span class="sec13-vault-pro-pill">@Localizer["Optional · Pro"]</span>
+                            </div>
+
+                            <div class="sec13-chain-group">
+                                <div class="sec13-stage-row" data-sec13-stage-row="3">
+                                    <span class="sec13-node-dot" aria-hidden="true"></span>
+                                    <span class="sec13-node-tick" aria-hidden="true"></span>
+                                    <button type="button" class="sec13-stage-btn" data-sec13-stage-hit="3" aria-expanded="false" aria-controls="sec13-tech-inspector">
+                                        <span class="sec13-stage-ico" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M8 2.6L13.5 5.4L8 8.2L2.5 5.4L8 2.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                                                <path d="M2.5 8.4L8 11.2L13.5 8.4M2.5 11.2L8 14L13.5 11.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </span>
+                                        <span class="sec13-stage-copy">
+                                            <span class="sec13-stage-title">@Localizer["Startup Files & Kernel"]</span>
+                                            <span class="sec13-stage-sub sec13-stage-sub--act0">@Localizer["Boot settings (grub.cfg), initrd & signed upstream Ubuntu kernel"]</span>
+                                            <span class="sec13-sealed-chips">
+                                                <span class="sec13-sealed-chip" data-sec13-sealed-chip="0">grub.cfg · @Localizer["Sealed"]</span>
+                                                <span class="sec13-sealed-chip" data-sec13-sealed-chip="1">initrd · @Localizer["Sealed"]</span>
+                                                <span class="sec13-sealed-chip" data-sec13-sealed-chip="2">vmlinuz · @Localizer["Sealed"]</span>
+                                            </span>
+                                        </span>
+                                        <span class="sec13-stage-badge">@Localizer["Kernel Signed"] ✓</span>
+                                    </button>
+                                </div>
+
+                                <div class="sec13-stage-row" data-sec13-stage-row="4">
+                                    <span class="sec13-node-dot" aria-hidden="true"></span>
+                                    <span class="sec13-node-tick" aria-hidden="true"></span>
+                                    <button type="button" class="sec13-stage-btn" data-sec13-stage-hit="4" aria-expanded="false" aria-controls="sec13-tech-inspector">
+                                        <span class="sec13-stage-ico sec13-stage-ico--emerald" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <rect x="2.2" y="3" width="11.6" height="8.2" rx="1.6" stroke="currentColor" stroke-width="1.4" />
+                                                <path d="M5.5 13.5H10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                                            </svg>
+                                        </span>
+                                        <span class="sec13-stage-copy">
+                                            <span class="sec13-stage-title">@Localizer["Desktop & Personal Files"]</span>
+                                            <span class="sec13-stage-sub">@Localizer["Isolated apps · Verified updates · Zero OS telemetry"]</span>
+                                        </span>
+                                        <span class="sec13-stage-badge">@Localizer["Trusted"] ✓</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sec13-inspect-hint" data-sec13-inspect-hint>
+                        <span class="sec13-inspect-hint-dot" aria-hidden="true"></span>
+                        <span>@Localizer["Click any step above to inspect the technical details"]</span>
+                    </div>
+
+                    @* Expandable Power-User Technical Inspector (Progressive Disclosure) *@
+                    <div id="sec13-tech-inspector" class="sec13-inspector" data-sec13-inspector hidden>
+                        <div class="sec13-inspector-top">
+                            <div class="sec13-inspector-steps" role="tablist" aria-label="@Localizer["Technical chain steps"]">
+                                <button type="button" class="sec13-step-btn" data-sec13-step-btn="0" role="tab" aria-selected="false">1 · UEFI</button>
+                                <button type="button" class="sec13-step-btn" data-sec13-step-btn="1" role="tab" aria-selected="false">2 · Shim</button>
+                                <button type="button" class="sec13-step-btn" data-sec13-step-btn="2" role="tab" aria-selected="false">3 · GRUB</button>
+                                <button type="button" class="sec13-step-btn sec13-step-btn--amber" data-sec13-step-btn="3" role="tab" aria-selected="false">4 · @Localizer["/boot & Kernel"]</button>
+                                <button type="button" class="sec13-step-btn" data-sec13-step-btn="4" role="tab" aria-selected="false">5 · @Localizer["OS & Apps"]</button>
+                            </div>
+                            <button type="button" class="sec13-inspector-close" data-sec13-inspector-close aria-label="@Localizer["Close technical details"]">&times;</button>
+                        </div>
+
+                        <div data-sec13-detail-panel="0" hidden>
+                            <div class="sec13-inspector-head">
+                                <h3 class="sec13-inspector-title">@Localizer["UEFI Secure Boot · Firmware Root of Trust"]</h3>
+                                <span class="sec13-inspector-tag" dir="ltr">PK / KEK / db</span>
+                            </div>
+                            <p class="sec13-inspector-body">
+                                @Localizer["Hardware UEFI firmware checks the cryptographic signature of the first EFI loader against platform keys before any code runs from disk. Guided Secure Boot support ships in free AnduinOS 2 on supported AMD64 and ARM64 UEFI PCs."]
+                            </p>
+                            <a href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html" target="_blank" rel="noopener noreferrer" class="sec13-inspector-link">@Localizer["Read Secure Boot Signing Architecture"] <span class="sec13-dir-arrow" aria-hidden="true">↗</span></a>
+                        </div>
+
+                        <div data-sec13-detail-panel="1" hidden>
+                            <div class="sec13-inspector-head">
+                                <h3 class="sec13-inspector-title">@Localizer["UEFI-Signed Upstream Shim"]</h3>
+                                <span class="sec13-inspector-tag" dir="ltr">SBAT · MOK</span>
+                            </div>
+                            <p class="sec13-inspector-body">
+                                @Localizer["AnduinOS keeps the upstream UEFI CA-signed shim intact so Secure Boot works without weakening platform trust. Shim enforces SBAT revocation checks and verifies the next bootloader against upstream keys and your machine-local MOK key."]
+                            </p>
+                            <a asp-controller="Home" asp-action="Trust" class="sec13-inspector-link">@Localizer["View verification & signing in Trust Center"] <span class="sec13-dir-arrow" aria-hidden="true">→</span></a>
+                        </div>
+
+                        <div data-sec13-detail-panel="2" hidden>
+                            <div class="sec13-inspector-head">
+                                <h3 class="sec13-inspector-title">@Localizer["MOK-Signed AnduinOS GRUB"]</h3>
+                                <span class="sec13-inspector-tag" dir="ltr">anduinos-grub</span>
+                            </div>
+                            <p class="sec13-inspector-body">
+                                @Localizer["On supported UEFI installs, AnduinOS GRUB is signed with a locally enrolled Machine Owner Key (MOK) via guided one-time enrollment. It preserves upstream SBAT metadata, verifies recovery kernels via detached OpenPGP (<code>SHA256SUMS.sig</code>) and SHA-256, and handles LUKS2 disk unlock before loading <code>/boot</code>."]
+                            </p>
+                            <a href="https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-grub" target="_blank" rel="noopener noreferrer" class="sec13-inspector-link">@Localizer["Inspect anduinos-grub source on GitHub"] <span class="sec13-dir-arrow" aria-hidden="true">↗</span></a>
+                        </div>
+
+                        <div data-sec13-detail-panel="3" hidden>
+                            <div class="sec13-inspector-head">
+                                <h3 class="sec13-inspector-title">@Localizer["grub.cfg, Dracut initrd & Signed Upstream Ubuntu Kernel"]</h3>
+                                <span class="sec13-inspector-tag sec13-inspector-tag--amber">@Localizer["Encrypted /boot · Optional Pro"]</span>
+                            </div>
+                            <p class="sec13-inspector-body">
+                                @Localizer["Signed upstream Ubuntu kernels are verified before launch, and pure Dracut <code>initrd</code> keeps <code>/boot</code> inside the Btrfs root so kernels stay paired with snapshots. With optional AnduinOS 2 Pro full-disk encryption, <code>grub.cfg</code>, <code>initrd</code>, and <code>vmlinuz</code> all stay encrypted inside the single LUKS2 volume—no plaintext <code>/boot</code> partition and no persistent disk credential baked into <code>initrd</code>."]
+                            </p>
+                            <a href="/under-the-hood#uth-compliance" class="sec13-inspector-link">@Localizer["Read Secure Boot & LUKS2 engineering details"] <span class="sec13-dir-arrow" aria-hidden="true">→</span></a>
+                        </div>
+
+                        <div data-sec13-detail-panel="4" hidden>
+                            <div class="sec13-inspector-head">
+                                <h3 class="sec13-inspector-title">@Localizer["AppArmor, Flatpak Sandboxing & Signed APT"]</h3>
+                                <span class="sec13-inspector-tag">@Localizer["Included Free"]</span>
+                            </div>
+                            <p class="sec13-inspector-body">
+                                @Localizer["AppArmor kernel profiles and Flatpak sandboxing isolate apps by default, APT verifies repository signatures for Ubuntu archives and <code>packages.anduinos.com</code>, and AnduinOS ships zero built-in OS telemetry. Graphical Firewall (UFW) and YubiKey Security Center are preinstalled and ready whenever you turn them on."]
+                            </p>
+                            <a asp-controller="Home" asp-action="Trust" class="sec13-inspector-link">@Localizer["Explore Security & Transparency"] <span class="sec13-dir-arrow" aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
 <vc:recommended-hardware></vc:recommended-hardware>
 
 <section class="home-band">
@@ -1952,6 +2213,7 @@
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section scripts {
     <script src="~/js/index.js" asp-append-version="true" async></script>
+    <script src="~/js/security-band.js" asp-append-version="true" defer></script>
 }
 
 
@@ -1983,4 +2245,5 @@
 
     <link rel="modulepreload" href="@laptop3dModuleUrl">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/security-band.css" asp-append-version="true">
 }

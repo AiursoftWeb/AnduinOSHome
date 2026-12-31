@@ -28,6 +28,8 @@ public class FrontendResourcesTests : TestBase
     [TestMethod]
     [DataRow("/css/liquid-glass.css", "text/css")]
     [DataRow("/js/liquid-glass.js", "text/javascript")]
+    [DataRow("/css/security-band.css", "text/css")]
+    [DataRow("/js/security-band.js", "text/javascript")]
     public async Task ServesLiquidGlassAssets(string path, string contentType)
     {
         var response = await Http.GetAsync(path);
