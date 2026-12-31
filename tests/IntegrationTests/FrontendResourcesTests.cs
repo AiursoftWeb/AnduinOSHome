@@ -24,4 +24,15 @@ public class FrontendResourcesTests : TestBase
         Assert.AreEqual("text/javascript", response.Content.Headers.ContentType?.MediaType);
         Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
     }
+
+    [TestMethod]
+    [DataRow("/css/liquid-glass.css", "text/css")]
+    [DataRow("/js/liquid-glass.js", "text/javascript")]
+    public async Task ServesLiquidGlassAssets(string path, string contentType)
+    {
+        var response = await Http.GetAsync(path);
+        response.EnsureSuccessStatusCode();
+        Assert.AreEqual(contentType, response.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
+    }
 }
