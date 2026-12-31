@@ -745,11 +745,11 @@
                         <li>@Localizer["Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64."]</li>
                         <li>@Localizer["Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as Ubuntu 26.10's signed GRUB drops Btrfs support."]</li>
                         <li>@Localizer["Optional AnduinOS 2 Pro adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security."]</li>
-                        <li>@Localizer["Built-in blank-screen protection for encrypted boot (AnduinOS 2.0.8+ / 2.1.2+): if older laptop firmware blanks out on the graphical password prompt, restarting once automatically falls back to clean text mode so you are never locked out."]</li>
+                        <li>@Localizer["Reliable encrypted-boot display (AnduinOS 2.0.8+ / 2.1.2+): the graphical disk-unlock screen caps 4K panels at 1080p with automatic firmware fallback and zero disk writes during startup; on older UEFI hardware, hold Shift or press Esc for one-shot text mode, or switch persistently to Text console (compatibility) in Control Panel."]</li>
                     </ul>
                     <div class="sc-drawer-boundary">
                         <strong>@Localizer["Boundary"]</strong>
-                        @Localizer["Blank-screen protection recovers from graphical bootloader failures on older UEFI laptops, but cannot fix hardware that fails before the bootloader loads. See the docs below for full signing, encryption, and display-mode architecture."]
+                        @Localizer["Boot display controls and the Shift/Esc text-mode shortcut recover from graphical bootloader issues on older UEFI hardware, but cannot fix hardware that fails before the bootloader loads. See the docs below for full signing, encryption, and display-mode architecture."]
                     </div>
                     <div class="sc-drawer-sources">
                         <a class="sc-source-pill" href="https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html" target="_blank" rel="noopener noreferrer"><i data-lucide="file-text" aria-hidden="true"></i>@Localizer["Secure Boot Architecture"]</a>
