@@ -1049,6 +1049,10 @@ async function initHeroLaptop3d() {
         }
     }, 1200);
 
+    const isRtl = document.documentElement.dir === 'rtl' || getComputedStyle(sectionEl).direction === 'rtl';
+    const defaultYaw = isRtl ? -0.46 : 0.46;
+    const lookAtOffsetX = isRtl ? 1.35 : -1.35;
+
     try {
         const mod = await import(stageEl.dataset.moduleUrl);
         stage = mod.createLaptopStage(stageEl, {
@@ -1056,10 +1060,10 @@ async function initHeroLaptop3d() {
             showUsb: false,
             showToast: false,
             bootProfile: 'desktop',
-            defaultYaw: 0.46,
+            defaultYaw,
             defaultPitch: 0.18,
             cameraDistance: 7.15,
-            lookAtOffsetX: -1.35,
+            lookAtOffsetX,
             lookAtY: 0.72,
             gridSize: 38,
             gridDivisions: 52,
@@ -1145,7 +1149,9 @@ async function initHeroLaptop3d() {
         if (!dragging) {
             return;
         }
-        dragYaw = Math.max(-0.9, Math.min(0.7, dragYaw - (e.clientX - lastX) * 0.005));
+        const minYaw = isRtl ? -0.7 : -0.9;
+        const maxYaw = isRtl ? 0.9 : 0.7;
+        dragYaw = Math.max(minYaw, Math.min(maxYaw, dragYaw - (e.clientX - lastX) * 0.005));
         dragPitch = Math.max(-0.12, Math.min(0.45, dragPitch + (e.clientY - lastY) * 0.004));
         lastX = e.clientX;
         lastY = e.clientY;
@@ -1154,6 +1160,21 @@ async function initHeroLaptop3d() {
     const stopDrag = () => { dragging = false; };
     stageEl.addEventListener('pointerup', stopDrag);
     stageEl.addEventListener('pointercancel', stopDrag);
+
+    stageEl.__heroStage = {
+        isRtl,
+        defaultYaw,
+        lookAtOffsetX,
+        setProgress(p) {
+            playing = false;
+            progress = p;
+            stage.setProgress(p);
+            stage.render();
+        },
+        render() {
+            stage.render();
+        }
+    };
 
     ensureLoop();
 }

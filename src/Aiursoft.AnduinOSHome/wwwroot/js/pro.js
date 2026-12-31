@@ -282,15 +282,16 @@
 
     document.addEventListener('keydown', event => {
         if (!activeId) return;
+        const isRtl = document.documentElement.dir === 'rtl' || getComputedStyle(root).direction === 'rtl';
         if (event.key === 'Escape') {
             event.preventDefault();
             closeDetail();
         } else if (event.key === 'ArrowLeft') {
             event.preventDefault();
-            stepDetail(-1);
+            stepDetail(isRtl ? 1 : -1);
         } else if (event.key === 'ArrowRight') {
             event.preventDefault();
-            stepDetail(1);
+            stepDetail(isRtl ? -1 : 1);
         }
     });
 
@@ -324,14 +325,18 @@
             }
         }, 1200);
 
+        const isRtl = document.documentElement.dir === 'rtl' || getComputedStyle(sectionEl).direction === 'rtl';
+        const defaultYaw = isRtl ? -0.40 : 0.40;
+        const lookAtOffsetX = isRtl ? 0.98 : -0.98;
+
         try {
             const mod = await import(stageEl.dataset.moduleUrl);
             stage = mod.createProLaptopStage(stageEl, {
                 allowOrbit: true,
-                defaultYaw: 0.40,
+                defaultYaw,
                 defaultPitch: 0.23,
                 cameraDistance: 7.05,
-                lookAtOffsetX: -0.98,
+                lookAtOffsetX,
                 lookAtY: 0.70,
                 gridSize: 40,
                 gridDivisions: 54,
@@ -421,6 +426,9 @@
 
         // Expose a clean read-only hook for automated keyframe capture / QA
         stageEl.__proHeroStage = {
+            isRtl,
+            defaultYaw,
+            lookAtOffsetX,
             setProgress(p) {
                 playing = false;
                 progress = p;
