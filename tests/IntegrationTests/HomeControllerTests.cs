@@ -654,7 +654,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("Unit 2A, 17/F, Glenealy Tower, No. 1 Glenealy, Central, Hong Kong SAR", html, StringComparison.Ordinal);
         Assert.Contains("never lock you out of your locally encrypted files", html, StringComparison.Ordinal);
         Assert.Contains("GPLv3", html, StringComparison.Ordinal);
-        Assert.Contains("leadership@aiursoft.com", html, StringComparison.Ordinal);
+        Assert.Contains("<!--email_off--><a href=\"mailto:support@aiursoft.com\">support@aiursoft.com</a><!--/email_off-->", html, StringComparison.Ordinal);
         Assert.Contains("the English version prevails", decoded, StringComparison.Ordinal);
     }
 
@@ -1017,7 +1017,7 @@ public class HomeControllerTests : TestBase
         Assert.Contains("one-time guided machine key", decoded, StringComparison.Ordinal);
         Assert.DoesNotContain("GNOME VM stress tests", decoded, StringComparison.Ordinal);
         Assert.Contains("Foreground window CPU & I/O weight", decoded, StringComparison.Ordinal);
-        Assert.Contains("leadership@aiursoft.com", decoded, StringComparison.Ordinal);
+        Assert.Contains("legal@aiursoft.com", decoded, StringComparison.Ordinal);
         Assert.Contains("Honest engineering boundaries.", decoded, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-no-snapd", html, StringComparison.Ordinal);
         Assert.Contains("https://github.com/AiursoftWeb/AnduinOS-Packages/tree/master/anduinos-appearance", html, StringComparison.Ordinal);

@@ -533,6 +533,11 @@ public class LocalizationQualityTests
         string[] criticalTokens =
         [
             "leadership@aiursoft.com",
+            "support@aiursoft.com",
+            "privacy@aiursoft.com",
+            "legal@aiursoft.com",
+            "security@aiursoft.com",
+            "abuse@aiursoft.com",
             "licenses.anduinos.com",
             "cf.anduinos.com",
             "packages.anduinos.com",
