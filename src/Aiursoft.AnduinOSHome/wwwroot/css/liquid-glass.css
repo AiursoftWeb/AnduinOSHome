@@ -1,0 +1,479 @@
+/* ============================================================================
+ * AnduinOS "Liquid Rim" Optical Glass Surface Layer
+ * Pure CSS · Zero React · Zero Tailwind · Chrome / Firefox / Safari parity
+ * Works with zero JS; optional liquid-glass.js adds scroll frost & pointer angle.
+ * ============================================================================ */
+
+:root {
+    --lg-angle: 135deg;
+    --lg-mx: 50%;
+    --lg-my: 0%;
+}
+
+[dir="rtl"] {
+    --lg-angle: 225deg;
+}
+
+html {
+    scroll-padding-top: 84px;
+}
+
+/* ── 1. Sticky Optical Glass Marketing Navbar ──────────────────────────── */
+nav.landing-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    background: linear-gradient(
+        180deg,
+        rgba(7, 12, 24, 0.96) 0%,
+        rgba(9, 15, 29, 0.94) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+    backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow:
+        0 10px 30px -10px rgba(2, 6, 23, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: background 0.28s ease, box-shadow 0.28s ease;
+}
+
+html.lg-scrolled nav.landing-navbar {
+    background: linear-gradient(
+        180deg,
+        rgba(7, 12, 24, 0.78) 0%,
+        rgba(9, 15, 29, 0.68) 100%
+    ) !important;
+}
+
+nav.landing-navbar::after {
+    content: "";
+    position: absolute;
+    inset-inline: 8%;
+    bottom: -1px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.22) 22%,
+        rgba(147, 197, 253, 0.50) 50%,
+        rgba(255, 255, 255, 0.22) 78%,
+        transparent 100%
+    );
+}
+
+/* ── 2. Shared Single-Pixel Specular Rim (mask-composite: exclude) ─────── */
+/* Restrained dark obsidian catchlight (0.30 max) so edges read as smoked glass,
+   never harsh white wireframes. */
+.app-wall-foreground::before,
+.bg-dark-glass::before,
+.pro-preview-pass::before,
+.pro-ghost-button::before,
+.sc-flow-pill::before,
+.comparison-page-back::before,
+.sec11-lane-badge::before,
+.sec12-badge::before,
+.hero-cyber-section .btn-outline-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+        var(--lg-angle, 135deg),
+        rgba(255, 255, 255, 0.30) 0%,
+        rgba(255, 255, 255, 0.11) 24%,
+        rgba(255, 255, 255, 0.03) 50%,
+        rgba(255, 255, 255, 0.07) 78%,
+        rgba(255, 255, 255, 0.18) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 3;
+    transition: opacity 0.25s ease, background 0.25s ease;
+}
+
+.card.bg-dark-glass:hover::before,
+.sc-flow-pill:hover::before {
+    background: linear-gradient(
+        var(--lg-angle, 135deg),
+        rgba(255, 255, 255, 0.44) 0%,
+        rgba(147, 197, 253, 0.18) 28%,
+        rgba(255, 255, 255, 0.04) 52%,
+        rgba(255, 255, 255, 0.10) 78%,
+        rgba(255, 255, 255, 0.24) 100%
+    );
+}
+
+/* Pointer-following radial specular sheen on interactive glass surfaces */
+.app-wall-foreground::after,
+.card.bg-dark-glass::after,
+.pro-preview-pass::after,
+.sc-flow-pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        340px circle at var(--lg-mx, 50%) var(--lg-my, 0%),
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.04) 36%,
+        transparent 68%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+}
+
+.app-wall-foreground:hover::after,
+.card.bg-dark-glass:hover::after,
+.pro-preview-pass:hover::after,
+.sc-flow-pill:hover::after {
+    opacity: 1;
+}
+
+/* ── 3. Home App Wall Floating Glass Slab (overLight calibrated) ───────── */
+.app-wall-container {
+    background: radial-gradient(circle at 50% 45%, #f8fbff 0%, #eef4fc 100%);
+}
+
+.app-wall-grid img {
+    opacity: 0.62;
+    filter: saturate(1.18);
+}
+
+.app-wall-foreground {
+    border-radius: 1.75rem;
+    padding: 3.1rem 3.25rem;
+    overflow: hidden;
+    background: linear-gradient(
+        142deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(246, 250, 255, 0.46) 52%,
+        rgba(255, 255, 255, 0.62) 100%
+    );
+    -webkit-backdrop-filter: blur(16px) saturate(195%) brightness(1.06);
+    backdrop-filter: blur(16px) saturate(195%) brightness(1.06);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    box-shadow:
+        0 28px 64px -16px rgba(15, 23, 42, 0.18),
+        0 6px 20px -4px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+    transition: box-shadow 0.3s ease;
+}
+
+.app-wall-foreground::before {
+    padding: 1.5px;
+    background: linear-gradient(
+        var(--lg-angle, 135deg),
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.55) 26%,
+        rgba(148, 163, 184, 0.14) 50%,
+        rgba(255, 255, 255, 0.42) 76%,
+        rgba(255, 255, 255, 0.92) 100%
+    );
+}
+
+.app-wall-foreground::after {
+    background: radial-gradient(
+        460px circle at var(--lg-mx, 50%) var(--lg-my, 15%),
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(255, 255, 255, 0.12) 38%,
+        transparent 70%
+    );
+}
+
+.app-wall-foreground h2 {
+    color: #0f172a;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.app-wall-foreground p {
+    color: #334155 !important;
+}
+
+/* ── 4. Hero Secondary CTA & Smoked Obsidian Dark Glass Cards ──────────── */
+.hero-cyber-section .btn-outline-primary {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+    border-color: rgba(147, 197, 253, 0.28);
+    color: #f8fafc;
+    -webkit-backdrop-filter: blur(14px) saturate(175%);
+    backdrop-filter: blur(14px) saturate(175%);
+    box-shadow:
+        0 10px 26px -8px rgba(2, 6, 23, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.hero-cyber-section .btn-outline-primary:hover {
+    background: linear-gradient(145deg, rgba(59, 130, 246, 0.28), rgba(255, 255, 255, 0.10));
+    color: #ffffff;
+    border-color: rgba(147, 197, 253, 0.55);
+}
+
+.bg-dark-glass {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        152deg,
+        rgba(28, 41, 68, 0.44) 0%,
+        rgba(13, 21, 38, 0.52) 56%,
+        rgba(18, 28, 48, 0.46) 100%
+    );
+    -webkit-backdrop-filter: blur(20px) saturate(165%) brightness(1.04);
+    backdrop-filter: blur(20px) saturate(165%) brightness(1.04);
+    border: 0 !important;
+    box-shadow:
+        0 18px 42px -16px rgba(2, 6, 23, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.card.bg-dark-glass {
+    border-radius: 1.125rem !important;
+}
+
+.card.bg-dark-glass.hover-lift:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(
+        152deg,
+        rgba(34, 51, 84, 0.56) 0%,
+        rgba(17, 27, 48, 0.60) 56%,
+        rgba(24, 38, 66, 0.54) 100%
+    );
+    border: 0 !important;
+    box-shadow:
+        0 24px 52px -16px rgba(2, 6, 23, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* AI-Native & USB To Go dark-canvas ambient glow + cohesive dark-glass icons */
+.ai-section {
+    background:
+        radial-gradient(ellipse 52% 46% at 74% 62%, rgba(56, 189, 248, 0.13) 0%, rgba(99, 102, 241, 0.08) 44%, transparent 74%),
+        radial-gradient(ellipse 40% 34% at 54% 24%, rgba(59, 130, 246, 0.09) 0%, transparent 70%),
+        #070c18;
+}
+
+.ai-section .icon-box-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ai-section .icon-box-sm.bg-warning-subtle {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.08)) !important;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    color: #fbbf24 !important;
+}
+
+.ai-section .icon-box-sm.bg-primary-subtle {
+    background: linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(59, 130, 246, 0.08)) !important;
+    border: 1px solid rgba(96, 165, 250, 0.30);
+    color: #60a5fa !important;
+}
+
+.ai-section .icon-box-sm.bg-danger-subtle {
+    background: linear-gradient(145deg, rgba(244, 63, 94, 0.18), rgba(244, 63, 94, 0.08)) !important;
+    border: 1px solid rgba(251, 113, 133, 0.28);
+    color: #fb7185 !important;
+}
+
+.ai-section .icon-box-sm.bg-success-subtle {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.08)) !important;
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    color: #34d399 !important;
+}
+
+.ai-section .icon-box-sm.bg-white-10 {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ai-section .card.bg-dark-glass .card-body.p-4 {
+    padding: 1.25rem 1.35rem !important;
+}
+
+.ai-section .col-4 .card.bg-dark-glass {
+    border-radius: 0.95rem !important;
+    background: linear-gradient(155deg, rgba(22, 33, 56, 0.36), rgba(11, 18, 34, 0.46));
+}
+
+.ai-section .col-4 .card.bg-dark-glass::before {
+    background: linear-gradient(
+        var(--lg-angle, 135deg),
+        rgba(255, 255, 255, 0.20) 0%,
+        rgba(255, 255, 255, 0.07) 30%,
+        rgba(255, 255, 255, 0.02) 55%,
+        rgba(255, 255, 255, 0.10) 100%
+    );
+}
+
+.ai-section .col-4 .card-body {
+    padding: 0.85rem 0.75rem !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.ai-section .col-4 .text-gray-300 {
+    font-size: 0.82rem !important;
+    color: #e2e8f0 !important;
+}
+
+.ai-section .col-4 .text-gray-500 {
+    font-size: 0.74rem;
+    line-height: 1.48;
+    color: #94a3b8 !important;
+    text-wrap: balance;
+}
+
+.badge.bg-dark-glass {
+    -webkit-backdrop-filter: blur(12px) saturate(165%);
+    backdrop-filter: blur(12px) saturate(165%);
+    box-shadow: 0 6px 18px -6px rgba(2, 6, 23, 0.45);
+}
+
+.bg-dark-glass-sm {
+    background: linear-gradient(145deg, rgba(22, 34, 58, 0.58), rgba(12, 20, 38, 0.42));
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* ── 5. /pro 3D Stage Facts Bar, Preview Pass, Ghost CTA & Drawer ──────── */
+.pro-hero-facts-bar {
+    background: linear-gradient(
+        180deg,
+        rgba(10, 22, 46, 0.42) 0%,
+        rgba(6, 14, 29, 0.58) 100%
+    );
+    -webkit-backdrop-filter: blur(20px) saturate(185%) brightness(1.08);
+    backdrop-filter: blur(20px) saturate(185%) brightness(1.08);
+    border-top: 1px solid rgba(200, 227, 255, 0.24);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        0 -16px 40px -12px rgba(2, 8, 22, 0.45);
+}
+
+.pro-ghost-button {
+    position: relative;
+    overflow: hidden;
+    border-color: transparent !important;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+    -webkit-backdrop-filter: blur(14px) saturate(175%);
+    backdrop-filter: blur(14px) saturate(175%);
+    box-shadow: 0 10px 28px -8px rgba(4, 16, 36, 0.48);
+}
+
+.pro-preview-pass {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        152deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(186, 222, 255, 0.06) 52%,
+        rgba(255, 255, 255, 0.09) 100%
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.05);
+    backdrop-filter: blur(22px) saturate(185%) brightness(1.05);
+    border: 0 !important;
+    box-shadow: 0 34px 76px -14px rgba(3, 14, 34, 0.56);
+}
+
+.pro-drawer {
+    background: rgba(250, 252, 255, 0.86);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    box-shadow:
+        -24px 0 68px rgba(15, 42, 74, 0.22),
+        inset 1px 0 0 rgba(255, 255, 255, 0.88);
+}
+
+/* ── 6. /under-the-hood, /Compare.html & Floating Cinema Pills ─────────── */
+.sc-flow-pill {
+    position: relative;
+    overflow: hidden;
+    border-color: transparent !important;
+    background: linear-gradient(148deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    backdrop-filter: blur(14px) saturate(165%);
+    box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.52);
+}
+
+.sc-drawer {
+    background: rgba(11, 17, 30, 0.82);
+    -webkit-backdrop-filter: blur(30px) saturate(175%);
+    backdrop-filter: blur(30px) saturate(175%);
+    border-left: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow:
+        -24px 0 72px rgba(2, 6, 23, 0.65),
+        inset 1px 0 0 rgba(255, 255, 255, 0.20);
+}
+
+.comparison-page-back {
+    position: relative;
+    overflow: hidden;
+    border-color: transparent !important;
+    background: linear-gradient(145deg, rgba(16, 26, 46, 0.72), rgba(8, 13, 24, 0.58));
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
+    backdrop-filter: blur(18px) saturate(175%);
+    box-shadow: 0 10px 28px -8px rgba(2, 6, 23, 0.55);
+}
+
+.sec10-ed-select {
+    background-color: rgba(15, 23, 42, 0.62);
+    -webkit-backdrop-filter: blur(16px) saturate(175%);
+    backdrop-filter: blur(16px) saturate(175%);
+    box-shadow:
+        0 10px 24px -8px rgba(2, 6, 23, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.sec11-lane-badge,
+.sec12-badge {
+    overflow: hidden;
+    border-color: transparent !important;
+    background: linear-gradient(145deg, rgba(15, 28, 44, 0.72), rgba(8, 16, 28, 0.58));
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    backdrop-filter: blur(14px) saturate(180%);
+    box-shadow: 0 8px 20px -6px rgba(2, 6, 23, 0.55);
+}
+
+/* ── 7. Responsive & Reduced-Motion Safeguards ─────────────────────────── */
+@media (max-width: 767.98px) {
+    .app-wall-foreground {
+        padding: 2rem 1.35rem;
+        border-radius: 1.35rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ai-section .col-4 .card-body {
+        padding: 0.7rem 0.45rem !important;
+    }
+
+    .ai-section .col-4 .text-gray-500 {
+        font-size: 0.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-wall-foreground::after,
+    .card.bg-dark-glass::after,
+    .pro-preview-pass::after,
+    .sc-flow-pill::after {
+        display: none;
+    }
+
+    .card.bg-dark-glass.hover-lift:hover {
+        transform: none;
+    }
+}
