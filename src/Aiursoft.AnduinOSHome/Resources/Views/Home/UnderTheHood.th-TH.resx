@@ -1,23 +1,24 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:schema id="root">
-    <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-  </xs:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>1.3</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="2.1 · 2.0 Optional" xml:space="preserve">
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="2.1 · 2.0 Optional" xml:space="preserve">
     <value>2.1 · 2.0 เลือกติดตั้งได้</value>
   </data>
   <data name="27 Engineering Decisions" xml:space="preserve">
@@ -40,6 +41,9 @@
   </data>
   <data name="ARM64 hardware variance: shipping native ARM64 UEFI images does not guarantee boot or peripheral support on every ARM board or laptop without vendor firmware/kernel support." xml:space="preserve">
     <value>ความแตกต่างของฮาร์ดแวร์ ARM64: การส่งมอบภาพ UEFI ARM64 แบบเนทีฟไม่ได้การันตีการบูตหรือการรองรับอุปกรณ์ต่อพ่วงบนบอร์ด ARM หรือแล็ปท็อปทุกตัวหากไม่มีเฟิร์มแวร์/เคอร์เนลจากผู้ผลิต</value>
+  </data>
+  <data name="Administrator read-only system file history: administrators can right-click system files or folders in Files (&apos;View System File History…&apos; or &apos;Browse System Folder in Snapshots…&apos;) to compare historical OS configurations against the live system and export safe copies to Home without a full rollback." xml:space="preserve">
+    <value>ประวัติไฟล์ระบบแบบอ่านอย่างเดียวสำหรับผู้ดูแลระบบ: ผู้ดูแลระบบสามารถคลิกขวาที่ไฟล์หรือโฟลเดอร์ระบบในไฟล์ (&apos;ดูประวัติไฟล์ระบบ…&apos; หรือ &apos;เรียกดูโฟลเดอร์ระบบในสแนปช็อต…&apos;) เพื่อเปรียบเทียบการตั้งค่า OS ในอดีตกับระบบปัจจุบัน และส่งออกสำเนาอย่างปลอดภัยไปยังโฟลเดอร์โฮมโดยไม่ต้องย้อนกลับทั้งระบบ</value>
   </data>
   <data name="After a fresh Btrfs installation finishes, AnduinOS pins protected New OS snapshots for both @root and @home, excluded from every automatic cleanup rule. Open Factory Reset in Control Panel to verify the baselines, save a safety snapshot, and restore the clean initial system on reboot—keeping personal files intact by default, with an explicit opt-in switch if you want to reset @home too." xml:space="preserve">
     <value>เมื่อการติดตั้ง Btrfs ใหม่เสร็จสมบูรณ์ AnduinOS จะตรึง (pin) สแนปช็อตระบบปฏิบัติการใหม่ที่ได้รับการป้องกันไว้สำหรับทั้ง @root และ @home ซึ่งถูกยกเว้นจากกฎการทำความสะอาดอัตโนมัติทั้งหมด เปิด Factory Reset ใน Control Panel เพื่อตรวจสอบฐานข้อมูลต้นฉบับ บันทึกสแนปช็อตความปลอดภัย และกู้คืนระบบเริ่มต้นที่สะอาดเมื่อรีสตาร์ท—โดยจะคงไฟล์ส่วนตัวไว้ครบถ้วนตามค่าเริ่มต้น พร้อมสวิตช์เลือกเข้าร่วมอย่างชัดเจนหากคุณต้องการรีเซ็ต @home ด้วย</value>
@@ -191,7 +195,7 @@
   <data name="Btrfs snapshots and New OS factory reset require the default Btrfs installation (on ext4 roots, Recovery Environment only displays read-only System Information and Restart without snapshot rollback). Snapshots still reside on the same drive—always keep independent off-device backups for irreplaceable files." xml:space="preserve">
     <value>สแนปช็อตของ Btrfs และการรีเซ็ตโรงงานระบบปฏิบัติการใหม่จำเป็นต้องมีการติดตั้ง Btrfs แบบค่าเริ่มต้น (บนราก ext4, สิ่งแวดล้อมกู้คืนจะแสดงเฉพาะข้อมูลระบบแบบอ่านอย่างเดียวและการรีสตาร์ท โดยไม่มีการย้อนกลับสแนปช็อต) สแนปช็อตยังคงอยู่บนดิสก์ตัวเดิม—โปรดสำรองข้อมูลบนอุปกรณ์ภายนอกอย่างอิสระไว้เสมอสำหรับไฟล์ที่ไม่สามารถทดแทนได้</value>
   </data>
-  <data name="Btrfs snapshots, online integrity scrub, and Pro's independent Recovery Environment." xml:space="preserve">
+  <data name="Btrfs snapshots, online integrity scrub, and Pro&apos;s independent Recovery Environment." xml:space="preserve">
     <value>สแนปชอต Btrfs การตรวจสอบความสมบูรณ์แบบออนไลน์ และสภาพแวดล้อมการกู้คืนอิสระของ Pro</value>
   </data>
   <data name="Built cleanly on native GTK4 and Libadwaita foundations so every first-party app stays readable and fully usable even with default system styles—never relying on fragile desktop hacks." xml:space="preserve">
@@ -221,7 +225,7 @@
   <data name="Clean, native BitTorrent client built for AnduinOS" xml:space="preserve">
     <value>ไคลเอนต์ BitTorrent เนทีฟที่สะอาดตา สร้างขึ้นเพื่อ AnduinOS</value>
   </data>
-  <data name="Clear about what AnduinOS is—and isn't—built for." xml:space="preserve">
+  <data name="Clear about what AnduinOS is—and isn&apos;t—built for." xml:space="preserve">
     <value>ชัดเจนว่า AnduinOS ถูกสร้างขึ้นเพื่ออะไร—และ ไม่ได้ถูกสร้างเพื่ออะไร</value>
   </data>
   <data name="Click any row for specs, boundaries &amp; source" xml:space="preserve">
@@ -272,8 +276,14 @@
   <data name="Details open on the right →" xml:space="preserve">
     <value>รายละเอียดเปิดทางด้านขวา →</value>
   </data>
-  <data name="Dictate into any app without sending audio to the cloud: install offline Voice Typing from Control Panel for a floating Wayland microphone bar that never steals window focus. Want a local AI assistant too? Install the optional Why AI package to run Google DeepMind's Gemma 4 E2B model completely offline via llama.cpp." xml:space="preserve">
+  <data name="Dictate into any app without sending audio to the cloud: install offline Voice Typing from Control Panel for a floating Wayland microphone bar that never steals window focus. Want a local AI assistant too? Install the optional Why AI package to run Google DeepMind&apos;s Gemma 4 E2B model completely offline via llama.cpp." xml:space="preserve">
     <value>พิมพ์เสียงในแอปใดก็ได้โดยไม่ต้องส่งเสียงไปคลาวด์: ติดตั้งฟีเจอร์พิมพ์ด้วยเสียงออฟไลน์ได้จากแผงควบคุม เพื่อใช้งานแถบไมโครโฟน Wayland ลอยที่จะไม่แย่งโฟกัสหน้าต่าง ต้องการผู้ช่วย AI ในเครื่องด้วยไหม? ติดตั้งแพ็กเกจ Why AI (ซึ่งเป็นตัวเลือก) เพื่อรันโมเดล Gemma 4 E2B ของ Google DeepMind แบบออฟไลน์อย่างสมบูรณ์ผ่าน llama.cpp</value>
+  </data>
+  <data name="Disk Snapshots Docs" xml:space="preserve">
+    <value>เอกสารตัวจัดการสแนปช็อตดิสก์</value>
+  </data>
+  <data name="Disk Snapshots Manager (AnduinOS Time Machine): System Snapshots, User Data, and inline Browse and Roll Back controls." xml:space="preserve">
+    <value>ตัวจัดการสแนปช็อตดิสก์ (AnduinOS Time Machine): สแนปช็อตระบบ ข้อมูลผู้ใช้ และปุ่มเรียกดูและย้อนกลับโดยตรง</value>
   </data>
   <data name="Double-clicking a Windows .exe or .msi on Linux usually leads to cryptic errors or a cluttered host Wine install. AnduinOS ships Windows EXE Runner, matching 415+ curated rules covering over 500 popular Windows installers across 29 languages—pointing directly to verified native Linux packages on Flathub or official downloads first, and guiding sandboxed Bottles setup when a Windows program is genuinely needed." xml:space="preserve">
     <value>การดับเบิลคลิกไฟล์ Windows .exe หรือ .msi บน Linux มักจบลงด้วยข้อความผิดพลาดที่เข้าใจยากหรือการติดตั้ง Wine จนรกเครื่อง AnduinOS มาพร้อม Windows EXE Runner ที่มีกฎคัดสรรกว่า 415 รายการครอบคลุมตัวติดตั้ง Windows ยอดนิยมกว่า 500 ตัวใน 29 ภาษา โดยแนะนำแพ็กเกจ Linux เนทีฟที่ตรวจสอบแล้วบน Flathub หรือดาวน์โหลดทางการก่อน และช่วยตั้งค่า Bottles แบบแซนด์บ็อกซ์เมื่อจำเป็นต้องใช้โปรแกรม Windows จริง ๆ</value>
@@ -332,6 +342,9 @@
   <data name="Familiar desktop, upstream LTS foundation" xml:space="preserve">
     <value>เดสก์ท็อปที่คุ้นเคย บนพื้นฐาน LTS จากต้นทาง</value>
   </data>
+  <data name="File Time Machine &amp; cross-snapshot rescue: right-click any file or folder in Files (&apos;Previous Versions…&apos; or &apos;Restore Earlier or Deleted Files…&apos;) to scan deleted files across history, compare live text diffs or side-by-side images, and restore non-destructive copies with no reboot." xml:space="preserve">
+    <value>ไทม์แมชชีนไฟล์และการกู้คืนข้ามสแนปช็อต: คลิกขวาที่ไฟล์หรือโฟลเดอร์ใดก็ได้ในไฟล์ (&apos;เวอร์ชันก่อนหน้า…&apos; หรือ &apos;กู้คืนไฟล์ก่อนหน้าหรือที่ถูกลบ…&apos;) เพื่อค้นหาไฟล์ที่ถูกลบตลอดประวัติ เปรียบเทียบความแตกต่างของข้อความหรือภาพแบบเคียงข้างกัน และกู้คืนสำเนาอย่างปลอดภัยโดยไม่ต้องรีบูต</value>
+  </data>
   <data name="Firewall Guide" xml:space="preserve">
     <value>คู่มือไฟร์วอลล์</value>
   </data>
@@ -350,8 +363,8 @@
   <data name="Free AnduinOS 2 includes full Secure Boot support and security updates out of the box on both AMD64 and ARM64." xml:space="preserve">
     <value>AnduinOS 2 รุ่นฟรีมาพร้อมการสนับสนุน Secure Boot เต็มรูปแบบและการอัปเดตความปลอดภัยทันทีหลังติดตั้ง รองรับทั้ง AMD64 และ ARM64</value>
   </data>
-  <data name="Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS's standard maintenance window and AnduinOS 2.0 LTS's target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11." xml:space="preserve">
-    <value>ซอฟต์แวร์ AnduinOS ฟรีได้รับการจัดให้มี "ตามที่เป็น" ภายใต้สัญญาอนุญาตโอเพนซอร์สที่สอดคล้องกัน; เมษายน 2031 สะท้อนถึงช่วงระยะเวลาการบำรุงรักษามาตรฐานของ Ubuntu 26.04 LTS และวงจรชีวิตเป้าหมายของ AnduinOS 2.0 LTS ไม่ใช่การรับประกันการสนับสนุนแบบไม่มีเงื่อนไข การสนับสนุนลูกค้าอย่างเป็นทางการจัดให้มีแยกต่างหากภายใต้ข้อ 11 ของข้อกำหนดการให้บริการ</value>
+  <data name="Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; April 2031 reflects Ubuntu 26.04 LTS&apos;s standard maintenance window and AnduinOS 2.0 LTS&apos;s target lifecycle, not an unconditional support warranty. Official customer support is offered separately under Terms of Service Section 11." xml:space="preserve">
+    <value>ซอฟต์แวร์ AnduinOS ฟรีได้รับการจัดให้มี &quot;ตามที่เป็น&quot; ภายใต้สัญญาอนุญาตโอเพนซอร์สที่สอดคล้องกัน; เมษายน 2031 สะท้อนถึงช่วงระยะเวลาการบำรุงรักษามาตรฐานของ Ubuntu 26.04 LTS และวงจรชีวิตเป้าหมายของ AnduinOS 2.0 LTS ไม่ใช่การรับประกันการสนับสนุนแบบไม่มีเงื่อนไข การสนับสนุนลูกค้าอย่างเป็นทางการจัดให้มีแยกต่างหากภายใต้ข้อ 11 ของข้อกำหนดการให้บริการ</value>
   </data>
   <data name="Full OS, installer &amp; Live Rescue" xml:space="preserve">
     <value>OS เต็ม, โปรแกรมติดตั้ง และ Live Rescue</value>
@@ -419,7 +432,7 @@
   <data name="Installer, Storage &amp; Recovery" xml:space="preserve">
     <value>โปรแกรมติดตั้ง พื้นที่จัดเก็บ และระบบกู้คืน</value>
   </data>
-  <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla's IP &amp; Trademark counsel covering free distribution and Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla's own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
+  <data name="Instead of shipping an unauthorized repack or forcing a Snap wrapper, AnduinOS distributes unmodified upstream Mozilla Firefox .deb binaries (firefox-anduinos) under written permission from Mozilla&apos;s IP &amp; Trademark counsel covering free distribution and Pro offline update bundles (while preserving free online updates for all users). This permission does not imply official Mozilla review, certification, or endorsement; Firefox retains Mozilla&apos;s own privacy settings, and enterprise auditors may request permission verification via leadership@aiursoft.com." xml:space="preserve">
     <value>แทนที่จะแจกจ่ายแพ็กเกจที่ดัดแปลงโดยไม่ได้รับอนุญาตหรือบังคับใช้ตัวครอบ Snap ระบบ AnduinOS เลือกเผยแพร่ไบนารี .deb ต้นฉบับของ Mozilla Firefox ที่ไม่ถูกแก้ไข (firefox-anduinos) ภายใต้หนังสืออนุญาตจากฝ่ายกฎหมายด้านทรัพย์สินทางปัญญาและเครื่องหมายการค้าของ Mozilla ซึ่งครอบคลุมทั้งการแจกจ่ายฟรีและชุดอัปเดตออฟไลน์ของรุ่น Pro (โดยยังคงการอัปเดตออนไลน์ฟรีสำหรับผู้ใช้ทุกคน) การอนุญาตนี้ไม่ได้หมายความถึงการตรวจสอบ การรับรอง หรือการสนับสนุนอย่างเป็นทางการจาก Mozilla; Firefox ยังคงการตั้งค่าความเป็นส่วนตัวของ Mozilla ไว้ตามเดิม และผู้ตรวจสอบระดับองค์กรสามารถขอตรวจสอบหลักฐานการอนุญาตได้ที่ leadership@aiursoft.com</value>
   </data>
   <data name="Integrated Btrfs snapshots, file history, and New OS factory reset require the default Btrfs layout and are not available on ext4 roots." xml:space="preserve">
@@ -434,7 +447,7 @@
   <data name="Legal &amp; trademark notices" xml:space="preserve">
     <value>ประกาศทางกฎหมายและเครื่องหมายการค้า</value>
   </data>
-  <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other's light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
+  <data name="Linux desktops often clash when GTK apps, Qt apps, icons, and browsers ignore each other&apos;s light or dark style and accent color. AnduinOS Appearance lets you switch between four desktop layouts (Classic, Separated, Centered, and GNOME), light or dark mode, and nine accent colors—automatically keeping the desktop shell, GTK, Qt, icons, wallpapers, and Firefox visually consistent while building every first-party app cleanly on native GTK4 and Libadwaita foundations." xml:space="preserve">
     <value>เดสก์ท็อป Linux มักเกิดความไม่เข้ากันเมื่อแอป GTK แอป Qt ไอคอน และเบราว์เซอร์ไม่สนใจสไตล์สว่างหรือมืดและสีเน้นของแต่ละฝ่าย AnduinOS Appearance ช่วยให้คุณสลับระหว่างเลย์เอาต์เดสก์ท็อปสี่แบบ (Classic, Separated, Centered และ GNOME) โหมดสว่างหรือมืด และสีเน้นเก้าสี—โดยอัตโนมัติรักษาความสอดคล้องทางสายตาของเดสก์ท็อปเชลล์ GTK Qt ไอคอน วอลล์เปเปอร์ และ Firefox ขณะสร้างแอปทุกตัวของบริษัทบนพื้นฐาน GTK4 และ Libadwaita แบบเนทีฟอย่างสะอาด</value>
   </data>
   <data name="Live USB" xml:space="preserve">
@@ -533,7 +546,7 @@
   <data name="One native hub for GPUs, audio, firmware &amp; health." xml:space="preserve">
     <value>ศูนย์รวมแบบเนทีฟสำหรับ GPU เสียง เฟิร์มแวร์ และสถานะสุขภาพระบบ</value>
   </data>
-  <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system's verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
+  <data name="One-click Secure Boot trust recovery after a motherboard swap or BIOS reset—re-enrolling your system&apos;s verified boot certificate and restoring its boot entry without writing to the installed disk." xml:space="preserve">
     <value>กู้คืนความไว้วางใจ Secure Boot ด้วยคลิกเดียวหลังเปลี่ยนเมนบอร์ดหรือรีเซ็ต BIOS—ลงทะเบียนใบรับรองการบูตที่ตรวจสอบแล้วของระบบใหม่และกู้คืนรายการบูตโดยไม่ต้องเขียนข้อมูลลงดิสก์ที่ติดตั้งอยู่</value>
   </data>
   <data name="One-click recommended NVIDIA driver setup, repair, and offline switch to open-source drivers, curated Intel media acceleration, non-GPU hardware support (Intel IPU6/IPU7 webcams, Wi-Fi/Ethernet, VM guests, and OEM packages), and automatic right-click discrete-GPU launch on dual-GPU laptops." xml:space="preserve">
@@ -557,7 +570,7 @@
   <data name="Open-Source QEMU Automated Tests" xml:space="preserve">
     <value>การทดสอบอัตโนมัติ QEMU แบบโอเพนซอร์ส</value>
   </data>
-  <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won't start." xml:space="preserve">
+  <data name="Optional AnduinOS 2 Pro adds a signed independent boot-time Recovery Environment when the desktop won&apos;t start." xml:space="preserve">
     <value>AnduinOS 2 Pro (เลือกได้) เพิ่มสภาพแวดล้อมกู้คืนระบบอิสระที่มีการลงลายเซ็นดิจิทัลในช่วงบูต เมื่อเดสก์ท็อปไม่สามารถเปิดได้</value>
   </data>
   <data name="Optional AnduinOS 2 Pro adds guided LUKS2 full-disk encryption with automatic SSD/NVMe performance tuning and TRIM—keeping encrypted drives fast without weakening security." xml:space="preserve">
@@ -608,7 +621,7 @@
   <data name="Public source code &amp; third-party license inventory" xml:space="preserve">
     <value>รหัสแหล่งข้อมูลสาธารณะและรายการใบอนุญาตของบุคคลที่สาม</value>
   </data>
-  <data name="Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as Ubuntu 26.10's signed GRUB drops Btrfs support." xml:space="preserve">
+  <data name="Pure Dracut initramfs and AnduinOS-maintained GRUB keep /boot inside the Btrfs root filesystem so kernels stay paired with every system snapshot—even as Ubuntu 26.10&apos;s signed GRUB drops Btrfs support." xml:space="preserve">
     <value>Dracut initramfs และ GRUB ที่ดูแลโดย AnduinOS ช่วยเก็บ /boot ไว้ในระบบไฟล์ราก Btrfs เพื่อให้เคอร์เนลจับคู่กับทุกสแนปช็อตของระบบ แม้ GRUB ที่ลงนามของ Ubuntu 26.10 จะเลิกสนับสนุน Btrfs แล้วก็ตาม</value>
   </data>
   <data name="Pure Wayland with GNOME 50 HDR, VRR &amp; fractional scaling" xml:space="preserve">
@@ -720,7 +733,7 @@
     <value>เอกสารการอัปเดตระบบ</value>
   </data>
   <data name="Technical descriptions on this page reflect AnduinOS 2.0 LTS as documented in our public repositories and do not constitute an express warranty. Free AnduinOS software is provided &quot;as is&quot; under its applicable open-source licenses; optional AnduinOS 2 Pro licenses and official support are governed by the Terms of Service." xml:space="preserve">
-    <value>คำอธิบายทางเทคนิคในหน้านี้สะท้อนคุณสมบัติของ AnduinOS 2.0 LTS ตามที่ระบุไว้ในคลังซอร์สโค้ดสาธารณะของเรา และไม่ถือเป็นการรับประกันโดยชัดแจ้ง ซอฟต์แวร์ AnduinOS รุ่นฟรีให้บริการแบบ "ตามสภาพ" ภายใต้สัญญาอนุญาตโอเพนซอร์สที่เกี่ยวข้อง ส่วนสิทธิ์การใช้งาน AnduinOS 2 Pro แบบทางเลือกและการสนับสนุนอย่างเป็นทางการอยู่ภายใต้ข้อกำหนดการให้บริการ</value>
+    <value>คำอธิบายทางเทคนิคในหน้านี้สะท้อนคุณสมบัติของ AnduinOS 2.0 LTS ตามที่ระบุไว้ในคลังซอร์สโค้ดสาธารณะของเรา และไม่ถือเป็นการรับประกันโดยชัดแจ้ง ซอฟต์แวร์ AnduinOS รุ่นฟรีให้บริการแบบ &quot;ตามสภาพ&quot; ภายใต้สัญญาอนุญาตโอเพนซอร์สที่เกี่ยวข้อง ส่วนสิทธิ์การใช้งาน AnduinOS 2 Pro แบบทางเลือกและการสนับสนุนอย่างเป็นทางการอยู่ภายใต้ข้อกำหนดการให้บริการ</value>
   </data>
   <data name="Technical details" xml:space="preserve">
     <value>รายละเอียดทางเทคนิค</value>
@@ -749,7 +762,7 @@
   <data name="Tuned for smooth USB copies, NVMe, Wi-Fi &amp; gaming." xml:space="preserve">
     <value>ปรับแต่งสำหรับการคัดลอก USB ที่ลื่นไหล NVMe Wi-Fi และเกม</value>
   </data>
-  <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu's kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
+  <data name="Ubuntu 26.04 LTS base: we inherit Ubuntu&apos;s kernels, core libraries, and security patches rather than maintaining an independent 50,000-package repository." xml:space="preserve">
     <value>ฐาน Ubuntu 26.04 LTS: เราใช้เคอร์เนลไลบรารีหลัก และแพตช์ความปลอดภัยจาก Ubuntu แทนที่จะดูแลคลังแพ็กเกจอิสระขนาด 50,000 รายการ</value>
   </data>
   <data name="Ubuntu 26.04 LTS · Linux 7.0" xml:space="preserve">
@@ -848,16 +861,5 @@
   <data name="cgroups v2 desktop memory reservation" xml:space="preserve">
     <value>การกันหน่วยความจำเดสก์ท็อป cgroups v2</value>
   </data>
-  <data name="Disk Snapshots Manager (AnduinOS Time Machine): System Snapshots, User Data, and inline Browse and Roll Back controls." xml:space="preserve">
-    <value>ตัวจัดการสแนปช็อตดิสก์ (AnduinOS Time Machine): สแนปช็อตระบบ ข้อมูลผู้ใช้ และปุ่มเรียกดูและย้อนกลับโดยตรง</value>
-  </data>
-  <data name="File Time Machine &amp; cross-snapshot rescue: right-click any file or folder in Files ('Previous Versions…' or 'Restore Earlier or Deleted Files…') to scan deleted files across history, compare live text diffs or side-by-side images, and restore non-destructive copies with no reboot." xml:space="preserve">
-    <value>ไทม์แมชชีนไฟล์และการกู้คืนข้ามสแนปช็อต: คลิกขวาที่ไฟล์หรือโฟลเดอร์ใดก็ได้ในไฟล์ ('เวอร์ชันก่อนหน้า…' หรือ 'กู้คืนไฟล์ก่อนหน้าหรือที่ถูกลบ…') เพื่อค้นหาไฟล์ที่ถูกลบตลอดประวัติ เปรียบเทียบความแตกต่างของข้อความหรือภาพแบบเคียงข้างกัน และกู้คืนสำเนาอย่างปลอดภัยโดยไม่ต้องรีบูต</value>
-  </data>
-  <data name="Administrator read-only system file history: administrators can right-click system files or folders in Files ('View System File History…' or 'Browse System Folder in Snapshots…') to compare historical OS configurations against the live system and export safe copies to Home without a full rollback." xml:space="preserve">
-    <value>ประวัติไฟล์ระบบแบบอ่านอย่างเดียวสำหรับผู้ดูแลระบบ: ผู้ดูแลระบบสามารถคลิกขวาที่ไฟล์หรือโฟลเดอร์ระบบในไฟล์ ('ดูประวัติไฟล์ระบบ…' หรือ 'เรียกดูโฟลเดอร์ระบบในสแนปช็อต…') เพื่อเปรียบเทียบการตั้งค่า OS ในอดีตกับระบบปัจจุบัน และส่งออกสำเนาอย่างปลอดภัยไปยังโฟลเดอร์โฮมโดยไม่ต้องย้อนกลับทั้งระบบ</value>
-  </data>
-  <data name="Disk Snapshots Docs" xml:space="preserve">
-    <value>เอกสารตัวจัดการสแนปช็อตดิสก์</value>
-  </data>
+
 </root>
