@@ -111,7 +111,11 @@ public class OobeFeedbackTests : TestBase
     public async Task DateInputsKeepIsoCalendarInArabicCulture()
     {
         await LoginAsAdmin();
-        await Http.GetAsync("/Culture/Set?culture=ar-SA&returnUrl=%2FOobeFeedback");
+        await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["culture"] = "ar-SA",
+            ["returnUrl"] = "/OobeFeedback"
+        }));
         var html = await Http.GetStringAsync("/OobeFeedback?from=2026-11-01&to=2026-11-15");
         Assert.Contains("value=\"2026-11-01\"", html);
         Assert.Contains("value=\"2026-11-15\"", html);
